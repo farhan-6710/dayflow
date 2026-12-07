@@ -54,15 +54,15 @@ Scripts over 120 lines: `scripts/seed-present-month-tasks.ts` (268), `scripts/se
 
 ## Phases
 
-### Phase 1 — Docs and standards (no code changes)
+### Phase 1 — Docs and standards (no code changes) — done 2026-12-07
 
-- [ ] Rewrite `docs/web/RULES.md` with every mandatory rule: simplicity first, the hard 120-line limit, naming, folders, one source of truth, UI/UX, functions/state/errors, TypeScript, security and scope, workflow, and the final engineering principle.
-- [ ] Cut `CLAUDE.md` to under 40 lines: description and stack, commands, read-first list (`brandManifest.json` and the docs), the 5 non-negotiable rules.
-- [ ] Add `docs/SECURITY.md`: auth, RLS, secrets, the public demo account, the desktop deep link.
-- [ ] Add `apps/web/.env.example` (names only).
-- [ ] Make `README.md` minimal and complete for web.
-- [ ] Put the audit findings and phase tasks in `docs/web/TASKS.md`.
-- [ ] List every file allowed over 120 lines and why (generated, shadcn, CSS if kept).
+- [x] Rewrite `docs/web/RULES.md` with every mandatory rule: simplicity first, the hard 120-line limit, naming, folders, one source of truth, UI/UX, functions/state/errors, TypeScript, security and scope, workflow, and the final engineering principle.
+- [x] Cut `CLAUDE.md` to under 40 lines: description and stack, commands, read-first list (`brandManifest.json` and the docs), the 5 non-negotiable rules.
+- [x] Add `docs/SECURITY.md`: auth, RLS, secrets, the public demo account, the desktop deep link.
+- [x] Add `apps/web/.env.example` (names only).
+- [x] Make `README.md` minimal and complete for web.
+- [x] Put the audit findings and phase tasks in `docs/web/TASKS.md`.
+- [x] List every file allowed over 120 lines and why (generated, shadcn, CSS if kept).
 
 ### Phase 2 — Shared layer and app shell
 

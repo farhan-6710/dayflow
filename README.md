@@ -41,13 +41,18 @@ Web alias: `@/*` maps to `apps/web/src`.
 
 ## Setup
 
-Requires Bun. Mobile needs Flutter and Xcode or Android Studio. Web needs `apps/web/.env` with `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (see [web architecture](./docs/web/ARCHITECTURE.md#config)).
+Requires Bun. Mobile needs Flutter and Xcode or Android Studio.
 
 ```sh
 cd apps/web
+cp .env.example .env     # then fill in the Supabase URL and publishable key
 bun install
 bun run dev
 ```
+
+Environment variable names (no values) are in [`apps/web/.env.example`](./apps/web/.env.example) and, for the assistant Edge Function, [`supabase/functions/.env.example`](./supabase/functions/.env.example).
+
+**Database:** the web app uses an existing Supabase project and never changes it. Schema changes are append-only SQL files in `scripts/migrations/`, applied by the owner by hand; see [DATABASE](./docs/DATABASE.md). The assistant function is deployed with the Supabase CLI and needs `GEMINI_API_KEY` as a secret.
 
 Mobile: `cd apps/mobile && flutter pub get && flutter run`.
 
@@ -62,6 +67,8 @@ From `apps/web`:
 | `bun run lint` | ESLint |
 | `bun run theme:generate` | Rebuild `shared/brand/theme.css` / `theme.ts` from `theme.json` |
 | `bun run brand:generate` | Rebuild `apps/mobile/lib/core/constants/brand_manifest.dart` from `brandManifest.json` |
+| `bun run icons:generate` | Rebuild favicons, desktop and mobile icons from `public/logo-{light,dark}-icon.webp` |
+| `bun run share-card` | Rebuild the 1200×630 share image |
 | `bun run tauri:dev` / `tauri:build` | Desktop app |
 | `bun run seed:present-month-tasks` | Demo-account tasks for the current month (demo account only) |
 
@@ -69,7 +76,7 @@ From `apps/mobile`: `flutter analyze`, `flutter test`, `dart format .`.
 
 ## Docs
 
-Start with [CLAUDE.md](./CLAUDE.md). Shared: [PRD](./docs/PRD.md), [RULES](./docs/RULES.md), [MEMORY](./docs/MEMORY.md), [DATABASE](./docs/DATABASE.md). Per package: [docs/web/](./docs/web/) and [docs/mobile/](./docs/mobile/) (ARCHITECTURE, DESIGN, RULES, TASKS, MEMORY).
+Start with [CLAUDE.md](./CLAUDE.md). Shared: [PRD](./docs/PRD.md), [RULES](./docs/RULES.md), [SECURITY](./docs/SECURITY.md), [MEMORY](./docs/MEMORY.md), [DATABASE](./docs/DATABASE.md). Per package: [docs/web/](./docs/web/) (ARCHITECTURE, DESIGN, RULES, TASKS, MEMORY, REFACTOR_PLAN) and [docs/mobile/](./docs/mobile/).
 
 ## Deploy
 

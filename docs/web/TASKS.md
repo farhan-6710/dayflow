@@ -2,6 +2,17 @@
 
 `[x]` done · `[ ]` to do. Product: [PRD](../PRD.md) · Structure: [ARCHITECTURE](./ARCHITECTURE.md).
 
+## Refactor (simplicity first)
+
+Plan, audit and per-phase checklists: [REFACTOR_PLAN.md](./REFACTOR_PLAN.md). Web only; mobile is skipped for now.
+
+- [x] Audit and plan (2026-12-07)
+- [x] Phase 1 — docs and standards (RULES, CLAUDE.md, SECURITY, `.env.example`, README)
+- [ ] Phase 2 — shared layer and app shell
+- [ ] Phase 3 — services and data
+- [ ] Phase 4 — workspace features, one at a time
+- [ ] Phase 5 — public site, client portal, scripts, final checks
+
 ## Done
 
 - [x] Web rebuild: Vite + React 19 + TypeScript, theme, shell, both portals
