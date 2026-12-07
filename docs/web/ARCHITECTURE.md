@@ -71,7 +71,7 @@ No global store. Server data is fetched in hooks and kept in component state. Cr
 | Item | Where |
 |------|-------|
 | Env | `apps/web/.env`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`; optional `VITE_APP_ORIGIN` (desktop OAuth bridge). Seed scripts only: `SEED_EMAIL` (or `EMAIL`), `SEED_PASSWORD` (or `PASSWORD`), optional `SEED_YEAR`, `SEED_MONTH`. Edge Function: `GEMINI_API_KEY` (own secret); `SUPABASE_URL`, `SUPABASE_ANON_KEY` come from Supabase |
-| Seeds | `bun run seed:present-month-tasks` and `seed:nov-tasks` — demo-account tasks for the current (or November) month, ~85–90% done, rest missed / in progress. Optional `SEED_YEAR` / `SEED_MONTH`. |
+| Seeds | `bun run seed:present-month-tasks` — demo-account tasks for the current month (or `SEED_YEAR` / `SEED_MONTH`), ~85–90% done, rest missed / in progress. Helpers in `scripts/seed-tasks/`. |
 | Assistant | `supabase/functions/assistant` — `GEMINI_API_KEY` in `supabase/functions/.env`; model fixed to `gemini-3.5-flash-lite` |
 | Hosting | https://dayflow-web-version.vercel.app · Desktop: https://github.com/farhan-6710/dayflow/releases |
 | Demo account | Shared public account; credentials live in `src/shared/auth/constants/demoAccount.ts` and show on the login screen |

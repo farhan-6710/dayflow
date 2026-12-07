@@ -94,12 +94,14 @@ Order: projects, client activities, tasks calendar, clients, assistant, reminder
 - [x] Select-value casts removed: `OptionDropdown` and `PillTabs` are generic over their value type, so six call sites no longer cast. Spacing glitches (`==="`, `?"`) fixed in `ClientDetailPage`, `TaskBlock` and `ShellNavLink`.
 - [x] Every workspace file is within 120 lines. Behaviour unchanged; lint, type-check and build pass. Signed-in screens still need a manual click-through (the browser pane cannot reach Supabase).
 
-### Phase 5 — Public site, client portal, scripts, final checks
+### Phase 5 — Public site, client portal, scripts, final checks — done 2026-12-07
 
-- [ ] Site: `gridBeams.ts` and the faux components within 120 lines.
-- [ ] Client portal: review against the rules.
-- [ ] Seed scripts and `generate-brand-icons.py` within 120 lines.
-- [ ] Full checks, plus a responsive and light/dark pass in the browser.
+- [x] Site: `gridBeams.ts` 254 → 66 (run loop) plus `beamGrid` (geometry), `beamMotion` (how beams move) and `beamDraw` (painting); `FeatureSatellite` 133 → 35 (`FeatureSatelliteBody`); `HeroSatellites` 132 → 78 (`HeroTimeTracker`, `HeroNotificationRow`); `ProcessVignette` 128 → 19 (`ProcessScene`). No logic changes.
+- [x] `AuthProvider` 125 → 118: imports and one comparison (`isSameUser`) tidied, no logic change.
+- [x] Client portal reviewed: 23 files, largest 81 lines; it only imports the shared `client-activities` feature and loads projects through the portal RPC. No changes needed.
+- [x] Scripts: `seed-november-tasks.ts` (and `seed:nov-tasks`) removed, since `seed-present-month-tasks` covers any month with `SEED_YEAR` / `SEED_MONTH`; that script is 106 lines with helpers in `scripts/seed-tasks/`. `generate-brand-icons.py` 148 → 87 with drawing helpers in `brand_icon_render.py`; its output is byte-identical.
+- [x] Every source file in `apps/web/src` and every script is now within 120 lines (shadcn `shared/ui` and generated files exempt).
+- [x] Lint, type-check and build pass. Browser: public site at 1440px and 375px, light and dark, no horizontal overflow, no console errors; beams, hero cards (ticking timer, rotating notifications), feature cards and all four process scenes render. Signed-in screens still need a manual click-through.
 
 ### Phase 6 — Final clean-up: only what the web app needs
 

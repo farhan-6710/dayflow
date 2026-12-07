@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { User } from "@supabase/supabase-js";
 
-import {
-  onAuthChange,
-  refreshCurrentUser,
-  signOut,
-  syncAuthUserMetadata,
-} from "@/services/authService";
+import { onAuthChange, refreshCurrentUser, signOut, syncAuthUserMetadata } from "@/services/authService";
 import { fetchProfile } from "@/services/profilesService";
 import { AuthContext, type AuthContextValue } from "@/shared/providers/authContext";
 import type { Profile } from "@/shared/types/types";
 import { isPasswordRecoveryUrl } from "@/shared/utils/passwordRecovery";
+
+/** Same account and no change worth a re-render (keeps the user object stable across auth events). */
+function isSameUser(current: User | null, next: User): boolean {
+  return current?.id === next.id && current.email === next.email && current.updated_at === next.updated_at;
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -82,19 +82,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       void (async () => {
         // Don't call updateUser during recovery: it can consume the session
         // before the user has set a new password.
-        const syncedUser =
-          event === "PASSWORD_RECOVERY" ? nextUser : await syncAuthUserMetadata(nextUser);
+        const syncedUser = event === "PASSWORD_RECOVERY" ? nextUser : await syncAuthUserMetadata(nextUser);
         if (!active) {
           return;
         }
 
-        setUser((current) =>
-          current?.id === syncedUser.id &&
-          current.email === syncedUser.email &&
-          current.updated_at === syncedUser.updated_at
-            ? current
-            : syncedUser,
-        );
+        setUser((current) => (isSameUser(current, syncedUser) ? current : syncedUser));
 
         await loadProfile(syncedUser);
         setLoading(false);

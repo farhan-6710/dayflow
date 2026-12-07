@@ -9,7 +9,6 @@
     "build": "node scripts/generate-theme.mjs --check && node scripts/generate-brand-dart.mjs --check && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "seed:nov-tasks": "bun scripts/seed-november-tasks.ts",
     "seed:present-month-tasks": "bun scripts/seed-present-month-tasks.ts",
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
