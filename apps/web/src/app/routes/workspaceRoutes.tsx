@@ -1,14 +1,6 @@
 import { Navigate, type RouteObject } from "react-router";
 
-import { LegacyProjectRedirect } from "@/app/components/LegacyProjectRedirect";
-import {
-  WORKSPACE_CLIENTS_MANAGEMENT_PATH,
-  WORKSPACE_DAILY_REMINDERS_PATH,
-  WORKSPACE_DASHBOARD_PATH,
-  WORKSPACE_PREFIX,
-  WORKSPACE_PROJECTS_MANAGEMENT_PATH,
-  WORKSPACE_TASKS_CALENDAR_PATH,
-} from "@/app/constants/workspaceRoutes";
+import { WORKSPACE_DASHBOARD_PATH, WORKSPACE_PREFIX } from "@/app/constants/workspaceRoutes";
 import {
   AccountPage,
   AnalyticsPage,
@@ -28,10 +20,6 @@ import { ProtectedRoute } from "@/features/workspace/auth/components/ProtectedRo
 import { PublicRoute } from "@/features/workspace/auth/components/PublicRoute";
 import { AppLayout } from "@/features/workspace/layouts/AppLayout";
 import { RouteErrorPage } from "@/shared/pages/RouteErrorPage";
-
-function redirect(path: string, to: string): RouteObject {
-  return { path, element: <Navigate to={to} replace /> };
-}
 
 /** The owner's workspace under `/workspace`: sign-in, then every page inside `AppLayout`. */
 export const workspaceRoute: RouteObject = {
@@ -58,14 +46,7 @@ export const workspaceRoute: RouteObject = {
             { path: "analytics", element: <AnalyticsPage /> },
             { path: "account", element: <AccountPage /> },
             { path: "settings", element: <SettingsPage /> },
-            // Old paths, kept so existing bookmarks still land on the right page.
-            redirect("projects", WORKSPACE_PROJECTS_MANAGEMENT_PATH),
-            { path: "projects/:id", element: <LegacyProjectRedirect /> },
-            redirect("clients", WORKSPACE_CLIENTS_MANAGEMENT_PATH),
-            redirect("tasks", WORKSPACE_TASKS_CALENDAR_PATH),
-            redirect("calendar", WORKSPACE_TASKS_CALENDAR_PATH),
-            redirect("reminders", WORKSPACE_DAILY_REMINDERS_PATH),
-            redirect("*", WORKSPACE_DASHBOARD_PATH),
+            { path: "*", element: <Navigate to={WORKSPACE_DASHBOARD_PATH} replace /> },
           ],
         },
       ],
