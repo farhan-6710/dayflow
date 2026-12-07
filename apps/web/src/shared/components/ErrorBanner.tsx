@@ -1,7 +1,11 @@
 import { CircleAlert } from "lucide-react";
 
-import type { ErrorBannerProps } from "@/shared/types/components";
 import { Button } from "@/shared/ui/button";
+
+type ErrorBannerProps = {
+  message: string;
+  onRetry?: () => void;
+};
 
 export function ErrorBanner({ message, onRetry }: ErrorBannerProps) {
   return (

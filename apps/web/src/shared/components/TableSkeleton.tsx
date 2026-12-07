@@ -1,7 +1,19 @@
 import { Phantom } from "@/shared/components/Phantom";
 import { panelClassName } from "@/shared/constants/layoutStyles";
 import { cn } from "@/shared/lib/utils";
-import type { TableSkeletonProps } from "@/shared/types/components";
+import type { DirectoryTableColumn } from "@/shared/types/components";
+
+type TableSkeletonProps = {
+  rows?: number;
+  gridClass?: string;
+  columns?: DirectoryTableColumn[];
+  cells?: (string | string[])[];
+  /** No side padding, for rows inside a panel that has its own. */
+  flush?: boolean;
+  /** Give the rows their own panel when nothing around them provides one. */
+  panel?: boolean;
+  title?: string;
+};
 
 const DEFAULT_CELLS = ["A row title goes here", "Category", "Status"];
 

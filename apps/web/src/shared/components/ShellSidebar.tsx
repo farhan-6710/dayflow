@@ -1,6 +1,12 @@
 import { ShellSidebarContent } from "@/shared/components/ShellSidebarContent";
 import { cn } from "@/shared/lib/utils";
-import type { ShellSidebarProps } from "@/shared/types/components";
+import type { ShellSidebarConfig } from "@/shared/types/components";
+
+export type ShellSidebarProps = {
+  config: ShellSidebarConfig;
+  collapsed: boolean;
+  onToggleSidebar?: () => void;
+};
 
 export function ShellSidebar({ config, collapsed, onToggleSidebar }: ShellSidebarProps) {
   return (

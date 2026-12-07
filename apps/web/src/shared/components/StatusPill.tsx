@@ -1,5 +1,13 @@
 import { cn } from "@/shared/lib/utils";
-import type { StatusPillProps } from "@/shared/types/components";
+import type { ReactNode } from "react";
+
+type StatusPillProps = {
+  active: boolean;
+  children: ReactNode;
+  className?: string;
+};
+
+/* Stat cards */
 
 /** Active / inactive chip. */
 export function StatusPill({ active, children, className }: StatusPillProps) {

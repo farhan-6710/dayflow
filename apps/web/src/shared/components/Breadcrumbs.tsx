@@ -4,7 +4,13 @@ import { Link, useLocation } from "react-router";
 
 import { BreadcrumbTrailContext } from "@/shared/hooks/usePageBreadcrumbs";
 import { cn } from "@/shared/lib/utils";
-import type { BreadcrumbsProps } from "@/shared/types/components";
+import type { ShellNavItem } from "@/shared/types/components";
+
+type BreadcrumbsProps = {
+  nav: ShellNavItem[];
+  homeLink: string;
+  className?: string;
+};
 
 const LINK_CLASS = "rounded-sm outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50";
 

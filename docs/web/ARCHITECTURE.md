@@ -37,19 +37,20 @@ Web version `0.2.0`; desktop version `0.1.17` (`src-tauri/tauri.conf.json`).
 | Client portal | `/client-portal` | `ClientPublicRoute` / `ClientProtectedRoute` | `ClientAppLayout` |
 | Website | `/`, `/features`, `/how-it-works`, `/about`, `/contact` | none | `SiteLayout` |
 
-Both app layouts share `AppShellLayout` (header, sidebar, main). Routes: `src/app/router.tsx`.
+Both app layouts share `AppShellLayout` (header, sidebar, main). Routes: `src/app/router.tsx` composes one tree per portal from `src/app/routes/`.
 
 ## Folders
 
 ```text
 apps/web/src/
-  app/                 App, router, lazy routes, path constants
+  app/                 App, router, routes/ (one tree per portal), lazy routes, path constants
   features/workspace/  auth, layouts, dashboard, tasks, projects, clients-management,
                        client-activities, reminders, notifications, analytics, settings, assistant
   features/client/     client portal
   features/site/       public website
   services/            supabaseClient, db, one <domain>Service each
   shared/              ui, components, layouts, providers, hooks, auth, settings, …
+  styles/              CSS imported by index.css: theme transition, assistant, surfaces, site
 apps/web/src-tauri/    desktop shell
 brandManifest.json     brand copy (repo root, single source)
 shared/brand/          theme.json + generated theme.css / theme.ts (repo root)

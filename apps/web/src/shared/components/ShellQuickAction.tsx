@@ -1,8 +1,13 @@
 import { Link } from "react-router";
 
 import { DayflowImage } from "@/shared/components/DayflowImage";
-import type { ShellQuickActionProps } from "@/shared/types/components";
 import { Button } from "@/shared/ui/button";
+import type { ShellSidebarConfig } from "@/shared/types/components";
+
+type ShellQuickActionProps = {
+  action: ShellSidebarConfig["quickAction"];
+  onNavigate?: () => void;
+};
 
 /** Hidden on short windows so the nav always fits. Title leads; art and CTA follow. */
 export function ShellQuickAction({

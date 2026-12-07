@@ -1,6 +1,12 @@
 import { formFieldGroupClassName, formLabelClassName } from "@/shared/constants/formStyles";
-import type { TextAreaFieldProps } from "@/shared/types/components";
 import { Textarea } from "@/shared/ui/textarea";
+import type { ComponentProps } from "react";
+
+type TextAreaFieldProps = Omit<ComponentProps<"textarea">, "onChange" | "id"> & {
+  id: string;
+  label: string;
+  onChange: (value: string) => void;
+};
 
 export function TextAreaField({ id, label, onChange, ...props }: TextAreaFieldProps) {
   return (

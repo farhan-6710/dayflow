@@ -64,14 +64,14 @@ Scripts over 120 lines: `scripts/seed-present-month-tasks.ts` (268), `scripts/se
 - [x] Put the audit findings and phase tasks in `docs/web/TASKS.md`.
 - [x] List every file allowed over 120 lines and why (generated, shadcn, CSS if kept).
 
-### Phase 2 — Shared layer and app shell
+### Phase 2 — Shared layer and app shell — done 2026-12-07
 
-- [ ] Split `shared/types/components.ts` so feature prop types live next to their features.
-- [ ] Split `app/router.tsx` and `index.css`.
-- [ ] Simplify the unsaved-changes system (6 files) if its behaviour stays the same.
-- [ ] Merge tiny constant and helper files into their only users; trim thin `shared/` folders.
-- [ ] Review the 13 contexts and providers; keep only what earns its place.
-- [ ] Confirm the 2 legacy redirect routes before removing them.
+- [x] Split `shared/types/components.ts` (515 → 90 lines): each prop type now lives in the one component that uses it; only 8 types shared by several files stay.
+- [x] Split `app/router.tsx` (236 → 18 lines) into `app/routes/` (site, OAuth, workspace and its lazy pages, client portal) and `index.css` (251 → 63 lines) into `src/styles/` (theme transition, assistant, surfaces, site).
+- [x] Unsaved-changes system kept (it guards in-app navigation, tab close and desktop window close); its provider (194 → 120 lines) now uses `useUnsavedRegistry`, `useBeforeUnloadGuard` and `useDesktopCloseGuard`. Behaviour unchanged.
+- [x] Tiny files reviewed: almost all are shared constants with several importers, so they stay; the two single-use helpers (`activityDisplay.ts`, `LegacyProjectRedirect.tsx`) are handled with their features. `shared/` folders left as they are (moving them would only change imports).
+- [x] Contexts reviewed: 6 app contexts (the audit's 13 included shadcn primitives); each is needed (auth, user settings, client portal, breadcrumbs, unsaved changes, skeleton).
+- [ ] Legacy redirect routes (`/admin-portal/*`, `/workspace/projects`, `/clients`, `/tasks`, `/calendar`, `/reminders`) kept until the owner decides. They now live in `app/routes/workspaceRoutes.tsx` and `app/router.tsx`.
 
 ### Phase 3 — Services and data
 

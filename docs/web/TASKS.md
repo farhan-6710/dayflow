@@ -8,7 +8,7 @@ Plan, audit and per-phase checklists: [REFACTOR_PLAN.md](./REFACTOR_PLAN.md). We
 
 - [x] Audit and plan (2026-12-07)
 - [x] Phase 1 — docs and standards (RULES, CLAUDE.md, SECURITY, `.env.example`, README)
-- [ ] Phase 2 — shared layer and app shell
+- [x] Phase 2 — shared layer and app shell (legacy redirects await an owner decision)
 - [ ] Phase 3 — services and data
 - [ ] Phase 4 — workspace features, one at a time
 - [ ] Phase 5 — public site, client portal, scripts, final checks

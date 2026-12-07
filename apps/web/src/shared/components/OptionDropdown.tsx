@@ -1,7 +1,6 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, type LucideIcon } from "lucide-react";
 
 import { cn } from "@/shared/lib/utils";
-import type { OptionDropdownProps } from "@/shared/types/components";
 import { Button } from "@/shared/ui/button";
 import {
   DropdownMenu,
@@ -10,6 +9,23 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
+
+type OptionDropdownOption = {
+  value: string;
+  label: string;
+};
+
+type OptionDropdownProps = {
+  value: string;
+  onChange: (value: string) => void;
+  options: OptionDropdownOption[];
+  label: string;
+  placeholder?: string;
+  disabled?: boolean;
+  className?: string;
+  menuClassName?: string;
+  icon?: LucideIcon;
+};
 
 export function OptionDropdown({
   value,

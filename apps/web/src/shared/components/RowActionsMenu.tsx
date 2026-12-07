@@ -1,6 +1,5 @@
-import { MoreVertical } from "lucide-react";
+import { MoreVertical, type LucideIcon } from "lucide-react";
 
-import type { RowActionsMenuProps } from "@/shared/types/components";
 import { Button } from "@/shared/ui/button";
 import {
   DropdownMenu,
@@ -9,6 +8,18 @@ import {
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
 import { stopDirectoryRowNav } from "@/shared/utils/directoryTableRow";
+
+type RowAction = {
+  label: string;
+  icon: LucideIcon;
+  destructive?: boolean;
+  onSelect: () => void;
+};
+
+type RowActionsMenuProps = {
+  label: string;
+  actions: RowAction[];
+};
 
 /** Kebab menu for a list row. Clicks stay here (menu portals still bubble through React) so the row doesn't open. */
 export function RowActionsMenu({ label, actions }: RowActionsMenuProps) {

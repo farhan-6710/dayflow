@@ -7,8 +7,12 @@ import { ShellNavLink } from "@/shared/components/ShellNavLink";
 import { ShellQuickAction } from "@/shared/components/ShellQuickAction";
 import { BRAND_NAME } from "@/shared/brand/brandManifest";
 import { cn } from "@/shared/lib/utils";
-import type { ShellSidebarContentProps } from "@/shared/types/components";
 import { Button } from "@/shared/ui/button";
+import type { ShellSidebarProps } from "@/shared/components/ShellSidebar";
+
+type ShellSidebarContentProps = ShellSidebarProps & {
+  onNavigate?: () => void;
+};
 
 export function ShellSidebarContent({
   config,

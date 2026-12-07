@@ -1,7 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
+import type { ReactNode } from "react";
 
-import type { PanelLinkProps } from "@/shared/types/components";
+type PanelLinkProps = {
+  to: string;
+  children: ReactNode;
+};
 
 /** Sits in a panel's heading and goes to the page behind its numbers. */
 export function PanelLink({ to, children }: PanelLinkProps) {

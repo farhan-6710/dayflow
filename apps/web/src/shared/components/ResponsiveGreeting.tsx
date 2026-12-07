@@ -1,5 +1,9 @@
-import type { ResponsiveGreetingProps } from "@/shared/types/components";
 import { getGreeting } from "@/shared/utils/greeting";
+import type { ReactNode } from "react";
+
+type ResponsiveGreetingProps = {
+  name: ReactNode;
+};
 
 /** "Hi" up to 640px wide, where a longer greeting crowds the name; the time of day above that. */
 export function ResponsiveGreeting({ name }: ResponsiveGreetingProps) {

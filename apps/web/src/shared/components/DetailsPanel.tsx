@@ -2,7 +2,14 @@ import { PanelHeading } from "@/shared/components/PanelHeading";
 import { Reveal } from "@/shared/components/Reveal";
 import { panelClassName } from "@/shared/constants/layoutStyles";
 import { cn } from "@/shared/lib/utils";
-import type { DetailsPanelProps } from "@/shared/types/components";
+import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
+
+type DetailsPanelProps = {
+  icon: LucideIcon;
+  title: string;
+  rows: { icon: LucideIcon; label: string; value: ReactNode }[];
+};
 
 /** Label and value rows in a page's right-hand rail. */
 export function DetailsPanel({ icon, title, rows }: DetailsPanelProps) {

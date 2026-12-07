@@ -1,7 +1,11 @@
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router";
+import type { ReactNode } from "react";
 
-import type { BackLinkProps } from "@/shared/types/components";
+type BackLinkProps = {
+  to: string;
+  children: ReactNode;
+};
 
 export function BackLink({ to, children }: BackLinkProps) {
   return (

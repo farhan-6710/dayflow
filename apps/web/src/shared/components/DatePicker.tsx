@@ -4,11 +4,24 @@ import { CalendarIcon, X } from "lucide-react";
 
 import { formFieldGroupClassName, formLabelClassName } from "@/shared/constants/formStyles";
 import { cn } from "@/shared/lib/utils";
-import type { DatePickerProps } from "@/shared/types/components";
 import { Button } from "@/shared/ui/button";
 import { Calendar } from "@/shared/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
 import { parseDateValue, serializeDateValue } from "@/shared/utils/dateValue";
+
+type DatePickerProps = {
+  id?: string;
+  label?: string;
+  /** `yyyy-MM-dd`, or empty when nothing is selected. */
+  value: string;
+  onChange: (value: string) => void;
+  disabled?: boolean;
+  placeholder?: string;
+  onClear?: () => void;
+  className?: string;
+};
+
+/* Form fields */
 
 export function DatePicker({
   id,

@@ -1,7 +1,11 @@
 import { m } from "framer-motion";
 
 import { DayFlowLogo } from "@/shared/components/DayFlowLogo";
-import type { TransitionLogoMarkProps } from "@/shared/types/components";
+import type { TransitionLogoMarkTiming } from "@/shared/constants/routeTransition";
+
+type TransitionLogoMarkProps = {
+  timing: TransitionLogoMarkTiming;
+};
 
 /** The line and spinning logo mark shown between the shutters (ShopNow's opener and route windows). */
 export function TransitionLogoMark({ timing }: TransitionLogoMarkProps) {

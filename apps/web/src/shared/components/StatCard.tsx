@@ -4,7 +4,11 @@ import { Reveal } from "@/shared/components/Reveal";
 import { StatCardTrend } from "@/shared/components/StatCardTrend";
 import { panelClassName } from "@/shared/constants/layoutStyles";
 import { cn } from "@/shared/lib/utils";
-import type { StatCardProps } from "@/shared/types/components";
+import type { StatCardItem } from "@/shared/types/components";
+
+type StatCardProps = {
+  card: StatCardItem;
+};
 
 /** Label and icon on top, then the value with its caption on one row, then the trend. */
 export function StatCard({ card }: StatCardProps) {

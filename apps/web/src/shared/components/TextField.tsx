@@ -1,6 +1,13 @@
 import { formFieldGroupClassName, formLabelClassName } from "@/shared/constants/formStyles";
-import type { TextFieldProps } from "@/shared/types/components";
 import { Input } from "@/shared/ui/input";
+import type { ComponentProps } from "react";
+
+type TextFieldProps = Omit<ComponentProps<"input">, "onChange" | "id"> & {
+  id: string;
+  label: string;
+  hint?: string;
+  onChange?: (value: string) => void;
+};
 
 export function TextField({ id, label, hint, onChange, ...inputProps }: TextFieldProps) {
   return (

@@ -2,8 +2,14 @@ import { NavLink, useMatch } from "react-router";
 
 import { shellNavIcons } from "@/shared/constants/shellNavIcons";
 import { cn } from "@/shared/lib/utils";
-import type { ShellNavLinkProps } from "@/shared/types/components";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui/tooltip";
+import type { ShellNavItem } from "@/shared/types/components";
+
+type ShellNavLinkProps = {
+  item: ShellNavItem;
+  collapsed: boolean;
+  onNavigate?: () => void;
+};
 
 export function ShellNavLink({ item, collapsed, onNavigate }: ShellNavLinkProps) {
   const Icon = shellNavIcons[item.icon];

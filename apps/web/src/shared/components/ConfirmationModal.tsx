@@ -1,7 +1,6 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Loader2 } from "lucide-react";
 
-import type { ConfirmationModalProps } from "@/shared/types/components";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,
@@ -12,6 +11,18 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/ui/dialog";
+
+type ConfirmationModalProps = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  title: string;
+  description: ReactNode;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  confirmVariant?: "default" | "destructive";
+  loading?: boolean;
+  onConfirm: () => void | Promise<void>;
+};
 
 export function ConfirmationModal({
   open,

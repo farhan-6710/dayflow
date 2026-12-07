@@ -1,7 +1,13 @@
 import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react";
 
 import { cn } from "@/shared/lib/utils";
-import type { StatCardTrendProps } from "@/shared/types/components";
+import type { StatCardItem } from "@/shared/types/components";
+
+type StatCardTrendProps = {
+  delta: string;
+  deltaLabel?: string;
+  trend?: StatCardItem["trend"];
+};
 
 /** Direction from the delta; colour from whether that move is good for this metric. */
 export function StatCardTrend({ delta, deltaLabel, trend }: StatCardTrendProps) {

@@ -1,7 +1,14 @@
 import { Phantom } from "@/shared/components/Phantom";
 import { panelClassName } from "@/shared/constants/layoutStyles";
 import { cn } from "@/shared/lib/utils";
-import type { ChartSkeletonProps } from "@/shared/types/components";
+
+type ChartSkeletonProps = {
+  title: string;
+  /** The real chart's height, so nothing moves when it loads. */
+  chartClassName: string;
+};
+
+/* Lists */
 
 /** A chart panel while its data loads. The empty box measures as one block the chart's size. */
 export function ChartSkeleton({ title, chartClassName }: ChartSkeletonProps) {

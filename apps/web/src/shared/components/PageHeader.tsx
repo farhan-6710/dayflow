@@ -1,5 +1,13 @@
 import { Reveal } from "@/shared/components/Reveal";
-import type { PageHeaderProps } from "@/shared/types/components";
+import type { ReactNode } from "react";
+
+type PageHeaderProps = {
+  /** Sits left of the heading and description, such as a project chip. */
+  leading?: ReactNode;
+  heading: ReactNode;
+  description?: ReactNode;
+  actions?: ReactNode;
+};
 
 export function PageHeader({ leading, heading, description, actions }: PageHeaderProps) {
   return (

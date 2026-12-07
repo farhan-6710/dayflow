@@ -1,7 +1,13 @@
 import { useState } from "react";
 
 import { cn } from "@/shared/lib/utils";
-import type { UserAvatarProps } from "@/shared/types/components";
+
+type UserAvatarProps = {
+  src?: string | null;
+  initials: string;
+  alt?: string;
+  className?: string;
+};
 
 /**
  * Google avatar CDNs often reject requests with a localhost Referer, so the

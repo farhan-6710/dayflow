@@ -4,7 +4,10 @@ import { m } from "framer-motion";
 import { TransitionLogoMark } from "@/shared/components/TransitionLogoMark";
 import { ROUTE_TRANSITION_ANIMATION as ANIM } from "@/shared/constants/routeTransition";
 import { holdEntrances, releaseEntrances } from "@/shared/lib/entranceMotion";
-import type { RouteTransitionWindowProps } from "@/shared/types/components";
+
+type RouteTransitionWindowProps = {
+  isNavigating: boolean;
+};
 
 /** Two shutters close over the page, then open around the logo mark and a line once the route has changed. */
 export function RouteTransitionWindow({ isNavigating }: RouteTransitionWindowProps) {

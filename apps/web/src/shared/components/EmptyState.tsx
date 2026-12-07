@@ -2,7 +2,18 @@ import { DayflowImage } from "@/shared/components/DayflowImage";
 import { Reveal } from "@/shared/components/Reveal";
 import { panelClassName } from "@/shared/constants/layoutStyles";
 import { cn } from "@/shared/lib/utils";
-import type { EmptyStateProps } from "@/shared/types/components";
+import type { DayflowImageName } from "@/shared/constants/dayflowImages";
+import type { ReactNode } from "react";
+
+type EmptyStateProps = {
+  title: string;
+  description: ReactNode;
+  image?: DayflowImageName;
+  action?: ReactNode;
+  /** Drop the panel when the empty state already sits inside one. */
+  bare?: boolean;
+  className?: string;
+};
 
 export function EmptyState({ title, description, image, action, bare = false, className }: EmptyStateProps) {
   const Wrapper = bare ? "div" : Reveal;

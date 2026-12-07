@@ -1,7 +1,12 @@
-import { dayflowImageSrc } from "@/shared/constants/dayflowImages";
+import { dayflowImageSrc, type DayflowImageName } from "@/shared/constants/dayflowImages";
 import { useThemeMode } from "@/shared/hooks/useThemeMode";
 import { cn } from "@/shared/lib/utils";
-import type { DayflowImageProps } from "@/shared/types/components";
+
+type DayflowImageProps = {
+  name: DayflowImageName;
+  alt?: string;
+  className?: string;
+};
 
 /** Custom 3D art: picks the file matching the active theme. Decorative unless `alt` is given. */
 export function DayflowImage({ name, alt = "", className }: DayflowImageProps) {

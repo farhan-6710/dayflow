@@ -7,7 +7,31 @@ import { TableSkeleton } from "@/shared/components/TableSkeleton";
 import { panelClassName } from "@/shared/constants/layoutStyles";
 import { LIST_LOADING_ROWS } from "@/shared/hooks/usePagination";
 import { cn } from "@/shared/lib/utils";
-import type { DirectoryTableColumn, DirectoryTableProps } from "@/shared/types/components";
+import type { DirectoryTableColumn } from "@/shared/types/components";
+import type { DayflowImageName } from "@/shared/constants/dayflowImages";
+import type { ReactNode } from "react";
+
+type DirectoryTableProps = {
+  title?: ReactNode;
+  description?: string;
+  /** `md:grid-cols-[...]` class, shared by the header and the rows. */
+  gridClass: string;
+  columns: DirectoryTableColumn[];
+  isLoading?: boolean;
+  loadingRows?: number;
+  isEmpty: boolean;
+  emptyTitle: string;
+  emptyDescription: ReactNode;
+  emptyImage?: DayflowImageName;
+  emptyAction?: ReactNode;
+  /** Sits opposite the title, for the list's main action. */
+  action?: ReactNode;
+  /** Search and filters, on their own row under the title. */
+  headerAside?: ReactNode;
+  /** Pagination, under the rows. */
+  footer?: ReactNode;
+  children: ReactNode;
+};
 
 function ColumnLabel({ column }: { column: DirectoryTableColumn }) {
   if (!column.onSort) {

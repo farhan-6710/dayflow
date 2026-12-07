@@ -1,4 +1,10 @@
-import type { ListingToolbarProps } from "@/shared/types/components";
+import type { ReactNode } from "react";
+
+type ListingToolbarProps = {
+  tabs: ReactNode;
+  filter?: ReactNode;
+  search: ReactNode;
+};
 
 /** Search on the left; status tabs and optional filter grouped on the right. */
 export function ListingToolbar({ tabs, filter, search }: ListingToolbarProps) {

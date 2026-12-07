@@ -1,7 +1,13 @@
 import { OptionDropdown } from "@/shared/components/OptionDropdown";
 import { formFieldGroupClassName, formLabelClassName } from "@/shared/constants/formStyles";
 import { AVAILABLE_TIMES } from "@/shared/constants/times";
-import type { TimeSelectProps } from "@/shared/types/components";
+
+type TimeSelectProps = {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  disabled?: boolean;
+};
 
 export function TimeSelect({ label, value, onChange, disabled = false }: TimeSelectProps) {
   // Older rows may hold a time outside the half-hour list: keep it selectable.

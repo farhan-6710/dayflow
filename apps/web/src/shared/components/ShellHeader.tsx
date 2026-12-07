@@ -5,8 +5,16 @@ import { PortalUserHeaderMenu } from "@/shared/components/PortalUserHeaderMenu";
 import { Reveal } from "@/shared/components/Reveal";
 import { ShellNavSearch } from "@/shared/components/ShellNavSearch";
 import { ThemeToggle } from "@/shared/components/ThemeToggle";
-import type { ShellHeaderProps } from "@/shared/types/components";
 import { Button } from "@/shared/ui/button";
+import type { ReactNode } from "react";
+import type { ShellSidebarConfig } from "@/shared/types/components";
+
+type ShellHeaderProps = {
+  sidebarConfig: ShellSidebarConfig;
+  signOutRedirect: string;
+  headerActions?: ReactNode;
+  onOpenMobileNav: () => void;
+};
 
 export function ShellHeader({
   sidebarConfig,

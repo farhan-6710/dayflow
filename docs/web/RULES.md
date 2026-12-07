@@ -103,7 +103,7 @@ Vite + React SPA. `page` → `hook` → `service` → Supabase.
 ## 8. TypeScript and quality
 
 - Strict TypeScript. Type parameters, return values, props and API responses. Never `any`; avoid needless `as` casts; use `as const` where it helps.
-- Shared types in `src/shared/types/`; feature types next to their feature.
+- A component's props type lives in the component file. Types used by several files go in the feature's `types/` or, across features, `src/shared/types/`.
 - Remove unused code, files and dependencies. Add a dependency only for a clear requirement.
 
 ## 9. Security and scope

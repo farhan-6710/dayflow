@@ -3,7 +3,11 @@ import { Folder } from "lucide-react";
 
 import { resolveProjectColor } from "@/shared/constants/projectColors";
 import { cn } from "@/shared/lib/utils";
-import type { ProjectChipProps } from "@/shared/types/components";
+
+type ProjectChipProps = {
+  color: string;
+  className?: string;
+};
 
 /** The project's own colour from the database, shown as its theme shade (see projectColors.ts). */
 export function ProjectChip({ color, className }: ProjectChipProps) {

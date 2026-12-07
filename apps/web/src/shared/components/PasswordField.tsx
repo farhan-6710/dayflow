@@ -1,10 +1,17 @@
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
 import { Eye, EyeOff } from "lucide-react";
 
 import { formFieldGroupClassName, formLabelClassName } from "@/shared/constants/formStyles";
-import type { PasswordFieldProps } from "@/shared/types/components";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
+
+type PasswordFieldProps = Omit<ComponentProps<"input">, "onChange" | "id" | "type" | "value"> & {
+  id: string;
+  label: string;
+  hint?: string;
+  value: string;
+  onChange: (value: string) => void;
+};
 
 export function PasswordField({ id, label, hint, value, onChange, ...inputProps }: PasswordFieldProps) {
   const [visible, setVisible] = useState(false);

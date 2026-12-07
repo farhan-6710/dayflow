@@ -1,6 +1,15 @@
 import { PillTabs } from "@/shared/components/PillTabs";
 import { ACTIVE_STATUS_FILTERS, type ActiveStatusFilterId } from "@/shared/constants/activeStatusFilter";
-import type { ActiveStatusTabsProps } from "@/shared/types/components";
+
+type ActiveStatusTabsProps = {
+  value: ActiveStatusFilterId;
+  onChange: (value: ActiveStatusFilterId) => void;
+  labels: Record<ActiveStatusFilterId, string>;
+  /** Left out while loading, so the tabs never show a false zero. */
+  counts?: Record<ActiveStatusFilterId, number>;
+};
+
+/* Dates */
 
 export function ActiveStatusTabs({ value, onChange, labels, counts }: ActiveStatusTabsProps) {
   return (

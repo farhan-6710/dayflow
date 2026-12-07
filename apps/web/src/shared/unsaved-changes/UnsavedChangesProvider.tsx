@@ -1,42 +1,23 @@
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 import { useBlocker } from "react-router";
 
 import { BRAND_NAME } from "@/shared/brand/brandManifest";
 import { UnsavedChangesModal } from "@/shared/unsaved-changes/UnsavedChangesModal";
 import { UnsavedChangesContext } from "@/shared/unsaved-changes/unsavedChangesContext";
-import type {
-  UnsavedChangesConfirmOptions,
-  UnsavedChangesRegistration,
-} from "@/shared/unsaved-changes/types";
-import { isDesktopApp } from "@/shared/utils/platform";
+import type { UnsavedChangesConfirmOptions } from "@/shared/unsaved-changes/types";
+import { useBeforeUnloadGuard } from "@/shared/unsaved-changes/useBeforeUnloadGuard";
+import { useDesktopCloseGuard } from "@/shared/unsaved-changes/useDesktopCloseGuard";
+import { useUnsavedRegistry } from "@/shared/unsaved-changes/useUnsavedRegistry";
 
 const DEFAULT_TITLE = "Unsaved changes";
-const DEFAULT_DESCRIPTION =
-  "You have changes that haven't been saved. Save before leaving, or close without saving.";
+const DEFAULT_DESCRIPTION = "You have changes that haven't been saved. Save before leaving, or close without saving.";
 
 export function UnsavedChangesProvider({ children }: { children: ReactNode }) {
-  const [registrations, setRegistrations] = useState<Record<string, UnsavedChangesRegistration>>({});
+  const { dirtyRegistrations, dirtyRef, register, unregister } = useUnsavedRegistry();
   const [requested, setRequested] = useState<UnsavedChangesConfirmOptions | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const dirtyRegistrations = useMemo(
-    () => Object.values(registrations).filter((registration) => registration.isDirty),
-    [registrations],
-  );
   const isDirty = dirtyRegistrations.length > 0;
-
-  const dirtyRef = useRef(dirtyRegistrations);
-  useLayoutEffect(() => {
-    dirtyRef.current = dirtyRegistrations;
-  }, [dirtyRegistrations]);
 
   /** Lets a confirmed leave finish without re-triggering the route blocker while still dirty. */
   const allowLeaveRef = useRef(false);
@@ -65,28 +46,13 @@ export function UnsavedChangesProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const register = useCallback((registration: UnsavedChangesRegistration) => {
-    setRegistrations((previous) => ({ ...previous, [registration.id]: registration }));
-  }, []);
-
-  const unregister = useCallback((id: string) => {
-    setRegistrations((previous) => {
-      if (!(id in previous)) {
-        return previous;
-      }
-      const next = { ...previous };
-      delete next[id];
-      return next;
-    });
-  }, []);
-
   const confirmIfDirty = useCallback((options: UnsavedChangesConfirmOptions) => {
     if (dirtyRef.current.length === 0) {
       void options.proceed();
     } else {
       setRequested(options);
     }
-  }, []);
+  }, [dirtyRef]);
 
   function handleKeepEditing() {
     if (blocker.state === "blocked") {
@@ -120,56 +86,16 @@ export function UnsavedChangesProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  // Browser tab close or refresh: only the native prompt is possible here.
-  useEffect(() => {
-    function onBeforeUnload(event: BeforeUnloadEvent) {
-      if (dirtyRef.current.length > 0 && !allowLeaveRef.current) {
-        event.preventDefault();
-      }
-    }
-    window.addEventListener("beforeunload", onBeforeUnload);
-    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  const requestDesktopClose = useCallback((closeWindow: () => Promise<void>) => {
+    setRequested({
+      title: DEFAULT_TITLE,
+      description: `You have changes that haven't been saved. Save before closing ${BRAND_NAME}, or close without saving.`,
+      proceed: closeWindow,
+    });
   }, []);
 
-  // Desktop app window close: intercept and show the same unsaved modal.
-  useEffect(() => {
-    if (!isDesktopApp()) {
-      return;
-    }
-
-    let unlisten: (() => void) | undefined;
-    let cancelled = false;
-
-    void (async () => {
-      try {
-        const { getCurrentWindow } = await import("@tauri-apps/api/window");
-        const currentWindow = getCurrentWindow();
-        unlisten = await currentWindow.onCloseRequested(async (event) => {
-          if (dirtyRef.current.length === 0 || allowLeaveRef.current) {
-            return;
-          }
-          event.preventDefault();
-          setRequested({
-            title: DEFAULT_TITLE,
-            description: `You have changes that haven't been saved. Save before closing ${BRAND_NAME}, or close without saving.`,
-            proceed: async () => {
-              await currentWindow.destroy();
-            },
-          });
-        });
-        if (cancelled) {
-          unlisten();
-        }
-      } catch {
-        /* window API unavailable outside a built desktop shell */
-      }
-    })();
-
-    return () => {
-      cancelled = true;
-      unlisten?.();
-    };
-  }, []);
+  useBeforeUnloadGuard(dirtyRef, allowLeaveRef);
+  useDesktopCloseGuard(dirtyRef, allowLeaveRef, requestDesktopClose);
 
   const value = useMemo(
     () => ({ isDirty, register, unregister, confirmIfDirty, leaveWithoutPrompt: proceedWithLeave }),

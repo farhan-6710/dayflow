@@ -2,7 +2,21 @@ import { Phantom } from "@/shared/components/Phantom";
 import { Reveal } from "@/shared/components/Reveal";
 import { panelClassName } from "@/shared/constants/layoutStyles";
 import { cn } from "@/shared/lib/utils";
-import type { SummaryStatsProps } from "@/shared/types/components";
+import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
+
+type SummaryStatItem = {
+  id: string;
+  label: string;
+  value: ReactNode;
+  icon: LucideIcon;
+  trend?: string;
+};
+
+type SummaryStatsProps = {
+  items: SummaryStatItem[];
+  isLoading?: boolean;
+};
 
 /** The compact stat row at the top of list and detail pages. */
 export function SummaryStats({ items, isLoading = false }: SummaryStatsProps) {

@@ -1,5 +1,12 @@
-import type { PillTabsProps } from "@/shared/types/components";
 import { Tabs, TabsList, TabsTrigger } from "@/shared/ui/tabs";
+import type { LucideIcon } from "lucide-react";
+
+type PillTabsProps = {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  options: { value: string; label: string; count?: number; icon?: LucideIcon }[];
+};
 
 /** Status and section tabs built on the shared shadcn Tabs primitives. */
 export function PillTabs({ label, value, onChange, options }: PillTabsProps) {

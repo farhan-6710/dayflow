@@ -1,4 +1,3 @@
-import type { FormDialogProps } from "@/shared/types/components";
 import { SubmitButton } from "@/shared/components/SubmitButton";
 import { Button } from "@/shared/ui/button";
 import {
@@ -9,6 +8,20 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/ui/dialog";
+import type { FormEvent, ReactNode } from "react";
+
+type FormDialogProps = {
+  open: boolean;
+  title: string;
+  description: string;
+  submitLabel: string;
+  saving: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+  children: ReactNode;
+  /** Edit flows: delete (or similar) sits bottom-left, opposite Cancel / Submit. */
+  footerStart?: ReactNode;
+};
 
 export function FormDialog({
   open,

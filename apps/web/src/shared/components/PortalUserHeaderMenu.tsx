@@ -7,7 +7,6 @@ import { UserAvatar } from "@/shared/components/UserAvatar";
 import { SUPPORT_URL } from "@/shared/constants/support";
 import { useAuth } from "@/shared/hooks/useAuth";
 import { useUserDisplay } from "@/shared/hooks/useUserDisplay";
-import type { PortalUserHeaderMenuProps } from "@/shared/types/components";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,6 +16,14 @@ import {
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
 import { showToast } from "@/shared/utils/showToast";
+
+type PortalUserHeaderMenuProps = {
+  accountPath: string;
+  settingsPath: string;
+  signOutRedirect: string;
+};
+
+/* Page chrome and feedback */
 
 export function PortalUserHeaderMenu({
   accountPath,

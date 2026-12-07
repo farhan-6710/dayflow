@@ -1,12 +1,27 @@
 import { CalendarRange, X } from "lucide-react";
-import { useRef } from "react";
+import { useRef, type KeyboardEvent } from "react";
 
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { cn } from "@/shared/lib/utils";
-import type { DateRangePickerProps } from "@/shared/types/components";
 import { Button } from "@/shared/ui/button";
 import { Calendar } from "@/shared/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
+import type { DateRange } from "react-day-picker";
+
+type DateRangePickerProps = {
+  /** Fills its cell as an outlined button, for the phone layout. */
+  fullWidth?: boolean;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  range: DateRange | undefined;
+  rangeLabel: string;
+  isActive: boolean;
+  onRangeChange: (range: DateRange | undefined) => void;
+  onApply: () => void;
+  onClear: () => void;
+  onKeyDown: (event: KeyboardEvent) => void;
+  error: string | null;
+};
 
 /** The clear button and the date range button, read as one filled control while a range is applied. */
 const ACTIVE_PART_CLASS =

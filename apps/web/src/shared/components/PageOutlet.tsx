@@ -2,7 +2,11 @@ import { Suspense, useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router";
 
 import { Breadcrumbs } from "@/shared/components/Breadcrumbs";
-import type { PageOutletProps } from "@/shared/types/components";
+import type { ShellSidebarConfig } from "@/shared/types/components";
+
+type PageOutletProps = {
+  sidebarConfig: ShellSidebarConfig;
+};
 
 /** Scrollable main area. The key remounts each route, so it plays its entrance and starts at the top. */
 export function PageOutlet({ sidebarConfig }: PageOutletProps) {

@@ -11,6 +11,7 @@ Short durable facts for web and desktop. Shared decisions: [docs/MEMORY.md](../M
 
 - 2026-12-07 refactor ([REFACTOR_PLAN.md](./REFACTOR_PLAN.md)): web only, mobile skipped for now. Brand source stays `brandManifest.json` (Vite, web and the Dart generator read it), not a `brand_manifest.ts`. Docs keep the shared `docs/` plus `docs/web/` layout; `docs/SECURITY.md` added. No test framework added; each phase is checked with lint, type-check, build and a browser smoke test. Hard limit of 120 lines per source file, with exemptions listed in [RULES.md](./RULES.md#2-file-size-hard-rule).
 
+- Phase 2 (2026-12-07): prop types moved into their components; routes split per portal under `app/routes/`; CSS split under `src/styles/` (Tailwind v4 bundles the `@import`s, so `@utility` rules there still work). The unsaved-changes system is kept on purpose: it is the only guard for in-app navigation, tab close and desktop window close.
 - Sharing metadata lives in static `index.html`, filled from `brandManifest.json` (`siteUrl`, `seo`, `logo`). Absolute URLs use the Vercel URL from the README; no custom domain is assumed.
 - Browser-tab icons: PNG light/dark via `prefers-color-scheme` links. `ThemeEffects` still swaps only the `.ico` fallback link (`data-app-theme`), so it cannot overwrite the PNG links.
 

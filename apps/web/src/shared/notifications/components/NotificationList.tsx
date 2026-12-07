@@ -5,8 +5,16 @@ import { EmptyState } from "@/shared/components/EmptyState";
 import { Reveal } from "@/shared/components/Reveal";
 import { panelClassName } from "@/shared/constants/layoutStyles";
 import { cn } from "@/shared/lib/utils";
-import type { NotificationListProps } from "@/shared/types/components";
 import { Button } from "@/shared/ui/button";
+import type { AppNotification } from "@/shared/types/types";
+
+type NotificationListProps = {
+  title?: string;
+  notifications: AppNotification[];
+  emptyLabel: string;
+  markingId: string | null;
+  onMarkRead: (id: string) => void;
+};
 
 export function NotificationList({ title, notifications, emptyLabel, markingId, onMarkRead }: NotificationListProps) {
   return (

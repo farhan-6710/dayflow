@@ -1,4 +1,11 @@
-import type { TransitionLogoMarkTiming } from "@/shared/types/components";
+export type TransitionLogoMarkTiming = {
+  lineWidthDelay: number;
+  lineDuration: number;
+  lineOpacityDelay: number;
+  logoEnterDuration: number;
+  logoExitDelay: number;
+  logoExitDuration: number;
+};
 
 const SHUTTER_EASE = [0.76, 0, 0.24, 1] as const;
 

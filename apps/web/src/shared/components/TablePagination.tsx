@@ -1,8 +1,14 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { cn } from "@/shared/lib/utils";
-import type { TablePaginationProps } from "@/shared/types/components";
 import { Button } from "@/shared/ui/button";
+import type { usePagination } from "@/shared/hooks/usePagination";
+
+type TablePaginationProps = {
+  pagination: ReturnType<typeof usePagination>;
+  /** Plural, as in "Showing 1–7 of 24 clients". */
+  noun: string;
+};
 
 /** 32px to look at, with the tap area stretched to the 40px minimum. The nav's gap keeps neighbours from overlapping. */
 const BUTTON_CLASS = "relative after:absolute after:-inset-1";

@@ -1,6 +1,13 @@
 import { ShellSidebarContent } from "@/shared/components/ShellSidebarContent";
-import type { ShellMobileNavSheetProps } from "@/shared/types/components";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/shared/ui/sheet";
+import type { ShellSidebarConfig } from "@/shared/types/components";
+
+type ShellMobileNavSheetProps = {
+  config: ShellSidebarConfig;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  description: string;
+};
 
 export function ShellMobileNavSheet({ config, open, onOpenChange, description }: ShellMobileNavSheetProps) {
   return (

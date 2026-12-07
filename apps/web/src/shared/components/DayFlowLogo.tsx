@@ -2,7 +2,10 @@ import { BRAND_NAME } from "@/shared/brand/brandManifest";
 import { BRAND_LOGO_ICON } from "@/shared/constants/brandAssets";
 import { useThemeMode } from "@/shared/hooks/useThemeMode";
 import { cn } from "@/shared/lib/utils";
-import type { DayFlowLogoProps } from "@/shared/types/components";
+
+type DayFlowLogoProps = {
+  className?: string;
+};
 
 export function DayFlowLogo({ className }: DayFlowLogoProps) {
   const { isDark } = useThemeMode();

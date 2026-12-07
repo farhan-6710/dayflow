@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 
 import { AppOpener } from "@/shared/components/AppOpener";
 import { PageOutlet } from "@/shared/components/PageOutlet";
@@ -8,9 +8,16 @@ import { ShellMobileNavSheet } from "@/shared/components/ShellMobileNavSheet";
 import { ShellSidebar } from "@/shared/components/ShellSidebar";
 import { BreadcrumbTrailContext } from "@/shared/hooks/usePageBreadcrumbs";
 import { useSidebarCollapsed } from "@/shared/hooks/useSidebarCollapsed";
-import type { AppShellLayoutProps, BreadcrumbItem } from "@/shared/types/components";
+import type { BreadcrumbItem, ShellSidebarConfig } from "@/shared/types/components";
 import { TooltipProvider } from "@/shared/ui/tooltip";
 import { UnsavedChangesProvider } from "@/shared/unsaved-changes/UnsavedChangesProvider";
+
+type AppShellLayoutProps = {
+  sidebarConfig: ShellSidebarConfig;
+  signOutRedirect: string;
+  headerActions?: ReactNode;
+  mobileNavDescription: string;
+};
 
 export function AppShellLayout({
   sidebarConfig,

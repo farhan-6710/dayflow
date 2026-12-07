@@ -4,9 +4,14 @@ import { Search } from "lucide-react";
 import { useShellNavSearch } from "@/shared/hooks/useShellNavSearch";
 import { shellNavIcons } from "@/shared/constants/shellNavIcons";
 import { cn } from "@/shared/lib/utils";
-import type { ShellNavSearchProps } from "@/shared/types/components";
 import { Input } from "@/shared/ui/input";
 import { Popover, PopoverAnchor, PopoverContent } from "@/shared/ui/popover";
+import type { ShellNavItem } from "@/shared/types/components";
+
+type ShellNavSearchProps = {
+  nav: ShellNavItem[];
+  placeholder: string;
+};
 
 export function ShellNavSearch({ nav, placeholder }: ShellNavSearchProps) {
   const search = useShellNavSearch(nav);

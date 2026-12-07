@@ -1,7 +1,17 @@
 import { Loader2 } from "lucide-react";
 
-import type { SubmitButtonProps } from "@/shared/types/components";
 import { Button } from "@/shared/ui/button";
+import type { ReactNode } from "react";
+
+type SubmitButtonProps = {
+  loading?: boolean;
+  disabled?: boolean;
+  variant?: "default" | "outline";
+  className?: string;
+  children: ReactNode;
+};
+
+/* Projects */
 
 export function SubmitButton({ loading, disabled, variant, className, children }: SubmitButtonProps) {
   return (

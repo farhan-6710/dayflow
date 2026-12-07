@@ -1,8 +1,17 @@
-import type { KeyboardEvent } from "react";
+import type { CSSProperties, KeyboardEvent, ReactNode, Ref } from "react";
 import { useNavigate } from "react-router";
 
 import { cn } from "@/shared/lib/utils";
-import type { DirectoryTableRowProps } from "@/shared/types/components";
+
+type DirectoryTableRowProps = {
+  to?: string;
+  onActivate?: () => void;
+  label: string;
+  className?: string;
+  ref?: Ref<HTMLDivElement>;
+  style?: CSSProperties;
+  children: ReactNode;
+};
 
 /**
  * The whole row opens `to` (or runs `onActivate`). Use `stopDirectoryRowNav`

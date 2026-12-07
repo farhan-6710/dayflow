@@ -1,7 +1,12 @@
 import { GripVertical } from "lucide-react";
 
-import type { DragHandleProps } from "@/shared/types/components";
 import { stopDirectoryRowNav } from "@/shared/utils/directoryTableRow";
+import type { ComponentProps } from "react";
+
+type DragHandleProps = {
+  label: string;
+  handleProps: ComponentProps<"button">;
+};
 
 export function DragHandle({ label, handleProps }: DragHandleProps) {
   return (

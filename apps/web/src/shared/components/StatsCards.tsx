@@ -1,6 +1,11 @@
 import { Phantom } from "@/shared/components/Phantom";
 import { StatCard } from "@/shared/components/StatCard";
-import type { StatsCardsProps } from "@/shared/types/components";
+import type { StatCardItem } from "@/shared/types/components";
+
+type StatsCardsProps = {
+  cards: StatCardItem[];
+  isLoading?: boolean;
+};
 
 const gridClassName = "grid min-w-0 grid-cols-1 gap-3 min-[641px]:grid-cols-2 sm:gap-4 xl:grid-cols-4";
 

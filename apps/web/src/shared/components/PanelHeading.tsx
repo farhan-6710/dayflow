@@ -1,4 +1,11 @@
-import type { PanelHeadingProps } from "@/shared/types/components";
+import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
+
+type PanelHeadingProps = {
+  icon: LucideIcon;
+  title: string;
+  action?: ReactNode;
+};
 
 /** A panel's icon and title, with an optional action opposite. */
 export function PanelHeading({ icon: Icon, title, action }: PanelHeadingProps) {

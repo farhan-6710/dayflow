@@ -8,8 +8,13 @@ import {
   type DragEndEvent,
 } from "@dnd-kit/core";
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import type { ReactNode } from "react";
 
-import type { SortableListProps } from "@/shared/types/components";
+type SortableListProps = {
+  ids: string[];
+  onReorder: (orderedIds: string[]) => void;
+  children: ReactNode;
+};
 
 /** Vertical drag-and-drop with pointer and keyboard (focus the handle, Space, arrows, Space). */
 export function SortableList({ ids, onReorder, children }: SortableListProps) {

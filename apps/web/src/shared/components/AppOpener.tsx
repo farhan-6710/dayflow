@@ -1,11 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { m, useReducedMotion } from "framer-motion";
 
 import { TransitionLogoMark } from "@/shared/components/TransitionLogoMark";
 import { APP_OPENER_ANIMATION as ANIM } from "@/shared/constants/routeTransition";
 import { useUserSettings } from "@/shared/hooks/useUserSettings";
 import { holdEntrances, releaseEntrances } from "@/shared/lib/entranceMotion";
-import type { AppOpenerProps } from "@/shared/types/components";
+
+type AppOpenerProps = {
+  children: ReactNode;
+};
 
 /** First load (ShopNow's WindowOpener): closed shutters with the logo mark, then they open on the app. */
 export function AppOpener({ children }: AppOpenerProps) {
