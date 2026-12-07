@@ -18,7 +18,7 @@ const PAGES: [string, string][] = [
   ["Settings", "/workspace/settings"],
 ];
 
-/** The assistant's name; the web app shows the same one (ASSISTANT_NAME in assistantSuggestions.ts). */
+/** The assistant's name. Keep it equal to `assistant.name` in brandManifest.json (Edge Functions deploy without the repo root). */
 const ASSISTANT_NAME = "Flowy";
 
 /** Names the page the user has open, from its path, so "where am I?" gets a page name. */

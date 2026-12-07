@@ -43,7 +43,6 @@ export function TaskFormDialog({ open, onOpenChange, task, defaultDate, defaultT
       description="Something to get done, on a day and time if you like."
       submitLabel={task ? "Save task" : "Add task"}
       saving={saving}
-      canSave={form.canSubmit}
       onOpenChange={form.handleOpenChange}
       onSubmit={form.handleSubmit}
       footerStart={task && onDelete ? <FormDialogDeleteButton disabled={saving} onClick={() => onDelete(task)} /> : undefined}

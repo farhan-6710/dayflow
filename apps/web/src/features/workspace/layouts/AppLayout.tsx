@@ -11,7 +11,7 @@ import {
   WORKSPACE_TASKS_CALENDAR_PATH,
 } from "@/app/constants/workspaceRoutes";
 import { AssistantLauncher } from "@/features/workspace/assistant/components/AssistantLauncher";
-import { useReminderAlerts } from "@/features/workspace/layouts/useReminderAlerts";
+import { useReminderAlerts } from "@/features/workspace/reminders/hooks/useReminderAlerts";
 import { NotificationsHeaderButton } from "@/features/workspace/notifications/components/NotificationsHeaderButton";
 import { BRAND_NAME, brandManifest } from "@/shared/brand/brandManifest";
 import { AppShellLayout } from "@/shared/layouts/AppShellLayout";

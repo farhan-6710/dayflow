@@ -106,7 +106,7 @@ export function ClientDialog(props: ClientDialogProps) {
               <Button type="button" variant="outline" size="lg" disabled={saving} onClick={() => form.handleOpenChange(false)}>
                 Cancel
               </Button>
-              <SubmitButton loading={saving} disabled={!values.companyName.trim()}>
+              <SubmitButton loading={saving}>
                 {client ? "Save changes" : "Add client"}
               </SubmitButton>
             </div>

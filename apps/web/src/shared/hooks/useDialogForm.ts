@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 
 import { useUnsavedDialogClose } from "@/shared/unsaved-changes/useUnsavedDialogClose";
+import { showToast } from "@/shared/utils/showToast";
 
 type Options<V> = {
   id: string;
@@ -63,9 +64,11 @@ export function useDialogForm<V extends object>({
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (canSave(values)) {
-      submit().catch(() => undefined);
+    if (!canSave(values)) {
+      showToast("error", "Fill in the required fields.");
+      return;
     }
+    submit().catch(() => undefined);
   }
 
   return { values, setField, patch, saving, handleOpenChange, handleSubmit, canSubmit: canSave(values) };

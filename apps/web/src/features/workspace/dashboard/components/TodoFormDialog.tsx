@@ -23,7 +23,6 @@ export function TodoFormDialog({ open, onOpenChange, todo, onSave, onDelete }: T
       description="A quick item for your list, with no date attached."
       submitLabel={todo ? "Save todo" : "Add todo"}
       saving={form.saving}
-      canSave={form.canSubmit}
       onOpenChange={form.handleOpenChange}
       onSubmit={form.handleSubmit}
       footerStart={

@@ -13,11 +13,13 @@ Short durable facts for web and desktop. Shared decisions: [docs/MEMORY.md](../M
 - Browser-tab icons: PNG light/dark via `prefers-color-scheme` links. `ThemeEffects` still swaps only the `.ico` fallback link (`data-app-theme`), so it cannot overwrite the PNG links.
 
 - Theme choice is stored locally under `DF-theme`, not in the database.
-- Reminder alerts run in the browser (`useReminderAlerts`) while a workspace tab is open. There is no server job.
+- Reminder alerts run in the browser (`features/workspace/reminders/hooks/useReminderAlerts.ts`, mounted by `AppLayout`) while a workspace tab is open. There is no server job.
 - The completion chart uses `tasks.updated_at`, because there is no completed-at column.
 - Projects have only `is_active` (no On Hold or Completed). Notes are plain text.
 - The public site has no invented people, reviews or user counts.
 - The assistant is named Flowy (see [ARCHITECTURE.md](./ARCHITECTURE.md#assistant-flowy)).
 - Desktop id `com.dayflow.app` is kept for releases. `serde_json` must stay in `src-tauri/Cargo.toml`.
 - Help & support links to GitHub issues (`shared/constants/support.ts`).
+- New notes default to category `general`. Incomplete form submits toast instead of disabling the button with no feedback.
 - Shipped images are WebP. PNG masters live under `apps/web/design/` and are not deployed.
+- Logo icons: `public/logo-{light,dark}-icon.webp` set the framing for every icon. `bun run icons:generate` (`scripts/generate-brand-icons.py`) rebuilds the favicons, apple-touch icon, desktop icons and mobile icons from them without re-centring, reading the same art at full size from `design/brand/logo-{light,dark}-icon.png`; it stops if a master and its webp differ.

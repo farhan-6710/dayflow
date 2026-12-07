@@ -4,6 +4,9 @@
   "description": "A workspace built for freelancers to manage clients, projects, tasks, meetings, notes, reminders, and more — all in one place.",
   "shortDescription": "A freelancer workspace for clients, projects, tasks, and day-to-day work.",
   "positioning": "freelancer-workspace",
+  "assistant": {
+    "name": "Flowy"
+  },
   "siteUrl": "https://dayflow-web-version.vercel.app",
   "logo": {
     "favicon": {
@@ -24,11 +27,6 @@
       "type": "image/jpeg",
       "alt": "DayFlow: Organize your day. Elevate your flow. The workspace dashboard with tasks, projects and clients."
     }
-  },
-  "promotionBanners": {
-    "light": "/brand-promotion-banner-light.png",
-    "dark": "/brand-promotion-banner-dark.png",
-    "note": "Auth promo banners should mirror tagline, description, and portal feature groups in this file."
   },
   "portals": {
     "workspace": {

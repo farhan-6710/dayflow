@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Renders the share card with headless Chrome, then builds the favicon set (icons.py).
-# Outputs: public/share-card.jpg, public/favicon-{light,dark}.png, public/apple-touch-icon.png
+# Renders the share card with headless Chrome.
+# Output: public/share-card.jpg. Logo icons are built separately by scripts/generate-brand-icons.py.
 # Needs: Google Chrome (macOS path below or $CHROME), python3 with Pillow, `bun install` (fonts come from node_modules).
 set -euo pipefail
 
@@ -20,5 +20,3 @@ from PIL import Image
 Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2], "JPEG", quality=84, optimize=True, progressive=True)
 PY
 echo "Wrote public/share-card.jpg"
-
-python3 "$DIR/icons.py"

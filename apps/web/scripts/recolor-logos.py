@@ -6,19 +6,17 @@ Both themes are built from the dark masters, whose edges are clean, so the two l
 Each pixel is split into accent and ink coverage and rebuilt from those. Safe to run again: the
 accent is read as accent.
 
-Writes apps/web/design/brand/logo-{light,dark}[-icon].png (masters), dayflow-logo-{light,dark}.png and
-apps/web/public/logo-{light,dark}-icon.webp (shipped), then the favicons through brand_icon.py, which draws each size on its own.
-The mobile icons in apps/mobile/images need regenerating separately (see docs/mobile/MEMORY.md).
+Writes apps/web/design/brand/logo-{light,dark}[-icon].png (masters) and apps/web/public/logo-{light,dark}-icon.webp
+(the source of truth for every icon), then runs generate-brand-icons.py to rebuild the web, desktop and mobile icons.
 """
 
 import colorsys
 import json
 import re
+import runpy
 from pathlib import Path
 
 from PIL import Image
-
-from brand_icon import write_favicons
 
 WEB = Path(__file__).resolve().parents[1]
 THEME = WEB.parents[1] / "shared" / "brand" / "theme.json"
@@ -26,7 +24,6 @@ BRAND = WEB / "design" / "brand"
 PUBLIC = WEB / "public"
 
 MARK_WEBP_SIZE = 160
-PRESENTATION_SIZE = (1672, 941)
 # Hues the accent can be, old gold or current coral.
 ACCENT_HUES = (5 / 360, 65 / 360)
 # Chroma range over which a pixel goes from ink to accent. Chroma rather than HSV saturation, which
@@ -69,15 +66,6 @@ def recolor(source: Image.Image, accent: tuple[int, int, int], ink: tuple[int, i
     return result
 
 
-def presentation_logo(lockup: Image.Image, background: tuple[int, int, int]) -> Image.Image:
-    """The lockup centred on the theme background, for use outside the app."""
-    width = round(PRESENTATION_SIZE[0] * 0.6)
-    scaled = lockup.resize((width, round(lockup.height * width / lockup.width)), Image.Resampling.LANCZOS)
-    canvas = Image.new("RGBA", PRESENTATION_SIZE, (*background, 255))
-    canvas.alpha_composite(scaled, ((canvas.width - scaled.width) // 2, (canvas.height - scaled.height) // 2))
-    return canvas.convert("RGB")
-
-
 def main() -> None:
     theme = json.loads(THEME.read_text())
     accent = theme_color(theme["light"]["colors"], "chart-1")
@@ -91,9 +79,6 @@ def main() -> None:
         ink = theme_color(colors, "foreground")
         recolor(lockup, accent, ink).save(BRAND / f"logo-{name}.png", optimize=True)
         recolor(icon, accent, ink).save(BRAND / f"logo-{name}-icon.png", optimize=True)
-        presentation_logo(recolor(lockup, accent, ink), theme_color(colors, "background")).save(
-            BRAND / f"dayflow-logo-{name}.png", optimize=True
-        )
         print(f"{name}: accent {accent}, ink {ink}")
 
         mark = Image.open(BRAND / f"logo-{name}-icon.png")
@@ -101,7 +86,7 @@ def main() -> None:
             PUBLIC / f"logo-{name}-icon.webp", quality=92, method=6
         )
 
-    write_favicons()
+    runpy.run_path(str(Path(__file__).with_name("generate-brand-icons.py")), run_name="__main__")
 
 
 if __name__ == "__main__":

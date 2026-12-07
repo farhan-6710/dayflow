@@ -22,7 +22,12 @@ export function useClientChat({ clientId, onMessagesChange }: ClientChatProps) {
   /** Throws on failure so the draft and the unsaved-changes modal stay. */
   async function send() {
     const body = draft.trim();
-    if (!body || !user) {
+    if (!body) {
+      showToast("error", "Write a message first.");
+      return;
+    }
+    if (!user) {
+      showToast("error", "You're signed out. Sign in and try again.");
       return;
     }
     setSending(true);

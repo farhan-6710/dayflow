@@ -59,7 +59,7 @@ Bottom navigation with five tabs: Home, Tasks, Projects, Clients, More. Every sc
 - The image's phone frames, status bars and top banner are presentation only and are not built.
 - The image's paper colour looks warmer than the tokens. The tokens win (owner decision, 2026-11-05).
 - Sample values come from the image (14 pending, 604 completed, 15 projects, 11 clients) and live in `lib/core/constants/sample_data/`.
-- Icons are Material's outlined set. Empty-state art in `images/icons/` and `images/illustrations/` is shared with web; only `images/brand/` and `images/illustrations/` are bundled in `pubspec.yaml`.
+- Icons are Material's outlined set. Illustrations in `images/illustrations/` are copied from web; `images/brand/` and `images/illustrations/` are bundled in `pubspec.yaml`. Logo marks and the iOS / Android launcher icons are generated from the web logo webps by `bun run icons:generate` in `apps/web`.
 
 ## Dependencies
 

@@ -5,7 +5,7 @@ import { Phantom } from "@/shared/components/Phantom";
 import { Reveal } from "@/shared/components/Reveal";
 import { TableSkeleton } from "@/shared/components/TableSkeleton";
 import { panelClassName } from "@/shared/constants/layoutStyles";
-import { LIST_PAGE_SIZE } from "@/shared/hooks/usePagination";
+import { LIST_LOADING_ROWS } from "@/shared/hooks/usePagination";
 import { cn } from "@/shared/lib/utils";
 import type { DirectoryTableColumn, DirectoryTableProps } from "@/shared/types/components";
 
@@ -33,7 +33,7 @@ export function DirectoryTable({
   gridClass,
   columns,
   isLoading = false,
-  loadingRows = LIST_PAGE_SIZE,
+  loadingRows = LIST_LOADING_ROWS,
   isEmpty,
   emptyTitle,
   emptyDescription,

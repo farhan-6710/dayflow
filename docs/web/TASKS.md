@@ -41,7 +41,6 @@
 - [ ] Release automation (tag to GitHub Release with `.dmg` / `.exe`)
 - [ ] Read `productName` and window title in `src-tauri/tauri.conf.json` from `brandManifest.json` (a build step; they are hard-coded `DayFlow` today)
 - [ ] Move the long marketing copy in `features/site/constants/` (`homeContent`, `featuresContent`, `faqContent`) into the manifest or keep it as page copy by decision; only name, tagline and descriptions come from the manifest today
-- [ ] `promotionBanners` in `brandManifest.json` is read by no code and its paths (`/brand-promotion-banner-*.png`) do not exist in `public/`; the only banner is `apps/web/design/brand/brand-promotion-banner-img-dark.png`. Wire it up or remove the key
 - [ ] `shared/brand/theme.ts` is generated but nothing imports it; stop generating it or use it
 - [ ] Automated tests (none today)
 - [ ] Real testimonials / founder photo on the site only if the owner wants them (needs consent)

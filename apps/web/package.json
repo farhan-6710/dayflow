@@ -15,7 +15,8 @@
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",
     "brand:generate": "node scripts/generate-brand-dart.mjs",
-    "share-card": "bash scripts/share-card/render.sh"
+    "share-card": "bash scripts/share-card/render.sh",
+    "icons:generate": "python3 scripts/generate-brand-icons.py"
   },
   "dependencies": {
     "@aejkatappaja/phantom-ui": "^1.6.1",

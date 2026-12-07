@@ -51,7 +51,6 @@ export function ActivityMeetingDialog({
       description="When and where you're meeting."
       submitLabel={item ? "Save meeting" : "Create meeting"}
       saving={form.saving}
-      canSave={form.canSubmit}
       onOpenChange={form.handleOpenChange}
       onSubmit={form.handleSubmit}
       footerStart={item && onDelete ? <FormDialogDeleteButton disabled={form.saving} onClick={onDelete} /> : undefined}

@@ -90,7 +90,7 @@ Static `index.html` only (WhatsApp and most crawlers do not run JS). Copy and UR
 | Icons | `public/favicon-{light,dark}.png` (media-query links), `apple-touch-icon.png`, `favicon*.ico` |
 | Crawlers | `public/robots.txt` (private areas disallowed), `public/sitemap.xml` (public site pages) |
 
-Regenerate the share card and PNG icons: `bun run share-card` (needs Google Chrome and Pillow; fonts come from `node_modules`). The `.ico` favicons come from `scripts/brand_icon.py` as before.
+Regenerate the share card: `bun run share-card` (needs Google Chrome and Pillow; fonts come from `node_modules`). Regenerate every logo icon (favicons, apple-touch, desktop, mobile): `bun run icons:generate` (needs Pillow).
 
 ### Auth redirect paths
 
@@ -127,4 +127,4 @@ Output: `src-tauri/target/release/bundle/`. Config: `src-tauri/tauri.conf.json`.
 
 ## Assistant (Flowy)
 
-Floating control (⌘J) → `features/workspace/assistant/`. The name is `ASSISTANT_NAME` in `constants/assistantSuggestions.ts` and in `supabase/functions/assistant/assistantInstructions.ts`; change both together. Edge Function holds the key and tool declarations; the browser runs tools through normal services (RLS applies). Chat streams as NDJSON; session kept in `sessionStorage` per user.
+Floating control (⌘J) → `features/workspace/assistant/`. The name comes from `assistant.name` in `brandManifest.json` (`BRAND_ASSISTANT_NAME`); the Edge Function repeats it in `supabase/functions/assistant/assistantInstructions.ts`, so change both together. Edge Function holds the key and tool declarations; the browser runs tools through normal services (RLS applies). Chat streams as NDJSON; session kept in `sessionStorage` per user.

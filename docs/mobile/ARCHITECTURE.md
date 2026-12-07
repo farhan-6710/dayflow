@@ -10,7 +10,7 @@ Flutter SDK only. Local state uses `StatefulWidget` and `setState`, and animatio
 
 ```text
 apps/mobile/
-  images/          app-icons, brand, icons, illustrations, the reference image
+  images/          brand (logo marks), illustrations, the reference image
   fonts/           Ovo, Young Serif
   lib/
     main.dart

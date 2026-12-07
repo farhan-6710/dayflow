@@ -94,7 +94,7 @@ export function ReferenceLinkDialog({ open, onOpenChange, link, ownerLabel, onSa
               <Button type="button" variant="outline" size="lg" disabled={saving} onClick={() => handleOpenChange(false)}>
                 Cancel
               </Button>
-              <SubmitButton loading={saving} disabled={!url.trim()}>
+              <SubmitButton loading={saving}>
                 {link ? "Save link" : "Add link"}
               </SubmitButton>
             </div>

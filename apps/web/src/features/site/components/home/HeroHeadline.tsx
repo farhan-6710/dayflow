@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { WORKSPACE_DASHBOARD_PATH } from "@/app/constants/workspaceRoutes";
 import { AccentText } from "@/features/site/components/section/AccentText";
 import { TAGLINE } from "@/features/site/constants/homeContent";
-import { ASSISTANT_NAME } from "@/features/workspace/assistant/constants/assistantSuggestions";
+import { BRAND_ASSISTANT_NAME } from "@/shared/brand/brandManifest";
 
 /** Small pill above the headline pointing at the AI assistant, with a live dot. */
 export function HeroBadge() {
@@ -18,7 +18,7 @@ export function HeroBadge() {
         <span className="relative inline-flex size-2 rounded-full bg-chart-1" />
       </span>
       <Sparkles className="size-3.5 text-chart-1" aria-hidden="true" />
-      Meet {ASSISTANT_NAME}, your AI assistant
+      Meet {BRAND_ASSISTANT_NAME}, your AI assistant
       <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
     </Link>
   );

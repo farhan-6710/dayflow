@@ -48,7 +48,6 @@ export function ActivityTaskDialog({
       description="A piece of client work with a due date."
       submitLabel={item ? "Save task" : "Create task"}
       saving={form.saving}
-      canSave={form.canSubmit}
       onOpenChange={form.handleOpenChange}
       onSubmit={form.handleSubmit}
       footerStart={item && onDelete ? <FormDialogDeleteButton disabled={form.saving} onClick={onDelete} /> : undefined}

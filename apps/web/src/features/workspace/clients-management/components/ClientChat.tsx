@@ -61,7 +61,7 @@ export function ClientChat(props: ClientChatProps) {
               Cancel
             </Button>
           ) : null}
-          <SubmitButton loading={chat.sending} disabled={!chat.draft.trim()}>
+          <SubmitButton loading={chat.sending}>
             {chat.sending ? null : <Send aria-hidden="true" />}
             {chat.editingMessage ? "Save" : "Send"}
           </SubmitButton>

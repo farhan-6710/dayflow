@@ -12,8 +12,7 @@ export type BrandPortalKey = keyof typeof brandManifest.portals;
 export const BRAND_NAME = brandManifest.name;
 export const BRAND_TAGLINE = brandManifest.tagline;
 export const BRAND_DESCRIPTION = brandManifest.description;
-export const BRAND_SHORT_DESCRIPTION = brandManifest.shortDescription;
-export const BRAND_SEO_TITLE = brandManifest.seo.title;
-export const BRAND_SEO_DESCRIPTION = brandManifest.seo.description;
+/** The in-app assistant. The Edge Function keeps its own copy (supabase/functions/assistant/assistantInstructions.ts). */
+export const BRAND_ASSISTANT_NAME = brandManifest.assistant.name;
 /** Production origin, used when `VITE_APP_ORIGIN` is not set. */
 export const BRAND_SITE_URL = brandManifest.siteUrl;

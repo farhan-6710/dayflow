@@ -73,12 +73,6 @@ export type ShellQuickActionProps = {
   onNavigate?: () => void;
 };
 
-export type ShellSidebarProfileProps = {
-  profilePath: string;
-  collapsed: boolean;
-  onNavigate?: () => void;
-};
-
 export type ShellMobileNavSheetProps = {
   config: ShellSidebarConfig;
   open: boolean;
@@ -448,7 +442,6 @@ export type FormDialogProps = {
   description: string;
   submitLabel: string;
   saving: boolean;
-  canSave: boolean;
   onOpenChange: (open: boolean) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   children: ReactNode;

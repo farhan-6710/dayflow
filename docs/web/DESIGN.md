@@ -75,7 +75,7 @@ Ovo and Young Serif are single-weight — never `font-bold` them. Loaded in `src
 - **Shell:** collapsible sidebar (sheet on small screens), header, scrollable main.
 - **Header:** breadcrumbs, search, theme, bell, user pill. Phone breadcrumbs sit above the page.
 - **Page:** `PageHeader` then content. One primary action, top right.
-- **Lists:** `SummaryStats` → toolbar (search + status tabs) → `DirectoryTable` → `TablePagination` (7 rows). Cards on phones. Row actions only in `RowActionsMenu`.
+- **Lists:** `SummaryStats` → toolbar (search + status tabs) → `DirectoryTable` → `TablePagination` (20 rows, `LIST_PAGE_SIZE`). Cards on phones. Row actions only in `RowActionsMenu`.
 - **Stats:** `StatsCards` on dashboard/analytics; compact `SummaryStats` on list/detail.
 - **Detail:** chip + meta, section `PillTabs`, work column + 22rem rail. Tabs hide sections (stay mounted).
 - **Calendar:** Month / Week / Day; hour grid `TIMELINE_START_HOUR`–`TIMELINE_END_HOUR`; tasks default 60 minutes; no-time row.
@@ -97,9 +97,9 @@ Entrance only through `Reveal` (+ `entranceMotion.ts`). Route shutter / opener f
 
 ## Brand assets
 
-Share card (`public/share-card.jpg`): cream tile, DayFlow wordmark, Young Serif headline with the coral accent word, Ovo supporting line, domain strip, and the real dashboard screenshot in a tilted browser frame as the signature visual. Source `scripts/share-card/card.html`, built by `bun run share-card`. Tab icons: `favicon-light.png` / `favicon-dark.png` (192px, transparent, mark only, same logo mark recoloured per theme), `apple-touch-icon.png` (180px, mark on cream). Small `.ico` sizes stay hand-hinted.
+Share card (`public/share-card.jpg`): cream tile, DayFlow wordmark, Young Serif headline with the coral accent word, Ovo supporting line, domain strip, and the real dashboard screenshot in a tilted browser frame as the signature visual. Source `scripts/share-card/card.html`, built by `bun run share-card`. Logo icons all come from `public/logo-{light,dark}-icon.webp`, keeping their framing (the mark sits slightly right of the box centre on purpose): `favicon-{light,dark}.png` (192px) and `favicon*.ico` (16/32/48) zoom in 8% from every side; `apple-touch-icon.png` (180px) and the mobile app icons put the light mark on cream; the desktop icons put it on a rounded cream tile.
 
-Logos/favicons in `apps/web/public/`. After theme colour changes: `theme:generate` → `scripts/recolor-logos.py` → `scripts/generate-tauri-icon.py`. WebP icons/illustrations under `public/images/dayflow/`; paths in `shared/constants/dayflowImages.ts`.
+Logos/favicons in `apps/web/public/`. After theme colour changes: `theme:generate` → `scripts/recolor-logos.py` (rewrites the masters and webps, then runs `bun run icons:generate`). After editing the logo art alone: `bun run icons:generate`. WebP icons/illustrations under `public/images/dayflow/`; paths in `shared/constants/dayflowImages.ts`.
 
 ## Accessibility
 

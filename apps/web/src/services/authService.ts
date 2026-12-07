@@ -55,6 +55,12 @@ export function onAuthChange(
 }
 
 /** This browser only. A global sign-out would end every visitor's session on the shared demo account. */
+/** Finishes a PKCE sign-in (desktop deep link) by trading the callback code for a session. */
+export async function exchangeOAuthCode(code: string): Promise<AuthError | null> {
+  const { error } = await supabase.auth.exchangeCodeForSession(code);
+  return error;
+}
+
 export async function signOut(): Promise<void> {
   const { error } = await supabase.auth.signOut({ scope: "local" });
   if (error) {

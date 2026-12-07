@@ -41,7 +41,6 @@ export function ActivityCallDialog({
       description="A scheduled call and how long it runs."
       submitLabel={item ? "Save call" : "Create call"}
       saving={form.saving}
-      canSave={form.canSubmit}
       onOpenChange={form.handleOpenChange}
       onSubmit={form.handleSubmit}
       footerStart={item && onDelete ? <FormDialogDeleteButton disabled={form.saving} onClick={onDelete} /> : undefined}

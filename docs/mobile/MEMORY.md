@@ -31,12 +31,11 @@ Short facts for future sessions. Project-wide decisions: [docs/MEMORY.md](../MEM
 
 ## Images
 
-- `images/app-icons/`: launcher and splash source files, with light, dark and tinted iOS variants and Android adaptive layers.
-- `images/brand/`: logo marks.
-- `images/icons/`: 3D empty-state icons, identical to the web's. The web has more, in `apps/web/public/images/dayflow/icons/`.
+- `images/brand/`: logo marks, generated (512px) from the web logo webps.
 - `images/illustrations/`: copied from `apps/web/public/images/dayflow/illustrations/` as screens need them.
 - `images/DayFlow Mobile App Showcase.png`: the visual specification. It isn't bundled in the app.
-- If the logo changes, the icons need regenerating. Start from the old script above.
+- The iOS `AppIcon.appiconset` and Android `mipmap-*/ic_launcher.png` are generated too. If the logo changes, run `bun run icons:generate` in `apps/web`. Android adaptive and iOS dark / tinted variants are not made yet.
+- Unused `images/app-icons/` (Expo leftovers) and `images/icons/` (empty-state art no screen used) were removed on 2026-12-07.
 
 ## Decisions for the owner, before the database is connected
 

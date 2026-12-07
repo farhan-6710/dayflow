@@ -78,7 +78,7 @@ export function ProjectNoteEditor({
               Cancel
             </Button>
           )}
-          <SubmitButton loading={editor.saving} disabled={!canEdit || !editor.title.trim() || (Boolean(note) && !editor.isDirty)}>
+          <SubmitButton loading={editor.saving} disabled={!canEdit || (Boolean(note) && !editor.isDirty)}>
             {note ?"Save" :"Create note"}
           </SubmitButton>
         </div>

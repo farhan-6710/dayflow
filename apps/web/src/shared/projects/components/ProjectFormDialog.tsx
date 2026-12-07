@@ -94,7 +94,7 @@ export function ProjectFormDialog(props: ProjectFormDialogProps) {
               >
                 Cancel
               </Button>
-              <SubmitButton loading={form.submitting} disabled={!form.name.trim()}>
+              <SubmitButton loading={form.submitting}>
                 {project ? "Save changes" : "Create project"}
               </SubmitButton>
             </div>

@@ -19,7 +19,8 @@ export function useNoteEditor({ note, onSave, onCreated }: UseNoteEditorOptions)
   const initialCategory = note?.category ?? null;
   const [title, setTitle] = useState(initialTitle);
   const [body, setBody] = useState(initialBody);
-  const [category, setCategory] = useState<NoteCategory | null>(initialCategory);
+  // New notes start as General so create isn't blocked on an empty category.
+  const [category, setCategory] = useState<NoteCategory | null>(note ? initialCategory : "general");
   const [saving, setSaving] = useState(false);
   const isDirty = title !== initialTitle || body !== initialBody || category !== initialCategory;
 

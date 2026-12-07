@@ -41,7 +41,8 @@ export function useProjectForm({
   /** Throws on failure so the unsaved-changes modal stays open. */
   async function save() {
     if (!user) {
-      return;
+      showToast("error", "You're signed out. Sign in and try again.");
+      throw new Error("Not signed in.");
     }
     const trimmed = name.trim();
     if (!trimmed) {

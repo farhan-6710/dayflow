@@ -16,7 +16,6 @@ export function FormDialog({
   description,
   submitLabel,
   saving,
-  canSave,
   onOpenChange,
   onSubmit,
   children,
@@ -37,7 +36,7 @@ export function FormDialog({
               <Button type="button" variant="outline" size="lg" disabled={saving} onClick={() => onOpenChange(false)}>
                 Cancel
               </Button>
-              <SubmitButton loading={saving} disabled={!canSave}>
+              <SubmitButton loading={saving}>
                 {submitLabel}
               </SubmitButton>
             </div>

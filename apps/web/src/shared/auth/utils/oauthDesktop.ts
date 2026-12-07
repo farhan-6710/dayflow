@@ -1,9 +1,9 @@
 import { openUrl } from "@tauri-apps/plugin-opener";
 
 import { DESKTOP_OAUTH_BRIDGE_PATH, DESKTOP_OAUTH_CALLBACK_SCHEME } from "@/app/constants/oauthRoutes";
+import { exchangeOAuthCode } from "@/services/authService";
 import type { OAuthPopupResult } from "@/services/oauthService";
 import { BRAND_SITE_URL } from "@/shared/brand/brandManifest";
-import { supabase } from "@/services/supabaseClient";
 
 const DESKTOP_OAUTH_TIMEOUT_MS = 5 * 60 * 1000;
 
@@ -67,7 +67,7 @@ export async function handleDesktopOAuthCallback(rawUrl: string): Promise<void> 
     return;
   }
 
-  const { error } = await supabase.auth.exchangeCodeForSession(code);
+  const error = await exchangeOAuthCode(code);
   if (error) {
     finishDesktopOAuth({ ok: false, message: error.message });
     return;

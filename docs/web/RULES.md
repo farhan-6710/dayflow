@@ -11,6 +11,7 @@ Shared rules (database, secrets, redirects): [docs/RULES.md](../RULES.md). Produ
 
 - Confirm every delete with `ConfirmationModal` (name what goes).
 - Toast after every mutation. Never fail silently.
+- Never fail validation silently: keep submit clickable and toast what’s missing (shared dialogs use `useDialogForm`).
 - Unsaved-changes guard on dirty forms.
 - Every list/detail screen: loading, empty, error. Loading shaped like that screen (`Phantom` / table / chart skeletons).
 - One primary action per page. Row actions in `RowActionsMenu`.

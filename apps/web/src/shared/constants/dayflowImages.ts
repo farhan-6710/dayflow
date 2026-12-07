@@ -1,12 +1,4 @@
 export type DayflowIconName =
-  | "stat-pending"
-  | "stat-overdue"
-  | "stat-projects"
-  | "stat-completed"
-  | "stat-tasks"
-  | "stat-notes"
-  | "stat-meetings"
-  | "stat-calls"
   | "empty-tasks"
   | "empty-projects"
   | "empty-notes"
@@ -16,15 +8,13 @@ export type DayflowIconName =
   | "empty-activities"
   | "empty-todos"
   | "empty-links"
-  | "empty-search"
-  | "extra-sparkles";
+  | "empty-search";
 
 export type DayflowIllustrationName =
   | "auth-workspace"
   | "auth-client"
   | "sidebar-workspace"
   | "sidebar-client"
-  | "dashboard-hero"
   | "not-a-client"
   | "error";
 

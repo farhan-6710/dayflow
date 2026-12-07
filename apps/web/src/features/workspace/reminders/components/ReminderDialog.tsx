@@ -39,7 +39,6 @@ export function ReminderDialog({ open, onOpenChange, reminder, defaultDay, onSav
       description="A nudge that repeats on the days you choose."
       submitLabel={reminder ? "Save reminder" : "Add reminder"}
       saving={saving}
-      canSave={form.canSubmit}
       onOpenChange={form.handleOpenChange}
       onSubmit={form.handleSubmit}
       footerStart={
