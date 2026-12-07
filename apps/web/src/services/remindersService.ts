@@ -2,7 +2,7 @@ import { endOfDay, startOfDay } from "date-fns";
 
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
-import type { Reminder, ReminderDayKey } from "@/shared/types/types";
+import type { Reminder, ReminderDayKey } from "@/shared/types/workItems";
 
 export type CreateReminderInput = {
   title: string;

@@ -6,7 +6,7 @@ import { fetchTasks } from "@/services/tasksService";
 import { TASK_STATUS_LABELS } from "@/shared/constants/taskStatus";
 import { useAuth } from "@/shared/hooks/useAuth";
 import { useLoadData } from "@/shared/hooks/useLoadData";
-import type { TaskStatus } from "@/shared/types/types";
+import type { TaskStatus } from "@/shared/types/workItems";
 
 const STATUS_COLORS: Record<TaskStatus, string> = {
   todo: "var(--chart-4)",

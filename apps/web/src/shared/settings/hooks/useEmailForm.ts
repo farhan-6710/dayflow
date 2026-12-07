@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 
-import { updateEmail } from "@/services/authService";
+import { updateEmail } from "@/services/accountService";
 import { useAuth } from "@/shared/hooks/useAuth";
 import { useRegisterUnsavedChanges } from "@/shared/unsaved-changes/useRegisterUnsavedChanges";
 import { showToast } from "@/shared/utils/showToast";

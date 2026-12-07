@@ -1,4 +1,4 @@
-import type { TaskStatus } from "@/shared/types/types";
+import type { TaskStatus } from "@/shared/types/workItems";
 
 export const CALENDAR_VIEWS = [
   { value: "month", label: "Month" },

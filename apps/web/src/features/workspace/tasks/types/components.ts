@@ -1,6 +1,6 @@
 import type { CalendarView } from "@/features/workspace/tasks/constants/calendar";
 import type { PositionedTask } from "@/features/workspace/tasks/utils/taskTimeline";
-import type { Task, TaskPriority, TaskStatus } from "@/shared/types/types";
+import type { Task, TaskPriority, TaskStatus } from "@/shared/types/workItems";
 
 export type TasksCalendarToolbarProps = {
   title: string;

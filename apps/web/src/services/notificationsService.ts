@@ -1,6 +1,6 @@
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
-import type { AppNotification, NotificationType } from "@/shared/types/types";
+import type { AppNotification, NotificationType } from "@/shared/types/workItems";
 import { notifyNotificationsUpdated } from "@/shared/utils/notificationsEvents";
 
 export type CreateNotificationInput = {

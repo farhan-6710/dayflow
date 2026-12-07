@@ -15,7 +15,7 @@ import { fetchTasks } from "@/services/tasksService";
 import { useAuth } from "@/shared/hooks/useAuth";
 import { useDateFilters } from "@/shared/hooks/useDateFilters";
 import { useLoadData } from "@/shared/hooks/useLoadData";
-import type { Task } from "@/shared/types/types";
+import type { Task } from "@/shared/types/workItems";
 import { parseDateValue, serializeDateValue } from "@/shared/utils/dateValue";
 
 const SPARKLINE_DAYS = 14;

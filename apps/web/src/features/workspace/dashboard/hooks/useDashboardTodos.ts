@@ -4,7 +4,7 @@ import type { TodoFormValues } from "@/features/workspace/dashboard/types/compon
 import { createTodo, deleteTodo, fetchTodos, reorderTodos, updateTodo } from "@/services/todosService";
 import { useAuth } from "@/shared/hooks/useAuth";
 import { useLoadData } from "@/shared/hooks/useLoadData";
-import type { Todo } from "@/shared/types/types";
+import type { Todo } from "@/shared/types/workItems";
 import { reorderItems } from "@/shared/utils/reorderItems";
 import { showToast } from "@/shared/utils/showToast";
 

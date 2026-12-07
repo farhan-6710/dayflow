@@ -5,7 +5,7 @@ import {
   TIMELINE_START_HOUR,
 } from "@/features/workspace/tasks/constants/calendar";
 import { formatTimeLabel } from "@/shared/constants/times";
-import type { Task } from "@/shared/types/types";
+import type { Task } from "@/shared/types/workItems";
 
 export type PositionedTask = {
   task: Task;

@@ -1,4 +1,5 @@
 import { DB } from "@/services/db";
+import { bySortOrder, mapProject, type ProjectRow } from "@/services/projectMapping";
 import { supabase } from "@/services/supabaseClient";
 import type { Project } from "@/shared/types/types";
 
@@ -7,26 +8,6 @@ export type CreateProjectInput = {
   color_hex?: string;
   project_for?: string | null;
 };
-
-export const MYSELF_PROJECT_LABEL = "Myself";
-
-type ProjectRow = Omit<Project, "project_for_label"> & {
-  project_for_client?: { company_name: string } | { company_name: string }[] | null;
-};
-
-function bySortOrder(a: Project, b: Project) {
-  return a.sort_order - b.sort_order || a.created_at.localeCompare(b.created_at);
-}
-
-function mapProject({ project_for_client: related, ...project }: ProjectRow): Project {
-  const client = Array.isArray(related) ? related[0] : related;
-  return {
-    ...project,
-    project_for: project.project_for ?? null,
-    sort_order: project.sort_order ?? 0,
-    project_for_label: client?.company_name?.trim() || MYSELF_PROJECT_LABEL,
-  };
-}
 
 export async function fetchProjects(userId: string): Promise<Project[]> {
   const { data, error } = await supabase
@@ -122,14 +103,4 @@ export async function reorderProjects(orderedIds: string[]): Promise<void> {
 export async function deleteProject(id: string): Promise<void> {
   const { error } = await supabase.from(DB.PROJECTS.TABLE).delete().eq("id", id);
   if (error) throw error;
-}
-
-/** Projects shared with the signed-in client, through the portal RPC (clients never own projects). */
-export async function fetchProjectsForClientPortal(clientCompanyName: string): Promise<Project[]> {
-  const { data, error } = await supabase.rpc("fetch_client_portal_projects");
-  if (error) throw error;
-
-  return ((data ?? []) as Omit<ProjectRow, "project_for_client">[])
-    .map((row) => ({ ...mapProject(row), project_for_label: clientCompanyName }))
-    .sort(bySortOrder);
 }

@@ -4,7 +4,7 @@ import { dayKeyForDate, isReminderActive, parseTimeToMinutes } from "@/features/
 import { createNotification } from "@/services/notificationsService";
 import { fetchReminders, hasReminderNotificationToday } from "@/services/remindersService";
 import { useAuth } from "@/shared/hooks/useAuth";
-import type { Reminder } from "@/shared/types/types";
+import type { Reminder } from "@/shared/types/workItems";
 import { serializeDateValue } from "@/shared/utils/dateValue";
 import { showToast } from "@/shared/utils/showToast";
 

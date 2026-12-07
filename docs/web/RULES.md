@@ -98,6 +98,7 @@ Vite + React SPA. `page` → `hook` → `service` → Supabase.
 - Simplest state that works: local state, then a provider only when several screens truly share it.
 - API calls in services; reusable stateful logic in hooks.
 - Validate input at system boundaries. Show clear error messages. Never silently swallow an error; log it and tell the user.
+- Save functions toast, log and rethrow (the unsaved-changes modal needs the rejection); form submit handlers then end with `.catch(() => undefined)`, since the user has already seen the error. Comment every other empty `catch`.
 - No redundant validation or defensive checks.
 
 ## 8. TypeScript and quality

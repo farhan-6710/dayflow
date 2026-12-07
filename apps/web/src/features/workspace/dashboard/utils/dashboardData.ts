@@ -1,7 +1,7 @@
 import { eachDayOfInterval, endOfWeek, format, getDaysInMonth, isWithinInterval, startOfDay, startOfWeek, subDays, subWeeks } from "date-fns";
 
 import type { MonthSelection, TaskCompletionData } from "@/features/workspace/dashboard/types/components";
-import type { Task } from "@/shared/types/types";
+import type { Task } from "@/shared/types/workItems";
 import type { DateFiltersResolvedRange } from "@/shared/utils/dateFiltersUtils";
 import { parseDateValue, serializeDateValue } from "@/shared/utils/dateValue";
 

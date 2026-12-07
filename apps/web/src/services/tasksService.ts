@@ -1,6 +1,6 @@
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
-import type { Task, TaskPriority, TaskStatus } from "@/shared/types/types";
+import type { Task, TaskPriority, TaskStatus } from "@/shared/types/workItems";
 
 export type CreateTaskInput = {
   title: string;

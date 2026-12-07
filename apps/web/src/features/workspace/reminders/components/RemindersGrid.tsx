@@ -2,7 +2,7 @@ import { ReminderCard } from "@/features/workspace/reminders/components/Reminder
 import type { RemindersGridProps } from "@/features/workspace/reminders/types/components";
 import { byTime } from "@/features/workspace/reminders/utils/reminderSchedule";
 import { Phantom } from "@/shared/components/Phantom";
-import type { Reminder } from "@/shared/types/types";
+import type { Reminder } from "@/shared/types/workItems";
 
 const noop = () => undefined;
 

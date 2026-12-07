@@ -1,6 +1,6 @@
 import { TASK_STATUS_DOT_CLASS, TASK_STATUS_LABELS } from "@/shared/constants/taskStatus";
 import { cn } from "@/shared/lib/utils";
-import type { TaskStatus } from "@/shared/types/types";
+import type { TaskStatus } from "@/shared/types/workItems";
 
 export function TaskStatusBadge({ status }: { status: TaskStatus }) {
   return (

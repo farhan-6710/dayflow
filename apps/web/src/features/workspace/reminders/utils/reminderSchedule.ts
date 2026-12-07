@@ -1,6 +1,6 @@
 import { addDays, startOfDay } from "date-fns";
 
-import type { Reminder, ReminderDayKey } from "@/shared/types/types";
+import type { Reminder, ReminderDayKey } from "@/shared/types/workItems";
 import { parseDateValue } from "@/shared/utils/dateValue";
 
 export const REMINDER_DAYS: { key: ReminderDayKey; label: string }[] = [

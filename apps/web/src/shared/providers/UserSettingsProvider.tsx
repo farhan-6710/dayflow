@@ -81,7 +81,8 @@ export function UserSettingsProvider({ children }: { children: ReactNode }) {
         showToast("success", `${label} turned ${value ? "on" : "off"}`, {
           description: value ? onDetail : offDetail,
         });
-      } catch {
+      } catch (error) {
+        console.error("Failed to save user settings:", error);
         setSettings(previous);
         showToast("error", `Couldn't update ${label.toLowerCase()}`, {
           description: "Your change wasn't saved. Check your connection and try again.",

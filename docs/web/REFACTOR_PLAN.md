@@ -71,15 +71,15 @@ Scripts over 120 lines: `scripts/seed-present-month-tasks.ts` (268), `scripts/se
 - [x] Unsaved-changes system kept (it guards in-app navigation, tab close and desktop window close); its provider (194 → 120 lines) now uses `useUnsavedRegistry`, `useBeforeUnloadGuard` and `useDesktopCloseGuard`. Behaviour unchanged.
 - [x] Tiny files reviewed: almost all are shared constants with several importers, so they stay; the two single-use helpers (`activityDisplay.ts`, `LegacyProjectRedirect.tsx`) are handled with their features. `shared/` folders left as they are (moving them would only change imports).
 - [x] Contexts reviewed: 6 app contexts (the audit's 13 included shadcn primitives); each is needed (auth, user settings, client portal, breadcrumbs, unsaved changes, skeleton).
-- [ ] Legacy redirect routes (`/admin-portal/*`, `/workspace/projects`, `/clients`, `/tasks`, `/calendar`, `/reminders`) kept until the owner decides. They now live in `app/routes/workspaceRoutes.tsx` and `app/router.tsx`.
+- [x] Legacy redirect routes (`/admin-portal/*`, `/workspace/projects`, `/projects/:id`, `/clients`, `/tasks`, `/calendar`, `/reminders`) removed on the owner's decision. Unknown paths still go to `/workspace` (`WorkspacePathRedirect`) and unknown workspace paths to the dashboard.
 
-### Phase 3 — Services and data
+### Phase 3 — Services and data — done 2026-12-07
 
-- [ ] Split `clientActivitiesService.ts` by activity type.
-- [ ] Bring `authService`, `notesService` and `projectsService` within 120 lines.
-- [ ] Consistent error handling: show a toast and log, never fail silently (review the 44 `console.error`).
-- [ ] Remove casts that aren't needed.
-- [ ] No database or RLS changes.
+- [x] Split `clientActivitiesService.ts` (367 lines) into `clientActivityTasksService`, `clientActivityMeetingsService` and `clientActivityCallsService`; the shared project join (`withProjectName`, one helper instead of three) and `fetchOpenActivityCounts` stay in `clientActivitiesService` (31 lines).
+- [x] `authService` 144 → 108 (password, email and display-name changes moved to `accountService`); `notesService` 141 → 115 (one list query for both lists, row helpers in `noteMapping`); `projectsService` 135 → 106 (row mapping in `projectMapping`; the portal RPC `fetchProjectsForClientPortal` moved to `clientPortalService`). `shared/types/types.ts` 139 → 80, with tasks, reminders, todos and notifications in `shared/types/workItems.ts`. Every service file is now within 120 lines.
+- [x] Error handling reviewed: every empty `catch` is intentional and commented (blocked storage, or the hook already toasted). Save functions toast, log and rethrow; submit handlers end with `.catch(() => undefined)` because the user has already seen the error. The one toast without a log (user settings save) now logs too.
+- [x] Casts reviewed: most sit at the Supabase boundary, because the client has no generated database types; they stay until types are generated (see TASKS, Later). Casts that narrow a select value are handled per feature in Phase 4.
+- [x] No database or RLS changes.
 
 ### Phase 4 — Workspace features, one at a time
 

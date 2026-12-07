@@ -6,7 +6,7 @@ import { Reveal } from "@/shared/components/Reveal";
 import { panelClassName } from "@/shared/constants/layoutStyles";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
-import type { AppNotification } from "@/shared/types/types";
+import type { AppNotification } from "@/shared/types/workItems";
 
 type NotificationListProps = {
   title?: string;

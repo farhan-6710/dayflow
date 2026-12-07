@@ -1,5 +1,6 @@
+import { bySortOrder, mapProject, type ProjectRow } from "@/services/projectMapping";
 import { supabase } from "@/services/supabaseClient";
-import type { Client } from "@/shared/types/types";
+import type { Client, Project } from "@/shared/types/types";
 
 const LINK_RPC = "link_client_portal_user";
 const LINK_RETRY_DELAYS_MS = [0, 400, 1200];
@@ -30,4 +31,14 @@ export async function resolveClientPortalProfile(): Promise<Client | null> {
   }
 
   return null;
+}
+
+/** Projects shared with the signed-in client, through the portal RPC (clients never own projects). */
+export async function fetchProjectsForClientPortal(clientCompanyName: string): Promise<Project[]> {
+  const { data, error } = await supabase.rpc("fetch_client_portal_projects");
+  if (error) throw error;
+
+  return ((data ?? []) as Omit<ProjectRow, "project_for_client">[])
+    .map((row) => ({ ...mapProject(row), project_for_label: clientCompanyName }))
+    .sort(bySortOrder);
 }

@@ -10,7 +10,7 @@ import { formFieldGroupClassName, formLabelClassName } from "@/shared/constants/
 import { TASK_PRIORITY_LABELS, TASK_STATUS_LABELS } from "@/shared/constants/taskStatus";
 import { DEFAULT_TIME } from "@/shared/constants/times";
 import { useDialogForm } from "@/shared/hooks/useDialogForm";
-import type { TaskPriority, TaskStatus } from "@/shared/types/types";
+import type { TaskPriority, TaskStatus } from "@/shared/types/workItems";
 
 function toOptions<T extends string>(labels: Record<T, string>) {
   return (Object.keys(labels) as T[]).map((value) => ({ value, label: labels[value] }));

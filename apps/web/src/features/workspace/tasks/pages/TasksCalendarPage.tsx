@@ -14,7 +14,7 @@ import { Reveal } from "@/shared/components/Reveal";
 import { panelClassName } from "@/shared/constants/layoutStyles";
 import { TASK_STATUS_DOT_CLASS, TASK_STATUS_LABELS } from "@/shared/constants/taskStatus";
 import { cn } from "@/shared/lib/utils";
-import type { TaskStatus } from "@/shared/types/types";
+import type { TaskStatus } from "@/shared/types/workItems";
 
 const STATUSES = Object.keys(TASK_STATUS_LABELS) as TaskStatus[];
 

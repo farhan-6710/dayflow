@@ -1,6 +1,6 @@
 import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
-import type { Todo } from "@/shared/types/types";
+import type { Todo } from "@/shared/types/workItems";
 
 export type CreateTodoInput = {
   title: string;

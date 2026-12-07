@@ -1,4 +1,4 @@
-import type { TaskPriority, TaskStatus } from "@/shared/types/types";
+import type { TaskPriority, TaskStatus } from "@/shared/types/workItems";
 
 export const TASK_STATUS_LABELS: Record<TaskStatus, string> = {
   todo: "To do",

@@ -5,7 +5,7 @@ import { CLIENT_PORTAL_PROJECTS_PATH } from "@/app/constants/clientPortalRoutes"
 import { useClientPortal } from "@/features/client/hooks/useClientPortal";
 import { ClientActivitiesBlock } from "@/features/workspace/client-activities/components/ClientActivitiesBlock";
 import { ClientActivitiesSkeleton } from "@/features/workspace/client-activities/components/ClientActivitiesSkeleton";
-import { fetchProjectsForClientPortal } from "@/services/projectsService";
+import { fetchProjectsForClientPortal } from "@/services/clientPortalService";
 import { BackLink } from "@/shared/components/BackLink";
 import { EmptyState } from "@/shared/components/EmptyState";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";

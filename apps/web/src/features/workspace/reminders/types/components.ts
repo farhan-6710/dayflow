@@ -1,4 +1,4 @@
-import type { Reminder, ReminderDayKey } from "@/shared/types/types";
+import type { Reminder, ReminderDayKey } from "@/shared/types/workItems";
 
 export type ReminderFormValues = {
   title: string;

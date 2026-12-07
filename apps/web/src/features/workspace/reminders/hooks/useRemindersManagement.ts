@@ -4,7 +4,7 @@ import type { ReminderFormValues } from "@/features/workspace/reminders/types/co
 import { createReminder, deleteReminder, fetchReminders, updateReminder } from "@/services/remindersService";
 import { useAuth } from "@/shared/hooks/useAuth";
 import { useLoadData } from "@/shared/hooks/useLoadData";
-import type { Reminder, ReminderDayKey } from "@/shared/types/types";
+import type { Reminder, ReminderDayKey } from "@/shared/types/workItems";
 import { showToast } from "@/shared/utils/showToast";
 
 export function useRemindersManagement() {

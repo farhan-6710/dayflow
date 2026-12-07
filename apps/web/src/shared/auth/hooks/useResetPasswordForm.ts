@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
 
-import { updatePassword } from "@/services/authService";
+import { updatePassword } from "@/services/accountService";
 import { MIN_PASSWORD_LENGTH } from "@/shared/constants/auth";
 import { useAuth } from "@/shared/hooks/useAuth";
 import { showToast } from "@/shared/utils/showToast";

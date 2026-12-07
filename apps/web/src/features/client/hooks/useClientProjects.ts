@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 
 import { useClientPortal } from "@/features/client/hooks/useClientPortal";
-import { fetchProjectsForClientPortal } from "@/services/projectsService";
+import { fetchProjectsForClientPortal } from "@/services/clientPortalService";
 import { useLoadData } from "@/shared/hooks/useLoadData";
 import { matchesListingSearch } from "@/shared/utils/listingSearch";
 

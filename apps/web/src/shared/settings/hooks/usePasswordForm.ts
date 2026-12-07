@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 
-import { requestPasswordReset, updatePassword } from "@/services/authService";
+import { requestPasswordReset, updatePassword } from "@/services/accountService";
 import { AUTH_FORM_TYPES, MIN_PASSWORD_LENGTH } from "@/shared/constants/auth";
 import { useAuth } from "@/shared/hooks/useAuth";
 import { useRegisterUnsavedChanges } from "@/shared/unsaved-changes/useRegisterUnsavedChanges";

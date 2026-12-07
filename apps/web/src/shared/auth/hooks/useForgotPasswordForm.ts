@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 
-import { requestPasswordReset } from "@/services/authService";
+import { requestPasswordReset } from "@/services/accountService";
 import { AUTH_FORM_TYPES } from "@/shared/constants/auth";
 import { buildAuthUrl } from "@/shared/utils/authUrlParams";
 

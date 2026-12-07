@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { Todo } from "@/shared/types/types";
+import type { Todo } from "@/shared/types/workItems";
 
 export type MonthSelection = {
   year: number;

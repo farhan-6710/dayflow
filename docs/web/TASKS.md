@@ -8,8 +8,8 @@ Plan, audit and per-phase checklists: [REFACTOR_PLAN.md](./REFACTOR_PLAN.md). We
 
 - [x] Audit and plan (2026-12-07)
 - [x] Phase 1 — docs and standards (RULES, CLAUDE.md, SECURITY, `.env.example`, README)
-- [x] Phase 2 — shared layer and app shell (legacy redirects await an owner decision)
-- [ ] Phase 3 — services and data
+- [x] Phase 2 — shared layer and app shell (legacy redirects removed)
+- [x] Phase 3 — services and data
 - [ ] Phase 4 — workspace features, one at a time
 - [ ] Phase 5 — public site, client portal, scripts, final checks
 
@@ -54,6 +54,7 @@ Plan, audit and per-phase checklists: [REFACTOR_PLAN.md](./REFACTOR_PLAN.md). We
 - [ ] Move the long marketing copy in `features/site/constants/` (`homeContent`, `featuresContent`, `faqContent`) into the manifest or keep it as page copy by decision; only name, tagline and descriptions come from the manifest today
 - [ ] `shared/brand/theme.ts` is generated but nothing imports it; stop generating it or use it
 - [ ] Automated tests (none today)
+- [ ] Generate Supabase database types (`supabase gen types typescript`) so services can drop their row casts; read-only, no schema change
 - [ ] Real testimonials / founder photo on the site only if the owner wants them (needs consent)
 
 ## Mobile

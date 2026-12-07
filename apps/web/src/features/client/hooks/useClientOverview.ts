@@ -1,12 +1,10 @@
 import { useCallback, useMemo } from "react";
 
 import { useClientPortal } from "@/features/client/hooks/useClientPortal";
-import {
-  fetchClientActivityCallsByClientId,
-  fetchClientActivityMeetingsByClientId,
-  fetchClientActivityTasksByClientId,
-} from "@/services/clientActivitiesService";
-import { fetchProjectsForClientPortal } from "@/services/projectsService";
+import { fetchClientActivityCallsByClientId } from "@/services/clientActivityCallsService";
+import { fetchClientActivityMeetingsByClientId } from "@/services/clientActivityMeetingsService";
+import { fetchClientActivityTasksByClientId } from "@/services/clientActivityTasksService";
+import { fetchProjectsForClientPortal } from "@/services/clientPortalService";
 import { useLoadData } from "@/shared/hooks/useLoadData";
 
 /** Shared projects plus every activity on them, for this client. */

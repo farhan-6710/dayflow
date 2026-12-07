@@ -18,7 +18,7 @@ import { fetchReminders } from "@/services/remindersService";
 import { fetchTasks } from "@/services/tasksService";
 import { fetchTodos } from "@/services/todosService";
 import type { AssistantToolArgs, AssistantToolResult } from "@/shared/types/assistant";
-import type { ReminderDayKey, Task } from "@/shared/types/types";
+import type { ReminderDayKey, Task } from "@/shared/types/workItems";
 import { parseDateValue, serializeDateValue } from "@/shared/utils/dateValue";
 
 const MAX_RESULTS = 10;

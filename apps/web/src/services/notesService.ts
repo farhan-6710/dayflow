@@ -1,6 +1,7 @@
-import { isNoteCategory, type NoteCategory } from "@/shared/constants/noteCategories";
+import type { NoteCategory } from "@/shared/constants/noteCategories";
 import type { Note } from "@/shared/types/types";
 import { DB } from "@/services/db";
+import { normalizeNote, sortByOrder } from "@/services/noteMapping";
 import { supabase } from "@/services/supabaseClient";
 
 export type CreateNoteInput = {
@@ -10,29 +11,21 @@ export type CreateNoteInput = {
   category?: NoteCategory | null;
 };
 
-function sortByOrder(a: Note, b: Note) {
-  if (a.sort_order !== b.sort_order) return a.sort_order - b.sort_order;
-  return b.updated_at.localeCompare(a.updated_at);
-}
-
-function normalizeNote(row: Note): Note {
-  return {
-    ...row,
-    sort_order: row.sort_order ?? 0,
-    category: isNoteCategory(row.category) ? row.category : null,
-  };
-}
-
-export async function fetchNotes(userId: string): Promise<Note[]> {
+/** Notes where `column` equals `value`, in the user's drag order. */
+async function fetchNotesWhere(column: "user_id" | "project_id", value: string): Promise<Note[]> {
   const { data, error } = await supabase
     .from(DB.NOTES.TABLE)
     .select(DB.NOTES.SELECT)
-    .eq("user_id", userId)
+    .eq(column, value)
     .order("sort_order", { ascending: true })
     .order("updated_at", { ascending: false });
 
   if (error) throw error;
   return ((data as Note[]) ?? []).map(normalizeNote).sort(sortByOrder);
+}
+
+export function fetchNotes(userId: string): Promise<Note[]> {
+  return fetchNotesWhere("user_id", userId);
 }
 
 export async function fetchNoteById(id: string): Promise<Note | null> {
@@ -46,16 +39,8 @@ export async function fetchNoteById(id: string): Promise<Note | null> {
   return data ? normalizeNote(data as Note) : null;
 }
 
-export async function fetchNotesByProject(projectId: string): Promise<Note[]> {
-  const { data, error } = await supabase
-    .from(DB.NOTES.TABLE)
-    .select(DB.NOTES.SELECT)
-    .eq("project_id", projectId)
-    .order("sort_order", { ascending: true })
-    .order("updated_at", { ascending: false });
-
-  if (error) throw error;
-  return ((data as Note[]) ?? []).map(normalizeNote).sort(sortByOrder);
+export function fetchNotesByProject(projectId: string): Promise<Note[]> {
+  return fetchNotesWhere("project_id", projectId);
 }
 
 export async function createNote(userId: string, input: CreateNoteInput): Promise<Note> {
@@ -118,24 +103,13 @@ export async function reorderNotes(orderedIds: string[]): Promise<void> {
   if (orderedIds.length === 0) return;
 
   const results = await Promise.all(
-    orderedIds.map(async (id, index) => {
-      const { error } = await supabase
-        .from(DB.NOTES.TABLE)
-        .update({ sort_order: index + 1 })
-        .eq("id", id);
-      return error;
-    }),
+    orderedIds.map((id, index) => supabase.from(DB.NOTES.TABLE).update({ sort_order: index + 1 }).eq("id", id)),
   );
-
-  const firstError = results.find((error) => error != null);
-  if (firstError) throw firstError;
+  const failed = results.find((result) => result.error);
+  if (failed?.error) throw failed.error;
 }
 
 export async function deleteNote(id: string): Promise<void> {
-  const { error } = await supabase
-    .from(DB.NOTES.TABLE)
-    .delete()
-    .eq("id", id);
-
+  const { error } = await supabase.from(DB.NOTES.TABLE).delete().eq("id", id);
   if (error) throw error;
 }

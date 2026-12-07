@@ -8,7 +8,7 @@ import { formatWeekTitle } from "@/features/workspace/tasks/utils/calendarGrid";
 import { createTask, deleteTask, fetchTasks, reorderTasks, updateTask } from "@/services/tasksService";
 import { useAuth } from "@/shared/hooks/useAuth";
 import { useLoadData } from "@/shared/hooks/useLoadData";
-import type { Task } from "@/shared/types/types";
+import type { Task } from "@/shared/types/workItems";
 import { parseDateValue, serializeDateValue } from "@/shared/utils/dateValue";
 import { reorderItems } from "@/shared/utils/reorderItems";
 import { showToast } from "@/shared/utils/showToast";

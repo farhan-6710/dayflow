@@ -18,21 +18,25 @@ import { formatActivityDateTime } from "@/features/workspace/client-activities/u
 import { isClientActivityOpen } from "@/features/workspace/client-activities/utils/activityFormUtils";
 import {
   createClientActivityCall,
-  createClientActivityMeeting,
-  createClientActivityTask,
   deleteClientActivityCall,
-  deleteClientActivityMeeting,
-  deleteClientActivityTask,
   fetchClientActivityCallsByClientId,
   fetchClientActivityCallsByProjectId,
+  updateClientActivityCall,
+} from "@/services/clientActivityCallsService";
+import {
+  createClientActivityMeeting,
+  deleteClientActivityMeeting,
   fetchClientActivityMeetingsByClientId,
   fetchClientActivityMeetingsByProjectId,
+  updateClientActivityMeeting,
+} from "@/services/clientActivityMeetingsService";
+import {
+  createClientActivityTask,
+  deleteClientActivityTask,
   fetchClientActivityTasksByClientId,
   fetchClientActivityTasksByProjectId,
-  updateClientActivityCall,
-  updateClientActivityMeeting,
   updateClientActivityTask,
-} from "@/services/clientActivitiesService";
+} from "@/services/clientActivityTasksService";
 import { useLoadData } from "@/shared/hooks/useLoadData";
 import { showToast } from "@/shared/utils/showToast";
 
