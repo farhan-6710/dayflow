@@ -1,0 +1,109 @@
+# Simplicity-First Refactor — DayFlow (web)
+
+Make the existing web app simpler, not different: same features, same UI, same data, easier code. Rules: [RULES.md](./RULES.md). Progress: [TASKS.md](./TASKS.md).
+
+**Scope:** `apps/web` (workspace, client portal, public site, Tauri desktop shell) and the `assistant` Edge Function. **Mobile (`apps/mobile`) is out of scope for now.** No database, RLS or migration changes.
+
+**Working agreement:** one phase at a time. After each phase the checks below pass, docs and [TASKS.md](./TASKS.md) are updated, and work stops so the owner can review and commit to `main` before the next phase starts. Anything that could change behaviour, data, integrations or security is asked about first.
+
+## Audit (2026-12-07)
+
+**Baseline:** `bun run lint`, `bunx tsc -b --noEmit` and `bun run build` pass. No automated tests exist.
+
+**Files over 120 lines (29 in `src`, excluding shadcn `shared/ui`):**
+
+| Lines | File |
+|------:|------|
+| 515 | `shared/types/components.ts` |
+| 367 | `services/clientActivitiesService.ts` |
+| 254 | `features/site/utils/gridBeams.ts` |
+| 251 | `index.css` |
+| 236 | `app/router.tsx` |
+| 219 | `features/workspace/projects/pages/ProjectDetailPage.tsx` |
+| 207 | `features/workspace/tasks/hooks/useTasksCalendar.ts` |
+| 206 | `features/workspace/client-activities/hooks/useClientActivities.ts` |
+| 201 | `features/workspace/client-activities/components/ClientActivitiesBlock.tsx` |
+| 194 | `shared/unsaved-changes/UnsavedChangesProvider.tsx` |
+| 121–170 | 19 more: `ClientDetailPage`, `assistantTools`, `useProjectDetail`, `authService`, `useProjectNotePage`, `notesService`, `ProjectNotePage`, `shared/types/types.ts`, `useProjectsManagement`, `projectsService`, `FeatureSatellite`, `HeroSatellites`, `ProcessVignette`, `activityFormUtils`, `useAssistant`, `AuthProvider`, `ReminderDialog`, `TasksCalendarPage`, `TaskCompletionChart` |
+
+Scripts over 120 lines: `scripts/seed-present-month-tasks.ts` (268), `scripts/seed-november-tasks.ts` (182), `scripts/generate-brand-icons.py` (148).
+
+**Complexity to review:**
+
+- 13 `createContext` calls.
+- 49 `useEffect`s.
+- 56 hooks.
+- About 100 type casts using `as`.
+- 44 `console.error` calls, to check against the "never silently swallow errors" rule.
+- `shared/` has 16 subfolders, some holding only 1–3 files.
+- Several 2–7 line constant or helper files that could merge into their only user.
+- The unsaved-changes system is 6 files.
+- One prop-types file (`components.ts`, 515 lines) holds the props for every feature.
+- 2 old redirect routes (`/admin-portal`, old project URLs) to confirm before removing.
+
+**Already right:** Supabase only through `services/`; no `any`; one cross-feature import (layouts use assistant, notifications, reminders).
+
+**Docs gaps:** no `docs/SECURITY.md`; no web `.env.example`; `CLAUDE.md` is 102 lines (target under 40); `RULES.md` lacks the hard 120-line rule and the full rule set.
+
+## Decisions
+
+1. **Brand source stays `brandManifest.json`** at the repo root (read by Vite, `src/shared/brand/brandManifest.ts` and the Dart generator). No `brand_manifest.ts`.
+2. **Docs layout stays** shared `docs/` plus `docs/web/`. Add `docs/SECURITY.md`. `docs/web/TASKS.md` tracks this refactor.
+3. **Web only.** Mobile is skipped until the owner asks.
+4. **No new test framework.** Each phase is verified with lint, type-check, build and a browser smoke test with the demo account on `localhost:5173`.
+
+## Phases
+
+### Phase 1 — Docs and standards (no code changes)
+
+- [ ] Rewrite `docs/web/RULES.md` with every mandatory rule: simplicity first, the hard 120-line limit, naming, folders, one source of truth, UI/UX, functions/state/errors, TypeScript, security and scope, workflow, and the final engineering principle.
+- [ ] Cut `CLAUDE.md` to under 40 lines: description and stack, commands, read-first list (`brandManifest.json` and the docs), the 5 non-negotiable rules.
+- [ ] Add `docs/SECURITY.md`: auth, RLS, secrets, the public demo account, the desktop deep link.
+- [ ] Add `apps/web/.env.example` (names only).
+- [ ] Make `README.md` minimal and complete for web.
+- [ ] Put the audit findings and phase tasks in `docs/web/TASKS.md`.
+- [ ] List every file allowed over 120 lines and why (generated, shadcn, CSS if kept).
+
+### Phase 2 — Shared layer and app shell
+
+- [ ] Split `shared/types/components.ts` so feature prop types live next to their features.
+- [ ] Split `app/router.tsx` and `index.css`.
+- [ ] Simplify the unsaved-changes system (6 files) if its behaviour stays the same.
+- [ ] Merge tiny constant and helper files into their only users; trim thin `shared/` folders.
+- [ ] Review the 13 contexts and providers; keep only what earns its place.
+- [ ] Confirm the 2 legacy redirect routes before removing them.
+
+### Phase 3 — Services and data
+
+- [ ] Split `clientActivitiesService.ts` by activity type.
+- [ ] Bring `authService`, `notesService` and `projectsService` within 120 lines.
+- [ ] Consistent error handling: show a toast and log, never fail silently (review the 44 `console.error`).
+- [ ] Remove casts that aren't needed.
+- [ ] No database or RLS changes.
+
+### Phase 4 — Workspace features, one at a time
+
+Order: projects, client activities, tasks calendar, clients, assistant, reminders, dashboard, settings.
+
+- [ ] Split oversized pages and hooks; remove extra effects and state.
+- [ ] After each feature, check its loading, empty, error and disabled states.
+
+### Phase 5 — Public site, client portal, scripts, final checks
+
+- [ ] Site: `gridBeams.ts` and the faux components within 120 lines.
+- [ ] Client portal: review against the rules.
+- [ ] Seed scripts and `generate-brand-icons.py` within 120 lines.
+- [ ] Final pass for unused code, files and dependencies.
+- [ ] Full checks, plus a responsive and light/dark pass in the browser.
+- [ ] Docs match the final code; `TASKS.md` accurate.
+
+## Checks for every phase
+
+```bash
+cd apps/web
+bun run lint
+bunx tsc -b --noEmit
+bun run build
+```
+
+Then a browser smoke test with the demo account (workspace and client portal pages touched by the phase), in light and dark, at phone and desktop widths.
