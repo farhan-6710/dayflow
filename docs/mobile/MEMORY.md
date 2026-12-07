@@ -41,4 +41,4 @@ Short facts for future sessions. Project-wide decisions: [docs/MEMORY.md](../MEM
 
 - **App id.** The old one was `dev.expo.personalassistantapp`. Nothing was released, so it can change freely now, and it's hard to change after a store release. Suggested: `com.dayflow.mobile`.
 - **Reminder Done and Missed.** The Expo app had notification action buttons, status tracking and reminder history. The web has none of these screens, so "exactly the web" would drop them.
-- **`expo_push_tokens`.** Flutter has no Expo push token. The table stays as it is, since the database is never changed, and is left unused while push is on hold. If push resumes, decide between storing FCM tokens or using Expo's push service another way.
+- **Push tokens.** `expo_push_tokens` and `reminder_occurrences` were dropped on 2026-12-07 (unused; data kept in the backup). If push resumes, add a small table for FCM tokens then.

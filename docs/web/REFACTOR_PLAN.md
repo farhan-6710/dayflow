@@ -112,17 +112,18 @@ Order: projects, client activities, tasks calendar, clients, assistant, reminder
 - [x] Every source file and script is within 120 lines (or a listed exemption) and has a clear job.
 - [x] Lint, type-check and build pass; public site checked in the browser. Docs, `TASKS.md` and `MEMORY.md` updated.
 
-### Phase 7 — Database: simple, clean and minimal
+### Phase 7 — Database: simple, clean and minimal — done 2026-12-07
 
-Detailed plan, audit and backup steps: [DB_REFACTOR_PLAN.md](../DB_REFACTOR_PLAN.md). The owner-approved exception to "apps never change the database".
+Details: [DB_REFACTOR_PLAN.md](../DB_REFACTOR_PLAN.md). The owner-approved exception to "apps never change the database".
 
-- [ ] Owner takes a full backup (roles, schema, data) to `~/my-work/backups/dayflow/<date>/`, records the folder in [DATABASE.md](../DATABASE.md#backups), and rehearses a restore.
-- [ ] Apply the pending intent of migrations 038 and 039 (they were never applied).
-- [ ] Indexes: add the 7 missing foreign-key indexes, drop redundant and unused ones.
-- [ ] RLS: `(select auth.uid())` in every policy; lock down security-definer function grants; fix `handle_updated_at` `search_path`.
-- [ ] Drop unused tables and columns (`reminder_occurrences`, `expo_push_tokens`, `clients.portal_enabled`, `reminders.status`, `reminders.category`) after the owner confirms.
-- [ ] Optional, owner decides: clearer names (`project_for → client_id`, `owner_user_id → user_id`, `eta_* → due_*`), shipped with matching web code and a new desktop release.
-- [ ] After each migration: advisors, web checks, owner and client sign-in tests, row counts; docs updated.
+- [x] Owner took a full backup (`pg_dump`) to `~/my-work/backups/dayflow/2026-12-07/`, recorded in [DATABASE.md](../DATABASE.md#backups).
+- [x] `archive/041_apply_pending.sql`: the never-applied intent of 038 and 039.
+- [x] `archive/042_indexes.sql`: foreign-key indexes added, redundant and unused ones dropped.
+- [x] `archive/043_reach_baseline.sql`: unused tables and columns dropped, RLS with `(select auth.uid())`, portal functions closed to `anon`, `handle_updated_at` `search_path` fixed, stale names tidied.
+- [x] Clean baseline `scripts/migrations/001`–`005` (old chain in `archive/`) and loader `scripts/db/load_backup.py`; index, trigger and policy names checked against live.
+- [x] Web: `services/db.ts` no longer selects the dropped reminder columns or table. Column renames skipped by the owner's decision.
+- [x] Lint, type-check and build pass; advisors down from 14 to 6 security warnings.
+- Open for the owner (see the DB plan): rehearse a rebuild on a throwaway database, ship a new desktop release, turn on leaked-password protection, reset the database password, sign-in tests as owner and client.
 
 ## Checks for every phase
 

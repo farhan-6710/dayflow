@@ -13,7 +13,7 @@ Plan, audit and per-phase checklists: [REFACTOR_PLAN.md](./REFACTOR_PLAN.md). We
 - [x] Phase 4 — workspace features, one at a time
 - [x] Phase 5 — public site, client portal, scripts, final checks
 - [x] Phase 6 — final clean-up: remove unused code, assets and dependencies; performance pass
-- [ ] Phase 7 — database: backup, then indexes, RLS, unused tables and clearer names ([DB plan](../DB_REFACTOR_PLAN.md))
+- [x] Phase 7 — database: backup, clean baseline `001`–`005`, indexes, RLS, unused tables dropped ([DB plan](../DB_REFACTOR_PLAN.md))
 
 ## Done
 
@@ -40,6 +40,9 @@ Plan, audit and per-phase checklists: [REFACTOR_PLAN.md](./REFACTOR_PLAN.md). We
 - [ ] Confirm Supabase redirect URLs for `https://dayflow-web-version.vercel.app`
 - [ ] Verify client portal with a real client login
 - [ ] Install a release build and test Google sign-in (`dayflow://` only works on the installed app)
+- [ ] Ship a new desktop release: `0.1.17` reminders fail since `reminders.status` / `category` were dropped (2026-12-07)
+- [ ] Rehearse a database rebuild (`001`–`005` + `scripts/db/load_backup.py`) on a throwaway database
+- [ ] Turn on leaked-password protection (Supabase → Auth → Passwords) and reset the database password
 - [ ] Review public website copy and layout
 - [ ] Decide on the backend / database items below; they conflict with "apps never change the DB" unless the owner asks:
   - Server-side reminder and notification jobs (today: browser timer while a tab is open)

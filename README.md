@@ -33,7 +33,7 @@ apps/
   mobile/               Flutter app (lib/{app,core,features,shared})
 shared/brand/           theme.json (tokens) and the generated theme.css
 supabase/functions/     assistant Edge Function
-scripts/                migrations/ (append-only SQL) and seeds/
+scripts/                migrations/ (baseline 001–005, archive/) and db/ (backup loader)
 docs/                   PRD, RULES, MEMORY, DATABASE + web/ and mobile/ docs
 ```
 
@@ -52,7 +52,7 @@ bun run dev
 
 Environment variable names (no values) are in [`apps/web/.env.example`](./apps/web/.env.example) and, for the assistant Edge Function, [`supabase/functions/.env.example`](./supabase/functions/.env.example).
 
-**Database:** the web app uses an existing Supabase project and never changes it. Schema changes are append-only SQL files in `scripts/migrations/`, applied by the owner by hand; see [DATABASE](./docs/DATABASE.md). The assistant function is deployed with the Supabase CLI and needs `GEMINI_API_KEY` as a secret.
+**Database:** the web app uses an existing Supabase project and never changes it. The whole schema is `scripts/migrations/001`–`005` (older history in `archive/`); new changes are append-only files from `006`, applied by the owner by hand. Backups and reloading: [DATABASE](./docs/DATABASE.md). The assistant function is deployed with the Supabase CLI and needs `GEMINI_API_KEY` as a secret.
 
 Mobile: `cd apps/mobile && flutter pub get && flutter run`.
 

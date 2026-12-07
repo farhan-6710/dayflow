@@ -14,6 +14,7 @@ How access is controlled today. Rules: [RULES.md](./RULES.md) · Data contract: 
 
 - **RLS is the access contract.** Owners reach rows by `user_id` / `owner_user_id`. UI checks are convenience only.
 - Clients never own projects. They reach data only through `link_client_portal_user`, `fetch_client_portal_projects` and `client_portal_can_access_project`, and write activities only with `raised_by = 'client'`.
+- The portal functions run as security definer and only signed-in users may call them (not `anon`); `handle_new_user()` cannot be called through the API. Every RLS policy uses `(select auth.uid())`.
 - Apps never change schema, RLS or data rules; the owner applies SQL by hand ([DATABASE.md](./DATABASE.md)). Never grant `SELECT` on `auth.users`.
 
 ## Secrets and environment

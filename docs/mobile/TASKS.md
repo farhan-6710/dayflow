@@ -22,7 +22,7 @@
 - [ ] Review every screen against the reference image
 - [ ] Replace `images/illustrations/hero-plant-cup.png` (cut from the reference, so soft) with final art
 - [ ] Android tools: `flutter doctor` reported cmdline-tools missing and licenses not accepted, so Android has not been built. Build and check on Android and real devices
-- [ ] Decide the open items in [MEMORY.md](./MEMORY.md) (app id, reminder Done / Missed, `expo_push_tokens`) before the database is connected
+- [ ] Decide the open items in [MEMORY.md](./MEMORY.md) (app id, reminder Done / Missed, push tokens) before the database is connected
 
 ## Later
 

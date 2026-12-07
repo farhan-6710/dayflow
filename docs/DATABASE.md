@@ -13,10 +13,9 @@ profiles
   ├── clients (owner_user_id, auth_user_id, email)
   │     └── client_conversation_messages
   ├── tasks, todos
-  ├── reminders → reminder_occurrences
+  ├── reminders
   ├── notifications
-  ├── user_settings
-  └── expo_push_tokens   (old mobile; unused while push is on hold)
+  └── user_settings
 ```
 
 | Field | Meaning |
@@ -40,16 +39,16 @@ Clients read activities on accessible projects and write only with `raised_by = 
 
 ## Contract (do not change from app work)
 
-**Tables:** `profiles`, `projects`, `notes`, `note_reference_links`, `project_reference_links`, `clients`, `client_conversation_messages`, `tasks`, `todos`, `reminders`, `reminder_occurrences`, `notifications`, `client_activity_tasks`, `client_activity_meetings`, `client_activity_calls`, `user_settings`, `expo_push_tokens`
+**Tables:** `profiles`, `projects`, `notes`, `note_reference_links`, `project_reference_links`, `clients`, `client_conversation_messages`, `tasks`, `todos`, `reminders`, `notifications`, `client_activity_tasks`, `client_activity_meetings`, `client_activity_calls`, `user_settings`
 
 **RPCs / triggers:** `link_client_portal_user`, `fetch_client_portal_projects`, `client_portal_can_access_project`, `client_portal_session_email`, `client_portal_resolved_email`, `handle_new_user`, `handle_updated_at`
 
-**Migrations:** append-only in `scripts/migrations/`. Owner applies by hand. Do not edit an applied file. Applied through `040_user_settings.sql`, except `038_drop_profiles_theme_preference.sql` and `039_notes_category_nullable.sql`, which were written but never applied (checked against the live database on 2026-12-07; see the [DB refactor plan](./DB_REFACTOR_PLAN.md)).
+**Migrations:** `scripts/migrations/001`–`005` are the clean baseline: the whole schema, readable top to bottom. A new database runs them in order. The live database got there from the old chain, kept in `scripts/migrations/archive/` (last: `043_reach_baseline.sql`, 2026-12-07). New migrations continue from `006`, append-only; never edit an applied file. Backup loader: `scripts/db/load_backup.py`.
 
 ## Backups
 
-Taken by the owner before any schema change, with `supabase db dump` (roles, schema, data). They hold real user data, so they live outside the repo and are never committed.
+Taken by the owner before any schema change with `pg_dump` (`full.dump` in custom format for `pg_restore`, plus readable `schema.sql` and `data.sql` for `public`) and a `row-counts.txt`. They hold real user data, so they live outside the repo and are never committed.
 
 | Date | Folder | Taken before |
 |------|--------|--------------|
-| TBD | `~/my-work/backups/dayflow/<yyyy-mm-dd>/` | Phase 7 of the [DB refactor plan](./DB_REFACTOR_PLAN.md) |
+| 2026-12-07 | `~/my-work/backups/dayflow/2026-12-07/` (`full.dump`, `schema.sql`, `data.sql`, `row-counts.txt`; rows added later that day are only in the live database) | Phase 7 of the [DB refactor plan](./DB_REFACTOR_PLAN.md) |
