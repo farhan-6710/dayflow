@@ -43,7 +43,7 @@ Clients read activities on accessible projects and write only with `raised_by = 
 
 **RPCs / triggers:** `link_client_portal_user`, `fetch_client_portal_projects`, `client_portal_can_access_project`, `client_portal_session_email`, `client_portal_resolved_email`, `handle_new_user`, `handle_updated_at`
 
-**Migrations:** `scripts/migrations/001`–`005` are the clean baseline: the whole schema, readable top to bottom. A new database runs them in order. The live database got there from the old chain, kept in `scripts/migrations/archive/` (last: `043_reach_baseline.sql`, 2026-12-07). New migrations continue from `006`, append-only; never edit an applied file. Backup loader: `scripts/db/load_backup.py`.
+**Migrations:** `scripts/migrations/001`–`005` are the whole schema, readable top to bottom; a new database runs them in order. New migrations continue from `006`, append-only; never edit an applied file. The older 001–043 chain is in git history.
 
 ## Backups
 
@@ -51,4 +51,20 @@ Taken by the owner before any schema change with `pg_dump` (`full.dump` in custo
 
 | Date | Folder | Taken before |
 |------|--------|--------------|
-| 2026-12-07 | `~/my-work/backups/dayflow/2026-12-07/` (`full.dump`, `schema.sql`, `data.sql`, `row-counts.txt`; rows added later that day are only in the live database) | Phase 7 of the [DB refactor plan](./DB_REFACTOR_PLAN.md) |
+| 2026-12-07 | `~/my-work/backups/dayflow/2026-12-07/` (`full.dump`, `schema.sql`, `data.sql`, `row-counts.txt`; rows added later that day are only in the live database) | The 2026-12-07 database clean-up |
+
+Take one (the password stays in your shell, never in a file):
+
+```bash
+export PGHOST='<session pooler host>' PGPORT=5432 PGUSER='postgres.<project-ref>' PGDATABASE=postgres
+read -s PGPASSWORD && export PGPASSWORD
+pg_dump -Fc -f full.dump
+pg_dump --schema=public --data-only --no-owner -f data.sql
+```
+
+Rebuild on a new database: run `001`–`005`, then load the data. `scripts/db/load_backup.py` leaves out tables and columns the schema no longer has, loads parents first in one transaction, and prints row counts to compare with `row-counts.txt`:
+
+```bash
+python3 scripts/db/load_backup.py ~/my-work/backups/dayflow/2026-12-07/data.sql > load.sql
+psql -v ON_ERROR_STOP=1 -f load.sql
+```

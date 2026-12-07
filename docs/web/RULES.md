@@ -1,6 +1,6 @@
 # Rules — DayFlow (web)
 
-Mandatory for every change in `apps/web` and `supabase/functions`. Shared rules (database, secrets, redirects): [docs/RULES.md](../RULES.md). Security: [SECURITY.md](../SECURITY.md). Product: [PRD.md](../PRD.md) · Structure: [ARCHITECTURE.md](./ARCHITECTURE.md) · Look: [DESIGN.md](./DESIGN.md) · Refactor: [REFACTOR_PLAN.md](./REFACTOR_PLAN.md).
+Mandatory for every change in `apps/web` and `supabase/functions`. Shared rules (database, secrets, redirects): [docs/RULES.md](../RULES.md). Security: [SECURITY.md](../SECURITY.md). Product: [PRD.md](../PRD.md) · Structure: [ARCHITECTURE.md](./ARCHITECTURE.md) · Look: [DESIGN.md](./DESIGN.md).
 
 ## 1. Simplicity-first engineering
 

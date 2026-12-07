@@ -2,18 +2,9 @@
 
 `[x]` done · `[ ]` to do. Product: [PRD](../PRD.md) · Structure: [ARCHITECTURE](./ARCHITECTURE.md).
 
-## Refactor (simplicity first)
+## Refactor (simplicity first) — done 2026-12-07
 
-Plan, audit and per-phase checklists: [REFACTOR_PLAN.md](./REFACTOR_PLAN.md). Web only; mobile is skipped for now.
-
-- [x] Audit and plan (2026-12-07)
-- [x] Phase 1 — docs and standards (RULES, CLAUDE.md, SECURITY, `.env.example`, README)
-- [x] Phase 2 — shared layer and app shell (legacy redirects removed)
-- [x] Phase 3 — services and data
-- [x] Phase 4 — workspace features, one at a time
-- [x] Phase 5 — public site, client portal, scripts, final checks
-- [x] Phase 6 — final clean-up: remove unused code, assets and dependencies; performance pass
-- [x] Phase 7 — database: backup, clean baseline `001`–`005`, indexes, RLS, unused tables dropped ([DB plan](../DB_REFACTOR_PLAN.md))
+Seven phases: docs and standards, shared layer, services, workspace features, site and portal, clean-up, database. Decisions are in [MEMORY.md](./MEMORY.md); the per-phase plan is in git history (commit `f5cdc0d` and before).
 
 ## Done
 

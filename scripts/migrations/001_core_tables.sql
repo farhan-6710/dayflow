@@ -1,5 +1,5 @@
 -- 001 — Accounts, clients, projects and notes: tables, checks, foreign keys and indexes
--- Baseline for the DayFlow database (2026-12-07). The old chain lives in archive/ (001–043).
+-- Baseline for the DayFlow database (2026-12-07). Earlier history is in git.
 -- Every owner column points at profiles(id) and cascades on delete. Times are display text ("10:00 AM").
 
 create table public.profiles (

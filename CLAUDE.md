@@ -28,7 +28,6 @@ Brand copy: `brandManifest.json` (repo root). Tokens: `shared/brand/theme.json`.
 @docs/web/TASKS.md
 @docs/MEMORY.md
 @docs/web/MEMORY.md
-@docs/web/REFACTOR_PLAN.md
 
 ## Non-negotiable
 
