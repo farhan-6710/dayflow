@@ -1,23 +1,17 @@
 import { useCallback, useMemo, useState } from "react";
 
+import { useProjectListFilters } from "@/features/workspace/projects/hooks/useProjectListFilters";
 import { fetchClients } from "@/services/clientsService";
 import { deleteProject, fetchProjects, reorderProjects, updateProject } from "@/services/projectsService";
-import type { ActiveStatusFilterId } from "@/shared/constants/activeStatusFilter";
 import { useAuth } from "@/shared/hooks/useAuth";
 import { useLoadData } from "@/shared/hooks/useLoadData";
-import { usePagination } from "@/shared/hooks/usePagination";
 import type { Project } from "@/shared/types/types";
-import { filterByActiveStatus } from "@/shared/utils/activeStatusFilterUtils";
-import { matchesListingSearch } from "@/shared/utils/listingSearch";
 import { reorderItems } from "@/shared/utils/reorderItems";
 import { showToast } from "@/shared/utils/showToast";
 
 export function useProjectsManagement() {
   const { user } = useAuth();
   const userId = user?.id;
-  const [statusFilter, setStatusFilter] = useState<ActiveStatusFilterId>("all");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [typeFilter, setTypeFilter] = useState("all");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | null>(null);
   const [projectToDelete, setProjectToDelete] = useState<Project | null>(null);
@@ -30,16 +24,7 @@ export function useProjectsManagement() {
   const { data, loading, error, reload, setData } = useLoadData(userId ? loader : null, "Couldn't load your projects.");
 
   const projects = useMemo(() => data?.projects ?? [], [data]);
-  const filteredProjects = useMemo(
-    () =>
-      filterByActiveStatus(projects, statusFilter).filter(
-        (project) =>
-          (typeFilter === "all" || Boolean(project.project_for) === (typeFilter === "client")) &&
-          matchesListingSearch(searchQuery, [project.name, project.project_for_label]),
-      ),
-    [projects, searchQuery, statusFilter, typeFilter],
-  );
-  const pagination = usePagination(filteredProjects, `${statusFilter}|${typeFilter}|${searchQuery}`);
+  const filters = useProjectListFilters(projects);
 
   function setProjects(update: (current: Project[]) => Project[]) {
     setData((current) => ({ ...current, projects: update(current.projects) }));
@@ -107,19 +92,11 @@ export function useProjectsManagement() {
 
   return {
     projects,
-    filteredProjects,
-    pagination,
-    typeFilter,
-    setTypeFilter,
+    ...filters,
     clients: data?.clients ?? [],
     loading,
     error,
     reload,
-    statusFilter,
-    setStatusFilter,
-    searchQuery,
-    setSearchQuery,
-    isFiltered: statusFilter !== "all" || typeFilter !== "all" || searchQuery.trim().length > 0,
     dialogOpen,
     setDialogOpen,
     editingProject,

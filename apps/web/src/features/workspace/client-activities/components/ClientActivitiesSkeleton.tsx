@@ -1,4 +1,4 @@
-import { ACTIVITY_SKELETON_CELLS } from "@/features/workspace/client-activities/constants/skeleton";
+import { ACTIVITY_SKELETON_CELLS } from "@/features/workspace/client-activities/constants/activityOptions";
 import { TableSkeleton } from "@/shared/components/TableSkeleton";
 
 /** The activities panel on a screen whose project or client hasn't loaded yet. */

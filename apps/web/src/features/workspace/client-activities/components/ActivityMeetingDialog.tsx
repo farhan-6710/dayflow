@@ -1,7 +1,6 @@
 import { ActivityCommonFields } from "@/features/workspace/client-activities/components/ActivityCommonFields";
 import { venueOptions } from "@/features/workspace/client-activities/constants/activityOptions";
 import type { ActivityMeetingDialogProps } from "@/features/workspace/client-activities/types/components";
-import type { ClientActivityMeetingVenue } from "@/features/workspace/client-activities/types/types";
 import {
   activityMeetingToFormValues,
   emptyActivityMeetingForm,
@@ -68,7 +67,7 @@ export function ActivityMeetingDialog({
         <OptionDropdown
           label="Venue"
           value={values.venue}
-          onChange={(venue) => form.setField("venue", venue as ClientActivityMeetingVenue)}
+          onChange={(venue) => form.setField("venue", venue)}
           options={venueOptions}
           disabled={form.saving}
           className="bg-background"

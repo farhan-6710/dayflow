@@ -1,21 +1,18 @@
 import { format } from "date-fns";
-import { CalendarPlus, Clock, Folder, Info, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Link } from "react-router";
 
-import { buildProjectNotePath, WORKSPACE_PROJECTS_MANAGEMENT_PATH } from "@/app/constants/workspaceRoutes";
+import { buildProjectNotePath } from "@/app/constants/workspaceRoutes";
+import { NoteDetailsPanel } from "@/features/workspace/projects/components/NoteDetailsPanel";
+import { NoteUnavailable } from "@/features/workspace/projects/components/NoteUnavailable";
 import { ProjectNoteEditor } from "@/features/workspace/projects/components/ProjectNoteEditor";
 import { ReferenceLinksSection } from "@/features/workspace/projects/components/ReferenceLinksSection";
 import { useProjectNotePage } from "@/features/workspace/projects/hooks/useProjectNotePage";
 import { ProjectNoteSkeleton } from "@/features/workspace/projects/components/ProjectNoteSkeleton";
-import { BackLink } from "@/shared/components/BackLink";
 import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
-import { DetailsPanel } from "@/shared/components/DetailsPanel";
-import { EmptyState } from "@/shared/components/EmptyState";
-import { ErrorBanner } from "@/shared/components/ErrorBanner";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { ProjectChip } from "@/shared/components/ProjectChip";
 import { StatusPill } from "@/shared/components/StatusPill";
-import { noteCategoryLabel } from "@/shared/constants/noteCategories";
 import { usePageBreadcrumbs } from "@/shared/hooks/usePageBreadcrumbs";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
@@ -33,26 +30,9 @@ export function ProjectNotePage() {
   if (page.loading) {
     return <ProjectNoteSkeleton />;
   }
-  if (page.error && !project) {
-    return (
-      <div className="space-y-3">
-        <BackLink to={page.projectPath}>Back to project</BackLink>
-        <ErrorBanner message={page.error} onRetry={page.reload} />
-      </div>
-    );
-  }
   if (!project || (!note && !isDraft)) {
     return (
-      <div className="space-y-3">
-        <BackLink to={project ? page.projectPath : WORKSPACE_PROJECTS_MANAGEMENT_PATH}>
-          {project ? project.name : "Projects Management"}
-        </BackLink>
-        <EmptyState
-          image="icon-empty-notes"
-          title="Note not found"
-          description="It may have been deleted, or the link is out of date."
-        />
-      </div>
+      <NoteUnavailable error={page.error} onRetry={page.reload} projectPath={page.projectPath} projectName={project?.name ?? null} />
     );
   }
 
@@ -98,19 +78,7 @@ export function ProjectNotePage() {
         />
         {note ? (
           <div className="grid min-w-0 grid-cols-1 gap-4">
-            <DetailsPanel
-              icon={Info}
-              title="Note Details"
-              rows={[
-                {
-                  icon: Folder,
-                  label: "Category",
-                  value: <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs">{noteCategoryLabel(note.category)}</span>,
-                },
-                { icon: CalendarPlus, label: "Created", value: formatDate(note.created_at) },
-                { icon: Clock, label: "Last Updated", value: formatDate(note.updated_at) },
-              ]}
-            />
+            <NoteDetailsPanel note={note} />
             <ReferenceLinksSection
               links={page.links}
               canEdit={project.is_active}

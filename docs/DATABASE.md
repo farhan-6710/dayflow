@@ -44,4 +44,12 @@ Clients read activities on accessible projects and write only with `raised_by = 
 
 **RPCs / triggers:** `link_client_portal_user`, `fetch_client_portal_projects`, `client_portal_can_access_project`, `client_portal_session_email`, `client_portal_resolved_email`, `handle_new_user`, `handle_updated_at`
 
-**Migrations:** append-only in `scripts/migrations/`. Owner applies by hand. Do not edit an applied file. Known owner-applied exceptions: `038_drop_profiles_theme_preference.sql`, `039_notes_category_nullable.sql`, `040_user_settings.sql`.
+**Migrations:** append-only in `scripts/migrations/`. Owner applies by hand. Do not edit an applied file. Applied through `040_user_settings.sql`, except `038_drop_profiles_theme_preference.sql` and `039_notes_category_nullable.sql`, which were written but never applied (checked against the live database on 2026-12-07; see the [DB refactor plan](./DB_REFACTOR_PLAN.md)).
+
+## Backups
+
+Taken by the owner before any schema change, with `supabase db dump` (roles, schema, data). They hold real user data, so they live outside the repo and are never committed.
+
+| Date | Folder | Taken before |
+|------|--------|--------------|
+| TBD | `~/my-work/backups/dayflow/<yyyy-mm-dd>/` | Phase 7 of the [DB refactor plan](./DB_REFACTOR_PLAN.md) |

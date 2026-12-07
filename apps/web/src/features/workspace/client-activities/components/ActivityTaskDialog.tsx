@@ -1,7 +1,6 @@
 import { ActivityCommonFields } from "@/features/workspace/client-activities/components/ActivityCommonFields";
 import { priorityOptions } from "@/features/workspace/client-activities/constants/activityOptions";
 import type { ActivityTaskDialogProps } from "@/features/workspace/client-activities/types/components";
-import type { ClientActivityPriority } from "@/features/workspace/client-activities/types/types";
 import {
   activityTaskToFormValues,
   emptyActivityTaskForm,
@@ -65,7 +64,7 @@ export function ActivityTaskDialog({
         <OptionDropdown
           label="Priority"
           value={form.values.priority}
-          onChange={(priority) => form.setField("priority", priority as ClientActivityPriority)}
+          onChange={(priority) => form.setField("priority", priority)}
           options={priorityOptions}
           disabled={form.saving}
           className="bg-background"

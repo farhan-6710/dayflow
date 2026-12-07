@@ -10,7 +10,6 @@ import { formFieldGroupClassName, formLabelClassName } from "@/shared/constants/
 import { TASK_PRIORITY_LABELS, TASK_STATUS_LABELS } from "@/shared/constants/taskStatus";
 import { DEFAULT_TIME } from "@/shared/constants/times";
 import { useDialogForm } from "@/shared/hooks/useDialogForm";
-import type { TaskPriority, TaskStatus } from "@/shared/types/workItems";
 
 function toOptions<T extends string>(labels: Record<T, string>) {
   return (Object.keys(labels) as T[]).map((value) => ({ value, label: labels[value] }));
@@ -68,7 +67,7 @@ export function TaskFormDialog({ open, onOpenChange, task, defaultDate, defaultT
           <OptionDropdown
             label="Priority"
             value={values.priority}
-            onChange={(priority) => setField("priority", priority as TaskPriority)}
+            onChange={(priority) => setField("priority", priority)}
             options={toOptions(TASK_PRIORITY_LABELS)}
             disabled={saving}
             className="bg-background"
@@ -79,7 +78,7 @@ export function TaskFormDialog({ open, onOpenChange, task, defaultDate, defaultT
           <OptionDropdown
             label="Status"
             value={values.status}
-            onChange={(status) => setField("status", status as TaskStatus)}
+            onChange={(status) => setField("status", status)}
             options={toOptions(TASK_STATUS_LABELS)}
             disabled={saving}
             className="bg-background"

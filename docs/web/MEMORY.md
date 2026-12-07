@@ -13,6 +13,7 @@ Short durable facts for web and desktop. Shared decisions: [docs/MEMORY.md](../M
 
 - Phase 2 (2026-12-07): prop types moved into their components; routes split per portal under `app/routes/`; CSS split under `src/styles/` (Tailwind v4 bundles the `@import`s, so `@utility` rules there still work). The unsaved-changes system is kept on purpose: it is the only guard for in-app navigation, tab close and desktop window close.
 - Phase 3 (2026-12-07): client-activity services split per type; account changes in `accountService`; project and note row helpers in `projectMapping` / `noteMapping`; portal project fetch lives in `clientPortalService`; task, reminder, todo and notification types in `shared/types/workItems.ts`. Old redirect routes (`/admin-portal`, `/workspace/projects` and friends) were removed on the owner's decision.
+- Phase 4 (2026-12-07): big pages and hooks now delegate to small, named pieces in the same feature (header, sections, "unavailable" state, actions hook). `OptionDropdown` and `PillTabs` take a value type parameter, so callers get typed values without casts.
 - Sharing metadata lives in static `index.html`, filled from `brandManifest.json` (`siteUrl`, `seo`, `logo`). Absolute URLs use the Vercel URL from the README; no custom domain is assumed.
 - Browser-tab icons: PNG light/dark via `prefers-color-scheme` links. `ThemeEffects` still swaps only the `.ico` fallback link (`data-app-theme`), so it cannot overwrite the PNG links.
 

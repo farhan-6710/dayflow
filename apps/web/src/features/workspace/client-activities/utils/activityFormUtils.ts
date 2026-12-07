@@ -6,6 +6,7 @@ import type {
   ClientActivityStatus,
   ClientActivityTask,
 } from "@/features/workspace/client-activities/types/types";
+
 export type ClientActivityTaskFormValues = {
   projectId: string;
   title: string;
@@ -50,9 +51,7 @@ export function emptyActivityTaskForm(projectId = ""): ClientActivityTaskFormVal
   };
 }
 
-export function emptyActivityMeetingForm(
-  projectId = "",
-): ClientActivityMeetingFormValues {
+export function emptyActivityMeetingForm(projectId = ""): ClientActivityMeetingFormValues {
   return {
     projectId,
     title: "",
@@ -78,9 +77,7 @@ export function emptyActivityCallForm(projectId = ""): ClientActivityCallFormVal
   };
 }
 
-export function activityTaskToFormValues(
-  task: ClientActivityTask,
-): ClientActivityTaskFormValues {
+export function activityTaskToFormValues(task: ClientActivityTask): ClientActivityTaskFormValues {
   return {
     projectId: task.project_id,
     title: task.title,
@@ -92,9 +89,7 @@ export function activityTaskToFormValues(
   };
 }
 
-export function activityMeetingToFormValues(
-  meeting: ClientActivityMeeting,
-): ClientActivityMeetingFormValues {
+export function activityMeetingToFormValues(meeting: ClientActivityMeeting): ClientActivityMeetingFormValues {
   return {
     projectId: meeting.project_id,
     title: meeting.title,
@@ -108,9 +103,7 @@ export function activityMeetingToFormValues(
   };
 }
 
-export function activityCallToFormValues(
-  call: ClientActivityCall,
-): ClientActivityCallFormValues {
+export function activityCallToFormValues(call: ClientActivityCall): ClientActivityCallFormValues {
   return {
     projectId: call.project_id,
     title: call.title,

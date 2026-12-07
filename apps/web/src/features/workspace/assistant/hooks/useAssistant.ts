@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 
-import { loadChat, saveChat } from "@/features/workspace/assistant/utils/assistantSession";
+import { loadChat, saveChat, trimHistory } from "@/features/workspace/assistant/utils/assistantSession";
 import { runAssistantTool } from "@/features/workspace/assistant/utils/assistantTools";
 import { streamAssistantTurn } from "@/services/assistantService";
 import { useAuth } from "@/shared/hooks/useAuth";
@@ -9,18 +9,6 @@ import type { AssistantContent, AssistantMessage, AssistantPart } from "@/shared
 
 /** Tool round trips allowed for one question before giving up. */
 const MAX_STEPS = 6;
-/** Older turns are dropped so a long chat stays inside the function's limit. */
-const MAX_HISTORY = 30;
-
-/** Keeps the history starting at a plain user question, never mid tool exchange. */
-function trimHistory(history: AssistantContent[]): AssistantContent[] {
-  if (history.length <= MAX_HISTORY) return history;
-  const start = history.findIndex(
-    (content, index) => index >= history.length - MAX_HISTORY && content.role === "user" && content.parts.some((part) => part.text),
-  );
-  return start > 0 ? history.slice(start) : history;
-}
-
 /** idle: waiting for a question. thinking: waiting on the model or a tool. streaming: text is arriving. */
 export type AssistantStatus = "idle" | "thinking" | "streaming";
 

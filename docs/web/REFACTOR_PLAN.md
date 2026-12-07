@@ -4,7 +4,7 @@ Make the existing web app simpler, not different: same features, same UI, same d
 
 **Scope:** `apps/web` (workspace, client portal, public site, Tauri desktop shell) and the `assistant` Edge Function. **Mobile (`apps/mobile`) is out of scope for now.** No database, RLS or migration changes.
 
-**Working agreement:** one phase at a time. After each phase the checks below pass, docs and [TASKS.md](./TASKS.md) are updated, and work stops so the owner can review and commit to `main` before the next phase starts. Anything that could change behaviour, data, integrations or security is asked about first.
+**Working agreement:** seven phases, one at a time. After each phase the checks below pass, docs and [TASKS.md](./TASKS.md) are updated, and work stops so the owner can review and commit to `main` before the next phase starts. Anything that could change behaviour, data, integrations or security is asked about first.
 
 ## Audit (2026-12-07)
 
@@ -81,21 +81,48 @@ Scripts over 120 lines: `scripts/seed-present-month-tasks.ts` (268), `scripts/se
 - [x] Casts reviewed: most sit at the Supabase boundary, because the client has no generated database types; they stay until types are generated (see TASKS, Later). Casts that narrow a select value are handled per feature in Phase 4.
 - [x] No database or RLS changes.
 
-### Phase 4 — Workspace features, one at a time
+### Phase 4 — Workspace features, one at a time — done 2026-12-07
 
 Order: projects, client activities, tasks calendar, clients, assistant, reminders, dashboard, settings.
 
-- [ ] Split oversized pages and hooks; remove extra effects and state.
-- [ ] After each feature, check its loading, empty, error and disabled states.
+- [x] Projects: `ProjectDetailPage` 219 → 95 (`ProjectDetailHeader`, `ProjectDetailSections`, `ProjectDetailsPanel`, `ProjectUnavailable`); `useProjectDetail` 150 → 109 (`useProjectStatusActions`); `ProjectNotePage` 140 → 108 (`NoteUnavailable`, `NoteDetailsPanel`); `useProjectNotePage` 144 → 86 (`useNoteActions`); `useProjectsManagement` 136 → 113 (`useProjectListFilters`).
+- [x] Client activities: `useClientActivities` 210 → 100 (`buildActivityRows` in `utils/activityRows.ts`, `useActivityRowActions`; the single-use `activityDisplay.ts` merged in); `ClientActivitiesBlock` 201 → 107 (`ActivityBlockHeading`, `ActivityGroups`, `ActivityDialogs`, the three copy-pasted delete handlers now one); `activityFormUtils` 127 → 120; tab list and skeleton cells moved into `constants/activityOptions.ts`.
+- [x] Tasks calendar: `useTasksCalendar` 207 → 94 (`useCalendarNavigation`, `useTaskMutations`); `TasksCalendarPage` 121 → 111 (`TaskStatusLegend`).
+- [x] Clients: `ClientDetailPage` 170 → 119 (`ClientDetailHeader`, `ClientUnavailable`).
+- [x] Assistant: `assistantTools` 164 → 28 (dispatcher) plus `assistantRecordTools`, `assistantScheduleTools`, `assistantToolHelpers`; `useAssistant` 126 → 114 (`trimHistory` moved to `assistantSession`). The todos link now uses `WORKSPACE_DASHBOARD_PATH` instead of a hard-coded path.
+- [x] Reminders: `ReminderDialog` 122 → 93 (`ReminderDaysPicker`). Dashboard: `TaskCompletionChart` 121 → 94 (`CompletionAreaChart`). Settings: already within the rules.
+- [x] Select-value casts removed: `OptionDropdown` and `PillTabs` are generic over their value type, so six call sites no longer cast. Spacing glitches (`==="`, `?"`) fixed in `ClientDetailPage`, `TaskBlock` and `ShellNavLink`.
+- [x] Every workspace file is within 120 lines. Behaviour unchanged; lint, type-check and build pass. Signed-in screens still need a manual click-through (the browser pane cannot reach Supabase).
 
 ### Phase 5 — Public site, client portal, scripts, final checks
 
 - [ ] Site: `gridBeams.ts` and the faux components within 120 lines.
 - [ ] Client portal: review against the rules.
 - [ ] Seed scripts and `generate-brand-icons.py` within 120 lines.
-- [ ] Final pass for unused code, files and dependencies.
 - [ ] Full checks, plus a responsive and light/dark pass in the browser.
-- [ ] Docs match the final code; `TASKS.md` accurate.
+
+### Phase 6 — Final clean-up: only what the web app needs
+
+Leave a minimal, fast, beginner-friendly web app with only the code and assets it uses.
+
+- [ ] Remove unused and unneeded code: files, exports, components, hooks, utilities, constants, types, styles and dead branches.
+- [ ] Remove unused assets: images, icons, fonts, design masters and public files nothing references.
+- [ ] Remove unused dependencies and scripts from `package.json`; keep only what the app, build and owner tooling use.
+- [ ] Performance pass without behaviour changes: route-level code splitting, image sizes and formats, bundle size (the build warns about chunks over 500 kB), no needless re-renders or effects.
+- [ ] Check every remaining file has a clear purpose and is within 120 lines (or a listed exemption).
+- [ ] Full checks plus a browser pass; docs, `TASKS.md` and `MEMORY.md` match the final code.
+
+### Phase 7 — Database: simple, clean and minimal
+
+Detailed plan, audit and backup steps: [DB_REFACTOR_PLAN.md](../DB_REFACTOR_PLAN.md). The owner-approved exception to "apps never change the database".
+
+- [ ] Owner takes a full backup (roles, schema, data) to `~/my-work/backups/dayflow/<date>/`, records the folder in [DATABASE.md](../DATABASE.md#backups), and rehearses a restore.
+- [ ] Apply the pending intent of migrations 038 and 039 (they were never applied).
+- [ ] Indexes: add the 7 missing foreign-key indexes, drop redundant and unused ones.
+- [ ] RLS: `(select auth.uid())` in every policy; lock down security-definer function grants; fix `handle_updated_at` `search_path`.
+- [ ] Drop unused tables and columns (`reminder_occurrences`, `expo_push_tokens`, `clients.portal_enabled`, `reminders.status`, `reminders.category`) after the owner confirms.
+- [ ] Optional, owner decides: clearer names (`project_for → client_id`, `owner_user_id → user_id`, `eta_* → due_*`), shipped with matching web code and a new desktop release.
+- [ ] After each migration: advisors, web checks, owner and client sign-in tests, row counts; docs updated.
 
 ## Checks for every phase
 

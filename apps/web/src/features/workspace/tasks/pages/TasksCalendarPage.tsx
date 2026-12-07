@@ -1,5 +1,6 @@
 import { TaskDetailsSheet } from "@/features/workspace/tasks/components/TaskDetailsSheet";
 import { TaskFormDialog } from "@/features/workspace/tasks/components/TaskFormDialog";
+import { TaskStatusLegend } from "@/features/workspace/tasks/components/TaskStatusLegend";
 import { TasksCalendarToolbar } from "@/features/workspace/tasks/components/TasksCalendarToolbar";
 import { TasksDayPanel } from "@/features/workspace/tasks/components/TasksDayPanel";
 import { TasksDayView } from "@/features/workspace/tasks/components/TasksDayView";
@@ -12,11 +13,7 @@ import { PageHeader } from "@/shared/components/PageHeader";
 import { Phantom } from "@/shared/components/Phantom";
 import { Reveal } from "@/shared/components/Reveal";
 import { panelClassName } from "@/shared/constants/layoutStyles";
-import { TASK_STATUS_DOT_CLASS, TASK_STATUS_LABELS } from "@/shared/constants/taskStatus";
 import { cn } from "@/shared/lib/utils";
-import type { TaskStatus } from "@/shared/types/workItems";
-
-const STATUSES = Object.keys(TASK_STATUS_LABELS) as TaskStatus[];
 
 export function TasksCalendarPage() {
   const page = useTasksCalendar();
@@ -50,14 +47,7 @@ export function TasksCalendarPage() {
         onToday={page.goToday}
       />
       {views[page.view]}
-      <ul className="mt-2 flex shrink-0 flex-wrap justify-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-        {STATUSES.map((status) => (
-          <li key={status} className="flex items-center gap-1.5">
-            <span aria-hidden="true" className={cn("size-2 rounded-full", TASK_STATUS_DOT_CLASS[status])} />
-            {TASK_STATUS_LABELS[status]}
-          </li>
-        ))}
-      </ul>
+      <TaskStatusLegend />
     </Reveal>
   );
 

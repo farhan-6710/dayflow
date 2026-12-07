@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
-import { useNavigate, useParams } from "react-router";
+import { useParams } from "react-router";
 
-import { WORKSPACE_PROJECTS_MANAGEMENT_PATH } from "@/app/constants/workspaceRoutes";
 import { fetchClients } from "@/services/clientsService";
 import { deleteNote, fetchNotesByProject, reorderNotes } from "@/services/notesService";
 import {
@@ -10,7 +9,8 @@ import {
   fetchProjectReferenceLinks,
   updateProjectReferenceLink,
 } from "@/services/projectReferenceLinksService";
-import { deleteProject, fetchProjectById, updateProject } from "@/services/projectsService";
+import { useProjectStatusActions } from "@/features/workspace/projects/hooks/useProjectStatusActions";
+import { fetchProjectById } from "@/services/projectsService";
 import { useAuth } from "@/shared/hooks/useAuth";
 import { useLoadData } from "@/shared/hooks/useLoadData";
 import type { Note, Project, ProjectReferenceLink } from "@/shared/types/types";
@@ -21,11 +21,7 @@ export function useProjectDetail() {
   const { user } = useAuth();
   const userId = user?.id;
   const { id: projectId = "" } = useParams<{ id: string }>();
-  const navigate = useNavigate();
   const [editOpen, setEditOpen] = useState(false);
-  const [deleteOpen, setDeleteOpen] = useState(false);
-  const [deleting, setDeleting] = useState(false);
-  const [updatingStatus, setUpdatingStatus] = useState(false);
 
   const loader = useCallback(async () => {
     const [project, notes, links, clients] = await Promise.all([
@@ -48,6 +44,8 @@ export function useProjectDetail() {
   function setProject(updated: Project) {
     setData((current) => ({ ...current, project: updated }));
   }
+
+  const statusActions = useProjectStatusActions(project, setProject);
 
   const setLinks = useCallback(
     (update: (current: ProjectReferenceLink[]) => ProjectReferenceLink[]) => {
@@ -91,40 +89,6 @@ export function useProjectDetail() {
     }
   }
 
-  async function toggleActive() {
-    if (!project) {
-      return;
-    }
-    setUpdatingStatus(true);
-    try {
-      const updated = await updateProject(project.id, { is_active: !project.is_active });
-      setProject(updated);
-      showToast("success", updated.is_active ? "Project marked active." : "Project marked inactive.");
-    } catch (toggleError) {
-      console.error("Failed to update project status:", toggleError);
-      showToast("error", "Couldn't update the project status. Please try again.");
-    } finally {
-      setUpdatingStatus(false);
-    }
-  }
-
-  async function confirmDelete() {
-    if (!project) {
-      return;
-    }
-    setDeleting(true);
-    try {
-      await deleteProject(project.id);
-      showToast("success", "Project deleted.");
-      void navigate(WORKSPACE_PROJECTS_MANAGEMENT_PATH);
-    } catch (deleteError) {
-      console.error("Failed to delete project:", deleteError);
-      showToast("error", "Couldn't delete the project. Please try again.");
-    } finally {
-      setDeleting(false);
-    }
-  }
-
   return {
     project,
     notes,
@@ -135,16 +99,11 @@ export function useProjectDetail() {
     reload,
     editOpen,
     setEditOpen,
-    deleteOpen,
-    setDeleteOpen,
-    deleting,
-    updatingStatus,
+    ...statusActions,
     setProject,
     setLinks,
     linksApi,
     handleDeleteNote,
     handleReorderNotes,
-    toggleActive,
-    confirmDelete,
   };
 }

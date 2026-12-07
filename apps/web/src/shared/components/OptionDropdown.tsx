@@ -10,15 +10,15 @@ import {
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
 
-type OptionDropdownOption = {
-  value: string;
+type OptionDropdownOption<T extends string> = {
+  value: T;
   label: string;
 };
 
-type OptionDropdownProps = {
-  value: string;
-  onChange: (value: string) => void;
-  options: OptionDropdownOption[];
+type OptionDropdownProps<T extends string> = {
+  value: T;
+  onChange: (value: T) => void;
+  options: OptionDropdownOption<T>[];
   label: string;
   placeholder?: string;
   disabled?: boolean;
@@ -27,7 +27,7 @@ type OptionDropdownProps = {
   icon?: LucideIcon;
 };
 
-export function OptionDropdown({
+export function OptionDropdown<T extends string>({
   value,
   onChange,
   options,
@@ -37,7 +37,7 @@ export function OptionDropdown({
   className,
   menuClassName,
   icon: Icon,
-}: OptionDropdownProps) {
+}: OptionDropdownProps<T>) {
   const selected = options.find((option) => option.value === value);
 
   return (
@@ -55,7 +55,8 @@ export function OptionDropdown({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className={cn("max-h-72 w-(--radix-dropdown-menu-trigger-width) overflow-y-auto", menuClassName)}>
-        <DropdownMenuRadioGroup value={value} onValueChange={onChange}>
+        {/* Radix reports a plain string; it is always one of `options`. */}
+        <DropdownMenuRadioGroup value={value} onValueChange={(next) => onChange(next as T)}>
           {options.map((option) => (
             <DropdownMenuRadioItem key={option.value} value={option.value}>
               {option.label}

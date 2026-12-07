@@ -1,17 +1,18 @@
 import { Tabs, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 import type { LucideIcon } from "lucide-react";
 
-type PillTabsProps = {
+type PillTabsProps<T extends string> = {
   label: string;
-  value: string;
-  onChange: (value: string) => void;
-  options: { value: string; label: string; count?: number; icon?: LucideIcon }[];
+  value: T;
+  onChange: (value: T) => void;
+  options: { value: T; label: string; count?: number; icon?: LucideIcon }[];
 };
 
 /** Status and section tabs built on the shared shadcn Tabs primitives. */
-export function PillTabs({ label, value, onChange, options }: PillTabsProps) {
+export function PillTabs<T extends string>({ label, value, onChange, options }: PillTabsProps<T>) {
   return (
-    <Tabs value={value} onValueChange={onChange} className="min-w-0 gap-0">
+    // Radix reports a plain string; it is always one of `options`.
+    <Tabs value={value} onValueChange={(next) => onChange(next as T)} className="min-w-0 gap-0">
       <TabsList aria-label={label} variant="solid" size="lg" className="w-full flex-wrap justify-start sm:w-fit">
         {options.map(({ value: optionValue, label: optionLabel, count, icon: Icon }) => (
           <TabsTrigger key={optionValue} value={optionValue} className="group flex-none">

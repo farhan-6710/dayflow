@@ -51,3 +51,15 @@ export function saveChat(userId: string, chat: SavedChat) {
     // Storage blocked or full: the chat still works, it just won't survive a refresh.
   }
 }
+
+/** Older turns are dropped so a long chat stays inside the function's limit. */
+const MAX_HISTORY = 30;
+
+/** Keeps the history starting at a plain user question, never mid tool exchange. */
+export function trimHistory(history: AssistantContent[]): AssistantContent[] {
+  if (history.length <= MAX_HISTORY) return history;
+  const start = history.findIndex(
+    (content, index) => index >= history.length - MAX_HISTORY && content.role === "user" && content.parts.some((part) => part.text),
+  );
+  return start > 0 ? history.slice(start) : history;
+}

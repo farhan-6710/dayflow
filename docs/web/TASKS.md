@@ -10,8 +10,10 @@ Plan, audit and per-phase checklists: [REFACTOR_PLAN.md](./REFACTOR_PLAN.md). We
 - [x] Phase 1 — docs and standards (RULES, CLAUDE.md, SECURITY, `.env.example`, README)
 - [x] Phase 2 — shared layer and app shell (legacy redirects removed)
 - [x] Phase 3 — services and data
-- [ ] Phase 4 — workspace features, one at a time
+- [x] Phase 4 — workspace features, one at a time
 - [ ] Phase 5 — public site, client portal, scripts, final checks
+- [ ] Phase 6 — final clean-up: remove unused code, assets and dependencies; performance pass
+- [ ] Phase 7 — database: backup, then indexes, RLS, unused tables and clearer names ([DB plan](../DB_REFACTOR_PLAN.md))
 
 ## Done
 

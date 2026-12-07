@@ -16,7 +16,7 @@ export function ActiveStatusTabs({ value, onChange, labels, counts }: ActiveStat
     <PillTabs
       label="Filter by status"
       value={value}
-      onChange={(next) => onChange(next as ActiveStatusFilterId)}
+      onChange={onChange}
       options={ACTIVE_STATUS_FILTERS.map((filter) => ({ value: filter, label: labels[filter], count: counts?.[filter] }))}
     />
   );

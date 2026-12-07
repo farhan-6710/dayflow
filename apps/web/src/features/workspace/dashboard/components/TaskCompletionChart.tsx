@@ -1,7 +1,7 @@
 import { eachMonthOfInterval, format, getDaysInMonth, subMonths } from "date-fns";
 import { ChartColumn } from "lucide-react";
-import { Area, AreaChart, CartesianGrid, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
+import { CompletionAreaChart } from "@/features/workspace/dashboard/components/CompletionAreaChart";
 import type { MonthSelection, TaskCompletionChartProps } from "@/features/workspace/dashboard/types/components";
 import { OptionDropdown } from "@/shared/components/OptionDropdown";
 import { PanelHeading } from "@/shared/components/PanelHeading";
@@ -70,34 +70,7 @@ export function TaskCompletionChart({ isLoading, chart, primary, compare, onPrim
         role="img"
         aria-label={`Tasks completed per day: ${chart.primaryTotal} in ${chart.primaryLabel}, ${chart.compareTotal} in ${chart.compareLabel}.`}
       >
-        {isLoading ? null : (
-        <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={chart.points} margin={{ top: 8, right: 8, left: -24, bottom: 0 }}>
-            <CartesianGrid vertical={false} stroke="var(--border)" />
-            <XAxis
-              dataKey="day"
-              tickLine={false}
-              axisLine={false}
-              interval="preserveStartEnd"
-              minTickGap={24}
-              tickFormatter={(day: number) => (day <= primaryDays ? `${chart.primaryLabel.slice(0, 3)} ${day}` : `${day}`)}
-              tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
-            />
-            <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
-            <Tooltip
-              contentStyle={{
-                background: "var(--popover)",
-                color: "var(--popover-foreground)",
-                border: "1px solid var(--border)",
-                borderRadius: "var(--radius)",
-              }}
-              labelFormatter={(day) => `Day ${day}`}
-            />
-            <Area type="monotone" dataKey="primary" name={chart.primaryLabel} stroke="var(--chart-1)" strokeWidth={2} fill="var(--chart-1)" fillOpacity={0.15} />
-            <Line type="monotone" dataKey="compare" name={chart.compareLabel} stroke="var(--chart-3)" strokeWidth={1.5} strokeDasharray="4 4" dot={false} />
-          </AreaChart>
-        </ResponsiveContainer>
-        )}
+        {isLoading ? null : <CompletionAreaChart chart={chart} primaryDays={primaryDays} />}
       </div>
       <div className="mt-3 grid gap-x-4 gap-y-3 rounded-lg border border-border p-3 min-[420px]:grid-cols-3 min-[420px]:divide-x min-[420px]:divide-border">
         {totals.map((total) => (
