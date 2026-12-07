@@ -7,7 +7,7 @@ import type {
   ClientActivityTask,
 } from "@/features/workspace/client-activities/types/types";
 
-export type ClientActivityTaskFormValues = {
+type ClientActivityTaskFormValues = {
   projectId: string;
   title: string;
   description: string;
@@ -17,7 +17,7 @@ export type ClientActivityTaskFormValues = {
   etaTime: string;
 };
 
-export type ClientActivityMeetingFormValues = {
+type ClientActivityMeetingFormValues = {
   projectId: string;
   title: string;
   description: string;
@@ -29,7 +29,7 @@ export type ClientActivityMeetingFormValues = {
   venue: ClientActivityMeetingVenue;
 };
 
-export type ClientActivityCallFormValues = {
+type ClientActivityCallFormValues = {
   projectId: string;
   title: string;
   description: string;

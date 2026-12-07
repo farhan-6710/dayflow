@@ -10,7 +10,7 @@ import type {
 } from "@/features/workspace/client-activities/types/types";
 import type { Project } from "@/shared/types/types";
 
-export type ClientActivitiesScope =
+type ClientActivitiesScope =
   | { scope: "project"; projectId: string }
   | { scope: "client"; clientId: string; projects: Project[] };
 
@@ -56,7 +56,7 @@ export type ActivityStatusBadgeProps = {
 };
 
 /** Shared by the three activity dialogs. */
-export type ActivityDialogProps<TItem, TInput> = {
+type ActivityDialogProps<TItem, TInput> = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   item: TItem | null;
@@ -72,7 +72,7 @@ export type ActivityTaskDialogProps = ActivityDialogProps<ClientActivityTask, Cr
 export type ActivityMeetingDialogProps = ActivityDialogProps<ClientActivityMeeting, CreateClientActivityMeetingInput>;
 export type ActivityCallDialogProps = ActivityDialogProps<ClientActivityCall, CreateClientActivityCallInput>;
 
-export type ActivityCommonValues = {
+type ActivityCommonValues = {
   projectId: string;
   title: string;
   description: string;

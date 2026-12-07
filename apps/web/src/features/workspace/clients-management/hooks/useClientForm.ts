@@ -20,7 +20,7 @@ function toFormValues(client: Client | null) {
   };
 }
 
-export type ClientFormValues = ReturnType<typeof toFormValues>;
+type ClientFormValues = ReturnType<typeof toFormValues>;
 
 export function useClientForm({ open, onOpenChange, client, onSaved }: ClientDialogProps) {
   const { user } = useAuth();

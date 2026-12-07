@@ -43,7 +43,7 @@ export function waiting(config: GridBeamsConfig, first = false): Beam {
   };
 }
 
-export function randomStart(grid: Grid, config: GridBeamsConfig): Node | null {
+function randomStart(grid: Grid, config: GridBeamsConfig): Node | null {
   const topRow = Math.floor(grid.rows * config.spawnRows.top);
   const bottomRow = Math.max(topRow, Math.floor(grid.rows * config.spawnRows.bottom));
   for (let attempt = 0; attempt < SPAWN_TRIES; attempt += 1) {
@@ -53,7 +53,7 @@ export function randomStart(grid: Grid, config: GridBeamsConfig): Node | null {
   return null;
 }
 
-export function spawn(grid: Grid, config: GridBeamsConfig): Beam {
+function spawn(grid: Grid, config: GridBeamsConfig): Beam {
   const node = randomStart(grid, config);
   // No room beside the clear band (a narrow screen): try again after the usual pause.
   if (!node) return waiting(config);
@@ -73,7 +73,7 @@ export function spawn(grid: Grid, config: GridBeamsConfig): Beam {
 }
 
 /** At a crossing: carry on, or turn, preferring the opposite turn to the last one for a zigzag. */
-export function chooseDirection(grid: Grid, config: GridBeamsConfig, at: Node, dir: Dir, lastTurn: Turn): { dir: Dir; lastTurn: Turn } {
+function chooseDirection(grid: Grid, config: GridBeamsConfig, at: Node, dir: Dir, lastTurn: Turn): { dir: Dir; lastTurn: Turn } {
   const valid = (next: Dir) => inside(grid, step(at, next));
   const turns = (["left", "right"] as const).filter((turn) => valid(turnOf(dir, turn)));
   const straight = valid(dir);

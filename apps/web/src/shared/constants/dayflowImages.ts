@@ -1,4 +1,4 @@
-export type DayflowIconName =
+type DayflowIconName =
   | "empty-tasks"
   | "empty-projects"
   | "empty-notes"
@@ -10,7 +10,7 @@ export type DayflowIconName =
   | "empty-links"
   | "empty-search";
 
-export type DayflowIllustrationName =
+type DayflowIllustrationName =
   | "auth-workspace"
   | "auth-client"
   | "sidebar-workspace"

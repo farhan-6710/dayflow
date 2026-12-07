@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generates shared/brand/theme.css and theme.ts from shared/brand/theme.json.
+// Generates shared/brand/theme.css from shared/brand/theme.json.
 // Usage: bun run theme:generate   (write)
 //        node scripts/generate-theme.mjs --check  (exit 1 if outputs are stale)
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -63,16 +63,7 @@ ${shadowNames.map((name) => `  --${name}: var(--${name});`).join("\n")}
 }
 `;
 
-const { $comment, ...tokens } = theme;
-const ts = `// Generated from shared/brand/theme.json by apps/web/scripts/generate-theme.mjs. Do not edit.
-// Colours are hex, so React Native and CSS read the same values.
-
-export const themeTokens = ${JSON.stringify(tokens, null, 2)} as const;
-
-export type ThemeMode = "light" | "dark";
-`;
-
-const outputs = { "theme.css": css, "theme.ts": ts };
+const outputs = { "theme.css": css };
 let stale = [];
 for (const [file, content] of Object.entries(outputs)) {
   const path = join(OUT_DIR, file);

@@ -73,7 +73,7 @@ export async function signInWithEmail(email: string, password: string): Promise<
   return error;
 }
 
-export type SignUpWithEmailResult =
+type SignUpWithEmailResult =
   | { ok: true; requiresEmailConfirmation: boolean }
   | { ok: false; error: AuthError };
 

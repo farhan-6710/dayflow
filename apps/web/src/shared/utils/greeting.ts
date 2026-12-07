@@ -1,4 +1,4 @@
-export type GreetingRange = {
+type GreetingRange = {
   label: "Good Morning" | "Good Afternoon" | "Good Evening";
   /** Inclusive local hour 0–23. */
   startHour: number;
@@ -7,7 +7,7 @@ export type GreetingRange = {
 };
 
 /** Morning 5–12, afternoon 12–17, evening 17–5 (wraps midnight). */
-export const GREETING_RANGES = [
+const GREETING_RANGES = [
   { label: "Good Morning", startHour: 5, endHour: 12 },
   { label: "Good Afternoon", startHour: 12, endHour: 17 },
   { label: "Good Evening", startHour: 17, endHour: 5 },

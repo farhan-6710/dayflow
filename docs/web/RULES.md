@@ -38,7 +38,7 @@ The target is beginner-friendly, straightforward, production-ready code. Simple 
 
 - Split before a file passes the limit: extract meaningful child components, hooks, services, utilities, constants or types.
 - Each file has one clear responsibility. Do not create meaningless files just to meet the limit, and do not split cohesive logic.
-- Exempt: shadcn primitives in `src/shared/ui/`, generated files (`shared/brand/theme.css`, `shared/brand/theme.ts`, `apps/mobile/lib/core/constants/brand_manifest.dart`, `src-tauri/gen/`), and type declarations (`*.d.ts`). Any other exemption is listed here with its reason.
+- Exempt: shadcn primitives in `src/shared/ui/`, generated files (`shared/brand/theme.css`, `apps/mobile/lib/core/constants/brand_manifest.dart`, `src-tauri/gen/`), and type declarations (`*.d.ts`). Any other exemption is listed here with its reason.
 
 ## 3. Naming
 

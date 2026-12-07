@@ -3,7 +3,7 @@ import { supabase } from "@/services/supabaseClient";
 import type { AppNotification, NotificationType } from "@/shared/types/workItems";
 import { notifyNotificationsUpdated } from "@/shared/utils/notificationsEvents";
 
-export type CreateNotificationInput = {
+type CreateNotificationInput = {
   userId: string;
   notificationType: NotificationType;
   title: string;

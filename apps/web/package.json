@@ -10,7 +10,6 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "seed:present-month-tasks": "bun scripts/seed-present-month-tasks.ts",
-    "tauri": "tauri",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",
     "brand:generate": "node scripts/generate-brand-dart.mjs",

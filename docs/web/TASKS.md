@@ -12,7 +12,7 @@ Plan, audit and per-phase checklists: [REFACTOR_PLAN.md](./REFACTOR_PLAN.md). We
 - [x] Phase 3 — services and data
 - [x] Phase 4 — workspace features, one at a time
 - [x] Phase 5 — public site, client portal, scripts, final checks
-- [ ] Phase 6 — final clean-up: remove unused code, assets and dependencies; performance pass
+- [x] Phase 6 — final clean-up: remove unused code, assets and dependencies; performance pass
 - [ ] Phase 7 — database: backup, then indexes, RLS, unused tables and clearer names ([DB plan](../DB_REFACTOR_PLAN.md))
 
 ## Done
@@ -54,7 +54,6 @@ Plan, audit and per-phase checklists: [REFACTOR_PLAN.md](./REFACTOR_PLAN.md). We
 - [ ] Release automation (tag to GitHub Release with `.dmg` / `.exe`)
 - [ ] Read `productName` and window title in `src-tauri/tauri.conf.json` from `brandManifest.json` (a build step; they are hard-coded `DayFlow` today)
 - [ ] Move the long marketing copy in `features/site/constants/` (`homeContent`, `featuresContent`, `faqContent`) into the manifest or keep it as page copy by decision; only name, tagline and descriptions come from the manifest today
-- [ ] `shared/brand/theme.ts` is generated but nothing imports it; stop generating it or use it
 - [ ] Automated tests (none today)
 - [ ] Generate Supabase database types (`supabase gen types typescript`) so services can drop their row casts; read-only, no schema change
 - [ ] Real testimonials / founder photo on the site only if the owner wants them (needs consent)

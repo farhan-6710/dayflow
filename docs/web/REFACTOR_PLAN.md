@@ -103,16 +103,14 @@ Order: projects, client activities, tasks calendar, clients, assistant, reminder
 - [x] Every source file in `apps/web/src` and every script is now within 120 lines (shadcn `shared/ui` and generated files exempt).
 - [x] Lint, type-check and build pass. Browser: public site at 1440px and 375px, light and dark, no horizontal overflow, no console errors; beams, hero cards (ticking timer, rotating notifications), feature cards and all four process scenes render. Signed-in screens still need a manual click-through.
 
-### Phase 6 — Final clean-up: only what the web app needs
+### Phase 6 — Final clean-up: only what the web app needs — done 2026-12-07
 
-Leave a minimal, fast, beginner-friendly web app with only the code and assets it uses.
-
-- [ ] Remove unused and unneeded code: files, exports, components, hooks, utilities, constants, types, styles and dead branches.
-- [ ] Remove unused assets: images, icons, fonts, design masters and public files nothing references.
-- [ ] Remove unused dependencies and scripts from `package.json`; keep only what the app, build and owner tooling use.
-- [ ] Performance pass without behaviour changes: route-level code splitting, image sizes and formats, bundle size (the build warns about chunks over 500 kB), no needless re-renders or effects.
-- [ ] Check every remaining file has a clear purpose and is within 120 lines (or a listed exemption).
-- [ ] Full checks plus a browser pass; docs, `TASKS.md` and `MEMORY.md` match the final code.
+- [x] Unused code: no unreachable files remain; 33 exports used only inside their own file are no longer exported, and one unused type (`BrandManifest`) was removed. Every custom CSS utility and keyframe is used.
+- [x] Unused assets: `design/images/` (34 PNG masters no script reads), `design/sheets/`, and `public/.htaccess` (Apache leftover; Vercel uses `vercel.json`). `design/brand/` stays: the icon generator, recolour script, share card and README use it. `design/` went from 19 MB to 2 MB.
+- [x] Dependencies and scripts: every dependency is used. Removed `shared/brand/theme.ts` and its generator branch (made for the removed React Native app, read by nothing) and the bare `tauri` package script (`tauri:dev` / `tauri:build` remain).
+- [x] Performance: pages are lazy per route; images are WebP, the largest 107 KB. The entry chunk (~540 KB, ~175 KB gzipped) is React DOM, React Router, Framer Motion, date-fns and sonner; splitting it further means lazy-loading the portal shells, which risks the page-transition behaviour, so it is left as is.
+- [x] Every source file and script is within 120 lines (or a listed exemption) and has a clear job.
+- [x] Lint, type-check and build pass; public site checked in the browser. Docs, `TASKS.md` and `MEMORY.md` updated.
 
 ### Phase 7 — Database: simple, clean and minimal
 

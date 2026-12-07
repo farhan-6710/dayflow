@@ -3,7 +3,7 @@ import { bySortOrder, mapProject, type ProjectRow } from "@/services/projectMapp
 import { supabase } from "@/services/supabaseClient";
 import type { Project } from "@/shared/types/types";
 
-export type CreateProjectInput = {
+type CreateProjectInput = {
   name: string;
   color_hex?: string;
   project_for?: string | null;

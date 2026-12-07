@@ -31,7 +31,7 @@ apps/
     src-tauri/          Desktop shell
     scripts/            Theme / brand generators, logo scripts, demo seeds
   mobile/               Flutter app (lib/{app,core,features,shared})
-shared/brand/           theme.json (tokens) and generated theme.css / theme.ts
+shared/brand/           theme.json (tokens) and the generated theme.css
 supabase/functions/     assistant Edge Function
 scripts/                migrations/ (append-only SQL) and seeds/
 docs/                   PRD, RULES, MEMORY, DATABASE + web/ and mobile/ docs
@@ -65,7 +65,7 @@ From `apps/web`:
 | `bun run dev` | Vite dev server on port 5173 |
 | `bun run build` | Checks generated theme and brand files, `tsc -b`, `vite build` |
 | `bun run lint` | ESLint |
-| `bun run theme:generate` | Rebuild `shared/brand/theme.css` / `theme.ts` from `theme.json` |
+| `bun run theme:generate` | Rebuild `shared/brand/theme.css` from `theme.json` |
 | `bun run brand:generate` | Rebuild `apps/mobile/lib/core/constants/brand_manifest.dart` from `brandManifest.json` |
 | `bun run icons:generate` | Rebuild favicons, desktop and mobile icons from `public/logo-{light,dark}-icon.webp` |
 | `bun run share-card` | Rebuild the 1200×630 share image |

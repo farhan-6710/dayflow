@@ -72,7 +72,7 @@ export type ReferenceLink = {
 export type ProjectReferenceLink = ReferenceLink & { project_id: string };
 export type NoteReferenceLink = ReferenceLink & { note_id: string };
 
-export type CreateReferenceLinkInput = {
+type CreateReferenceLinkInput = {
   url: string;
   label?: string | null;
 };

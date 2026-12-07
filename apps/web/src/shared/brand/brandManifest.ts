@@ -6,7 +6,6 @@ import brandManifestJson from "../../../../../brandManifest.json";
  */
 export const brandManifest = brandManifestJson;
 
-export type BrandManifest = typeof brandManifest;
 export type BrandPortalKey = keyof typeof brandManifest.portals;
 
 export const BRAND_NAME = brandManifest.name;

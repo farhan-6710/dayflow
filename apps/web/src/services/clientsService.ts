@@ -2,7 +2,7 @@ import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 import type { Client } from "@/shared/types/types";
 
-export type CreateClientInput = {
+type CreateClientInput = {
   companyName: string;
   clientName?: string | null;
   mobileNumber?: string | null;
@@ -12,7 +12,7 @@ export type CreateClientInput = {
   websiteUrl?: string | null;
 };
 
-export type UpdateClientInput = CreateClientInput & {
+type UpdateClientInput = CreateClientInput & {
   isActive?: boolean;
 };
 

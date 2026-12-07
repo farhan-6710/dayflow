@@ -4,7 +4,7 @@ import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 import type { Reminder, ReminderDayKey } from "@/shared/types/workItems";
 
-export type CreateReminderInput = {
+type CreateReminderInput = {
   title: string;
   description?: string | null;
   reminder_time: string;

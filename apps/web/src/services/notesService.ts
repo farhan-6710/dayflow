@@ -4,7 +4,7 @@ import { DB } from "@/services/db";
 import { normalizeNote, sortByOrder } from "@/services/noteMapping";
 import { supabase } from "@/services/supabaseClient";
 
-export type CreateNoteInput = {
+type CreateNoteInput = {
   project_id?: string | null;
   title: string;
   body?: string | null;

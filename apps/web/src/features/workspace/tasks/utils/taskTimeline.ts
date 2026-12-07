@@ -16,7 +16,7 @@ export type PositionedTask = {
 };
 
 /** Reads the stored "10:00 AM" text, and "14:30" should any older row use it. */
-export function parseTimeToMinutes(time: string | null): number | null {
+function parseTimeToMinutes(time: string | null): number | null {
   const match = time?.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
   if (!match) {
     return null;

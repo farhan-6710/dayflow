@@ -45,7 +45,7 @@ export type AppNotification = {
   read_at: string | null;
 };
 
-export type TodoStatus = "pending" | "completed";
+type TodoStatus = "pending" | "completed";
 
 export type Todo = {
   id: string;

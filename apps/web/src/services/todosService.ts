@@ -2,12 +2,12 @@ import { DB } from "@/services/db";
 import { supabase } from "@/services/supabaseClient";
 import type { Todo } from "@/shared/types/workItems";
 
-export type CreateTodoInput = {
+type CreateTodoInput = {
   title: string;
   description?: string | null;
 };
 
-export type UpdateTodoInput = Partial<
+type UpdateTodoInput = Partial<
   Pick<Todo, "title" | "description" | "status">
 >;
 

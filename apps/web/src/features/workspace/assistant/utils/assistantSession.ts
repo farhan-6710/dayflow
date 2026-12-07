@@ -3,7 +3,7 @@ import type { AssistantContent, AssistantMessage } from "@/shared/types/assistan
 /** One key per signed-in user, so another account in the same tab never sees this chat. */
 const KEY_PREFIX = "dayflow.assistant-chat:";
 
-export type SavedChat = { messages: AssistantMessage[]; history: AssistantContent[] };
+type SavedChat = { messages: AssistantMessage[]; history: AssistantContent[] };
 
 const EMPTY_CHAT: SavedChat = { messages: [], history: [] };
 

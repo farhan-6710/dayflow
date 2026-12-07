@@ -7,7 +7,7 @@ export type MonthSelection = {
   month: number;
 };
 
-export type TaskCompletionPoint = {
+type TaskCompletionPoint = {
   day: string;
   primary: number;
   compare: number;

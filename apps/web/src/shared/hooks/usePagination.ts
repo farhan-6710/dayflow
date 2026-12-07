@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export const LIST_PAGE_SIZE = 20;
+const LIST_PAGE_SIZE = 20;
 
 /** Placeholder rows while a list loads. Kept small so the skeleton stays short. */
 export const LIST_LOADING_ROWS = 7;

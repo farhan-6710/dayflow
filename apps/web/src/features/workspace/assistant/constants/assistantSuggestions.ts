@@ -2,7 +2,7 @@ import { CalendarDays, CircleCheck, FolderKanban, ListTodo, type LucideIcon } fr
 
 import { BRAND_ASSISTANT_NAME } from "@/shared/brand/brandManifest";
 
-export type AssistantSuggestion = {
+type AssistantSuggestion = {
   label: string;
   icon: LucideIcon;
 };

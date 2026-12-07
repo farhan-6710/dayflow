@@ -53,7 +53,7 @@ apps/web/src/
   styles/              CSS imported by index.css: theme transition, assistant, surfaces, site
 apps/web/src-tauri/    desktop shell
 brandManifest.json     brand copy (repo root, single source)
-shared/brand/          theme.json + generated theme.css / theme.ts (repo root)
+shared/brand/          theme.json + generated theme.css (repo root)
 ```
 
 ## Data flow
