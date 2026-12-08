@@ -25,6 +25,7 @@ Majors from `apps/web/package.json`:
 | Fonts | `@fontsource/ovo`, `young-serif`, `merriweather` |
 | Motion | framer-motion 14, `@aejkatappaja/phantom-ui` (loading skeletons), Embla carousel 8 (site) |
 | Data and widgets | `@supabase/supabase-js` 2, recharts 3, `@dnd-kit` (core 6, sortable 10), date-fns 4, `react-day-picker` 10, sonner 2, next-themes 0.4, lucide-react |
+| Note editor | Tiptap 3 (`@tiptap/react`, `starter-kit`, `extension-image`, `extensions`, `markdown`, `pm`), `@floating-ui/dom`; loaded only with the note page |
 | Desktop | Tauri 2.11 (`@tauri-apps/api`, deep-link and opener plugins) |
 
 Web version `0.2.0`; desktop version `0.1.17` (`src-tauri/tauri.conf.json`).

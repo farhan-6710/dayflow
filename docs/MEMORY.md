@@ -19,5 +19,5 @@ Short durable facts and ops for every app. App detail: [web MEMORY](web/MEMORY.m
 
 - Web: https://dayflow-web-version.vercel.app (Vercel, redeploys on push). Desktop: [GitHub Releases](https://github.com/farhan-6710/dayflow/releases).
 - Brand manifest lives at the repo root (`brandManifest.json`). Web imports it by relative path; mobile reads a generated Dart file because Flutter cannot import JSON from outside its package. `bun run build` fails if that file is stale.
-- Supabase: the owner applies SQL from `scripts/migrations/` by hand and deploys the `assistant` Edge Function (`GEMINI_API_KEY` secret).
+- Supabase: migrations the owner asks for are written in `scripts/migrations/` and applied through the Supabase MCP connector (project `woitixlwfncszdmapqll`), then verified; steps in [DATABASE.md](DATABASE.md#applying-migrations). No Drizzle or Supabase CLI migrations. The owner deploys the `assistant` Edge Function (`GEMINI_API_KEY` secret).
 - Do not commit `.env` or secrets.

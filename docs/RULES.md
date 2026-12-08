@@ -4,7 +4,7 @@ Web conventions: [web RULES](./web/RULES.md). Mobile: [mobile RULES](./mobile/RU
 
 ## Non-negotiable
 
-- **Never change the database** from app work: no schema, RLS or data edits. Exceptions are SQL the owner asked for and applies by hand (see [DATABASE.md](./DATABASE.md)).
+- **Never change the database** from app work: no schema, RLS or data edits. The only exception is a migration the owner asked for: write it in `scripts/migrations/` and apply it through the Supabase MCP connector, as [DATABASE.md](./DATABASE.md#applying-migrations) describes.
 - **RLS is the access contract.** Owners by `user_id` / `owner_user_id`; clients only through the portal RPCs in [DATABASE.md](./DATABASE.md). Clients write activities only with `raised_by = 'client'`.
 - **Never commit** `.env`, credentials or keys.
 - **Auth redirect paths** stay exactly as listed in [ARCHITECTURE.md](web/ARCHITECTURE.md#auth-redirect-paths).

@@ -13,13 +13,13 @@ export function ProjectNoteSkeleton() {
         description="Active, the client it's for, and when it changed"
       />
       <div className="grid min-w-0 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className={cn(panelClassName, "flex min-h-[28rem] min-w-0 flex-col")}>
-          <div className="flex items-center justify-between gap-2 border-b border-border p-3 pt-5">
-            <div className="h-10 w-36 rounded-lg" />
-            <div className="h-10 w-48 rounded-lg" />
+        <div className={cn(panelClassName, "flex min-h-[36rem] min-w-0 flex-col")}>
+          <div className="flex items-end justify-between gap-2 border-b border-border px-3 pt-2 pb-2 sm:px-5">
+            <div className="h-8 w-48 rounded-md" />
+            <div className="h-10 w-64 rounded-lg" />
           </div>
-          <div className="grid justify-items-start gap-3 p-5">
-            <span className="text-2xl">A note title goes here</span>
+          <div className="mx-auto grid w-full max-w-3xl justify-items-start gap-3 px-5 py-8 sm:px-10 sm:py-10">
+            <span className="font-heading text-4xl">A note title</span>
             <span className="text-sm">The first line of the note goes here, and it runs on for a while.</span>
             <span className="text-sm">The second line of the note goes here.</span>
           </div>

@@ -33,6 +33,6 @@ Brand copy: `brandManifest.json` (repo root). Tokens: `shared/brand/theme.json`.
 
 1. Simplicity first (KISS + YAGNI): no needless layers, wrappers, hooks or helpers.
 2. No source file over 120 lines (exemptions listed in `docs/web/RULES.md`).
-3. No secrets in code or the client; never change the database, RLS or auth redirect paths.
+3. No secrets in code or the client; never change the database, RLS or auth redirect paths. Owner-requested migrations only, applied through the Supabase MCP connector (`docs/DATABASE.md#applying-migrations`).
 4. Nothing outside the existing PRD scope.
 5. Update `docs/web/TASKS.md` and affected docs after every phase; verify (lint, type-check, build, browser) before claiming done.

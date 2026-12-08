@@ -13,7 +13,7 @@ One phase at a time; the owner commits after each.
 - [x] Phase 1: project chips show the project's initials on its colour (every `ProjectChip`), project list rows are numbered
 - [x] Phase 2: underlined tabs replace the pill tabs (section, status-filter and activity-type tabs)
 - [x] Phase 3: project detail page puts Project Details first and a slimmer Notes card beside it
-- [ ] Phase 4: note page gets a Markdown block editor with a Markdown / Plain text switch
+- [x] Phase 4: note page gets a Markdown block editor with Markdown (source) and Preview tabs; image uploads through the `note-images` bucket (migration 006, applied 2026-12-08)
 
 ## Done
 
@@ -34,6 +34,8 @@ One phase at a time; the owner commits after each.
 
 ## Needs the owner
 
+- [ ] Try the new note editor with a real note: formatting, "/" blocks, links, image paste/drop/pick in both tabs, switching between Markdown and Preview, and an older plain-text note
+
 - [ ] After deploy, paste the site URL into WhatsApp and opengraph.xyz to confirm the share card, title and description show (WhatsApp caches; a changed image may need a new filename)
 - [ ] If a custom domain is used, update `siteUrl` in `brandManifest.json`, `public/robots.txt`, `public/sitemap.xml` and the card's domain strip (`scripts/share-card/card.html`), then `bun run share-card`
 
@@ -41,7 +43,7 @@ One phase at a time; the owner commits after each.
 - [ ] Verify client portal with a real client login
 - [ ] Install a release build and test Google sign-in (`dayflow://` only works on the installed app)
 - [ ] Ship a new desktop release: `0.1.17` reminders fail since `reminders.status` / `category` were dropped (2026-12-07)
-- [ ] Rehearse a database rebuild (`001`–`005` + `scripts/db/load_backup.py`) on a throwaway database
+- [ ] Rehearse a database rebuild (`001`–`006` + `scripts/db/load_backup.py`) on a throwaway database
 - [ ] Turn on leaked-password protection (Supabase → Auth → Passwords) and reset the database password
 - [ ] Review public website copy and layout
 - [ ] Decide on the backend / database items below; they conflict with "apps never change the DB" unless the owner asks:

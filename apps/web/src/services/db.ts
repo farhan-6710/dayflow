@@ -76,3 +76,8 @@ export const DB = {
       "id, project_id, title, description, status, start_date, start_time, duration_minutes, raised_by, created_at, updated_at",
   },
 } as const;
+
+/** Storage buckets. `note-images` is public: files sit under `<user id>/`, see migration 006. */
+export const STORAGE = {
+  NOTE_IMAGES: "note-images",
+} as const;

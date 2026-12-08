@@ -43,7 +43,7 @@ A workspace for freelancers to run clients, projects, tasks, notes, reminders an
 
 ## Out of scope (for now)
 
-- Changing schema, RLS or migrations from app work (owner applies SQL by hand when needed).
+- Changing schema, RLS or migrations from app work (only when the owner asks, applied through the Supabase connector).
 - Server-side reminder / task notification jobs and transactional product email.
 - Mobile push and live Supabase on Flutter (after the UI milestone).
 
