@@ -75,8 +75,14 @@ export function ClientsTable({ page }: ClientsTableProps) {
       }
       footer={<TablePagination pagination={page.pagination} noun="clients" />}
     >
-      {page.pagination.pageItems.map((client) => (
-        <ClientsTableRow key={client.id} client={client} onEdit={page.openEdit} onDelete={page.setClientToDelete} />
+      {page.pagination.pageItems.map((client, index) => (
+        <ClientsTableRow
+          key={client.id}
+          client={client}
+          position={page.pagination.rangeStart + index}
+          onEdit={page.openEdit}
+          onDelete={page.setClientToDelete}
+        />
       ))}
     </DirectoryTable>
   );

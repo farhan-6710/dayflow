@@ -16,6 +16,7 @@ export function ProjectDetailsPanel({ project, updatedLabel }: ProjectDetailsPan
     <DetailsPanel
       icon={Info}
       title="Project Details"
+      layout="split"
       rows={[
         { icon: Users, label: "Client", value: project.project_for_label },
         {

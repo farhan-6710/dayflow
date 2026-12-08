@@ -8,7 +8,7 @@ import { RowActionsMenu } from "@/shared/components/RowActionsMenu";
 import { StatusPill } from "@/shared/components/StatusPill";
 import { cn } from "@/shared/lib/utils";
 
-export function ClientsTableRow({ client, onEdit, onDelete }: ClientsTableRowProps) {
+export function ClientsTableRow({ client, position, onEdit, onDelete }: ClientsTableRowProps) {
   const actions = [
     { label: "Edit", icon: Pencil, onSelect: () => onEdit(client) },
     { label: "Delete", icon: Trash2, destructive: true, onSelect: () => onDelete(client) },
@@ -20,7 +20,10 @@ export function ClientsTableRow({ client, onEdit, onDelete }: ClientsTableRowPro
       label={`Open ${client.company_name}`}
       className={cn("grid grid-cols-[1fr_2.5rem] items-center gap-x-2 gap-y-0.5 md:gap-x-4", CLIENTS_GRID_CLASS)}
     >
-      <p className="min-w-0 truncate">{client.company_name}</p>
+      <div className="flex min-w-0 items-center gap-3">
+        <span className="w-6 shrink-0 text-right text-sm tabular-nums">{position}.</span>
+        <p className="min-w-0 truncate">{client.company_name}</p>
+      </div>
       <div className="col-start-2 row-start-1 md:hidden">
         <RowActionsMenu label={`Actions for ${client.company_name}`} actions={actions} />
       </div>

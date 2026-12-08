@@ -9,6 +9,8 @@ export type ClientsTableProps = {
 
 export type ClientsTableRowProps = {
   client: Client;
+  /** 1-based place in the filtered, sorted list, shown as the row number. */
+  position: number;
   onEdit: (client: Client) => void;
   onDelete: (client: Client) => void;
 };

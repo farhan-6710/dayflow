@@ -5,11 +5,11 @@ export const NOTE_IMAGE_MAX_BYTES = 5 * 1024 * 1024;
 /** Two views of the same Markdown text: the raw source, and the rendered note (editable too). */
 export type NoteEditMode = "markdown" | "preview";
 
-export const DEFAULT_NOTE_MODE: NoteEditMode = "markdown";
+export const DEFAULT_NOTE_MODE: NoteEditMode = "preview";
 
 export const NOTE_MODE_OPTIONS: { value: NoteEditMode; label: string }[] = [
-  { value: "markdown", label: "Markdown" },
   { value: "preview", label: "Preview" },
+  { value: "markdown", label: "Markdown" },
 ];
 
 export const NOTE_PREVIEW_PLACEHOLDER = "Write, or type \"/\" for blocks…";

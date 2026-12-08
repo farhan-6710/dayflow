@@ -17,7 +17,7 @@ export function ProjectChip({ name, color, className }: ProjectChipProps) {
       aria-hidden="true"
       style={{ "--chip": resolveProjectColor(color) } as CSSProperties}
       className={cn(
-        "inline-flex size-9 shrink-0 items-center justify-center rounded-lg border-2 border-(--chip)/60 bg-card text-sm text-(--chip) shadow-sm select-none",
+        "inline-flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-(--chip)/60 bg-card text-sm text-(--chip) shadow-sm select-none",
         className,
       )}
     >

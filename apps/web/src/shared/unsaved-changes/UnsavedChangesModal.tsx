@@ -1,4 +1,4 @@
-import { Loader2 } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 
 import { Button } from "@/shared/ui/button";
 import {
@@ -29,16 +29,13 @@ export function UnsavedChangesModal({
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
+          {/* Discarding loses work, so it stands apart on the left, like Delete in edit dialogs. */}
+          <Button variant="destructive" size="lg" disabled={loading} onClick={onDiscard} className="sm:mr-auto">
+            <X aria-hidden="true" />
+            Close without saving
+          </Button>
           <Button variant="outline" size="lg" disabled={loading} onClick={onKeepEditing}>
             Keep editing
-          </Button>
-          <Button
-            variant="ghost"
-            size="lg"
-            disabled={loading}
-            onClick={onDiscard}
-          >
-            Close without saving
           </Button>
           <Button size="lg" disabled={loading} onClick={onSave}>
             {loading ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
