@@ -8,7 +8,6 @@
 @import "../../../shared/brand/theme.css";
 @import "./styles/theme-transition.css";
 @import "./styles/assistant.css";
-@import "./styles/surfaces.css";
 @import "./styles/site.css";
 
 @custom-variant dark (&:is(.dark *));

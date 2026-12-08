@@ -11,7 +11,7 @@ Seven phases: docs and standards, shared layer, services, workspace features, si
 One phase at a time; the owner commits after each.
 
 - [x] Phase 1: project chips show the project's initials on its colour (every `ProjectChip`), project list rows are numbered
-- [ ] Phase 2: underlined tabs replace the pill tabs
+- [x] Phase 2: underlined tabs replace the pill tabs (section, status-filter and activity-type tabs)
 - [ ] Phase 3: project detail page puts Project Details first and a slimmer Notes card beside it
 - [ ] Phase 4: note page gets a Markdown block editor with a Markdown / Plain text switch
 

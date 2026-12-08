@@ -77,7 +77,7 @@ Ovo and Young Serif are single-weight — never `font-bold` them. Loaded in `src
 - **Page:** `PageHeader` then content. One primary action, top right.
 - **Lists:** `SummaryStats` → toolbar (search + status tabs) → `DirectoryTable` → `TablePagination` (20 rows, `LIST_PAGE_SIZE`). Cards on phones. Row actions only in `RowActionsMenu`. Project rows carry a running number.
 - **Stats:** `StatsCards` on dashboard/analytics; compact `SummaryStats` on list/detail.
-- **Detail:** chip + meta, section `PillTabs`, work column + 22rem rail. Tabs hide sections (stay mounted).
+- **Detail:** chip + meta, section `UnderlineTabs` on the divider line, work column + 22rem rail. Tabs hide sections (stay mounted).
 - **Calendar:** Month / Week / Day; hour grid `TIMELINE_START_HOUR`–`TIMELINE_END_HOUR`; tasks default 60 minutes; no-time row.
 - **Reminders:** cards (not a table), two columns from 640px.
 - **3D art:** auth, empty states, sidebar quick action, error pages — never in stat cards or page headers.

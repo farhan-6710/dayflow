@@ -1,4 +1,4 @@
-import { PillTabs } from "@/shared/components/PillTabs";
+import { UnderlineTabs } from "@/shared/components/UnderlineTabs";
 import { ACTIVE_STATUS_FILTERS, type ActiveStatusFilterId } from "@/shared/constants/activeStatusFilter";
 
 type ActiveStatusTabsProps = {
@@ -9,11 +9,9 @@ type ActiveStatusTabsProps = {
   counts?: Record<ActiveStatusFilterId, number>;
 };
 
-/* Dates */
-
 export function ActiveStatusTabs({ value, onChange, labels, counts }: ActiveStatusTabsProps) {
   return (
-    <PillTabs
+    <UnderlineTabs
       label="Filter by status"
       value={value}
       onChange={onChange}

@@ -37,7 +37,7 @@ export function ProjectsTableRow({ project, position, onEdit, onToggleActive, on
     >
       <DragHandle label={`Reorder ${project.name}`} handleProps={handleProps} />
       <div className="flex min-w-0 items-center gap-3">
-        <span className="w-6 shrink-0 text-right text-sm text-muted-foreground tabular-nums">{position}.</span>
+        <span className="w-6 shrink-0 text-right text-sm tabular-nums">{position}.</span>
         <ProjectChip name={project.name} color={project.color_hex} />
         <span className="truncate">{project.name}</span>
       </div>

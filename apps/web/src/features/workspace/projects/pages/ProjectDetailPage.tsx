@@ -11,7 +11,7 @@ import { ProjectUnavailable } from "@/features/workspace/projects/components/Pro
 import { useProjectDetail } from "@/features/workspace/projects/hooks/useProjectDetail";
 import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
-import { PillTabs } from "@/shared/components/PillTabs";
+import { UnderlineTabs } from "@/shared/components/UnderlineTabs";
 import { usePageBreadcrumbs } from "@/shared/hooks/usePageBreadcrumbs";
 import { ProjectFormDialog } from "@/shared/projects/components/ProjectFormDialog";
 
@@ -51,8 +51,8 @@ export function ProjectDetailPage() {
 
       <div className="grid min-w-0 grid-cols-1 gap-4">
         {page.error ? <ErrorBanner message={page.error} onRetry={page.reload} /> : null}
-        <div className="border-b border-border pb-3">
-          <PillTabs label="Project sections" value={tab} onChange={setTab} options={tabs} />
+        <div className="border-b border-border">
+          <UnderlineTabs label="Project sections" value={tab} onChange={setTab} options={tabs} />
         </div>
         {forClient && tab === "overview" ? <ActivitySummaryStats rows={activityRows} /> : null}
         <ProjectDetailSections

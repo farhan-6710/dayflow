@@ -3,7 +3,7 @@ import { Activity, Plus } from "lucide-react";
 import { ACTIVITY_TABS } from "@/features/workspace/client-activities/constants/activityOptions";
 import type { ActivityKind, ActivityRows } from "@/features/workspace/client-activities/types/components";
 import { PanelHeading } from "@/shared/components/PanelHeading";
-import { PillTabs } from "@/shared/components/PillTabs";
+import { UnderlineTabs } from "@/shared/components/UnderlineTabs";
 import { Button } from "@/shared/ui/button";
 
 type ActivityBlockHeadingProps = {
@@ -26,7 +26,7 @@ export function ActivityBlockHeading({ isPortal, activeKind, onKindChange, rows,
       title={isPortal ? "Activities" : "Client Activities"}
       action={
         <div className="flex flex-wrap items-center gap-2">
-          <PillTabs
+          <UnderlineTabs
             label="Activity type"
             value={activeKind}
             onChange={onKindChange}

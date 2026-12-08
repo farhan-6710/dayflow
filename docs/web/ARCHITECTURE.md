@@ -50,7 +50,7 @@ apps/web/src/
   features/site/       public website
   services/            supabaseClient, db, one <domain>Service each
   shared/              ui, components, layouts, providers, hooks, auth, settings, …
-  styles/              CSS imported by index.css: theme transition, assistant, surfaces, site
+  styles/              CSS imported by index.css: theme transition, assistant, site
 apps/web/src-tauri/    desktop shell
 brandManifest.json     brand copy (repo root, single source)
 shared/brand/          theme.json + generated theme.css (repo root)

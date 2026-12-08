@@ -15,7 +15,7 @@ import { useClientDetail } from "@/features/workspace/clients-management/hooks/u
 import { ClientDetailSkeleton } from "@/features/workspace/clients-management/components/ClientDetailSkeleton";
 import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { ErrorBanner } from "@/shared/components/ErrorBanner";
-import { PillTabs } from "@/shared/components/PillTabs";
+import { UnderlineTabs } from "@/shared/components/UnderlineTabs";
 import { usePageBreadcrumbs } from "@/shared/hooks/usePageBreadcrumbs";
 import { cn } from "@/shared/lib/utils";
 import { ProjectFormDialog } from "@/shared/projects/components/ProjectFormDialog";
@@ -48,8 +48,8 @@ export function ClientDetailPage() {
       <ClientDetailHeader client={client} onEdit={() => page.setEditOpen(true)} onDelete={() => page.setDeleteOpen(true)} />
       <div className="grid min-w-0 grid-cols-1 gap-4">
         {page.error ? <ErrorBanner message={page.error} onRetry={page.reload} /> : null}
-        <div className="border-b border-border pb-3">
-          <PillTabs label="Client sections" value={tab} onChange={setTab} options={TABS} />
+        <div className="border-b border-border">
+          <UnderlineTabs label="Client sections" value={tab} onChange={setTab} options={TABS} />
         </div>
         {tab === "overview" ? <ActivitySummaryStats rows={activityRows} /> : null}
         {/* Sections stay mounted across tabs, so nothing refetches or loses a chat draft. */}

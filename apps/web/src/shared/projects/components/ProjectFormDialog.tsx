@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 
 import { FormDialogDeleteButton } from "@/shared/components/FormDialogDeleteButton";
 import { OptionDropdown } from "@/shared/components/OptionDropdown";
@@ -70,9 +69,9 @@ export function ProjectFormDialog(props: ProjectFormDialogProps) {
                   className="flex size-10 items-center justify-center rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
                   <span
-                    style={{ "--chip": resolveProjectColor(color) } as CSSProperties}
+                    style={{ backgroundColor: resolveProjectColor(color) }}
                     className={cn(
-                      "project-chip size-7 rounded-full transition-colors",
+                      "size-7 rounded-full transition-colors",
                       form.color === color && "outline-2 outline-offset-2 outline-foreground",
                     )}
                   />
