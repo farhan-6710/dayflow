@@ -16,12 +16,10 @@ export const PROJECT_TYPE_FILTERS = [
   { value: "personal", label: "Personal" },
 ];
 
-export const NOTES_GRID_CLASS = "md:grid-cols-[2.5rem_minmax(0,1fr)_6.5rem_6.5rem_3.5rem]";
+export const NOTES_GRID_CLASS = "md:grid-cols-[2.5rem_minmax(0,1fr)_2.5rem]";
 
 export const notesColumns: DirectoryTableColumn[] = [
   { label: "" },
   { label: "Note" },
-  { label: "Category" },
-  { label: "Updated" },
-  { label: "Actions", align: "right" },
+  { label: "", align: "right" },
 ];

@@ -21,8 +21,8 @@ type ProjectDetailSectionsProps = {
 };
 
 /**
- * Notes and activities in the work column, details and references in the rail. Sections stay
- * mounted across tabs (only hidden), so nothing refetches or loses its search.
+ * Project details and client activities in the main column, notes and references in the rail.
+ * Sections stay mounted across tabs (only hidden), so nothing refetches or loses its search.
  */
 export function ProjectDetailSections({
   project,
@@ -37,20 +37,13 @@ export function ProjectDetailSections({
   onActivityRowsChange,
 }: ProjectDetailSectionsProps) {
   const showOn = (section: string) => (tab === "overview" || tab === section ? "min-w-0" : "hidden");
-  const hideRail = tab === "notes" || tab === "activities";
+  const hideMain = tab === "notes" || tab === "references";
 
   return (
-    <div className={cn("grid min-w-0 items-start gap-4", tab === "overview" && "xl:grid-cols-[minmax(0,1fr)_22rem]")}>
-      <div className={cn("grid min-w-0 grid-cols-1 gap-4", tab === "references" && "hidden")}>
-        <div className={showOn("notes")}>
-          <ProjectNotesTable
-            projectId={project.id}
-            projectName={project.name}
-            notes={notes}
-            canAddNote={project.is_active}
-            onDeleteNote={onDeleteNote}
-            onReorderNotes={onReorderNotes}
-          />
+    <div className={cn("grid min-w-0 items-start gap-4", tab === "overview" && "xl:grid-cols-[minmax(0,1fr)_24rem]")}>
+      <div className={cn("grid min-w-0 grid-cols-1 gap-4", hideMain && "hidden")}>
+        <div className={showOn("")}>
+          <ProjectDetailsPanel project={project} updatedLabel={updatedLabel} />
         </div>
         {project.project_for ? (
           <div className={showOn("activities")}>
@@ -63,9 +56,16 @@ export function ProjectDetailSections({
           </div>
         ) : null}
       </div>
-      <div className={cn("grid min-w-0 grid-cols-1 gap-4", hideRail && "hidden", tab === "overview" && "xl:sticky xl:top-4")}>
-        <div className={showOn("")}>
-          <ProjectDetailsPanel project={project} updatedLabel={updatedLabel} />
+      <div className={cn("grid min-w-0 grid-cols-1 gap-4", tab === "activities" && "hidden")}>
+        <div className={showOn("notes")}>
+          <ProjectNotesTable
+            projectId={project.id}
+            projectName={project.name}
+            notes={notes}
+            canAddNote={project.is_active}
+            onDeleteNote={onDeleteNote}
+            onReorderNotes={onReorderNotes}
+          />
         </div>
         <div className={showOn("references")}>
           <ReferenceLinksSection

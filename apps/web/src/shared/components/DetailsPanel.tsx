@@ -11,7 +11,7 @@ type DetailsPanelProps = {
   rows: { icon: LucideIcon; label: string; value: ReactNode }[];
 };
 
-/** Label and value rows in a page's right-hand rail. */
+/** Label and value rows in a details card. */
 export function DetailsPanel({ icon, title, rows }: DetailsPanelProps) {
   return (
     <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>

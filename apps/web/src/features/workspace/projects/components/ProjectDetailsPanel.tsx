@@ -10,7 +10,7 @@ type ProjectDetailsPanelProps = {
   updatedLabel: string;
 };
 
-/** The project's client, status and dates, in the detail page's side rail. */
+/** The project's client, status and dates, first in the detail page's main column. */
 export function ProjectDetailsPanel({ project, updatedLabel }: ProjectDetailsPanelProps) {
   return (
     <DetailsPanel

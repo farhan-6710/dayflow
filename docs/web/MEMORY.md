@@ -22,6 +22,7 @@ Short durable facts for web and desktop. Shared decisions: [docs/MEMORY.md](../M
 
 - UI/UX pass, Phase 1 (2026-12-08): `ProjectChip` takes the project `name` and shows its initials (`getInitials`) in the project colour with a tinted border on `bg-card` (owner preferred this to a solid colour fill) instead of a folder icon, everywhere a project chip appears. Project list numbers count across pages (`rangeStart + index`), so they follow the current filter and order.
 - UI/UX pass, Phase 2 (2026-12-08): `PillTabs` became `UnderlineTabs`, using the shadcn `line` tab variant. Every tab set uses it (detail sections, list status filters, activity types) so tabs look the same everywhere. Detail-page section tabs sit directly on the `border-b` divider, so the active underline lands on it.
+- UI/UX pass, Phase 3 (2026-12-08): project detail page has Project Details and Client Activities in the main column and Notes plus Reference Links in a 24rem rail. Note rows show only drag handle, title and actions; the category filter was dropped (search still matches the category name).
 - 2026-12-08: `styles/surfaces.css` removed. The `project-chip` gradient went with it (chips use plain Tailwind classes; colour swatches in the project form are a flat `backgroundColor`), and the site-only `hero-shine` moved to `styles/site.css`.
 
 - Theme choice is stored locally under `DF-theme`, not in the database.

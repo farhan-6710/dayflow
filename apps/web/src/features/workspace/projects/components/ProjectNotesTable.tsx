@@ -9,19 +9,12 @@ import type { ProjectNotesTableProps } from "@/features/workspace/projects/types
 import { ConfirmationModal } from "@/shared/components/ConfirmationModal";
 import { DirectoryTable } from "@/shared/components/DirectoryTable";
 import { ListingSearchInput } from "@/shared/components/ListingSearchInput";
-import { OptionDropdown } from "@/shared/components/OptionDropdown";
 import { PanelHeading } from "@/shared/components/PanelHeading";
 import { SortableList } from "@/shared/components/SortableList";
-import { NOTE_CATEGORIES, NOTE_CATEGORY_LABELS, noteCategoryLabel } from "@/shared/constants/noteCategories";
+import { noteCategoryLabel } from "@/shared/constants/noteCategories";
 import type { Note } from "@/shared/types/types";
 import { Button } from "@/shared/ui/button";
 import { matchesListingSearch } from "@/shared/utils/listingSearch";
-
-const ALL_CATEGORIES = "all";
-const categoryOptions = [
-  { value: ALL_CATEGORIES, label: "All categories" },
-  ...NOTE_CATEGORIES.map((category) => ({ value: category, label: NOTE_CATEGORY_LABELS[category] })),
-];
 
 export function ProjectNotesTable({
   projectId,
@@ -34,18 +27,15 @@ export function ProjectNotesTable({
   const [noteToDelete, setNoteToDelete] = useState<Note | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [category, setCategory] = useState<string>(ALL_CATEGORIES);
 
   const filtered = useMemo(
     () =>
-      notes.filter(
-        (note) =>
-          (category === ALL_CATEGORIES || note.category === category) &&
-          matchesListingSearch(searchQuery, [note.title, note.body, noteCategoryLabel(note.category)]),
+      notes.filter((note) =>
+        matchesListingSearch(searchQuery, [note.title, note.body, noteCategoryLabel(note.category)]),
       ),
-    [notes, searchQuery, category],
+    [notes, searchQuery],
   );
-  const isFiltered = category !== ALL_CATEGORIES || searchQuery.trim().length > 0;
+  const isFiltered = searchQuery.trim().length > 0;
 
   const addButton = (
     <Button asChild className="h-10">
@@ -66,22 +56,11 @@ export function ProjectNotesTable({
         emptyImage={isFiltered ? "icon-empty-search" : "icon-empty-notes"}
         emptyTitle={isFiltered ? "No matching notes" : "No notes yet"}
         emptyDescription={
-          isFiltered ? "Try a different search or category." : `Capture specs, meetings and research for ${projectName}.`
+          isFiltered ? "Try a different search." : `Capture specs, meetings and research for ${projectName}.`
         }
         emptyAction={!isFiltered && canAddNote ? addButton : undefined}
         action={canAddNote ? addButton : undefined}
-        headerAside={
-          <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center">
-            <ListingSearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Search notes…" />
-            <OptionDropdown
-              label="Filter by category"
-              value={category}
-              onChange={setCategory}
-              options={categoryOptions}
-              className="sm:w-44"
-            />
-          </div>
-        }
+        headerAside={<ListingSearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Search notes…" />}
       >
         <SortableList ids={filtered.map((note) => note.id)} onReorder={onReorderNotes}>
           {filtered.map((note) => (

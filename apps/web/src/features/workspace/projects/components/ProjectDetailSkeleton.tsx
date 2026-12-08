@@ -19,23 +19,23 @@ export function ProjectDetailSkeleton() {
           <div className="h-8 w-96 max-w-full rounded-md" />
         </div>
         <ActivitySummaryStats rows={null} />
-        <div className="grid min-w-0 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]">
-          <DirectoryTable
-            title="Notes"
-            gridClass={NOTES_GRID_CLASS}
-            columns={notesColumns}
-            isLoading
-            isEmpty={false}
-            emptyTitle=""
-            emptyDescription=""
-            loadingRows={3}
-            action={<div className="h-10 w-28 rounded-lg" />}
-            headerAside={<div className="h-10 w-72 max-w-full rounded-lg" />}
-          >
-            {null}
-          </DirectoryTable>
+        <div className="grid min-w-0 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_24rem]">
+          <TableSkeleton rows={4} panel title="Project Details" cells={["A label", "A value here"]} />
           <div className="grid min-w-0 gap-4">
-            <TableSkeleton rows={4} panel title="Project Details" cells={["A label", "A value here"]} />
+            <DirectoryTable
+              title="Notes"
+              gridClass={NOTES_GRID_CLASS}
+              columns={notesColumns}
+              isLoading
+              isEmpty={false}
+              emptyTitle=""
+              emptyDescription=""
+              loadingRows={3}
+              action={<div className="h-10 w-28 rounded-lg" />}
+              headerAside={<div className="h-10 w-full rounded-lg" />}
+            >
+              {null}
+            </DirectoryTable>
             <TableSkeleton rows={2} panel title="Reference Links" cells={[["A link label", "https://example.com/a-page"], "··"]} />
           </div>
         </div>
