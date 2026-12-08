@@ -1,23 +1,27 @@
 import type { CSSProperties } from "react";
-import { Folder } from "lucide-react";
 
 import { resolveProjectColor } from "@/shared/constants/projectColors";
 import { cn } from "@/shared/lib/utils";
+import { getInitials } from "@/shared/utils/authUserDisplay";
 
 type ProjectChipProps = {
+  name: string;
   color: string;
   className?: string;
 };
 
-/** The project's own colour from the database, shown as its theme shade (see projectColors.ts). */
-export function ProjectChip({ color, className }: ProjectChipProps) {
+/** The project's initials in its own colour from the database (as its theme shade, see projectColors.ts) on a card surface. */
+export function ProjectChip({ name, color, className }: ProjectChipProps) {
   return (
     <span
       aria-hidden="true"
       style={{ "--chip": resolveProjectColor(color) } as CSSProperties}
-      className={cn("project-chip inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-white", className)}
+      className={cn(
+        "inline-flex size-9 shrink-0 items-center justify-center rounded-lg border-2 border-(--chip)/60 bg-card text-sm text-(--chip) shadow-sm select-none",
+        className,
+      )}
     >
-      <Folder className="size-4 drop-shadow-[0_1px_1px_rgb(0_0_0/0.18)]" />
+      {getInitials(name)}
     </span>
   );
 }

@@ -7,6 +7,8 @@ export type ProjectsTableProps = {
 
 export type ProjectsTableRowProps = {
   project: Project;
+  /** 1-based place in the filtered list, shown as the row number. */
+  position: number;
   onEdit: (project: Project) => void;
   onToggleActive: (project: Project) => void;
   onDelete: (project: Project) => void;

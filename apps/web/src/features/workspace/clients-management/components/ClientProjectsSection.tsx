@@ -43,7 +43,7 @@ export function ClientProjectsSection({ projects, canAdd, onAdd }: ClientProject
                 to={buildProjectPath(project.id)}
                 className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
-                <ProjectChip color={project.color_hex} />
+                <ProjectChip name={project.name} color={project.color_hex} />
                 <span className="min-w-0 flex-1 truncate">{project.name}</span>
                 <StatusPill active={project.is_active}>{project.is_active ? "Active" : "Inactive"}</StatusPill>
               </Link>

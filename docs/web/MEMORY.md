@@ -20,6 +20,8 @@ Short durable facts for web and desktop. Shared decisions: [docs/MEMORY.md](../M
 - Sharing metadata lives in static `index.html`, filled from `brandManifest.json` (`siteUrl`, `seo`, `logo`). Absolute URLs use the Vercel URL from the README; no custom domain is assumed.
 - Browser-tab icons: PNG light/dark via `prefers-color-scheme` links. `ThemeEffects` still swaps only the `.ico` fallback link (`data-app-theme`), so it cannot overwrite the PNG links.
 
+- UI/UX pass, Phase 1 (2026-12-08): `ProjectChip` takes the project `name` and shows its initials (`getInitials`) in the project colour with a tinted border on `bg-card` (owner preferred this to a solid colour fill) instead of a folder icon, everywhere a project chip appears. Project list numbers count across pages (`rangeStart + index`), so they follow the current filter and order.
+
 - Theme choice is stored locally under `DF-theme`, not in the database.
 - Reminder alerts run in the browser (`features/workspace/reminders/hooks/useReminderAlerts.ts`, mounted by `AppLayout`) while a workspace tab is open. There is no server job.
 - The completion chart uses `tasks.updated_at`, because there is no completed-at column.

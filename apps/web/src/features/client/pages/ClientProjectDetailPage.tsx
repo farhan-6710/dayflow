@@ -64,7 +64,7 @@ export function ClientProjectDetailPage() {
       <PageHeader
         heading={
           <span className="flex min-w-0 items-center gap-3">
-            <ProjectChip color={project.color_hex} className="size-11" />
+            <ProjectChip name={project.name} color={project.color_hex} className="size-11 text-base" />
             <span className="min-w-0 break-words">{project.name}</span>
           </span>
         }

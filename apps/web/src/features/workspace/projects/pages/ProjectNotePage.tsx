@@ -39,7 +39,7 @@ export function ProjectNotePage() {
   return (
     <>
       <PageHeader
-        leading={<ProjectChip color={project.color_hex} className="size-14 rounded-xl [&_svg]:size-6" />}
+        leading={<ProjectChip name={project.name} color={project.color_hex} className="size-14 rounded-xl text-xl" />}
         heading={heading}
         description={
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">

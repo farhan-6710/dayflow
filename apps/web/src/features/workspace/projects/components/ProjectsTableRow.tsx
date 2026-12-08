@@ -11,7 +11,7 @@ import { StatusPill } from "@/shared/components/StatusPill";
 import { useSortableRow } from "@/shared/hooks/useSortableRow";
 import { cn } from "@/shared/lib/utils";
 
-export function ProjectsTableRow({ project, onEdit, onToggleActive, onDelete }: ProjectsTableRowProps) {
+export function ProjectsTableRow({ project, position, onEdit, onToggleActive, onDelete }: ProjectsTableRowProps) {
   const { setNodeRef, style, handleProps, isDragging } = useSortableRow(project.id);
   const actions = [
     ...(project.is_active ? [{ label: "Edit", icon: Pencil, onSelect: () => onEdit(project) }] : []),
@@ -37,7 +37,8 @@ export function ProjectsTableRow({ project, onEdit, onToggleActive, onDelete }: 
     >
       <DragHandle label={`Reorder ${project.name}`} handleProps={handleProps} />
       <div className="flex min-w-0 items-center gap-3">
-        <ProjectChip color={project.color_hex} />
+        <span className="w-6 shrink-0 text-right text-sm text-muted-foreground tabular-nums">{position}.</span>
+        <ProjectChip name={project.name} color={project.color_hex} />
         <span className="truncate">{project.name}</span>
       </div>
       <div className="col-start-3 row-start-1 md:hidden">

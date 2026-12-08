@@ -47,7 +47,7 @@ export function ClientProjectsPage() {
               className={cn("grid items-center gap-2 md:gap-4", GRID_CLASS)}
             >
               <div className="flex min-w-0 items-center gap-3">
-                <ProjectChip color={project.color_hex} />
+                <ProjectChip name={project.name} color={project.color_hex} />
                 <span className="truncate">{project.name}</span>
               </div>
               <StatusPill active={project.is_active}>{project.is_active ? "Active" : "Inactive"}</StatusPill>

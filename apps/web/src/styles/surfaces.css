@@ -1,5 +1,5 @@
 /*
- * Project folder chip: the project's shade (`--chip`) lit from above, with a top highlight,
+ * Project colour swatch (project form): the project's shade (`--chip`) lit from above, with a top highlight,
  * a soft inner base and a tinted drop shadow so it sits slightly raised on paper and charcoal.
  */
 @utility project-chip {

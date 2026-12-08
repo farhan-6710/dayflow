@@ -65,10 +65,11 @@ export function ProjectsTable({ page }: ProjectsTableProps) {
       footer={<TablePagination pagination={page.pagination} noun="projects" />}
     >
       <SortableList ids={rows.map((project) => project.id)} onReorder={(ids) => void page.reorder(ids)}>
-        {rows.map((project) => (
+        {rows.map((project, index) => (
           <ProjectsTableRow
             key={project.id}
             project={project}
+            position={page.pagination.rangeStart + index}
             onEdit={page.openEdit}
             onToggleActive={(target) => void page.toggleActive(target)}
             onDelete={page.setProjectToDelete}

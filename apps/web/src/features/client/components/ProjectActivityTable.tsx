@@ -25,7 +25,7 @@ export function ProjectActivityTable({ rows }: ProjectActivityTableProps) {
               <tr key={row.id} className="border-b border-border last:border-b-0">
                 <td className="py-2 pr-2">
                   <span className="flex min-w-0 items-center gap-2.5">
-                    <ProjectChip color={row.color} className="size-7 [&_svg]:size-3.5" />
+                    <ProjectChip name={row.name} color={row.color} className="size-7 text-xs" />
                     <span className="min-w-0 break-words">{row.name}</span>
                   </span>
                 </td>

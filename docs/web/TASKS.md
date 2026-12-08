@@ -6,6 +6,15 @@
 
 Seven phases: docs and standards, shared layer, services, workspace features, site and portal, clean-up, database. Decisions are in [MEMORY.md](./MEMORY.md); the per-phase plan is in git history (commit `f5cdc0d` and before).
 
+## UI/UX pass — started 2026-12-08
+
+One phase at a time; the owner commits after each.
+
+- [x] Phase 1: project chips show the project's initials on its colour (every `ProjectChip`), project list rows are numbered
+- [ ] Phase 2: underlined tabs replace the pill tabs
+- [ ] Phase 3: project detail page puts Project Details first and a slimmer Notes card beside it
+- [ ] Phase 4: note page gets a Markdown block editor with a Markdown / Plain text switch
+
 ## Done
 
 - [x] Web rebuild: Vite + React 19 + TypeScript, theme, shell, both portals

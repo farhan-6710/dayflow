@@ -18,7 +18,7 @@ Shared rules: [docs/RULES.md](../RULES.md). Conventions: [RULES.md](./RULES.md).
 - Semantic classes only (`bg-background`, `bg-card`, `text-muted-foreground`, …). No hex in components except a project’s `color_hex` from the DB.
 - Dark mode: `.dark` via next-themes. Check every screen in both themes.
 - Sidebar uses `sidebar-*`. Charts use `chart-1…5`.
-- Project colours: the stored `color_hex` is a key. `resolveProjectColor` (`shared/constants/projectColors.ts`) maps it to the nearest `project-*` token (light + dark in theme.json), greys to `project-slate`. `ProjectChip` adds the raised `project-chip` look. Never rewrite `color_hex` in the DB to restyle.
+- Project colours: the stored `color_hex` is a key. `resolveProjectColor` (`shared/constants/projectColors.ts`) maps it to the nearest `project-*` token (light + dark in theme.json), greys to `project-slate`. `ProjectChip` shows the project's initials in that colour, with a tinted border, on a `card` surface. Never rewrite `color_hex` in the DB to restyle.
 
 ## Colour tokens
 
@@ -75,7 +75,7 @@ Ovo and Young Serif are single-weight — never `font-bold` them. Loaded in `src
 - **Shell:** collapsible sidebar (sheet on small screens), header, scrollable main.
 - **Header:** breadcrumbs, search, theme, bell, user pill. Phone breadcrumbs sit above the page.
 - **Page:** `PageHeader` then content. One primary action, top right.
-- **Lists:** `SummaryStats` → toolbar (search + status tabs) → `DirectoryTable` → `TablePagination` (20 rows, `LIST_PAGE_SIZE`). Cards on phones. Row actions only in `RowActionsMenu`.
+- **Lists:** `SummaryStats` → toolbar (search + status tabs) → `DirectoryTable` → `TablePagination` (20 rows, `LIST_PAGE_SIZE`). Cards on phones. Row actions only in `RowActionsMenu`. Project rows carry a running number.
 - **Stats:** `StatsCards` on dashboard/analytics; compact `SummaryStats` on list/detail.
 - **Detail:** chip + meta, section `PillTabs`, work column + 22rem rail. Tabs hide sections (stay mounted).
 - **Calendar:** Month / Week / Day; hour grid `TIMELINE_START_HOUR`–`TIMELINE_END_HOUR`; tasks default 60 minutes; no-time row.
