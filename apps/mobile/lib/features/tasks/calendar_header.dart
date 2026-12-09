@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../core/theme/app_text_styles.dart';
-import '../../../core/theme/app_theme_extension.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/app_palette.dart';
 
+/// Month title between previous and next arrows.
 class CalendarHeader extends StatelessWidget {
   const CalendarHeader({
     super.key,

@@ -16,10 +16,25 @@
 - [x] Phase 9: polish and smoke tests across phone sizes, both themes and large text (`test/app_test.dart`)
 - [x] Brand copy read from the generated `brand_manifest.dart` (source: root `brandManifest.json`)
 - [x] Docs moved to `docs/mobile/`; `UI_SPEC.md` renamed to `DESIGN.md`
+- [x] Refactor (2026-12-09): flat `lib/` folders (`app`, `theme`, `constants`, `models`, `data`, `utils`, `widgets`, flat `features/<name>/`), `package:` imports, `material_ui`, shared button and input looks in the theme, duplicated pieces merged (`BrandTitle`, `StatusFilter.matches`, `DemoAccount`), files under 120 lines, doc comments, interaction and data tests (27 tests). Every screen was pixel-compared with the previous build in light and dark, and all 22 captures match
+
+- [x] Working dummy data (2026-12-09): dummy data in `lib/constants/dummy_data/`, in-memory `AppData` stores; add, edit and delete (with confirm and toasts) for projects, clients, tasks, reminders and todos; Active / Inactive status on projects and clients; task status (To do, In progress, Completed, Missed) with date and time pickers; todo ticks and drag-to-reorder; reminder repeat days and "Next" time; dashboard metrics, chart (month picker), weekly insights counted from tasks; working time tracker; sign in checks the fields and accepts the demo account; mobile RULES brought in line with web RULES. 43 tests
+
+## Web parity plan (started 2026-12-09)
+
+Every web page on mobile, on dummy data, in four phases. Each phase ends with format, analyze, tests and doc updates.
+
+- [x] Phase 1 — Navigation and detail pages: named routes (`constants/app_routes.dart`, like web's route constants), `DetailScaffold` with back button, `UnderlineTabs`. Projects pick a client (or Personal) like web. Project detail: header menu (Edit, Mark active / inactive, Delete), Overview (Project Details), References (links: add, edit, delete, open). Client detail: header menu (Edit, Delete), Overview (Client Details), Projects (client's projects, add one for this client). Clients gain mobile, secondary contact and number, website. `url_launcher` opens links (http, https, mailto only)
+- [x] Phase 2 — Notes, client activities, conversation: project Notes tab (list, reorder, delete) and the note screen (title, category, Markdown source and Preview with `flutter_markdown_plus`, unsaved-changes guard, duplicate, delete). Client activities (tasks, meetings, calls) on project and client pages: kind tabs, status, add, edit, delete, mark complete, summary stats. Client Conversation (send, edit, delete). Dashboard Activity snapshot counted from activities
+- [x] Phase 3 — Account pages: Notifications (Reminders and Tasks, mark read; from the bell and More), Analytics (task stats, tasks by status, notes per project), Account (profile summary and edit, stats, quick links), Settings (notification toggles, appearance and page transitions, email, password). Theme and profile move into `AppData`; sign in checks the in-memory account
+- [x] Phase 4 — Client portal: More → Client Portal opens the portal as a dummy client. Tabs Home, Projects, Notifications, More. Client dashboard, shared projects, project detail with activities the client can raise (only their own stay editable), client notifications, client analytics, account and settings. Workspace Portal switches back
+
+Done 2026-12-09: 71 tests (unit, interaction, and a 310-wide dark, large-text sweep of every page on top). Not on mobile: the Flowy assistant (needs the Gemini Edge Function, so a backend), the public website (web marketing pages), note image uploads and profile pictures (need Storage and the network).
 
 ## Needs the owner
 
-- [ ] Review every screen against the reference image
+- [ ] Review every screen against the reference image. Dashboard numbers now come from the dummy tasks, so they no longer match the image's 14 / 604
+- [ ] Try the new pages on a phone: project and client pages, notes, activities, Conversation, account pages and the client portal (More → Client Portal)
 - [ ] Replace `images/illustrations/hero-plant-cup.png` (cut from the reference, so soft) with final art
 - [ ] Android tools: `flutter doctor` reported cmdline-tools missing and licenses not accepted, so Android has not been built. Build and check on Android and real devices
 - [ ] Decide the open items in [MEMORY.md](./MEMORY.md) (app id, reminder Done / Missed, push tokens) before the database is connected
@@ -28,6 +43,6 @@
 
 - [ ] Connect Supabase, auth and real data, per [ARCHITECTURE.md](./ARCHITECTURE.md)
 - [ ] Generate `app_colors.dart` from `shared/brand/theme.json`. Then decide whether to stop generating `shared/brand/theme.ts`, an Expo-era file nothing imports
-- [ ] Move remaining UI strings in `core/constants/app_strings.dart` into the manifest only if they are brand copy (name, tagline, portal labels already are)
+- [ ] Move remaining UI strings into the manifest only if they are brand copy (name, tagline, portal labels already are). The demo account is in `lib/constants/demo_account.dart`, as on web
 - [ ] Scheduled reminder alerts
 - [ ] On hold, needs a server or a database change: push between client and owner when an activity is raised or changed; updating a phone's reminders while the app is closed

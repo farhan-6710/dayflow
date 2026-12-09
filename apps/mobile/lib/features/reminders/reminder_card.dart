@@ -1,19 +1,41 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../core/constants/app_dimensions.dart';
-import '../../../core/constants/sample_data/reminders_data.dart';
-import '../../../core/theme/app_text_styles.dart';
-import '../../../core/theme/app_theme_extension.dart';
-import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/app_row_menu.dart';
-import '../../../shared/models/reminder_item.dart';
-import '../../../shared/widgets/item_form_sheet.dart';
-import '../../../shared/widgets/weekday_chips.dart';
+import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/features/reminders/reminder_form.dart';
+import 'package:dayflow/features/reminders/reminder_icon_tile.dart';
+import 'package:dayflow/features/reminders/reminder_schedule.dart';
+import 'package:dayflow/features/reminders/weekday_chips.dart';
+import 'package:dayflow/models/reminder.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/widgets/app_card.dart';
+import 'package:dayflow/widgets/app_row_menu.dart';
+import 'package:dayflow/widgets/app_toast.dart';
+import 'package:dayflow/widgets/form_sheet.dart';
 
+/// One reminder: icon tile, title, description, next time and repeat days.
 class ReminderCard extends StatelessWidget {
   const ReminderCard({super.key, required this.reminder});
 
-  final ReminderItem reminder;
+  Future<void> _edit(BuildContext context) async {
+    final store = AppDataScope.of(context).reminders;
+    final edited = await showFormSheet<Reminder>(
+      context,
+      title: 'Edit reminder',
+      form: ReminderForm(initial: reminder),
+    );
+    if (edited == null || !context.mounted) return;
+    store.update(edited);
+    showAppToast(context, 'Reminder updated');
+  }
+
+  void _delete(BuildContext context) {
+    AppDataScope.of(context).reminders.remove(reminder.id);
+    showAppToast(context, 'Reminder deleted');
+  }
+
+  final Reminder reminder;
 
   @override
   Widget build(BuildContext context) {
@@ -31,22 +53,7 @@ class ReminderCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 56,
-                height: 56,
-                decoration: BoxDecoration(
-                  color: palette.tileWarm,
-                  borderRadius: BorderRadius.circular(AppRadius.tile),
-                ),
-                child: RotationTransition(
-                  turns: AlwaysStoppedAnimation(reminder.iconTurns),
-                  child: Icon(
-                    reminder.icon,
-                    size: 28,
-                    color: palette.foreground,
-                  ),
-                ),
-              ),
+              ReminderIconTile(reminder: reminder),
               const SizedBox(width: AppSpace.md),
               Expanded(
                 child: Column(
@@ -59,25 +66,22 @@ class ReminderCard extends StatelessWidget {
                         color: palette.foreground,
                       ),
                     ),
-                    Text(
-                      reminder.description,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.bodySmall.copyWith(
-                        fontSize: 14,
-                        color: palette.mutedForeground,
+                    if (reminder.description.isNotEmpty)
+                      Text(
+                        reminder.description,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.label.copyWith(
+                          color: palette.mutedForeground,
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ),
               AppRowMenu(
                 itemName: reminder.title,
-                onEdit: () => showItemFormSheet(
-                  context,
-                  title: 'Edit reminder',
-                  fields: RemindersData.formFields,
-                ),
+                onEdit: () => _edit(context),
+                onDelete: () => _delete(context),
               ),
             ],
           ),
@@ -91,11 +95,8 @@ class ReminderCard extends StatelessWidget {
                 color: palette.foreground,
               ),
               Text(
-                reminder.next,
-                style: AppTextStyles.bodySmall.copyWith(
-                  fontSize: 14,
-                  color: palette.foreground,
-                ),
+                nextReminderLabel(reminder, DateTime.now()),
+                style: AppTextStyles.label.copyWith(color: palette.foreground),
               ),
             ],
           ),

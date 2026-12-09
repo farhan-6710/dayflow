@@ -1,6 +1,15 @@
-/// Date text for the sample data, kept simple so no package is needed.
+/// Date text without a package: the app only needs a few fixed formats.
 abstract final class DateFormatters {
   static const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  static const weekdayNames = [
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday',
+  ];
   static const _months = [
     'January',
     'February',
@@ -16,16 +25,35 @@ abstract final class DateFormatters {
     'December',
   ];
 
+  static String _shortMonth(DateTime date) =>
+      _months[date.month - 1].substring(0, 3);
+
   /// November 2026
   static String monthYear(DateTime date) =>
       '${_months[date.month - 1]} ${date.year}';
 
+  /// Nov 2026
+  static String shortMonthYear(DateTime date) =>
+      '${_shortMonth(date)} ${date.year}';
+
+  /// Nov 5
+  static String monthDay(DateTime date) => '${_shortMonth(date)} ${date.day}';
+
+  /// Nov 5, 2026
+  static String mediumDate(DateTime date) => '${monthDay(date)}, ${date.year}';
+
+  /// Thu, Nov 5
+  static String weekdayMonthDay(DateTime date) =>
+      '${weekdays[date.weekday % 7]}, ${monthDay(date)}';
+
   /// Thu, 5 Nov 2026
-  static String fullDay(DateTime date) {
-    final weekday = weekdays[date.weekday % 7];
-    return '$weekday, ${date.day} ${_months[date.month - 1].substring(0, 3)} ${date.year}';
-  }
+  static String fullDay(DateTime date) =>
+      '${weekdays[date.weekday % 7]}, ${date.day} ${_shortMonth(date)} ${date.year}';
 
   static bool sameDay(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;
+
+  /// The date at midnight, so days compare by value.
+  static DateTime dayOf(DateTime date) =>
+      DateTime(date.year, date.month, date.day);
 }

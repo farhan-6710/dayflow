@@ -11,7 +11,15 @@ Short facts for future sessions. Project-wide decisions: [docs/MEMORY.md](../MEM
 - Young Serif's default numbers dip below the line, so `app_text_styles.dart` turns on lining figures. Without it, "14" looks wrong beside the reference.
 - Flutter's default theme adds letter spacing, so the styles set it to 0.
 - A new asset file needs a full `flutter run`, because hot restart doesn't pick it up.
-- Widget tests must load the real fonts (see `test/app_test.dart`), or they measure a blocky test font and report false overflows.
+- Widget tests must load the real fonts (`loadFonts` in `test/helpers.dart`), or they measure a blocky test font and report false overflows.
+- 2026-12-09 refactor: kept behaviour and look identical (checked by rendering all 22 screens and states before and after, and comparing pixels). Flutter 3.47 moved Material to the `material_ui` package; importing `package:flutter/material.dart` now gives deprecation warnings. `dart format` rewraps long generated lines, so the brand generator writes `// dart format off`; otherwise `bun run build` reports the file stale.
+- 2026-12-09: the owner asked for every screen to work on dummy data kept in a constants folder, like the web. It lives in `lib/constants/dummy_data/` and loads into in-memory `AppData` stores; it resets on restart. Dummy tasks are built around today (three months back to next month) with a fixed seed. For the month in progress, the chart totals compare the same days of both months.
+- Widget tests: hidden tabs stay mounted, so use `.hitTestable()` finders, and the `scrollTo` helper (not `ensureVisible`) for anything low on a page, or taps land under the bottom bar. Pump between taps that depend on the previous rebuild.
+- 2026-12-09 web parity: every web page except Flowy and the public site is on mobile, on dummy data only (owner: UI and UX first, no database or auth logic yet). The client portal opens from More as the dummy client Eat Rite (`DemoClient`); on web it finds the client by login email.
+- `flutter_markdown_plus` uses the SDK's old Material types, so `Theme.of` inside it can't see the `material_ui` theme. Give it a full `MarkdownStyleSheet` (see `note_markdown_style.dart`); `MarkdownStyleSheet.fromTheme` won't compile.
+- `AppCard` holds a see-through `Material`, so InkWell and ListTile taps inside it show their ink (a plain coloured box hid them).
+- On this Mac, `python3` is the Xcode command-line shim and refuses to run until `sudo xcodebuild -license` is accepted. Use `node` for scripted edits.
+- Flutter is installed with Homebrew (`brew install --cask flutter`) on the owner's Mac. Xcode isn't installed, so there is no iOS simulator yet.
 - Bundle id is `com.dayflow.dayflow` for now. It's still an open decision below.
 
 ## The old Expo app

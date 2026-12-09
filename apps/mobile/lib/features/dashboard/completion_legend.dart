@@ -1,56 +1,38 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../core/constants/app_dimensions.dart';
-import '../../../core/constants/sample_data/dashboard_data.dart';
-import '../../../core/theme/app_text_styles.dart';
-import '../../../core/theme/app_theme_extension.dart';
+import 'package:dayflow/features/dashboard/change_badge.dart';
+import 'package:dayflow/features/dashboard/completion_data.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
 
+/// Totals for the chosen month and the one before, plus the change badge.
 class CompletionLegend extends StatelessWidget {
-  const CompletionLegend({super.key});
+  const CompletionLegend({super.key, required this.data});
+
+  final CompletionData data;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final change = data.changePercent;
     return Row(
       children: [
         Expanded(
           child: _LegendItem(
             color: palette.chartAccent,
-            value: DashboardData.completedTotal,
+            value: '${data.completedTotal}',
             label: 'Completed',
           ),
         ),
         Expanded(
           child: _LegendItem(
             color: palette.chartPrevious,
-            value: DashboardData.previousTotal,
+            value: '${data.previousTotal}',
             label: 'Previous',
           ),
         ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          decoration: BoxDecoration(
-            color: palette.insightUpBg,
-            borderRadius: BorderRadius.circular(AppRadius.pill),
-            border: Border.all(color: palette.insightUpBorder),
-          ),
-          child: Row(
-            spacing: AppSpace.xs,
-            children: [
-              Icon(
-                Icons.north_east_rounded,
-                size: 14,
-                color: palette.insightUp,
-              ),
-              Text(
-                DashboardData.change,
-                style: AppTextStyles.bodySmall.copyWith(
-                  color: palette.insightUp,
-                ),
-              ),
-            ],
-          ),
-        ),
+        if (change != null) ChangeBadge(percent: change),
       ],
     );
   }

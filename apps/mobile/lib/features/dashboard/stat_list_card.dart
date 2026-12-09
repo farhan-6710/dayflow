@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../core/constants/app_dimensions.dart';
-import '../../../core/theme/app_text_styles.dart';
-import '../../../core/theme/app_theme_extension.dart';
-import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/app_section_header.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/widgets/app_card.dart';
+import 'package:dayflow/widgets/app_section_header.dart';
 
 /// A titled list of label and value rows: Weekly insights and Activity snapshot.
 class StatListCard extends StatelessWidget {
@@ -30,8 +30,7 @@ class StatListCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       label,
-                      style: AppTextStyles.bodySmall.copyWith(
-                        fontSize: 14,
+                      style: AppTextStyles.label.copyWith(
                         color: palette.mutedForeground,
                       ),
                     ),

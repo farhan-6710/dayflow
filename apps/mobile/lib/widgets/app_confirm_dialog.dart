@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../constants/app_dimensions.dart';
-import '../theme/app_text_styles.dart';
-import '../theme/app_theme_extension.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/app_palette.dart';
 
-/// Asks before something destructive. Returns true if confirmed.
+/// Asks before something destructive. Returns true only if the user confirmed.
 Future<bool> showAppConfirmDialog(
   BuildContext context, {
   required String title,
@@ -12,9 +12,6 @@ Future<bool> showAppConfirmDialog(
   required String confirmLabel,
 }) async {
   final palette = context.palette;
-  final shape = RoundedRectangleBorder(
-    borderRadius: BorderRadius.circular(AppRadius.control),
-  );
   final confirmed = await showDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(
@@ -34,10 +31,7 @@ Future<bool> showAppConfirmDialog(
       actions: [
         OutlinedButton(
           onPressed: () => Navigator.of(dialogContext).pop(false),
-          style: OutlinedButton.styleFrom(
-            foregroundColor: palette.foreground,
-            shape: shape,
-          ),
+          style: OutlinedButton.styleFrom(foregroundColor: palette.foreground),
           child: const Text('Cancel'),
         ),
         FilledButton(
@@ -45,7 +39,6 @@ Future<bool> showAppConfirmDialog(
           style: FilledButton.styleFrom(
             backgroundColor: palette.destructive,
             foregroundColor: Colors.white,
-            shape: shape,
           ),
           child: Text(confirmLabel),
         ),

@@ -1,18 +1,19 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../app/navigation/app_scaffold.dart';
-import '../../../core/constants/app_dimensions.dart';
-import '../../../core/constants/sample_data/clients_data.dart';
-import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/app_empty_state.dart';
-import '../../../core/widgets/app_icon_button.dart';
-import '../../../core/widgets/app_search_field.dart';
-import '../../../core/widgets/app_toast.dart';
-import '../../../shared/widgets/item_form_sheet.dart';
-import '../../../shared/widgets/metric_grid.dart';
-import '../../../shared/widgets/status_filter_row.dart';
-import '../widgets/client_list_item.dart';
+import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/features/clients/client_actions.dart';
+import 'package:dayflow/features/clients/client_list.dart';
+import 'package:dayflow/models/client.dart';
+import 'package:dayflow/models/metric.dart';
+import 'package:dayflow/models/status_filter.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/widgets/app_icon_button.dart';
+import 'package:dayflow/widgets/app_search_field.dart';
+import 'package:dayflow/widgets/metric_grid.dart';
+import 'package:dayflow/widgets/page_scaffold.dart';
+import 'package:dayflow/widgets/status_filter_row.dart';
 
+/// Clients: metrics, a search field, status filters and the list.
 class ClientsScreen extends StatefulWidget {
   const ClientsScreen({super.key});
 
@@ -21,74 +22,76 @@ class ClientsScreen extends StatefulWidget {
 }
 
 class _ClientsScreenState extends State<ClientsScreen> {
+  final _searchFocus = FocusNode();
   StatusFilter _filter = StatusFilter.all;
   String _query = '';
 
   @override
+  void dispose() {
+    _searchFocus.dispose();
+    super.dispose();
+  }
+
+  bool _matches(Client client) =>
+      _filter.matches(isActive: client.isActive) &&
+      '${client.company} ${client.contact} ${client.email}'
+          .toLowerCase()
+          .contains(_query.toLowerCase());
+
+  @override
   Widget build(BuildContext context) {
-    final query = _query.toLowerCase();
-    final clients = ClientsData.clients.where((client) {
-      final matchesFilter = switch (_filter) {
-        StatusFilter.all => true,
-        StatusFilter.active => client.isActive,
-        StatusFilter.inactive => !client.isActive,
-      };
-      return matchesFilter &&
-          '${client.company} ${client.contact} ${client.email}'
-              .toLowerCase()
-              .contains(query);
-    }).toList();
-    return AppScaffold(
-      title: 'Clients',
-      actions: [
-        AppIconButton(
-          icon: Icons.search_rounded,
-          label: 'Search clients',
-          onPressed: () => showAppToast(context, 'Use the search field below'),
-        ),
-        AppAddButton(
-          label: 'New client',
-          onPressed: () => showItemFormSheet(
-            context,
-            title: 'New client',
-            fields: ClientsData.formFields,
-          ),
-        ),
-      ],
-      children: [
-        const MetricGrid(items: ClientsData.metrics, roundTile: true),
-        const SizedBox(height: AppSpace.md),
-        AppSearchField(
-          hint: 'Search clients, company or email...',
-          onChanged: (value) => setState(() => _query = value),
-        ),
-        const SizedBox(height: AppSpace.md),
-        StatusFilterRow(
-          allLabel: 'All Clients',
-          total: ClientsData.totalCount,
-          active: ClientsData.activeCount,
-          selected: _filter,
-          onSelect: (filter) => setState(() => _filter = filter),
-        ),
-        const SizedBox(height: AppSpace.md),
-        if (clients.isEmpty)
-          const AppEmptyState(
-            icon: Icons.group_off_outlined,
-            title: 'No clients',
-            message: 'Nothing matches this search or filter.',
-          )
-        else
-          AppCard(
-            child: Column(
-              children: [
-                for (final (index, client) in clients.indexed) ...[
-                  if (index > 0) const Divider(),
-                  ClientListItem(client: client),
-                ],
+    return ValueListenableBuilder(
+      valueListenable: AppDataScope.of(context).clients,
+      builder: (context, clients, _) {
+        final active = clients.where((client) => client.isActive).length;
+        return PageScaffold(
+          title: 'Clients',
+          actions: [
+            AppIconButton(
+              icon: Icons.search_rounded,
+              label: 'Search clients',
+              onPressed: _searchFocus.requestFocus,
+            ),
+            AppAddButton(
+              label: 'New client',
+              onPressed: () => ClientActions.add(context),
+            ),
+          ],
+          children: [
+            MetricGrid(
+              roundTile: true,
+              items: [
+                Metric(
+                  label: 'Total',
+                  value: '${clients.length}',
+                  icon: Icons.person_outline_rounded,
+                ),
+                Metric(
+                  label: 'Active',
+                  value: '$active',
+                  icon: Icons.check_circle_outline_rounded,
+                ),
               ],
             ),
-          ),
-      ],
+            const SizedBox(height: AppSpace.md),
+            AppSearchField(
+              hint: 'Search clients, company or email...',
+              focusNode: _searchFocus,
+              onChanged: (value) => setState(() => _query = value),
+            ),
+            const SizedBox(height: AppSpace.md),
+            StatusFilterRow(
+              allLabel: 'All Clients',
+              total: clients.length,
+              active: active,
+              selected: _filter,
+              onSelect: (filter) => setState(() => _filter = filter),
+            ),
+            const SizedBox(height: AppSpace.md),
+            ClientList(clients: clients.where(_matches).toList()),
+          ],
+        );
+      },
     );
   }
 }

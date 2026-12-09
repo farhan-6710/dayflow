@@ -1,13 +1,27 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../core/constants/app_assets.dart';
-import '../../../core/constants/app_dimensions.dart';
-import '../../../core/constants/sample_data/dashboard_data.dart';
-import '../../../core/theme/app_text_styles.dart';
-import '../../../core/theme/app_theme_extension.dart';
+import 'package:dayflow/constants/app_assets.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/utils/date_formatters.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/app_palette.dart';
 
+/// Greeting for the time of day, user name and today's date, beside the plant.
 class DashboardHeader extends StatelessWidget {
-  const DashboardHeader({super.key});
+  const DashboardHeader({super.key, required this.name, required this.now});
+
+  /// The profile's display name.
+  final String name;
+  final DateTime now;
+
+  static const _afternoonFrom = 12;
+  static const _eveningFrom = 17;
+
+  String get _greeting => switch (now.hour) {
+    < _afternoonFrom => 'Good Morning,',
+    < _eveningFrom => 'Good Afternoon,',
+    _ => 'Good Evening,',
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -22,20 +36,20 @@ class DashboardHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  DashboardData.greeting,
+                  _greeting,
                   style: AppTextStyles.greeting.copyWith(
                     color: palette.foreground,
                   ),
                 ),
                 Text(
-                  DashboardData.userName,
+                  name,
                   style: AppTextStyles.greeting.copyWith(
                     color: palette.chartAccent,
                   ),
                 ),
                 const SizedBox(height: AppSpace.sm),
                 Text(
-                  DashboardData.dateLabel,
+                  DateFormatters.weekdayMonthDay(now),
                   style: AppTextStyles.body.copyWith(
                     color: palette.mutedForeground,
                   ),

@@ -1,12 +1,13 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../core/constants/sample_data/dashboard_data.dart';
+import 'package:dayflow/features/dashboard/completion_data.dart';
 
 /// Draws the grid, the filled completed line and the dashed previous line.
 class CompletionChartPainter extends CustomPainter {
   CompletionChartPainter({
+    required this.data,
     required this.progress,
     required this.accent,
     required this.previous,
@@ -14,6 +15,9 @@ class CompletionChartPainter extends CustomPainter {
     required this.labelStyle,
   });
 
+  final CompletionData data;
+
+  /// 0 to 1: how much of the chart is drawn, for the entrance animation.
   final double progress;
   final Color accent;
   final Color previous;
@@ -24,10 +28,7 @@ class CompletionChartPainter extends CustomPainter {
 
   Offset _point(List<double> series, int index, Size size) {
     final x = _left + (size.width - _left) * index / (series.length - 1);
-    return Offset(
-      x,
-      size.height * (1 - series[index] / DashboardData.chartMax),
-    );
+    return Offset(x, size.height * (1 - series[index] / data.maxValue));
   }
 
   Path _smooth(List<double> series, Size size) {
@@ -55,18 +56,18 @@ class CompletionChartPainter extends CustomPainter {
     final gridPaint = Paint()
       ..color = grid
       ..strokeWidth = 1;
-    for (final tick in DashboardData.chartTicks) {
-      final y = size.height * (1 - tick / DashboardData.chartMax);
+    for (final tick in [data.maxValue, data.maxValue / 2]) {
+      final y = size.height * (1 - tick / data.maxValue);
       canvas.drawLine(Offset(_left, y), Offset(size.width, y), gridPaint);
       final text = TextPainter(
-        text: TextSpan(text: '$tick', style: labelStyle),
+        text: TextSpan(text: '${tick.round()}', style: labelStyle),
         textDirection: TextDirection.ltr,
       )..layout();
       text.paint(canvas, Offset(0, y - text.height / 2));
     }
 
     canvas.clipRect(Rect.fromLTWH(0, 0, size.width * progress, size.height));
-    final line = _smooth(DashboardData.completedSeries, size);
+    final line = _smooth(data.completed, size);
     final fill = Path.from(line)
       ..lineTo(size.width, size.height)
       ..lineTo(_left, size.height)
@@ -85,7 +86,7 @@ class CompletionChartPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
     _dashed(
       canvas,
-      _smooth(DashboardData.previousSeries, size),
+      _smooth(data.previous, size),
       stroke
         ..color = previous
         ..strokeWidth = 1.2,
@@ -100,6 +101,7 @@ class CompletionChartPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(CompletionChartPainter old) =>
+      old.data != data ||
       old.progress != progress ||
       old.accent != accent ||
       old.previous != previous ||

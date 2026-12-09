@@ -1,20 +1,25 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../core/constants/app_dimensions.dart';
-import '../../core/theme/app_text_styles.dart';
-import '../../core/theme/app_theme_extension.dart';
-import '../../core/widgets/app_icon_button.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/widgets/app_icon_button.dart';
 
-/// One page: the top bar with menu icon, then one scrolling column of content.
-class AppScaffold extends StatelessWidget {
-  const AppScaffold({
+/// One page: a top bar (menu or back icon, title, actions), then one
+/// scrolling column of content. Tab pages sit in the shell, whose Scaffold
+/// owns the drawer; pages opened on top use [DetailScaffold].
+class PageScaffold extends StatelessWidget {
+  const PageScaffold({
     super.key,
+    this.showBack = false,
     this.title,
     this.center,
     this.actions = const [],
     required this.children,
   });
 
+  /// A back arrow instead of the menu icon, for pages opened on top.
+  final bool showBack;
   final String? title;
 
   /// Shown in the middle of the top bar instead of a title (the Home logo).
@@ -34,12 +39,19 @@ class AppScaffold extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm),
               child: Row(
                 children: [
-                  AppIconButton(
-                    icon: Icons.notes_rounded,
-                    size: 28,
-                    label: 'Open menu',
-                    onPressed: () => Scaffold.of(context).openDrawer(),
-                  ),
+                  if (showBack)
+                    AppIconButton(
+                      icon: Icons.arrow_back_rounded,
+                      label: 'Back',
+                      onPressed: () => Navigator.of(context).maybePop(),
+                    )
+                  else
+                    AppIconButton(
+                      icon: Icons.notes_rounded,
+                      size: 28,
+                      label: 'Open menu',
+                      onPressed: () => Scaffold.of(context).openDrawer(),
+                    ),
                   const SizedBox(width: AppSpace.xs),
                   Expanded(
                     child: center != null

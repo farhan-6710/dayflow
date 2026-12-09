@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../core/constants/app_dimensions.dart';
-import '../../../core/theme/app_text_styles.dart';
-import '../../../core/theme/app_theme_extension.dart';
-import '../../../core/widgets/app_card.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/widgets/app_card.dart';
 
+/// Light / Dark segmented choice. The choice lasts until the app closes.
 class ThemeSelectorCard extends StatelessWidget {
   const ThemeSelectorCard({
     super.key,

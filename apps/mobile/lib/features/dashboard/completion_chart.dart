@@ -1,13 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../core/constants/sample_data/dashboard_data.dart';
-import '../../../core/theme/app_text_styles.dart';
-import '../../../core/theme/app_theme_extension.dart';
-import 'completion_chart_painter.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/features/dashboard/completion_chart_painter.dart';
+import 'package:dayflow/features/dashboard/completion_data.dart';
 
 /// Smooth completed line with a soft fill, over a dashed line for the previous period.
 class CompletionChart extends StatelessWidget {
-  const CompletionChart({super.key});
+  const CompletionChart({super.key, required this.data});
+
+  final CompletionData data;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +33,7 @@ class CompletionChart extends StatelessWidget {
               builder: (context, progress, _) => CustomPaint(
                 size: Size.infinite,
                 painter: CompletionChartPainter(
+                  data: data,
                   progress: progress,
                   accent: palette.chartAccent,
                   previous: palette.chartPrevious,
@@ -44,7 +47,7 @@ class CompletionChart extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              for (final label in DashboardData.chartLabels)
+              for (final label in data.dayLabels)
                 Text(label, style: labelStyle),
             ],
           ),

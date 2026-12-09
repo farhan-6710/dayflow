@@ -66,7 +66,7 @@ From `apps/web`:
 | `bun run build` | Checks generated theme and brand files, `tsc -b`, `vite build` |
 | `bun run lint` | ESLint |
 | `bun run theme:generate` | Rebuild `shared/brand/theme.css` from `theme.json` |
-| `bun run brand:generate` | Rebuild `apps/mobile/lib/core/constants/brand_manifest.dart` from `brandManifest.json` |
+| `bun run brand:generate` | Rebuild `apps/mobile/lib/constants/brand_manifest.dart` from `brandManifest.json` |
 | `bun run icons:generate` | Rebuild favicons, desktop and mobile icons from `public/logo-{light,dark}-icon.webp` |
 | `bun run share-card` | Rebuild the 1200×630 share image |
 | `bun run tauri:dev` / `tauri:build` | Desktop app |

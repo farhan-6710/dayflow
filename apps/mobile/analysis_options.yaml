@@ -5,3 +5,8 @@ analyzer:
     - build/**
     - android/**
     - ios/**
+
+linter:
+  rules:
+    # One import style everywhere: `package:dayflow/...`, never `../../`.
+    - always_use_package_imports

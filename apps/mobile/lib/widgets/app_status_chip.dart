@@ -1,23 +1,14 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../constants/app_dimensions.dart';
-import '../theme/app_text_styles.dart';
-import '../theme/app_theme_extension.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
 
-/// A green status label, such as Active or Completed.
+/// Active (green) or Inactive (muted). The label says it, not just the colour.
 class AppStatusChip extends StatelessWidget {
-  const AppStatusChip({
-    super.key,
-    required this.label,
-    this.showDot = false,
-    this.outlined = false,
-  });
+  const AppStatusChip({super.key, required this.isActive});
 
-  final String label;
-  final bool showDot;
-
-  /// Plain paper fill with a border, as on task cards.
-  final bool outlined;
+  final bool isActive;
 
   @override
   Widget build(BuildContext context) {
@@ -25,34 +16,18 @@ class AppStatusChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
-        color: outlined ? Colors.transparent : palette.insightUpBg,
+        color: isActive ? palette.insightUpBg : palette.secondary,
         borderRadius: BorderRadius.circular(AppRadius.pill),
         border: Border.all(
-          color: outlined ? palette.border : palette.insightUpBorder,
+          color: isActive ? palette.insightUpBorder : palette.border,
         ),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (showDot) ...[
-            Container(
-              width: 7,
-              height: 7,
-              decoration: BoxDecoration(
-                color: palette.success,
-                shape: BoxShape.circle,
-              ),
-            ),
-            const SizedBox(width: 6),
-          ],
-          Text(
-            label,
-            style: AppTextStyles.caption.copyWith(
-              color: palette.successText,
-              fontSize: 13,
-            ),
-          ),
-        ],
+      child: Text(
+        isActive ? 'Active' : 'Inactive',
+        style: AppTextStyles.caption.copyWith(
+          color: isActive ? palette.successText : palette.mutedForeground,
+          fontSize: 13,
+        ),
       ),
     );
   }

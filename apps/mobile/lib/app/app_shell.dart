@@ -1,74 +1,48 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../features/clients/screens/clients_screen.dart';
-import '../features/dashboard/screens/dashboard_screen.dart';
-import '../features/more/screens/more_screen.dart';
-import '../features/projects/screens/projects_screen.dart';
-import '../features/reminders/screens/reminders_screen.dart';
-import '../features/tasks/screens/tasks_calendar_screen.dart';
-import 'navigation/app_bottom_nav.dart';
-import 'navigation/app_destinations.dart';
-import 'navigation/app_drawer.dart';
-import 'navigation/fading_page.dart';
+import 'package:dayflow/app/app_destination.dart';
+import 'package:dayflow/app/tab_shell.dart';
+import 'package:dayflow/constants/more_menu.dart';
+import 'package:dayflow/features/clients/clients_screen.dart';
+import 'package:dayflow/features/dashboard/dashboard_screen.dart';
+import 'package:dayflow/features/more/more_screen.dart';
+import 'package:dayflow/features/projects/projects_screen.dart';
+import 'package:dayflow/features/reminders/reminders_screen.dart';
+import 'package:dayflow/features/tasks/tasks_calendar_screen.dart';
+import 'package:dayflow/models/portal.dart';
 
-/// Holds the bottom bar and drawer. Pages stay alive so they keep their state between tabs.
-class AppShell extends StatefulWidget {
+/// The workspace: five tabs, with Daily Reminders in the drawer.
+class AppShell extends StatelessWidget {
   const AppShell({
     super.key,
-    required this.themeMode,
-    required this.onThemeChanged,
+    required this.tab,
     required this.onSignOut,
+    required this.onOpenPortal,
   });
 
-  final ThemeMode themeMode;
-  final ValueChanged<ThemeMode> onThemeChanged;
+  final ValueNotifier<AppDestination> tab;
   final VoidCallback onSignOut;
-
-  @override
-  State<AppShell> createState() => _AppShellState();
-}
-
-class _AppShellState extends State<AppShell> {
-  AppDestination _current = AppDestination.home;
-
-  void _open(AppDestination destination) =>
-      setState(() => _current = destination);
-
-  Widget _page(AppDestination destination) {
-    return switch (destination) {
-      AppDestination.home => const DashboardScreen(),
-      AppDestination.tasks => const TasksCalendarScreen(),
-      AppDestination.projects => const ProjectsScreen(),
-      AppDestination.clients => const ClientsScreen(),
-      AppDestination.more => MoreScreen(
-        themeMode: widget.themeMode,
-        onThemeChanged: widget.onThemeChanged,
-      ),
-      AppDestination.reminders => const RemindersScreen(),
-    };
-  }
+  final ValueChanged<Portal> onOpenPortal;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      drawer: AppDrawer(
-        current: _current,
-        onSignOut: widget.onSignOut,
-        onSelect: (destination) {
-          Navigator.of(context).pop();
-          _open(destination);
-        },
-      ),
-      body: Stack(
-        children: [
-          for (final destination in AppDestination.values)
-            FadingPage(
-              active: destination == _current,
-              child: _page(destination),
-            ),
-        ],
-      ),
-      bottomNavigationBar: AppBottomNav(current: _current, onSelect: _open),
+    return TabShell<AppDestination>(
+      tab: tab,
+      destinations: AppDestination.values,
+      tabs: AppDestination.tabs,
+      onSignOut: onSignOut,
+      pageFor: (destination) => switch (destination) {
+        AppDestination.home => const DashboardScreen(),
+        AppDestination.tasks => const TasksCalendarScreen(),
+        AppDestination.projects => const ProjectsScreen(),
+        AppDestination.clients => const ClientsScreen(),
+        AppDestination.reminders => const RemindersScreen(),
+        AppDestination.more => MoreScreen(
+          portal: Portal.workspace,
+          items: MoreMenu.workspace,
+          onOpenPortal: onOpenPortal,
+        ),
+      },
     );
   }
 }

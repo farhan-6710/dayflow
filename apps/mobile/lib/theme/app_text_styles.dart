@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Font sizes measured from the reference. Colours come from the theme.
 /// Ovo and Young Serif have one weight, so nothing here sets a bold weight.
@@ -44,6 +44,14 @@ abstract final class AppTextStyles {
     fontFamily: _ovo,
     letterSpacing: 0,
     fontSize: 15,
+    height: 1.3,
+  );
+
+  /// Secondary lines in rows and cards: contacts, descriptions, labels.
+  static const label = TextStyle(
+    fontFamily: _ovo,
+    letterSpacing: 0,
+    fontSize: 14,
     height: 1.3,
   );
   static const bodySmall = TextStyle(

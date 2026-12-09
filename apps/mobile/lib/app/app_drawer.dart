@@ -1,73 +1,50 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../core/constants/app_assets.dart';
-import '../../core/constants/app_dimensions.dart';
-import '../../core/constants/brand_manifest.dart';
-import '../../core/theme/app_text_styles.dart';
-import '../../core/theme/app_theme_extension.dart';
-import 'app_destinations.dart';
+import 'package:dayflow/app/nav_destination.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/widgets/brand_title.dart';
 
-/// Lists every destination, in the web sidebar's look. This is how Daily Reminders is reached.
-class AppDrawer extends StatelessWidget {
+/// Lists every destination of a portal, in the web sidebar's look, then
+/// Sign out. In the workspace it is the only way to Daily Reminders.
+class AppDrawer<T extends NavDestination> extends StatelessWidget {
   const AppDrawer({
     super.key,
+    required this.destinations,
     required this.current,
     required this.onSelect,
     required this.onSignOut,
   });
 
-  final AppDestination current;
-  final ValueChanged<AppDestination> onSelect;
+  final List<T> destinations;
+  final T current;
+  final ValueChanged<T> onSelect;
   final VoidCallback onSignOut;
-
-  static const _order = [
-    AppDestination.home,
-    AppDestination.tasks,
-    AppDestination.projects,
-    AppDestination.clients,
-    AppDestination.reminders,
-    AppDestination.more,
-  ];
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Drawer(
       backgroundColor: palette.card,
       child: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(AppSpace.md),
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
+            const Padding(
+              padding: EdgeInsets.fromLTRB(
                 AppSpace.xs,
                 AppSpace.sm,
                 0,
                 AppSpace.lg,
               ),
-              child: Row(
-                spacing: AppSpace.sm,
-                children: [
-                  Image.asset(
-                    isDark ? AppAssets.logoDark : AppAssets.logoLight,
-                    width: 36,
-                    height: 36,
-                  ),
-                  Text(
-                    BrandManifest.name,
-                    style: AppTextStyles.pageTitle.copyWith(
-                      color: palette.foreground,
-                    ),
-                  ),
-                ],
-              ),
+              child: BrandTitle(),
             ),
-            for (final item in _order)
+            for (final destination in destinations)
               _DrawerRow(
-                destination: item,
-                selected: item == current,
-                onTap: () => onSelect(item),
+                destination: destination,
+                selected: destination == current,
+                onTap: () => onSelect(destination),
               ),
             const Divider(height: AppSpace.xxl),
             ListTile(
@@ -95,7 +72,7 @@ class _DrawerRow extends StatelessWidget {
     required this.onTap,
   });
 
-  final AppDestination destination;
+  final NavDestination destination;
   final bool selected;
   final VoidCallback onTap;
 

@@ -1,0 +1,75 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/features/settings/settings_card.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/widgets/app_text_field.dart';
+import 'package:dayflow/widgets/app_toast.dart';
+
+/// Sets a new sign-in password, at least eight characters, typed twice.
+class PasswordCard extends StatefulWidget {
+  const PasswordCard({super.key});
+
+  @override
+  State<PasswordCard> createState() => _PasswordCardState();
+}
+
+class _PasswordCardState extends State<PasswordCard> {
+  static const _minLength = 8;
+  final _formKey = GlobalKey<FormState>();
+  final _password = TextEditingController();
+  final _confirm = TextEditingController();
+
+  @override
+  void dispose() {
+    _password.dispose();
+    _confirm.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    if (!_formKey.currentState!.validate()) {
+      showAppToast(context, 'Fix the highlighted fields first');
+      return;
+    }
+    final profile = AppDataScope.of(context).account.profile;
+    profile.value = profile.value.copyWith(password: _password.text);
+    _password.clear();
+    _confirm.clear();
+    showAppToast(context, 'Password changed');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SettingsCard(
+      title: 'Password',
+      description: 'Change the password you sign in with.',
+      children: [
+        Form(
+          key: _formKey,
+          child: Column(
+            spacing: AppSpace.lg,
+            children: [
+              AppTextField(
+                label: 'New password',
+                controller: _password,
+                obscure: true,
+                validator: (value) => (value ?? '').length < _minLength
+                    ? 'Use at least $_minLength characters'
+                    : null,
+              ),
+              AppTextField(
+                label: 'Confirm password',
+                controller: _confirm,
+                obscure: true,
+                validator: (value) =>
+                    value == _password.text ? null : "Passwords don't match",
+              ),
+            ],
+          ),
+        ),
+        OutlinedButton(onPressed: _save, child: const Text('Change password')),
+      ],
+    );
+  }
+}

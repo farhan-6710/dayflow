@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../core/constants/app_dimensions.dart';
-import '../../../core/constants/app_strings.dart';
-import '../../../core/theme/app_text_styles.dart';
-import '../../../core/theme/app_theme_extension.dart';
-import '../../../core/widgets/app_card.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/constants/demo_account.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/widgets/app_card.dart';
 
 /// The public demo credentials, for display only. They are never submitted or checked.
 class DemoAccountCard extends StatelessWidget {
@@ -47,8 +47,8 @@ class DemoAccountCard extends StatelessWidget {
               ),
             ],
           ),
-          _Credential(label: 'Email', value: AppStrings.demoEmail),
-          _Credential(label: 'Password', value: AppStrings.demoPassword),
+          _Credential(label: 'Email', value: DemoAccount.email),
+          _Credential(label: 'Password', value: DemoAccount.password),
         ],
       ),
     );
@@ -70,19 +70,13 @@ class _Credential extends StatelessWidget {
           width: 76,
           child: Text(
             label,
-            style: AppTextStyles.bodySmall.copyWith(
-              fontSize: 14,
-              color: palette.mutedForeground,
-            ),
+            style: AppTextStyles.label.copyWith(color: palette.mutedForeground),
           ),
         ),
         Expanded(
           child: Text(
             value,
-            style: AppTextStyles.bodySmall.copyWith(
-              fontSize: 14,
-              color: palette.chartAccent,
-            ),
+            style: AppTextStyles.label.copyWith(color: palette.chartAccent),
           ),
         ),
       ],

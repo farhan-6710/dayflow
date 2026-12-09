@@ -1,60 +1,64 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../core/constants/app_dimensions.dart';
-import '../../../core/constants/sample_data/clients_data.dart';
-import '../../../core/theme/app_text_styles.dart';
-import '../../../core/theme/app_theme_extension.dart';
-import '../../../core/widgets/app_row_menu.dart';
-import '../../../core/widgets/app_status_chip.dart';
-import '../../../shared/models/client_item.dart';
-import '../../../shared/widgets/item_form_sheet.dart';
+import 'package:dayflow/constants/app_routes.dart';
+import 'package:dayflow/features/clients/client_actions.dart';
+import 'package:dayflow/models/client.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/widgets/app_row_menu.dart';
+import 'package:dayflow/widgets/app_status_chip.dart';
 
+/// One client row: company, contact, status chip and the row menu.
+/// Tapping it opens the client's page.
 class ClientListItem extends StatelessWidget {
   const ClientListItem({super.key, required this.client});
 
-  final ClientItem client;
+  final Client client;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(AppSpace.lg, 10, AppSpace.xs, 10),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 2,
-              children: [
-                Text(
-                  client.company,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.cardTitle.copyWith(
-                    color: palette.foreground,
+    return InkWell(
+      onTap: () =>
+          Navigator.of(context)
+              .pushNamed(AppRoutes.client, arguments: client.id),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(AppSpace.lg, 10, AppSpace.xs, 10),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 2,
+                children: [
+                  Text(
+                    client.company,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.cardTitle.copyWith(
+                      color: palette.foreground,
+                    ),
                   ),
-                ),
-                Text(
-                  client.contact,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.bodySmall.copyWith(
-                    fontSize: 14,
-                    color: palette.mutedForeground,
+                  Text(
+                    client.contact,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.label.copyWith(
+                      color: palette.mutedForeground,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: AppSpace.sm),
-          AppStatusChip(label: client.isActive ? 'Active' : 'Inactive'),
-          AppRowMenu(
-            itemName: client.company,
-            onEdit: () => showItemFormSheet(
-              context,
-              title: 'Edit client',
-              fields: ClientsData.formFields,
+            const SizedBox(width: AppSpace.sm),
+            AppStatusChip(isActive: client.isActive),
+            AppRowMenu(
+              itemName: client.company,
+              deleteMessage: ClientActions.deleteMessage,
+              onEdit: () => ClientActions.edit(context, client),
+              onDelete: () => ClientActions.delete(context, client),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

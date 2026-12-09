@@ -1,46 +1,52 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../constants/app_dimensions.dart';
-import '../theme/app_text_styles.dart';
-import '../theme/app_theme_extension.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
 
-/// A label above an input. Whatever is typed stays on the screen and goes nowhere.
+/// A label above an input. Borders and fill come from the theme.
+/// With [onTap] and [readOnly] it acts as a picker field (date or time).
 class AppTextField extends StatelessWidget {
   const AppTextField({
     super.key,
     required this.label,
+    this.controller,
+    this.validator,
     this.hint,
     this.obscure = false,
+    this.readOnly = false,
+    this.onTap,
     this.suffix,
     this.keyboardType,
   });
 
   final String label;
+  final TextEditingController? controller;
+  final FormFieldValidator<String>? validator;
   final String? hint;
   final bool obscure;
+  final bool readOnly;
+  final VoidCallback? onTap;
   final Widget? suffix;
   final TextInputType? keyboardType;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadius.control),
-      borderSide: BorderSide(color: palette.border),
-    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppSpace.sm,
       children: [
         Text(
           label,
-          style: AppTextStyles.bodySmall.copyWith(
-            fontSize: 14,
-            color: palette.foreground,
-          ),
+          style: AppTextStyles.label.copyWith(color: palette.foreground),
         ),
-        TextField(
+        TextFormField(
+          controller: controller,
+          validator: validator,
           obscureText: obscure,
+          readOnly: readOnly,
+          onTap: onTap,
           keyboardType: keyboardType,
           style: AppTextStyles.body.copyWith(color: palette.foreground),
           decoration: InputDecoration(
@@ -49,16 +55,9 @@ class AppTextField extends StatelessWidget {
               color: palette.mutedForeground,
             ),
             suffixIcon: suffix,
-            filled: true,
-            fillColor: palette.card,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: AppSpace.md,
               vertical: 14,
-            ),
-            border: border,
-            enabledBorder: border,
-            focusedBorder: border.copyWith(
-              borderSide: BorderSide(color: palette.primary),
             ),
           ),
         ),

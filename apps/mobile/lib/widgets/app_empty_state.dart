@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../constants/app_dimensions.dart';
-import '../theme/app_text_styles.dart';
-import '../theme/app_theme_extension.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/app_palette.dart';
 
+/// Shown in place of a list when nothing matches.
 class AppEmptyState extends StatelessWidget {
   const AppEmptyState({
     super.key,

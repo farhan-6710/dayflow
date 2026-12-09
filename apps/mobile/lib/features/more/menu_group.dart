@@ -1,18 +1,23 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../core/constants/app_dimensions.dart';
-import '../../../core/theme/app_text_styles.dart';
-import '../../../core/theme/app_theme_extension.dart';
-import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/app_toast.dart';
-import '../../../shared/models/menu_item.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/widgets/app_card.dart';
+import 'package:dayflow/models/menu_item.dart';
 
-/// A card of rows with thin lines between them.
+/// A card of rows with thin lines between them. [onTap] gets the row.
 class MenuGroup extends StatelessWidget {
-  const MenuGroup({super.key, required this.items, required this.trailing});
+  const MenuGroup({
+    super.key,
+    required this.items,
+    required this.trailing,
+    required this.onTap,
+  });
 
   final List<MenuItem> items;
   final IconData trailing;
+  final ValueChanged<MenuItem> onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +27,7 @@ class MenuGroup extends StatelessWidget {
           for (final (index, item) in items.indexed) ...[
             if (index > 0)
               const Divider(indent: AppSpace.lg, endIndent: AppSpace.lg),
-            _MenuRow(item: item, trailing: trailing),
+            _MenuRow(item: item, trailing: trailing, onTap: () => onTap(item)),
           ],
         ],
       ),
@@ -31,10 +36,15 @@ class MenuGroup extends StatelessWidget {
 }
 
 class _MenuRow extends StatelessWidget {
-  const _MenuRow({required this.item, required this.trailing});
+  const _MenuRow({
+    required this.item,
+    required this.trailing,
+    required this.onTap,
+  });
 
   final MenuItem item;
   final IconData trailing;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +52,7 @@ class _MenuRow extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: () => showAppToast(context, '${item.title}: preview only'),
+        onTap: onTap,
         child: Padding(
           padding: EdgeInsets.symmetric(
             horizontal: AppSpace.lg,

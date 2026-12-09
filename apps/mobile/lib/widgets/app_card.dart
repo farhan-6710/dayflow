@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../constants/app_dimensions.dart';
-import '../theme/app_theme_extension.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_palette.dart';
 
 /// The standard raised surface: thin border, soft shadow, 16 radius.
 class AppCard extends StatelessWidget {
@@ -26,7 +26,8 @@ class AppCard extends StatelessWidget {
         border: Border.all(color: palette.border),
         boxShadow: AppShadows.card,
       ),
-      child: child,
+      // A see-through Material, so taps on rows inside show their ink.
+      child: Material(type: MaterialType.transparency, child: child),
     );
   }
 }

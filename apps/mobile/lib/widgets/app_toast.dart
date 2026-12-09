@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../theme/app_text_styles.dart';
-import '../theme/app_theme_extension.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/app_palette.dart';
 
 /// A short message at the bottom of the screen.
 void showAppToast(BuildContext context, String message) {

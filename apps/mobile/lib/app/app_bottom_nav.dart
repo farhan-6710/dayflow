@@ -1,19 +1,22 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../core/constants/app_dimensions.dart';
-import '../../core/theme/app_text_styles.dart';
-import '../../core/theme/app_theme_extension.dart';
-import 'app_destinations.dart';
+import 'package:dayflow/app/nav_destination.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
 
-class AppBottomNav extends StatelessWidget {
+/// The rounded bottom bar of either portal. The selected tab gets a dark tile.
+class AppBottomNav<T extends NavDestination> extends StatelessWidget {
   const AppBottomNav({
     super.key,
+    required this.tabs,
     required this.current,
     required this.onSelect,
   });
 
-  final AppDestination current;
-  final ValueChanged<AppDestination> onSelect;
+  final List<T> tabs;
+  final T current;
+  final ValueChanged<T> onSelect;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +40,7 @@ class AppBottomNav extends StatelessWidget {
           ),
           child: Row(
             children: [
-              for (final tab in AppDestination.tabs)
+              for (final tab in tabs)
                 Expanded(
                   child: _NavItem(
                     destination: tab,
@@ -60,7 +63,7 @@ class _NavItem extends StatelessWidget {
     required this.onTap,
   });
 
-  final AppDestination destination;
+  final NavDestination destination;
   final bool selected;
   final VoidCallback onTap;
 
@@ -69,9 +72,7 @@ class _NavItem extends StatelessWidget {
     final palette = context.palette;
     final color = selected ? palette.primaryForeground : palette.foreground;
     // The selected More tab swaps its lines for three dots, as in the reference.
-    final icon = selected && destination == AppDestination.more
-        ? Icons.more_horiz_rounded
-        : destination.icon;
+    final icon = selected ? destination.selectedIcon : destination.icon;
     return Semantics(
       button: true,
       selected: selected,

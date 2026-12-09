@@ -1,19 +1,25 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../core/constants/app_dimensions.dart';
-import '../../../core/constants/sample_data/tasks_data.dart';
-import '../../../core/theme/app_text_styles.dart';
-import '../../../core/theme/app_theme_extension.dart';
-import '../../../core/utils/date_formatters.dart';
-import 'calendar_day_cell.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/models/task.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/utils/date_formatters.dart';
+import 'package:dayflow/features/tasks/calendar_day_cell.dart';
 
+/// Weekday names, then one row per week. Days outside the month are dimmed
+/// and cannot be selected.
 class MonthCalendarGrid extends StatelessWidget {
   const MonthCalendarGrid({
     super.key,
     required this.month,
     required this.selected,
+    required this.statuses,
     required this.onSelect,
   });
+
+  /// Task statuses per day, from `statusesByDay`.
+  final Map<DateTime, List<TaskStatus>> statuses;
 
   final DateTime month;
   final DateTime selected;
@@ -66,7 +72,7 @@ class MonthCalendarGrid extends StatelessWidget {
                   Expanded(
                     child: CalendarDayCell(
                       day: date.day,
-                      dots: TasksData.dotsFor(date),
+                      statuses: statuses[date] ?? const [],
                       inMonth: date.month == month.month,
                       selected: DateFormatters.sameDay(date, selected),
                       onTap: () => onSelect(date),

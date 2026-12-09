@@ -1,28 +1,36 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../core/constants/app_dimensions.dart';
-import '../../../core/theme/app_text_styles.dart';
-import '../../../core/theme/app_theme_extension.dart';
-import 'google_mark.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/features/auth/google_mark.dart';
+import 'package:dayflow/widgets/app_toast.dart';
 
+/// Sign in, Google and demo buttons, then the create-account link.
+/// Google and demo open the app straight away: there is no real auth yet.
 class SignInActions extends StatelessWidget {
-  const SignInActions({super.key, required this.onContinue});
+  const SignInActions({
+    super.key,
+    required this.onSignIn,
+    required this.onContinue,
+  });
 
+  /// Checks the typed email and password.
+  final VoidCallback onSignIn;
+
+  /// Opens the app without checking anything.
   final VoidCallback onContinue;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppRadius.control),
-    );
     const size = Size(double.infinity, AppSizes.tapTarget);
     return Column(
       spacing: AppSpace.md,
       children: [
         FilledButton(
-          onPressed: onContinue,
-          style: FilledButton.styleFrom(minimumSize: size, shape: shape),
+          onPressed: onSignIn,
+          style: FilledButton.styleFrom(minimumSize: size),
           child: const Text('Sign in'),
         ),
         Row(
@@ -42,7 +50,6 @@ class SignInActions extends StatelessWidget {
           onPressed: onContinue,
           style: OutlinedButton.styleFrom(
             minimumSize: size,
-            shape: shape,
             foregroundColor: palette.foreground,
             backgroundColor: palette.card,
             side: BorderSide(color: palette.border),
@@ -54,7 +61,6 @@ class SignInActions extends StatelessWidget {
           onPressed: onContinue,
           style: FilledButton.styleFrom(
             minimumSize: size,
-            shape: shape,
             backgroundColor: palette.success,
             foregroundColor: palette.successForeground,
           ),
@@ -68,18 +74,19 @@ class SignInActions extends StatelessWidget {
           children: [
             Text(
               'New here?',
-              style: AppTextStyles.bodySmall.copyWith(
-                fontSize: 14,
+              style: AppTextStyles.label.copyWith(
                 color: palette.mutedForeground,
               ),
             ),
             TextButton(
-              onPressed: () {},
+              onPressed: () => showAppToast(
+                context,
+                'Creating accounts comes with the real backend',
+              ),
               style: TextButton.styleFrom(foregroundColor: palette.foreground),
               child: Text(
                 'Create an account',
-                style: AppTextStyles.bodySmall.copyWith(
-                  fontSize: 14,
+                style: AppTextStyles.label.copyWith(
                   decoration: TextDecoration.underline,
                 ),
               ),

@@ -1,14 +1,25 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import 'app_colors.dart';
-import 'app_text_styles.dart';
-import 'app_theme_extension.dart';
+import 'package:dayflow/theme/app_colors.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
 
+/// The light and dark Material themes, built from the same palette tokens.
+/// Shared component looks (button shape, input borders) live here, so widgets
+/// only set what differs.
 abstract final class AppTheme {
   static final light = _build(AppColors.light, Brightness.light);
   static final dark = _build(AppColors.dark, Brightness.dark);
 
   static ThemeData _build(AppPalette p, Brightness brightness) {
+    final controlShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppRadius.control),
+    );
+    final inputBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(AppRadius.control),
+      borderSide: BorderSide(color: p.border),
+    );
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
@@ -27,13 +38,25 @@ abstract final class AppTheme {
         onSurface: p.foreground,
         outline: p.border,
       ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(shape: controlShape),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(shape: controlShape),
+      ),
+      inputDecorationTheme: InputDecorationThemeData(
+        filled: true,
+        fillColor: p.card,
+        border: inputBorder,
+        enabledBorder: inputBorder,
+        focusedBorder: inputBorder.copyWith(
+          borderSide: BorderSide(color: p.primary),
+        ),
+      ),
       bottomSheetTheme: BottomSheetThemeData(dragHandleColor: p.muted),
       dividerTheme: DividerThemeData(color: p.border, thickness: 1, space: 1),
       textTheme: TextTheme(
-        bodyMedium: AppTextStyles.body.copyWith(
-          color: p.foreground,
-          letterSpacing: 0,
-        ),
+        bodyMedium: AppTextStyles.body.copyWith(color: p.foreground),
       ),
       splashFactory: InkSparkle.splashFactory,
     );

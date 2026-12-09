@@ -5,10 +5,18 @@ version: 0.1.0+1
 
 environment:
   sdk: ^3.13.7
+  # Material moved out of the SDK into material_ui in Flutter 3.47.
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  # Renders a note's Markdown in its Preview tab.
+  flutter_markdown_plus: ^1.0.12
+  # Flutter's official Material library (was package:flutter/material.dart).
+  material_ui: ^1.13.0
+  # Opens reference links, websites and email addresses outside the app.
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:

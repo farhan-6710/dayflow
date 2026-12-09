@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../core/theme/app_text_styles.dart';
-import '../../../core/theme/app_theme_extension.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/app_palette.dart';
 
+/// The selected day and how many tasks it has.
 class TaskDayHeader extends StatelessWidget {
   const TaskDayHeader({super.key, required this.title, required this.count});
 

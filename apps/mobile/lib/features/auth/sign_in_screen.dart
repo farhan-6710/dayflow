@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../core/constants/app_dimensions.dart';
-import '../widgets/auth_brand_header.dart';
-import '../widgets/demo_account_card.dart';
-import '../widgets/sign_in_form.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/features/auth/auth_brand_header.dart';
+import 'package:dayflow/features/auth/demo_account_card.dart';
+import 'package:dayflow/features/auth/sign_in_form.dart';
 
+/// The first screen. The demo card can be dismissed; any button opens the app.
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key, required this.onContinue});
 

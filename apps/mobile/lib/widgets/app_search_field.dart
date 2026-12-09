@@ -1,26 +1,31 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../constants/app_dimensions.dart';
-import '../theme/app_text_styles.dart';
-import '../theme/app_theme_extension.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
 
+/// A compact search input with a leading magnifier. Borders come from the theme.
 class AppSearchField extends StatelessWidget {
-  const AppSearchField({super.key, required this.hint, this.onChanged});
+  const AppSearchField({
+    super.key,
+    required this.hint,
+    this.onChanged,
+    this.focusNode,
+  });
 
   final String hint;
   final ValueChanged<String>? onChanged;
 
+  /// Lets a screen move the cursor here, for example from a search icon.
+  final FocusNode? focusNode;
+
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadius.control),
-      borderSide: BorderSide(color: palette.border),
-    );
     return SizedBox(
       height: 44,
       child: TextField(
         onChanged: onChanged,
+        focusNode: focusNode,
         style: AppTextStyles.bodySmall.copyWith(color: palette.foreground),
         decoration: InputDecoration(
           hintText: hint,
@@ -32,14 +37,7 @@ class AppSearchField extends StatelessWidget {
             size: 20,
             color: palette.foreground,
           ),
-          filled: true,
-          fillColor: palette.card,
           contentPadding: EdgeInsets.zero,
-          border: border,
-          enabledBorder: border,
-          focusedBorder: border.copyWith(
-            borderSide: BorderSide(color: palette.primary),
-          ),
         ),
       ),
     );

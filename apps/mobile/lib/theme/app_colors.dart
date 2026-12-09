@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import 'app_theme_extension.dart';
+import 'package:dayflow/theme/app_palette.dart';
 
 /// Values from shared/brand/theme.json. This is the only file with theme hex values.
 abstract final class AppColors {
@@ -24,7 +24,9 @@ abstract final class AppColors {
     insightUp: Color(0xFF2E513B),
     insightUpBg: Color(0xFFDFECE1),
     insightUpBorder: Color(0xFFBDD0C0),
+    insightDown: Color(0xFF77473A),
     insightDownBg: Color(0xFFF9E9E2),
+    insightDownBorder: Color(0xFFE6CABE),
     tileNeutral: Color(0xFFE6E4D7),
     tileWarm: Color(0xFFF8DFD0),
     tileAmber: Color(0xFFF7ECD2),
@@ -50,7 +52,9 @@ abstract final class AppColors {
     insightUp: Color(0xFFA3C9AE),
     insightUpBg: Color(0xFF1C2720),
     insightUpBorder: Color(0xFF314236),
+    insightDown: Color(0xFFE2BAAC),
     insightDownBg: Color(0xFF2F231F),
+    insightDownBorder: Color(0xFF513D36),
     tileNeutral: Color(0xFF2A2A2A),
     tileWarm: Color(0xFF3A2A23),
     tileAmber: Color(0xFF2E2919),
