@@ -1,6 +1,5 @@
-import 'dart:ui';
+import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/app/app_destination.dart';
@@ -8,42 +7,70 @@ import 'package:dayflow/app/app_router.dart';
 import 'package:dayflow/app/app_shell.dart';
 import 'package:dayflow/app/client_portal_shell.dart';
 import 'package:dayflow/app/portal_destination.dart';
+import 'package:dayflow/app/system_bars.dart';
 import 'package:dayflow/constants/brand_manifest.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/auth/sign_in_screen.dart';
 import 'package:dayflow/models/portal.dart';
+import 'package:dayflow/services/app_services.dart';
+import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/theme/app_theme.dart';
 
-/// The root widget. It owns the in-memory [AppData], which portal is showing
-/// (none means the sign-in screen), and each portal's selected tab.
+/// The root widget. It owns [AppData], follows the Supabase session (none
+/// shows Sign in), and keeps which portal shows and each portal's tab.
 class DayFlowApp extends StatefulWidget {
-  const DayFlowApp({super.key});
+  const DayFlowApp({super.key, this.services});
+
+  /// Fakes in tests; the real Supabase services otherwise.
+  final AppServices? services;
 
   @override
   State<DayFlowApp> createState() => _DayFlowAppState();
 }
 
 class _DayFlowAppState extends State<DayFlowApp> {
-  // Filled from the dummy data; the theme starts from the device.
-  final _data = AppData(
-    themeMode: PlatformDispatcher.instance.platformBrightness == Brightness.dark
-        ? ThemeMode.dark
-        : ThemeMode.light,
-  );
+  late final _data = AppData(services: widget.services);
 
   // Pages opened on top (Account's quick links) switch tabs through this.
   final _workspaceTab = ValueNotifier(AppDestination.home);
   final _portalTab = ValueNotifier(PortalDestination.home);
 
-  /// Null shows the sign-in screen. There is no real auth in this milestone.
+  /// Null shows the sign-in screen.
   Portal? _portal;
+  late final StreamSubscription<AuthAccount?> _session;
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _session = _data.auth.changes.listen(_onSession);
+    // Back in front: fetch again, which also picks up changes made on web.
+    _lifecycle = AppLifecycleListener(
+      onResume: () => _portal == null ? null : _data.loadAll(),
+    );
+  }
 
   @override
   void dispose() {
+    _session.cancel();
+    _lifecycle.dispose();
     _data.dispose();
     _workspaceTab.dispose();
     _portalTab.dispose();
     super.dispose();
+  }
+
+  /// Signed in (or a saved session on start): open the workspace and load.
+  /// Signed out: back to Sign in, with the data and alerts cleared.
+  void _onSession(AuthAccount? account) {
+    if (account == null) {
+      _data.clearAll();
+      _openPortal(null);
+    } else if (_portal == null) {
+      _data.account.showAccount(account);
+      _data.loadAll();
+      _openPortal(Portal.workspace);
+    }
   }
 
   /// Shows a portal, or the sign-in screen for null. A portal opens on Home.
@@ -72,35 +99,16 @@ class _DayFlowAppState extends State<DayFlowApp> {
           darkTheme: AppTheme.dark,
           themeMode: settings.themeMode,
           onGenerateRoute: router.build,
-          builder: (context, child) {
-            final dark = Theme.of(context).brightness == Brightness.dark;
-            final icons = dark ? Brightness.light : Brightness.dark;
-            return AnnotatedRegion<SystemUiOverlayStyle>(
-              value: SystemUiOverlayStyle(
-                statusBarColor: Colors.transparent,
-                statusBarIconBrightness: icons,
-                statusBarBrightness: dark ? Brightness.dark : Brightness.light,
-                systemStatusBarContrastEnforced: false,
-                systemNavigationBarColor: Colors.transparent,
-                systemNavigationBarDividerColor: Colors.transparent,
-                systemNavigationBarIconBrightness: icons,
-                systemNavigationBarContrastEnforced: false,
-              ),
-              child: child ?? const SizedBox.shrink(),
-            );
-          },
+          builder: (context, child) =>
+              SystemBars(child: child ?? const SizedBox.shrink()),
           home: switch (_portal) {
-            null => SignInScreen(
-              onContinue: () => _openPortal(Portal.workspace),
-            ),
+            null => const SignInScreen(),
             Portal.workspace => AppShell(
               tab: _workspaceTab,
-              onSignOut: () => _openPortal(null),
               onOpenPortal: _openPortal,
             ),
             Portal.client => ClientPortalShell(
               tab: _portalTab,
-              onSignOut: () => _openPortal(null),
               onOpenPortal: _openPortal,
             ),
           },

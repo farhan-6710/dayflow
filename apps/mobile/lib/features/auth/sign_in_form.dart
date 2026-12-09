@@ -1,22 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/constants/demo_account.dart';
 import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/features/auth/forgot_password_link.dart';
 import 'package:dayflow/features/auth/sign_in_actions.dart';
+import 'package:dayflow/features/auth/sign_up_form.dart';
+import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
 import 'package:dayflow/widgets/app_toast.dart';
 import 'package:dayflow/widgets/form_sheet.dart';
 
-/// Email and password with a show/hide toggle. Sign in checks the fields,
-/// then checks them against the in-memory account (the demo account unless
-/// Settings changed it), since there is no backend yet.
+/// Email and password with a show/hide toggle, then the sign-in buttons.
+/// A successful sign-in opens the app (it follows the Supabase session).
 class SignInForm extends StatefulWidget {
-  const SignInForm({super.key, required this.onContinue});
-
-  /// Opens the app.
-  final VoidCallback onContinue;
+  const SignInForm({super.key});
 
   @override
   State<SignInForm> createState() => _SignInFormState();
@@ -27,6 +26,7 @@ class _SignInFormState extends State<SignInForm> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   bool _passwordHidden = true;
+  bool _busy = false;
 
   @override
   void dispose() {
@@ -35,17 +35,24 @@ class _SignInFormState extends State<SignInForm> {
     super.dispose();
   }
 
+  /// Runs one auth call with the buttons off, and toasts a failure.
+  Future<void> _run(Future<void> Function(AuthService auth) call) async {
+    setState(() => _busy = true);
+    try {
+      await call(AppDataScope.of(context).auth);
+    } catch (e) {
+      if (mounted) showAppToast(context, AuthService.messageFor(e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   void _signIn() {
     if (!_formKey.currentState!.validate()) {
       showAppToast(context, 'Enter your email and password');
       return;
     }
-    final account = AppDataScope.of(context).account;
-    if (!account.canSignIn(_email.text, _password.text)) {
-      showAppToast(context, 'Wrong email or password. Try the demo account.');
-      return;
-    }
-    widget.onContinue();
+    _run((auth) => auth.signInWithEmail(_email.text, _password.text));
   }
 
   @override
@@ -82,24 +89,18 @@ class _SignInFormState extends State<SignInForm> {
             ),
           ),
           const SizedBox(height: AppSpace.xs),
-          TextButton(
-            onPressed: () => showAppToast(
-              context,
-              'Password reset comes with the real backend',
-            ),
-            style: TextButton.styleFrom(
-              padding: EdgeInsets.zero,
-              foregroundColor: palette.mutedForeground,
-            ),
-            child: Text(
-              'Forgot password?',
-              style: AppTextStyles.label.copyWith(
-                decoration: TextDecoration.underline,
-              ),
-            ),
-          ),
+          const ForgotPasswordLink(),
           const SizedBox(height: AppSpace.sm),
-          SignInActions(onSignIn: _signIn, onContinue: widget.onContinue),
+          SignInActions(
+            busy: _busy,
+            onSignIn: _signIn,
+            onGoogle: () => _run((auth) => auth.signInWithGoogle()),
+            onDemo: () => _run(
+              (auth) =>
+                  auth.signInWithEmail(DemoAccount.email, DemoAccount.password),
+            ),
+            onCreateAccount: () => showSignUpSheet(context),
+          ),
         ],
       ),
     );

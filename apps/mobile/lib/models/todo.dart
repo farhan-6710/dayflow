@@ -1,6 +1,7 @@
 import 'package:dayflow/models/has_id.dart';
 
-/// A dashboard todo.
+/// A dashboard todo: one `todos` row. [done] is `status = 'completed'`,
+/// [details] is `description`.
 class Todo implements HasId {
   const Todo({
     required this.id,

@@ -1,36 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/features/dashboard/todo_form.dart';
+import 'package:dayflow/features/dashboard/todo_actions.dart';
 import 'package:dayflow/features/dashboard/todo_row.dart';
-import 'package:dayflow/models/todo.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_card.dart';
 import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/app_section_header.dart';
-import 'package:dayflow/widgets/app_toast.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
 
-/// Todos: add, tick, edit, delete, and drag the handle to reorder.
+/// Todos from Supabase: add, tick, edit, delete, and drag the handle to
+/// reorder. Each change is saved, then toasted.
 class TodoListCard extends StatelessWidget {
   const TodoListCard({super.key});
 
-  Future<void> _add(BuildContext context) async {
-    final store = AppDataScope.of(context).todos;
-    final todo = await showFormSheet<Todo>(
-      context,
-      title: 'New todo',
-      form: const TodoForm(),
-    );
-    if (todo == null || !context.mounted) return;
-    store.add(todo);
-    showAppToast(context, 'Todo added');
-  }
-
   @override
   Widget build(BuildContext context) {
-    final store = AppDataScope.of(context).todos;
+    final data = AppDataScope.of(context).todos;
     return AppCard(
       padding: const EdgeInsets.all(AppSpace.lg),
       child: Column(
@@ -41,13 +27,31 @@ class TodoListCard extends StatelessWidget {
             trailing: AppIconButton(
               icon: Icons.add_rounded,
               label: 'New todo',
-              onPressed: () => _add(context),
+              onPressed: () => TodoActions.add(context),
             ),
           ),
           const SizedBox(height: AppSpace.sm),
-          ValueListenableBuilder(
-            valueListenable: store,
-            builder: (context, todos, _) {
+          ListenableBuilder(
+            listenable: Listenable.merge([
+              data.items,
+              data.loading,
+              data.error,
+            ]),
+            builder: (context, _) {
+              final todos = data.items.value;
+              if (todos.isEmpty && data.loading.value) {
+                return const Padding(
+                  padding: EdgeInsets.all(AppSpace.lg),
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              }
+              if (data.error.value case final error? when todos.isEmpty) {
+                return AppEmptyState(
+                  icon: Icons.cloud_off_outlined,
+                  title: 'Todos did not load',
+                  message: error,
+                );
+              }
               if (todos.isEmpty) {
                 return const AppEmptyState(
                   icon: Icons.checklist_rounded,
@@ -60,7 +64,8 @@ class TodoListCard extends StatelessWidget {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 buildDefaultDragHandles: false,
-                onReorderItem: store.move,
+                onReorderItem: (from, to) =>
+                    TodoActions.move(context, from, to),
                 children: [
                   for (final (index, todo) in todos.indexed)
                     TodoRow(key: ValueKey(todo.id), todo: todo, index: index),

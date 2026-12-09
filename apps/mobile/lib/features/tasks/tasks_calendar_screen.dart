@@ -4,19 +4,18 @@ import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/tasks/calendar_header.dart';
 import 'package:dayflow/features/tasks/day_task_list.dart';
 import 'package:dayflow/features/tasks/month_calendar_grid.dart';
-import 'package:dayflow/features/tasks/task_form.dart';
+import 'package:dayflow/features/tasks/task_actions.dart';
 import 'package:dayflow/features/tasks/task_queries.dart';
-import 'package:dayflow/models/task.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/app_card.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/app_search_field.dart';
-import 'package:dayflow/widgets/app_toast.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/page_scaffold.dart';
 
-/// A month grid, then the selected day's tasks. Opens on today.
+/// A month grid, then the selected day's tasks, from Supabase. Opens on
+/// today; pull down to reload.
 class TasksCalendarScreen extends StatefulWidget {
   const TasksCalendarScreen({super.key});
 
@@ -33,24 +32,14 @@ class _TasksCalendarScreenState extends State<TasksCalendarScreen> {
   void _changeMonth(int by) =>
       setState(() => _month = DateTime(_month.year, _month.month + by));
 
-  Future<void> _add() async {
-    final store = AppDataScope.of(context).tasks;
-    final task = await showFormSheet<Task>(
-      context,
-      title: 'New task',
-      form: TaskForm(day: _selected),
-    );
-    if (task == null || !mounted) return;
-    store.add(task);
-    showAppToast(context, 'Task added');
-  }
-
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder(
-      valueListenable: AppDataScope.of(context).tasks,
-      builder: (context, tasks, _) => PageScaffold(
+    final data = AppDataScope.of(context).tasks;
+    return ListenableBuilder(
+      listenable: Listenable.merge([data.items, data.loading, data.error]),
+      builder: (context, _) => PageScaffold(
         title: 'Tasks Calendar',
+        onRefresh: data.load,
         actions: [
           AppIconButton(
             icon: Icons.search_rounded,
@@ -61,9 +50,18 @@ class _TasksCalendarScreenState extends State<TasksCalendarScreen> {
               _query = '';
             }),
           ),
-          AppAddButton(label: 'Add task', onPressed: _add),
+          AppAddButton(
+            label: 'Add task',
+            onPressed: () => TaskActions.add(context, _selected),
+          ),
         ],
         children: [
+          if (data.error.value case final error?)
+            AppEmptyState(
+              icon: Icons.cloud_off_outlined,
+              title: 'Tasks did not load',
+              message: error,
+            ),
           AppCard(
             padding: const EdgeInsets.all(AppSpace.md),
             child: Column(
@@ -77,7 +75,7 @@ class _TasksCalendarScreenState extends State<TasksCalendarScreen> {
                 MonthCalendarGrid(
                   month: _month,
                   selected: _selected,
-                  statuses: statusesByDay(tasks),
+                  statuses: statusesByDay(data.items.value),
                   onSelect: (date) => setState(() => _selected = date),
                 ),
               ],
@@ -92,10 +90,13 @@ class _TasksCalendarScreenState extends State<TasksCalendarScreen> {
                 onChanged: (value) => setState(() => _query = value),
               ),
             ),
-          DayTaskList(
-            day: _selected,
-            tasks: tasksOn(tasks, _selected, query: _query),
-          ),
+          if (data.loading.value && data.items.value.isEmpty)
+            const Center(child: CircularProgressIndicator())
+          else
+            DayTaskList(
+              day: _selected,
+              tasks: tasksOn(data.items.value, _selected, query: _query),
+            ),
         ],
       ),
     );

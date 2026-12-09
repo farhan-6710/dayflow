@@ -34,10 +34,7 @@ void main() {
       testWidgets('sign in renders in $themeName on a $name', (tester) async {
         useSize(tester, size);
         await tester.pumpWidget(
-          MaterialApp(
-            theme: theme,
-            home: SignInScreen(onContinue: () {}),
-          ),
+          MaterialApp(theme: theme, home: const SignInScreen()),
         );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);

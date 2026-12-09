@@ -16,6 +16,7 @@ class PageScaffold extends StatelessWidget {
     this.title,
     this.center,
     this.actions = const [],
+    this.onRefresh,
     required this.children,
   });
 
@@ -26,10 +27,25 @@ class PageScaffold extends StatelessWidget {
   /// Shown in the top bar instead of the brand (Home can pass a custom widget).
   final Widget? center;
   final List<Widget> actions;
+
+  /// Pull down to reload, on pages whose data comes from Supabase.
+  final RefreshCallback? onRefresh;
   final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
+    final list = ListView(
+      // Pull to refresh needs a list that scrolls even when it is short.
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpace.page,
+        AppSpace.sm,
+        AppSpace.page,
+        AppSpace.xxl,
+      ),
+      children: children,
+    );
+    final refresh = onRefresh;
     return SafeArea(
       bottom: false,
       child: Column(
@@ -74,15 +90,9 @@ class PageScaffold extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpace.page,
-                AppSpace.sm,
-                AppSpace.page,
-                AppSpace.xxl,
-              ),
-              children: children,
-            ),
+            child: refresh == null
+                ? list
+                : RefreshIndicator(onRefresh: refresh, child: list),
           ),
         ],
       ),

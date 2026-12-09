@@ -89,7 +89,7 @@ void main() {
     });
 
     test('covers three months back to the end of next month', () {
-      final days = tasks.map((task) => task.date);
+      final days = tasks.map((task) => task.date!);
       expect(days.reduce((a, b) => a.isBefore(b) ? a : b), DateTime(2026, 9));
       expect(
         days.reduce((a, b) => a.isAfter(b) ? a : b),
@@ -98,9 +98,9 @@ void main() {
     });
 
     test('future tasks are to do and most past ones are done', () {
-      final future = tasks.where((task) => task.date.isAfter(today));
+      final future = tasks.where((task) => task.date!.isAfter(today));
       expect(future.every((task) => task.status == TaskStatus.todo), isTrue);
-      final past = tasks.where((task) => task.date.isBefore(today)).toList();
+      final past = tasks.where((task) => task.date!.isBefore(today)).toList();
       final done = past.where((task) => task.status == TaskStatus.done).length;
       expect(done / past.length, greaterThan(0.8));
     });

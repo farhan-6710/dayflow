@@ -14,12 +14,10 @@ class ClientPortalShell extends StatelessWidget {
   const ClientPortalShell({
     super.key,
     required this.tab,
-    required this.onSignOut,
     required this.onOpenPortal,
   });
 
   final ValueNotifier<PortalDestination> tab;
-  final VoidCallback onSignOut;
   final ValueChanged<Portal> onOpenPortal;
 
   @override
@@ -28,7 +26,6 @@ class ClientPortalShell extends StatelessWidget {
       tab: tab,
       destinations: PortalDestination.values,
       tabs: PortalDestination.values,
-      onSignOut: onSignOut,
       pageFor: (destination) => switch (destination) {
         PortalDestination.home => const PortalDashboardScreen(),
         PortalDestination.projects => const PortalProjectsScreen(),

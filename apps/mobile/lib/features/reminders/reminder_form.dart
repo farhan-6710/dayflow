@@ -1,17 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/constants/dummy_data/dummy_reminders.dart';
 import 'package:dayflow/data/list_store.dart';
-import 'package:dayflow/features/reminders/weekday_chips.dart';
+import 'package:dayflow/features/reminders/reminder_off_field.dart';
+import 'package:dayflow/features/reminders/repeat_days_field.dart';
 import 'package:dayflow/models/reminder.dart';
-import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/time_text.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
 import 'package:dayflow/widgets/form_sheet.dart';
 
-/// New or edit reminder: title, description, time and repeat days.
+/// New or edit reminder: title, description, time, repeat days, and
+/// "Turn off for now" with an optional end date, as on web.
 class ReminderForm extends StatefulWidget {
   const ReminderForm({super.key, this.initial});
 
@@ -31,6 +29,8 @@ class _ReminderFormState extends State<ReminderForm> {
     text: widget.initial?.time ?? '9:00 AM',
   );
   late List<bool> _days = widget.initial?.days ?? List.filled(7, true);
+  late bool _isOff = widget.initial?.isDisabled ?? false;
+  late DateTime? _offUntil = widget.initial?.disabledUntil;
 
   @override
   void dispose() {
@@ -53,14 +53,15 @@ class _ReminderFormState extends State<ReminderForm> {
     title: _title.text.trim(),
     description: _description.text.trim(),
     time: _time.text,
-    icon: widget.initial?.icon ?? DummyReminders.newIcon,
+    icon: widget.initial?.icon ?? Reminder.defaultIcon,
     iconTurns: widget.initial?.iconTurns ?? 0,
     days: _days,
+    isDisabled: _isOff,
+    disabledUntil: _isOff ? _offUntil : null,
   );
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
     return SheetForm<Reminder>(
       onSave: _build,
       fields: [
@@ -77,35 +78,17 @@ class _ReminderFormState extends State<ReminderForm> {
           onTap: _pickTime,
           suffix: const Icon(Icons.schedule_rounded),
         ),
-        // A FormField, so "no day chosen" fails Save like any other field.
-        FormField<List<bool>>(
-          initialValue: _days,
-          validator: (_) =>
-              _days.contains(true) ? null : 'Choose at least one day',
-          builder: (field) => Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: AppSpace.sm,
-            children: [
-              Text(
-                'Repeat on',
-                style: AppTextStyles.label.copyWith(color: palette.foreground),
-              ),
-              WeekdayChips(
-                days: _days,
-                onChanged: (days) {
-                  setState(() => _days = days);
-                  field.didChange(days);
-                },
-              ),
-              if (field.hasError)
-                Text(
-                  field.errorText!,
-                  style: AppTextStyles.caption.copyWith(
-                    color: palette.destructive,
-                  ),
-                ),
-            ],
-          ),
+        RepeatDaysField(
+          days: _days,
+          onChanged: (days) => setState(() => _days = days),
+        ),
+        ReminderOffField(
+          isOff: _isOff,
+          until: _offUntil,
+          onChanged: (isOff, until) => setState(() {
+            _isOff = isOff;
+            _offUntil = until;
+          }),
         ),
       ],
     );

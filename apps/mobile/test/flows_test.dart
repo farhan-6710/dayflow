@@ -1,8 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/app/app.dart';
-
 import 'helpers.dart';
 
 /// Sign in, todos and the time tracker.
@@ -11,18 +9,14 @@ void main() {
 
   testWidgets('sign in accepts only the demo account', (tester) async {
     useSize(tester, const Size(390, 844));
-    await tester.pumpWidget(const DayFlowApp());
-    await tester.pumpAndSettle();
+    await startApp(tester);
     final fields = find.byType(TextFormField);
 
     await tester.enterText(fields.at(0), 'someone@else.com');
     await tester.enterText(fields.at(1), 'nope');
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pumpAndSettle();
-    expect(
-      find.text('Wrong email or password. Try the demo account.'),
-      findsOneWidget,
-    );
+    expect(find.text('Invalid login credentials'), findsOneWidget);
 
     await tester.enterText(fields.at(0), 'dayflow.demo@gmail.com');
     await tester.enterText(fields.at(1), 'Dayflow@1234');

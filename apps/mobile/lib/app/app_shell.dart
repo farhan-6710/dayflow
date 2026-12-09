@@ -13,15 +13,9 @@ import 'package:dayflow/models/portal.dart';
 
 /// The workspace: five tabs, with Daily Reminders in the drawer.
 class AppShell extends StatelessWidget {
-  const AppShell({
-    super.key,
-    required this.tab,
-    required this.onSignOut,
-    required this.onOpenPortal,
-  });
+  const AppShell({super.key, required this.tab, required this.onOpenPortal});
 
   final ValueNotifier<AppDestination> tab;
-  final VoidCallback onSignOut;
   final ValueChanged<Portal> onOpenPortal;
 
   @override
@@ -30,7 +24,6 @@ class AppShell extends StatelessWidget {
       tab: tab,
       destinations: AppDestination.values,
       tabs: AppDestination.tabs,
-      onSignOut: onSignOut,
       pageFor: (destination) => switch (destination) {
         AppDestination.home => const DashboardScreen(),
         AppDestination.tasks => const TasksCalendarScreen(),

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/features/reminders/reminder_form.dart';
+import 'package:dayflow/features/reminders/reminder_actions.dart';
 import 'package:dayflow/features/reminders/reminder_icon_tile.dart';
 import 'package:dayflow/features/reminders/reminder_schedule.dart';
 import 'package:dayflow/features/reminders/weekday_chips.dart';
@@ -11,35 +10,17 @@ import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_card.dart';
 import 'package:dayflow/widgets/app_row_menu.dart';
-import 'package:dayflow/widgets/app_toast.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
 
 /// One reminder: icon tile, title, description, next time and repeat days.
 class ReminderCard extends StatelessWidget {
   const ReminderCard({super.key, required this.reminder});
-
-  Future<void> _edit(BuildContext context) async {
-    final store = AppDataScope.of(context).reminders;
-    final edited = await showFormSheet<Reminder>(
-      context,
-      title: 'Edit reminder',
-      form: ReminderForm(initial: reminder),
-    );
-    if (edited == null || !context.mounted) return;
-    store.update(edited);
-    showAppToast(context, 'Reminder updated');
-  }
-
-  void _delete(BuildContext context) {
-    AppDataScope.of(context).reminders.remove(reminder.id);
-    showAppToast(context, 'Reminder deleted');
-  }
 
   final Reminder reminder;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final isActive = reminder.isActiveOn(DateTime.now());
     return AppCard(
       padding: const EdgeInsets.fromLTRB(
         AppSpace.lg,
@@ -63,7 +44,9 @@ class ReminderCard extends StatelessWidget {
                     Text(
                       reminder.title,
                       style: AppTextStyles.cardTitle.copyWith(
-                        color: palette.foreground,
+                        color: isActive
+                            ? palette.foreground
+                            : palette.mutedForeground,
                       ),
                     ),
                     if (reminder.description.isNotEmpty)
@@ -80,8 +63,8 @@ class ReminderCard extends StatelessWidget {
               ),
               AppRowMenu(
                 itemName: reminder.title,
-                onEdit: () => _edit(context),
-                onDelete: () => _delete(context),
+                onEdit: () => ReminderActions.edit(context, reminder),
+                onDelete: () => ReminderActions.delete(context, reminder),
               ),
             ],
           ),

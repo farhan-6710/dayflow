@@ -35,7 +35,7 @@ List<Metric> accountStats(AppData data, Portal portal) {
       ),
     ];
   }
-  final pending = data.tasks.value.where((task) => task.status.isOpen);
+  final pending = data.tasks.items.value.where((task) => task.status.isOpen);
   return [
     Metric(
       label: 'Pending tasks',
@@ -49,7 +49,7 @@ List<Metric> accountStats(AppData data, Portal portal) {
     ),
     Metric(
       label: 'Reminders',
-      value: '${data.reminders.value.length}',
+      value: '${data.reminders.items.value.length}',
       icon: Icons.event_repeat_outlined,
     ),
   ];

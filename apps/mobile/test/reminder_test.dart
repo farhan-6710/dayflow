@@ -1,0 +1,87 @@
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:dayflow/features/reminders/reminder_schedule.dart';
+import 'package:dayflow/models/reminder.dart';
+import 'package:dayflow/services/reminder_mapping.dart';
+
+/// Which alerts the phone schedules, and the row web reads back.
+void main() {
+  // Wednesday 9 December 2026, 10:00.
+  final now = DateTime(2026, 12, 9, 10);
+  const everyDay = [true, true, true, true, true, true, true];
+  const monAndFri = [true, false, false, false, true, false, false];
+
+  Reminder reminder({
+    String time = '9:00 AM',
+    List<bool> days = everyDay,
+    bool isDisabled = false,
+    DateTime? until,
+  }) => Reminder(
+    id: 'r',
+    title: 'R',
+    description: '',
+    time: time,
+    days: days,
+    isDisabled: isDisabled,
+    disabledUntil: until,
+  );
+
+  group('firstAlerts', () {
+    test('every day is one alert, tomorrow once today has passed', () {
+      expect(reminder().firstAlerts(now), [DateTime(2026, 12, 10, 9)]);
+    });
+
+    test('chosen days get one weekly alert each', () {
+      expect(reminder(time: '6:30 PM', days: monAndFri).firstAlerts(now), [
+        DateTime(2026, 12, 11, 18, 30),
+        DateTime(2026, 12, 14, 18, 30),
+      ]);
+    });
+
+    test('off for good schedules nothing', () {
+      expect(reminder(isDisabled: true).firstAlerts(now), isEmpty);
+    });
+
+    test('off until a date starts the day after it', () {
+      final until = DateTime(2026, 12, 20);
+      expect(reminder(isDisabled: true, until: until).firstAlerts(now), [
+        DateTime(2026, 12, 21, 9),
+      ]);
+    });
+
+    test('an unreadable time schedules nothing', () {
+      expect(reminder(time: 'soon').firstAlerts(now), isEmpty);
+    });
+  });
+
+  test('the card says when a reminder is off', () {
+    final until = DateTime(2026, 12, 20);
+    expect(
+      nextReminderLabel(reminder(isDisabled: true, until: until), now),
+      'Off until Dec 20, 9:00 AM',
+    );
+  });
+
+  test('a row round-trips in the shape web stores', () {
+    final row = {
+      'id': 'a1',
+      'title': 'Stand-up',
+      'description': null,
+      'reminder_time': '9:30 AM',
+      'days_of_week': ['mon', 'fri'],
+      'is_disabled': true,
+      'disabled_until': '2026-12-20',
+    };
+    final parsed = ReminderMapping.fromRow(row);
+    expect(parsed.days, monAndFri);
+    expect(parsed.description, '');
+    expect(ReminderMapping.toRow(parsed), {
+      'title': 'Stand-up',
+      'description': null,
+      'reminder_time': '9:30 AM',
+      'days_of_week': ['mon', 'fri'],
+      'is_disabled': true,
+      'disabled_until': '2026-12-20',
+    });
+  });
+}

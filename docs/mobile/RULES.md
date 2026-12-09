@@ -38,7 +38,7 @@ Follow [Effective Dart](https://dart.dev/effective-dart).
 
 ## 4. Architecture and folders
 
-`screen` → `widget` → `AppData` store → dummy data today, Supabase later.
+`screen` → `widget` → `AppData` store → service (`lib/services/`) → Supabase. Screens not connected yet still read dummy data.
 
 | Folder (`apps/mobile/lib`) | Holds |
 |--------|-------|
@@ -96,7 +96,8 @@ Follow [Effective Dart](https://dart.dev/effective-dart).
 
 ## 9. Security and scope
 
-- This milestone is UI only: no database, Supabase, HTTP, Firebase, real sign-in, notifications, analytics or persistence. Dummy data lives in memory and resets when the app restarts.
+- Auth, reminders, tasks and todos use Supabase (same project as web); reminder alerts are local notifications ([REMINDERS.md](./REMINDERS.md)). Every other screen still runs on in-memory dummy data until its phase connects it. supabase-dart sorts descending by default: always pass `ascending:`. No Firebase or analytics yet.
+- Supabase calls only in `lib/services/`; table and column names only in `services/db.dart`. Widget tests use the fakes in `test/fakes.dart`, never the network.
 - No secrets in code. The demo account is public by design (as on web).
 - Build nothing outside the [PRD](../PRD.md) and [DESIGN.md](./DESIGN.md).
 - Never claim a feature works unless it is implemented and verified.

@@ -21,9 +21,13 @@ class AnalyticsScreen extends StatelessWidget {
     final data = AppDataScope.of(context);
     final palette = context.palette;
     return ListenableBuilder(
-      listenable: Listenable.merge([data.tasks, data.notes, data.projects]),
+      listenable: Listenable.merge([
+        data.tasks.items,
+        data.notes,
+        data.projects,
+      ]),
       builder: (context, _) {
-        final tasks = data.tasks.value;
+        final tasks = data.tasks.items.value;
         final totals = taskTotals(tasks);
         final byStatus = tasksByStatus(tasks);
         return DetailScaffold(

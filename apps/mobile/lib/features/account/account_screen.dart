@@ -29,9 +29,9 @@ class AccountScreen extends StatelessWidget {
     return ListenableBuilder(
       listenable: Listenable.merge([
         data.account.profile,
-        data.tasks,
+        data.tasks.items,
         data.projects,
-        data.reminders,
+        data.reminders.items,
         data.activities,
       ]),
       builder: (context, _) => DetailScaffold(

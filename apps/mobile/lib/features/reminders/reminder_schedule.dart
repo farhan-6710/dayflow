@@ -1,23 +1,29 @@
+import 'package:material_ui/material_ui.dart';
+
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/utils/date_formatters.dart';
-import 'package:dayflow/utils/time_text.dart';
 
-/// When a reminder fires next, as card text: "Next: Today, 6:00 PM".
-/// Looks up to a week ahead for the first repeat day whose time is still to come.
+/// When a reminder fires next, as card text: "Next: Today, 6:00 PM", or
+/// when it is off, "Off until Dec 12, 7:00 AM" (as on web).
 String nextReminderLabel(Reminder reminder, DateTime now) {
-  final minutes = TimeText.minutesOf(reminder.time);
-  final nowMinutes = now.hour * 60 + now.minute;
-  for (var offset = 0; offset <= 7; offset++) {
-    // `weekday` is 1 for Monday, and `days` starts on Monday.
-    final weekdayIndex = (now.weekday - 1 + offset) % 7;
-    final laterToday = offset > 0 || minutes > nowMinutes;
-    if (!reminder.days[weekdayIndex] || !laterToday) continue;
-    final day = switch (offset) {
-      0 => 'Today',
-      1 => 'Tomorrow',
-      _ => DateFormatters.weekdayNames[weekdayIndex],
-    };
-    return 'Next: $day, ${reminder.time}';
+  if (!reminder.isActiveOn(now)) {
+    final until = reminder.disabledUntil;
+    final when = until == null
+        ? ''
+        : ' until ${DateFormatters.monthDay(until)}';
+    return 'Off$when, ${reminder.time}';
   }
-  return 'No repeat days chosen';
+  final alerts = [...reminder.firstAlerts(now)]..sort();
+  if (alerts.isEmpty) return 'No repeat days chosen';
+  final next = alerts.first;
+  final offset = DateUtils.dateOnly(next)
+      .difference(DateUtils.dateOnly(now))
+      .inDays;
+  final day = switch (offset) {
+    0 => 'Today',
+    1 => 'Tomorrow',
+    // `weekdayNames` starts on Monday, and `weekday` is 1 for Monday.
+    _ => DateFormatters.weekdayNames[next.weekday - 1],
+  };
+  return 'Next: $day, ${reminder.time}';
 }

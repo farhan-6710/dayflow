@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/app/nav_destination.dart';
+import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/widgets/app_toast.dart';
 import 'package:dayflow/widgets/brand_title.dart';
 
 /// Lists every destination of a portal, in the web sidebar's look, then
@@ -14,13 +16,23 @@ class AppDrawer<T extends NavDestination> extends StatelessWidget {
     required this.destinations,
     required this.current,
     required this.onSelect,
-    required this.onSignOut,
   });
 
   final List<T> destinations;
   final T current;
   final ValueChanged<T> onSelect;
-  final VoidCallback onSignOut;
+
+  /// The app then shows Sign in (it follows the session).
+  Future<void> _signOut(BuildContext context) async {
+    try {
+      await AppDataScope.of(context).auth.signOut();
+    } catch (e) {
+      debugPrint('Sign out failed: $e');
+      if (context.mounted) {
+        showAppToast(context, 'Could not sign out. Try again.');
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +60,7 @@ class AppDrawer<T extends NavDestination> extends StatelessWidget {
               ),
             const Divider(height: AppSpace.xxl),
             ListTile(
-              onTap: onSignOut,
+              onTap: () => _signOut(context),
               leading: Icon(Icons.logout_rounded, color: palette.foreground),
               title: Text(
                 'Sign out',

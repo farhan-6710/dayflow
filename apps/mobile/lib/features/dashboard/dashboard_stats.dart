@@ -15,7 +15,9 @@ List<Metric> dashboardMetrics(
 ) {
   final today = DateFormatters.dayOf(now);
   final open = tasks.where((task) => task.status.isOpen);
-  final overdue = open.where((task) => task.date.isBefore(today)).length;
+  final overdue = open
+      .where((task) => task.date?.isBefore(today) ?? false)
+      .length;
   final done = tasks.where((task) => task.status == TaskStatus.done).length;
   return [
     Metric(
@@ -62,8 +64,11 @@ List<(String, String)> weeklyInsights(List<Task> tasks, DateTime now) {
     weekStart.day + 7,
   );
 
-  bool inRange(Task task, DateTime from, DateTime to) =>
-      !task.date.isBefore(from) && task.date.isBefore(to);
+  bool inRange(Task task, DateTime from, DateTime to) {
+    final date = task.date;
+    return date != null && !date.isBefore(from) && date.isBefore(to);
+  }
+
   int completedIn(DateTime from, DateTime to) => tasks
       .where(
         (task) => task.status == TaskStatus.done && inRange(task, from, to),
@@ -75,7 +80,8 @@ List<(String, String)> weeklyInsights(List<Task> tasks, DateTime now) {
   );
   final perWeekday = List.filled(7, 0);
   for (final task in thisWeek) {
-    perWeekday[task.date.weekday - 1]++;
+    final date = task.date;
+    if (date != null) perWeekday[date.weekday - 1]++;
   }
   final busiest = perWeekday.indexOf(
     perWeekday.reduce((a, b) => a > b ? a : b),

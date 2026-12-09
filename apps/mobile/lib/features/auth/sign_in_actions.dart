@@ -4,22 +4,28 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/features/auth/google_mark.dart';
-import 'package:dayflow/widgets/app_toast.dart';
 
 /// Sign in, Google and demo buttons, then the create-account link.
-/// Google and demo open the app straight away: there is no real auth yet.
+/// While [busy] (a sign-in is running) the buttons are off.
 class SignInActions extends StatelessWidget {
   const SignInActions({
     super.key,
+    required this.busy,
     required this.onSignIn,
-    required this.onContinue,
+    required this.onGoogle,
+    required this.onDemo,
+    required this.onCreateAccount,
   });
+
+  final bool busy;
 
   /// Checks the typed email and password.
   final VoidCallback onSignIn;
+  final VoidCallback onGoogle;
 
-  /// Opens the app without checking anything.
-  final VoidCallback onContinue;
+  /// Signs in to the shared public demo account.
+  final VoidCallback onDemo;
+  final VoidCallback onCreateAccount;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +35,7 @@ class SignInActions extends StatelessWidget {
       spacing: AppSpace.md,
       children: [
         FilledButton(
-          onPressed: onSignIn,
+          onPressed: busy ? null : onSignIn,
           style: FilledButton.styleFrom(minimumSize: size),
           child: const Text('Sign in'),
         ),
@@ -47,7 +53,7 @@ class SignInActions extends StatelessWidget {
           ],
         ),
         OutlinedButton.icon(
-          onPressed: onContinue,
+          onPressed: busy ? null : onGoogle,
           style: OutlinedButton.styleFrom(
             minimumSize: size,
             foregroundColor: palette.foreground,
@@ -58,7 +64,7 @@ class SignInActions extends StatelessWidget {
           label: const Text('Continue with Google'),
         ),
         FilledButton.icon(
-          onPressed: onContinue,
+          onPressed: busy ? null : onDemo,
           style: FilledButton.styleFrom(
             minimumSize: size,
             backgroundColor: palette.success,
@@ -79,10 +85,7 @@ class SignInActions extends StatelessWidget {
               ),
             ),
             TextButton(
-              onPressed: () => showAppToast(
-                context,
-                'Creating accounts comes with the real backend',
-              ),
+              onPressed: busy ? null : onCreateAccount,
               style: TextButton.styleFrom(foregroundColor: palette.foreground),
               child: Text(
                 'Create an account',

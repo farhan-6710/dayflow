@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/features/tasks/task_form.dart';
+import 'package:dayflow/features/tasks/task_actions.dart';
 import 'package:dayflow/features/tasks/task_status_chip.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
@@ -9,29 +8,11 @@ import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_card.dart';
 import 'package:dayflow/widgets/app_row_menu.dart';
-import 'package:dayflow/widgets/app_toast.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
 
-/// One task card: time range, title, status chip and the row menu.
+/// One task card: time range (an hour, as on web), title, status chip and
+/// the row menu.
 class TaskListItem extends StatelessWidget {
   const TaskListItem({super.key, required this.task});
-
-  Future<void> _edit(BuildContext context) async {
-    final store = AppDataScope.of(context).tasks;
-    final edited = await showFormSheet<Task>(
-      context,
-      title: 'Edit task',
-      form: TaskForm(initial: task, day: task.date),
-    );
-    if (edited == null || !context.mounted) return;
-    store.update(edited);
-    showAppToast(context, 'Task updated');
-  }
-
-  void _delete(BuildContext context) {
-    AppDataScope.of(context).tasks.remove(task.id);
-    showAppToast(context, 'Task deleted');
-  }
 
   final Task task;
 
@@ -55,17 +36,18 @@ class TaskListItem extends StatelessWidget {
               spacing: AppSpace.xs,
               children: [
                 Text(
-                  task.start,
+                  task.start ?? 'No time',
                   style: AppTextStyles.label.copyWith(
                     color: palette.foreground,
                   ),
                 ),
-                Text(
-                  task.end,
-                  style: AppTextStyles.label.copyWith(
-                    color: palette.mutedForeground,
+                if (task.end case final end?)
+                  Text(
+                    end,
+                    style: AppTextStyles.label.copyWith(
+                      color: palette.mutedForeground,
+                    ),
                   ),
-                ),
               ],
             ),
           ),
@@ -87,8 +69,8 @@ class TaskListItem extends StatelessWidget {
           ),
           AppRowMenu(
             itemName: task.title,
-            onEdit: () => _edit(context),
-            onDelete: () => _delete(context),
+            onEdit: () => TaskActions.edit(context, task),
+            onDelete: () => TaskActions.delete(context, task),
           ),
         ],
       ),

@@ -1,8 +1,8 @@
 # Architecture — DayFlow (mobile)
 
-A Flutter app for iOS and Android. The current milestone is **UI only**: every screen works on in-memory dummy data, with no database, backend or accounts. What to build: [DESIGN.md](./DESIGN.md). Shared product and data: [PRD](../PRD.md).
+A Flutter app for iOS and Android. Sign-in, Daily Reminders, the Tasks calendar and dashboard todos use the shared Supabase project; every other screen still works on in-memory dummy data and moves to Supabase one phase at a time. Reminders: [REMINDERS.md](./REMINDERS.md). What to build: [DESIGN.md](./DESIGN.md). Shared product and data: [PRD](../PRD.md).
 
-## Stack for this milestone
+## Stack
 
 Flutter `>=3.47` (built and tested on 3.50), Dart SDK `^3.13.7`, Material 3. Dependencies:
 
@@ -11,9 +11,11 @@ Flutter `>=3.47` (built and tested on 3.50), Dart SDK `^3.13.7`, Material 3. Dep
 | `material_ui` | Flutter's official Material library. It moved out of the SDK in Flutter 3.47, and `package:flutter/material.dart` is deprecated. Import `package:material_ui/material_ui.dart`. |
 | `url_launcher` | Opens reference links, websites and email addresses outside the app (http, https and mailto only, through `utils/safe_link.dart`). |
 | `flutter_markdown_plus` | Renders a note's Markdown in its Preview tab. It still uses the SDK's old Material types, so it can't read our `material_ui` theme: `note_markdown_style.dart` sets every style from our tokens. |
+| `supabase_flutter` | Auth (email, Google through the browser and `dayflow://auth/callback`) and data. It saves the session and handles the deep link itself. |
+| `flutter_local_notifications`, `timezone`, `flutter_timezone` | Reminder alerts the phone fires on its own at local time ([REMINDERS.md](./REMINDERS.md)). |
 | `flutter_lints` (dev) | Analysis, plus `always_use_package_imports` in `analysis_options.yaml` |
 
-Local state uses `StatefulWidget` and `setState`. Animation uses Flutter's built-in implicit widgets. The chart is a `CustomPainter`. Fonts (Ovo, Young Serif) are bundled. Icons come from Material's outlined set. There are no env vars or config files. Add a package only under the rule in [DESIGN.md](./DESIGN.md#dependencies).
+Local state uses `StatefulWidget` and `setState`. Animation uses Flutter's built-in implicit widgets. The chart is a `CustomPainter`. Fonts (Ovo, Young Serif) are bundled. Icons come from Material's outlined set. Supabase values come from `--dart-define-from-file=env.json` (copy `env.example.json`; `env.json` is git-ignored): only `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, the same public values as web. Run with `flutter run --dart-define-from-file=env.json`. Add a package only under the rule in [DESIGN.md](./DESIGN.md#dependencies).
 
 ## Folders
 
@@ -88,17 +90,10 @@ Brand copy comes from `lib/constants/brand_manifest.dart`. `bun run brand:genera
 
 Not released. Bundle id is `com.dayflow.dayflow` for now (see [MEMORY.md](./MEMORY.md)).
 
-## When the database is connected (later milestone)
+## Services and Supabase
 
-Not part of this milestone. Add a data layer without rewriting the screens, following [Flutter's architecture guide](https://docs.flutter.dev/app-architecture/recommendations). `AppData`'s stores load from services instead of `dummy_data/` and write through them, so screens keep their widgets.
+`lib/services/` holds every outside call: `supabase_setup.dart` (starts the client), `auth_service.dart`, `reminder_service.dart` (with `reminder_mapping.dart`), `task_service.dart` and `todo_service.dart` (with `work_item_mapping.dart`), `db.dart` (table and column names) and `reminder_alerts.dart` (local notifications). `AppServices` bundles them; `DayFlowApp(services: ...)` takes fakes in tests.
 
-| Need | Likely choice |
-|------|---------------|
-| Backend and auth | `supabase_flutter`, with `flutter_secure_storage` for the session |
-| State | `flutter_riverpod`, once real async data needs sharing |
-| Navigation | `go_router`, once deep links (`dayflow://auth/callback`) arrive |
-| Models | `freezed`, `json_serializable` |
-| Reminder alerts | `flutter_local_notifications`, `timezone`, `flutter_timezone` |
-| Data flow | View → ViewModel → Repository → Service → Supabase |
+`DayFlowApp` listens to the Supabase session: a session (saved or new) opens the workspace and loads reminders; none shows Sign in and cancels every alert. Coming back to the front reloads reminders. `AppData.reminders`, `.tasks` and `.todos` are `ReminderData`, `TaskData` and `TodoData` (list, loading, error): each save goes to Supabase first and the list changes once it worked (reminders then reschedule their alerts). `AppData.loadAll()` and `clearAll()` run on sign-in, resume and sign-out. Screens save through `<feature>_actions.dart` and `widgets/save_with_toast.dart`, which toasts the result. Other stores move the same way, one phase at a time, so screens keep their widgets.
 
-The redirect stays `dayflow://auth/callback`, and table and column names go in one `db.dart`. Env values use `--dart-define-from-file`, and only the publishable key is ever in the app. Push stays on hold because it needs a server.
+The redirect is `dayflow://auth/callback` (Android intent filter, iOS URL scheme), already on the Supabase allow list for desktop. Sign-up and email-change links return there; Forgot password opens the web form, so the whole reset stays in one browser. Sign-out is `scope: local`, as on web. No state, router or model packages were needed.

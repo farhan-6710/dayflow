@@ -56,4 +56,10 @@ abstract final class DateFormatters {
   /// The date at midnight, so days compare by value.
   static DateTime dayOf(DateTime date) =>
       DateTime(date.year, date.month, date.day);
+
+  /// "2026-12-09": a `date` column's value.
+  static String isoDate(DateTime date) =>
+      '${date.year.toString().padLeft(4, '0')}-'
+      '${date.month.toString().padLeft(2, '0')}-'
+      '${date.day.toString().padLeft(2, '0')}';
 }

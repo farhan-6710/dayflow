@@ -31,6 +31,17 @@ Every web page on mobile, on dummy data, in four phases. Each phase ends with fo
 
 Done 2026-12-09: 71 tests (unit, interaction, and a 310-wide dark, large-text sweep of every page on top). Not on mobile: the Flowy assistant (needs the Gemini Edge Function, so a backend), the public website (web marketing pages), note image uploads and profile pictures (need Storage and the network).
 
+## Supabase and reminders (started 2026-12-09)
+
+Plan and reasons: [REMINDERS.md](./REMINDERS.md).
+
+- [x] Phase 1: Supabase client (`env.json`), sign in with email, demo and Google (browser, `dayflow://auth/callback`), create account, forgot password (opens the web form), Settings password and email through Supabase Auth, sign out (`scope: local`)
+- [x] Phase 2: Daily Reminders read and write the `reminders` table, with "Turn off for now" and "Off until" as on web; pull to refresh; loading, empty and error states
+- [x] Phase 3: local alerts with `flutter_local_notifications`, rescheduled on start, resume and every change; cancelled on sign-out; on-time hint for exact alarms
+- [ ] Phase 4 (needs the owner): FCM change push so web edits reach a closed phone. Firebase project, a service-account secret, and approving migration `007` (`push_tokens` + webhook)
+- [x] Tasks and todos on Supabase (2026-12-09): Tasks calendar and dashboard todos read and write `tasks` and `todos` as web does (new tasks top of their day, new todos first, drag order saved as `sort_order`); dashboard, Account and Analytics counts come from the real tasks; loading, error and pull-to-refresh on the calendar
+- [ ] Next screens on Supabase, one at a time: projects and notes, clients and Conversation, client activities, notifications, settings and profile, client portal (portal RPCs), then dashboard and analytics from the loaded lists
+
 ## Needs the owner
 
 - [ ] Review every screen against the reference image. Dashboard numbers now come from the dummy tasks, so they no longer match the image's 14 / 604
@@ -41,8 +52,6 @@ Done 2026-12-09: 71 tests (unit, interaction, and a 310-wide dark, large-text sw
 
 ## Later
 
-- [ ] Connect Supabase, auth and real data, per [ARCHITECTURE.md](./ARCHITECTURE.md)
 - [ ] Generate `app_colors.dart` from `shared/brand/theme.json`. Then decide whether to stop generating `shared/brand/theme.ts`, an Expo-era file nothing imports
 - [ ] Move remaining UI strings into the manifest only if they are brand copy (name, tagline, portal labels already are). The demo account is in `lib/constants/demo_account.dart`, as on web
-- [ ] Scheduled reminder alerts
 - [ ] On hold, needs a server or a database change: push between client and owner when an activity is raised or changed; updating a phone's reminders while the app is closed

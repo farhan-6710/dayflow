@@ -18,7 +18,6 @@ class TabShell<T extends NavDestination> extends StatelessWidget {
     required this.destinations,
     required this.tabs,
     required this.pageFor,
-    required this.onSignOut,
   });
 
   /// The selected destination, owned by the app so pages on top can switch it.
@@ -30,7 +29,6 @@ class TabShell<T extends NavDestination> extends StatelessWidget {
   /// The destinations with a bottom-bar tab.
   final List<T> tabs;
   final Widget Function(T destination) pageFor;
-  final VoidCallback onSignOut;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +38,6 @@ class TabShell<T extends NavDestination> extends StatelessWidget {
         drawer: AppDrawer<T>(
           destinations: destinations,
           current: current,
-          onSignOut: onSignOut,
           onSelect: (destination) {
             Navigator.of(context).pop(); // Close the drawer first.
             tab.value = destination;

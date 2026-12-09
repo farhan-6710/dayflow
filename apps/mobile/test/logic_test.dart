@@ -13,14 +13,7 @@ Task _task(
   DateTime date,
   TaskStatus status, [
   String start = '9:00 AM',
-]) => Task(
-  id: id,
-  title: 'Task $id',
-  date: date,
-  start: start,
-  end: '11:00 PM',
-  status: status,
-);
+]) => Task(id: id, title: 'Task $id', date: date, start: start, status: status);
 
 void main() {
   // Wednesday 9 December 2026, 1 PM.

@@ -67,10 +67,10 @@ class CompletionData {
     final days = DateTime(month.year, month.month + 1, 0).day;
     final counts = List<double>.filled(days, 0);
     for (final task in tasks) {
-      final inMonth =
-          task.date.year == month.year && task.date.month == month.month;
-      if (inMonth && task.status == TaskStatus.done) {
-        counts[task.date.day - 1]++;
+      final date = task.date;
+      if (date == null || task.status != TaskStatus.done) continue;
+      if (date.year == month.year && date.month == month.month) {
+        counts[date.day - 1]++;
       }
     }
     return counts;

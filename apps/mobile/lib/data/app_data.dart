@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/constants/dummy_data/dummy_activities.dart';
@@ -7,11 +9,11 @@ import 'package:dayflow/constants/dummy_data/dummy_messages.dart';
 import 'package:dayflow/constants/dummy_data/dummy_notes.dart';
 import 'package:dayflow/constants/dummy_data/dummy_notifications.dart';
 import 'package:dayflow/constants/dummy_data/dummy_projects.dart';
-import 'package:dayflow/constants/dummy_data/dummy_reminders.dart';
-import 'package:dayflow/constants/dummy_data/dummy_tasks.dart';
-import 'package:dayflow/constants/dummy_data/dummy_todos.dart';
 import 'package:dayflow/data/account_state.dart';
 import 'package:dayflow/data/list_store.dart';
+import 'package:dayflow/data/reminder_data.dart';
+import 'package:dayflow/data/task_data.dart';
+import 'package:dayflow/data/todo_data.dart';
 import 'package:dayflow/models/app_notification.dart';
 import 'package:dayflow/models/chat_message.dart';
 import 'package:dayflow/models/client.dart';
@@ -19,25 +21,41 @@ import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/models/note.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/models/reference_link.dart';
-import 'package:dayflow/models/reminder.dart';
-import 'package:dayflow/models/task.dart';
-import 'package:dayflow/models/todo.dart';
+import 'package:dayflow/services/app_services.dart';
+import 'package:dayflow/services/auth_service.dart';
 
-/// Everything the app shows, kept in memory and filled from the dummy data.
-/// It resets when the app restarts. When Supabase arrives, these stores load
-/// from services instead and the screens stay the same.
+export 'package:dayflow/data/app_data_scope.dart';
+
+/// Everything the app shows. Reminders, tasks and todos come from Supabase;
+/// the rest is still in memory, filled from the dummy data, and resets when
+/// the app restarts. Those stores move to services one at a time.
 class AppData {
-  AppData({DateTime? now, ThemeMode themeMode = ThemeMode.light})
-    : this._(now ?? DateTime.now(), themeMode);
+  AppData({DateTime? now, ThemeMode? themeMode, AppServices? services})
+    : this._(
+        now ?? DateTime.now(),
+        themeMode ?? _deviceTheme(),
+        services ?? AppServices(),
+      );
 
-  AppData._(DateTime now, ThemeMode themeMode)
-    : account = AccountState(themeMode: themeMode, now: now),
-      tasks = ListStore(DummyTasks.build(now)),
+  /// The theme starts from the device.
+  static ThemeMode _deviceTheme() =>
+      PlatformDispatcher.instance.platformBrightness == Brightness.dark
+      ? ThemeMode.dark
+      : ThemeMode.light;
+
+  AppData._(DateTime now, ThemeMode themeMode, AppServices services)
+    : auth = services.auth,
+      account = AccountState(themeMode: themeMode, now: now),
+      reminders = ReminderData(services.reminders, services.alerts),
+      tasks = TaskData(services.tasks),
+      todos = TodoData(services.todos),
       notes = ListStore(DummyNotes.build(now)),
       activities = ListStore(DummyActivities.build(now)),
       messages = ListStore(DummyMessages.build(now)),
       notifications = ListStore(DummyNotifications.build(now));
 
+  /// Sign in, sign up and sign out (Supabase Auth).
+  final AuthService auth;
   final AccountState account;
   final projects = ListStore<Project>(DummyProjects.all);
   final clients = ListStore<Client>(DummyClients.all);
@@ -46,9 +64,23 @@ class AppData {
   final ListStore<ClientActivity> activities;
   final ListStore<ChatMessage> messages;
   final ListStore<AppNotification> notifications;
-  final ListStore<Task> tasks;
-  final todos = ListStore<Todo>(DummyTodos.all);
-  final reminders = ListStore<Reminder>(DummyReminders.all);
+  final TaskData tasks;
+  final TodoData todos;
+  final ReminderData reminders;
+
+  /// After sign-in and each return to the app: fetch what lives in Supabase.
+  void loadAll() {
+    reminders.load();
+    tasks.load();
+    todos.load();
+  }
+
+  /// On sign-out: forget it, and stop every reminder alert.
+  void clearAll() {
+    reminders.clear();
+    tasks.clear();
+    todos.clear();
+  }
 
   /// A client project's company name, or "Personal" (as on web).
   String clientName(String? clientId) {
@@ -76,24 +108,12 @@ class AppData {
 
   void dispose() {
     account.dispose();
+    reminders.dispose();
+    tasks.dispose();
+    todos.dispose();
     final lists = [projects, clients, links, notes, activities, messages];
-    for (final store in [...lists, notifications, tasks, todos, reminders]) {
+    for (final store in [...lists, notifications]) {
       store.dispose();
     }
   }
-}
-
-/// Makes one [AppData] reachable from any widget below it: `AppDataScope.of(context)`.
-/// Widgets listen to the single store they show, so only they rebuild.
-class AppDataScope extends InheritedWidget {
-  const AppDataScope({super.key, required this.data, required super.child});
-
-  final AppData data;
-
-  static AppData of(BuildContext context) =>
-      context.getInheritedWidgetOfExactType<AppDataScope>()!.data;
-
-  // The AppData object never changes; its stores notify their own listeners.
-  @override
-  bool updateShouldNotify(AppDataScope oldWidget) => data != oldWidget.data;
 }

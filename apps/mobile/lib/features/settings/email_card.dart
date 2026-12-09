@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/features/settings/settings_card.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
@@ -44,16 +45,19 @@ class _EmailCardState extends State<EmailCard> {
     final confirmed = await showAppConfirmDialog(
       context,
       title: 'Change your email?',
-      message: 'You will sign in with ${_newEmail.text.trim()} from now on.',
+      message:
+          'We will email a confirmation link. You sign in with '
+          '${_newEmail.text.trim()} once it is confirmed.',
       confirmLabel: 'Change email',
     );
     if (!confirmed || !mounted) return;
-    final profile = AppDataScope.of(context).account.profile;
-    profile.value = profile.value.copyWith(
-      email: _newEmail.text.trim().toLowerCase(),
-    );
-    _newEmail.clear();
-    showAppToast(context, 'Email changed');
+    try {
+      await AppDataScope.of(context).auth.updateEmail(_newEmail.text);
+      _newEmail.clear();
+      if (mounted) showAppToast(context, 'Check your inbox to confirm');
+    } catch (e) {
+      if (mounted) showAppToast(context, AuthService.messageFor(e));
+    }
   }
 
   @override

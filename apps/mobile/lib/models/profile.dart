@@ -1,16 +1,14 @@
-/// The signed-in account. In this UI-only milestone it lives in memory, so
-/// Settings can change the email and password that Sign in checks.
+/// The signed-in account as the app shows it: name and email come from the
+/// Supabase session; the password lives only in Supabase Auth.
 class Profile {
   const Profile({
     required this.name,
     required this.email,
-    required this.password,
     required this.memberSince,
   });
 
   final String name;
   final String email;
-  final String password;
   final DateTime memberSince;
 
   /// Up to two initials for the avatar: "Demo User" is "DU".
@@ -20,10 +18,9 @@ class Profile {
     return letters.isEmpty ? '?' : letters;
   }
 
-  Profile copyWith({String? name, String? email, String? password}) => Profile(
+  Profile copyWith({String? name, String? email}) => Profile(
     name: name ?? this.name,
     email: email ?? this.email,
-    password: password ?? this.password,
     memberSince: memberSince,
   );
 }

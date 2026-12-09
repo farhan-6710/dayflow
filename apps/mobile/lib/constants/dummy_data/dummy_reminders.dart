@@ -8,9 +8,6 @@ abstract final class DummyReminders {
   static const _exceptSunday = [true, true, true, true, true, true, false];
   static const _weekdays = [true, true, true, true, true, false, false];
 
-  /// The icon a reminder gets when it is added in the app.
-  static const newIcon = Icons.notifications_none_rounded;
-
   static const all = [
     Reminder(
       id: 'r1',

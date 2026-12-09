@@ -20,6 +20,7 @@ const constants = [
   ["name", manifest.name],
   ["tagline", manifest.tagline],
   ["description", manifest.description],
+  ["siteUrl", manifest.siteUrl],
   ["workspacePortalLabel", manifest.portals.workspace.label],
   ["clientPortalLabel", manifest.portals.client.label],
 ];

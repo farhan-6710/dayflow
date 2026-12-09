@@ -61,7 +61,6 @@ abstract final class DummyTasks {
             title: _titles[random.nextInt(_titles.length)],
             date: day,
             start: start,
-            end: _hourAfter(start),
             status: _statusFor(day, start, today, now, random),
           ),
         );
@@ -72,11 +71,6 @@ abstract final class DummyTasks {
 
   static DateTime _nextDay(DateTime day) =>
       DateTime(day.year, day.month, day.day + 1);
-
-  static String _hourAfter(String start) {
-    final time = TimeText.parse(start)!;
-    return TimeText.format(time.replacing(hour: (time.hour + 1) % 24));
-  }
 
   static TaskStatus _statusFor(
     DateTime day,

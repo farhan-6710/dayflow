@@ -24,13 +24,13 @@ class DashboardScreen extends StatelessWidget {
     final now = DateTime.now();
     return ListenableBuilder(
       listenable: Listenable.merge([
-        data.tasks,
+        data.tasks.items,
         data.projects,
         data.activities,
         data.account.profile,
       ]),
       builder: (context, _) {
-        final tasks = data.tasks.value;
+        final tasks = data.tasks.items.value;
         return PageScaffold(
           actions: [const NotificationBell()],
           children: [

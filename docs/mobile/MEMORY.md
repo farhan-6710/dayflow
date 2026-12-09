@@ -23,6 +23,15 @@ Short facts for future sessions. Project-wide decisions: [docs/MEMORY.md](../MEM
 - Bundle id is `com.dayflow.dayflow` for now. It's still an open decision below.
 - Main tab headers show `BrandTitle` (logo mark + name). Android is edge-to-edge: transparent system nav, the tab bar paints behind it and its `SafeArea` lifts the icons (gesture and three-button).
 
+- 2026-12-09: the owner chose phone-scheduled reminder alerts with no paid service and no cron ([REMINDERS.md](./REMINDERS.md)). Remote push (FCM) is only for telling a closed phone that a reminder changed elsewhere, and waits on the owner (Phase 4). `workmanager` background fetch was rejected: late or skipped runs, and a second isolate refreshing the session can collide with the app's refresh and sign the user out.
+- Run with `flutter run --dart-define-from-file=env.json`. `env.json` holds only the public Supabase URL and publishable key (same as `apps/web/.env`) and is git-ignored.
+- Forgot password opens the web form instead of resetting in the app: Supabase uses PKCE, so a reset link must finish in the same browser or app that asked for it.
+- supabase-dart `.order()` sorts **descending** unless `ascending: true` is passed (postgrest-js is the opposite). Every service passes it. Missing it once loaded todos reversed and a reorder saved that reversed order to the demo account; the order was put back from the 2026-12-07 backup.
+- Tasks: the table has one `due_time`, so a task lasts an hour (`Task.minutes`), as on web; the form has no end time. `due_date` and `due_time` can be null (web and Flowy can make such tasks): no-time tasks sort first, no-day tasks don't show on the calendar but still count. Saves send only title, status, date and time, so `description` and `priority` set on web are kept.
+- Flutter 3.50 needs AGP 9.1.1 or newer and asks for Gradle 9.5.0. `compileSdk` is pinned to 37 because `flutter_local_notifications` and `androidx.core` 1.19 require it.
+- Verified on the Android emulator (API 37) on 2026-12-09: wrong password rejected, demo sign-in, the real demo reminders load sorted by time, add and delete save to Supabase, an alert fired at the exact minute with the app process killed, sign-out cancels every alarm, Google opens the browser. The Google round trip and iOS are not tested.
+- `flutter_local_notifications` needs core library desugaring (`android/app/build.gradle.kts`) and its two receivers in the manifest. Resync uses `cancelAllPendingNotifications`, not `cancelAll`, so alerts already in the tray stay.
+
 ## The old Expo app
 
 - Its last commit is `54903a4`. Read any file with `git show 54903a4:apps/mobile/<path>`, or list them with `git ls-tree -r 54903a4 --name-only apps/mobile`. It was never released to a store.
@@ -34,7 +43,7 @@ Short facts for future sessions. Project-wide decisions: [docs/MEMORY.md](../MEM
 - The `reminders` table uses `title`, `reminder_time` ("10:00 AM") and `days_of_week`, so parse the time text to schedule alerts.
 - A reminder with `is_disabled` counts as off until `disabled_until` has passed. The web turns reminders off without setting `status`, so a phone must check this or a disabled reminder will still fire.
 - Sign-out must clear the phone's scheduled alerts, so it stops alerting for that account.
-- Local alerts only know about reminders from the last time the app opened. Reminders added on the web don't fire until the phone opens the app.
+- Local alerts only know about reminders from the last time the app opened. Reminders added on the web don't fire until the phone opens the app (still true until Phase 4 in REMINDERS.md).
 - One user's phone can't read another's push token or create their notifications because of RLS, so push between client and owner needs a server.
 - The public demo account also has to work on mobile, and app review can use it.
 

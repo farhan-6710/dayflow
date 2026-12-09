@@ -1,5 +1,5 @@
 name: dayflow
-description: "DayFlow mobile app: UI-only milestone with sample data."
+description: "DayFlow mobile app."
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -11,10 +11,18 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # Schedules reminder alerts on the phone (see docs/mobile/REMINDERS.md).
+  flutter_local_notifications: ^23.0.4
   # Renders a note's Markdown in its Preview tab.
   flutter_markdown_plus: ^1.0.12
+  # The phone's time zone, so alerts fire at local time.
+  flutter_timezone: ^5.1.1
   # Flutter's official Material library (was package:flutter/material.dart).
   material_ui: ^1.13.0
+  # Auth and data: the same Supabase project as web.
+  supabase_flutter: ^2.18.4
+  # Time zone database for scheduled alerts.
+  timezone: ^0.11.2
   # Opens reference links, websites and email addresses outside the app.
   url_launcher: ^6.3.3
 

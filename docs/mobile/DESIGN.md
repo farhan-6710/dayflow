@@ -72,7 +72,7 @@ Workspace: bottom navigation with five tabs (Home, Tasks, Projects, Clients, Mor
 
 ## Dependencies
 
-Flutter SDK plus `material_ui` (Flutter's official Material library, split out of the SDK in 3.47), and `flutter_lints` for analysis. Add a package only when the SDK cannot reasonably do the job, and say why first. Web libraries were checked for Flutter equivalents on 2026-12-09, and none is needed yet:
+Flutter SDK plus `material_ui` (Flutter's official Material library, split out of the SDK in 3.47), and `flutter_lints` for analysis. Supabase and reminder alerts added their packages on 2026-12-09 ([ARCHITECTURE.md](./ARCHITECTURE.md#stack)). Add a package only when the SDK cannot reasonably do the job, and say why first. Web libraries were checked for Flutter equivalents on 2026-12-09, and none is needed yet:
 
 | Web | Flutter | Decision |
 |-----|---------|----------|
