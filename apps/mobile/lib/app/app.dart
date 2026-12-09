@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/app/app_destination.dart';
@@ -71,6 +72,23 @@ class _DayFlowAppState extends State<DayFlowApp> {
           darkTheme: AppTheme.dark,
           themeMode: settings.themeMode,
           onGenerateRoute: router.build,
+          builder: (context, child) {
+            final dark = Theme.of(context).brightness == Brightness.dark;
+            final icons = dark ? Brightness.light : Brightness.dark;
+            return AnnotatedRegion<SystemUiOverlayStyle>(
+              value: SystemUiOverlayStyle(
+                statusBarColor: Colors.transparent,
+                statusBarIconBrightness: icons,
+                statusBarBrightness: dark ? Brightness.dark : Brightness.light,
+                systemStatusBarContrastEnforced: false,
+                systemNavigationBarColor: Colors.transparent,
+                systemNavigationBarDividerColor: Colors.transparent,
+                systemNavigationBarIconBrightness: icons,
+                systemNavigationBarContrastEnforced: false,
+              ),
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
           home: switch (_portal) {
             null => SignInScreen(
               onContinue: () => _openPortal(Portal.workspace),

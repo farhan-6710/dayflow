@@ -1,7 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/constants/app_assets.dart';
-import 'package:dayflow/constants/brand_manifest.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/dashboard/dashboard_header.dart';
 import 'package:dayflow/features/dashboard/dashboard_stats.dart';
@@ -34,11 +32,6 @@ class DashboardScreen extends StatelessWidget {
       builder: (context, _) {
         final tasks = data.tasks.value;
         return PageScaffold(
-          center: Image.asset(
-            AppAssets.logoFor(Theme.of(context).brightness),
-            height: 34,
-            semanticLabel: BrandManifest.name,
-          ),
           actions: [const NotificationBell()],
           children: [
             DashboardHeader(name: data.account.profile.value.name, now: now),

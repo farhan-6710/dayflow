@@ -21,6 +21,7 @@ Short facts for future sessions. Project-wide decisions: [docs/MEMORY.md](../MEM
 - On this Mac, `python3` is the Xcode command-line shim and refuses to run until `sudo xcodebuild -license` is accepted. Use `node` for scripted edits.
 - Flutter is installed with Homebrew (`brew install --cask flutter`) on the owner's Mac. Xcode isn't installed, so there is no iOS simulator yet.
 - Bundle id is `com.dayflow.dayflow` for now. It's still an open decision below.
+- Main tab headers show `BrandTitle` (logo mark + name). Android is edge-to-edge: transparent system nav, the tab bar paints behind it and its `SafeArea` lifts the icons (gesture and three-button).
 
 ## The old Expo app
 

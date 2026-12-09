@@ -4,6 +4,7 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
+import 'package:dayflow/widgets/brand_title.dart';
 
 /// One page: a top bar (menu or back icon, title, actions), then one
 /// scrolling column of content. Tab pages sit in the shell, whose Scaffold
@@ -22,7 +23,7 @@ class PageScaffold extends StatelessWidget {
   final bool showBack;
   final String? title;
 
-  /// Shown in the middle of the top bar instead of a title (the Home logo).
+  /// Shown in the top bar instead of the brand (Home can pass a custom widget).
   final Widget? center;
   final List<Widget> actions;
   final List<Widget> children;
@@ -54,14 +55,17 @@ class PageScaffold extends StatelessWidget {
                     ),
                   const SizedBox(width: AppSpace.xs),
                   Expanded(
-                    child: center != null
-                        ? Center(child: center)
-                        : Text(
+                    child: showBack
+                        ? Text(
                             title ?? '',
                             overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.pageTitle.copyWith(
                               color: context.palette.foreground,
                             ),
+                          )
+                        : Align(
+                            alignment: Alignment.centerLeft,
+                            child: center ?? const BrandTitle(),
                           ),
                   ),
                   ...actions,

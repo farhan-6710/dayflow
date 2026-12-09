@@ -13,17 +13,24 @@ class BrandTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       spacing: AppSpace.sm,
       children: [
         Image.asset(
           AppAssets.logoFor(Theme.of(context).brightness),
-          width: 36,
-          height: 36,
+          width: 32,
+          height: 32,
+          filterQuality: FilterQuality.medium,
+          semanticLabel: BrandManifest.name,
         ),
-        Text(
-          BrandManifest.name,
-          style: AppTextStyles.pageTitle.copyWith(
-            color: context.palette.foreground,
+        Flexible(
+          child: Text(
+            BrandManifest.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.pageTitle.copyWith(
+              color: context.palette.foreground,
+            ),
           ),
         ),
       ],
