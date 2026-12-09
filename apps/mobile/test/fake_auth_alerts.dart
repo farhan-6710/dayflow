@@ -59,4 +59,7 @@ class FakeReminderAlerts implements ReminderAlerts {
 
   @override
   Future<void> askToAlertOnTime() async {}
+
+  @override
+  Future<bool> canNotify() async => true;
 }

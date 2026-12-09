@@ -19,14 +19,17 @@ Package: `flutter_local_notifications` (with `timezone` and `flutter_timezone`).
 
 - after sign-in and on app start with a saved session,
 - every time the app comes back to the front,
+- every minute while the app is open (as the web tab does), so a reminder added on web while the phone app is open still gets its alert,
 - after every add, edit or delete on the phone,
 - sign-out cancels every alert, so a signed-out phone never alerts for that account.
 
-**On time:** Android 13+ asks for notification permission at the first sync. Exact alerts need "Alarms & reminders" (off by default on Android 14+). Without it alerts still fire, but Android may delay them a few minutes, so the Reminders screen shows a short hint with an "Allow on-time alerts" button that opens the setting. Nothing nags: the hint disappears once it is on.
+**On time:** Android 13+ asks for notification permission at the first sync. Exact alerts use `USE_EXACT_ALARM`, which Android 13+ grants at install, so every alert fires on its minute with no setting to find (`SCHEDULE_EXACT_ALARM`, off by default on Android 14+, gave a one-hour window and alerts up to an hour late). Android 12 uses `SCHEDULE_EXACT_ALARM`, on by default there; if a user turns it off, Home and the Reminders screen show a short hint with an "Allow on-time alerts" button. Google Play allows `USE_EXACT_ALARM` only for apps whose core feature is alarms or a calendar; DayFlow's reminders and task calendar fit, but the listing must say so when it ships.
+
+**No needless rebuilds:** a sync whose reminders, time zone and exact/inexact mode match the last one leaves the alarms alone. Rebuilding after an alert's minute, while Android still holds it, would move it to its next day and skip this one.
 
 ## The one gap, and how Phase 4 closes it
 
-Without a push, a reminder added or changed on the **web while the phone app stays closed** reaches the phone only when the app is next opened. Reminders set up ahead of time are unaffected, since the phone already has them.
+Without a push, a reminder added or changed on the **web while the phone app is closed or in the background** reaches the phone only when the app is next opened. Reminders set up ahead of time are unaffected, since the phone already has them.
 
 Closing that gap needs a message from the server, and that means Firebase Cloud Messaging (FCM). FCM is free. It is still event-driven, not a cron:
 

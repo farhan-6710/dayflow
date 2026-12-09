@@ -6,17 +6,19 @@ import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_card.dart';
 
-/// Shown only while Android blocks exact alerts ("Alarms & reminders" is
-/// off): alerts still fire, maybe a few minutes late. The button opens the
-/// system setting; the hint checks again when the app comes back.
-class OnTimeHint extends StatefulWidget {
-  const OnTimeHint({super.key});
+/// Says why reminder alerts may not show (on Home and Daily Reminders), and checks again when the app
+/// comes back: notifications off (no alert at all; only Settings can turn
+/// them back on), or exact alarms off (Android may then delay alerts by up to an hour;
+/// the button opens that setting). Hidden when both are fine.
+class AlertsHint extends StatefulWidget {
+  const AlertsHint({super.key});
 
   @override
-  State<OnTimeHint> createState() => _OnTimeHintState();
+  State<AlertsHint> createState() => _AlertsHintState();
 }
 
-class _OnTimeHintState extends State<OnTimeHint> {
+class _AlertsHintState extends State<AlertsHint> {
+  bool _canNotify = true;
   bool _onTime = true;
   late final AppLifecycleListener _lifecycle;
 
@@ -34,13 +36,19 @@ class _OnTimeHintState extends State<OnTimeHint> {
   }
 
   Future<void> _check() async {
-    final onTime = await AppDataScope.of(context).reminders.canAlertOnTime();
-    if (mounted) setState(() => _onTime = onTime);
+    final reminders = AppDataScope.of(context).reminders;
+    final canNotify = await reminders.canNotify();
+    final onTime = await reminders.canAlertOnTime();
+    if (!mounted) return;
+    setState(() {
+      _canNotify = canNotify;
+      _onTime = onTime;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_onTime) return const SizedBox.shrink();
+    if (_canNotify && _onTime) return const SizedBox.shrink();
     final palette = context.palette;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpace.md),
@@ -51,14 +59,19 @@ class _OnTimeHintState extends State<OnTimeHint> {
           spacing: AppSpace.sm,
           children: [
             Text(
-              'Alerts may arrive a few minutes late. Allow alarms and '
-              'reminders so they fire on the minute.',
+              _canNotify
+                  ? 'Reminders can alert late, sometimes by up to an hour. '
+                        'Allow alarms and reminders so they fire on the minute.'
+                  : 'Notifications are off for DayFlow, so reminders can\'t '
+                        'alert you. Turn them on in Settings, Apps, DayFlow, '
+                        'Notifications.',
               style: AppTextStyles.label.copyWith(color: palette.foreground),
             ),
-            OutlinedButton(
-              onPressed: AppDataScope.of(context).reminders.askToAlertOnTime,
-              child: const Text('Allow on-time alerts'),
-            ),
+            if (_canNotify)
+              OutlinedButton(
+                onPressed: AppDataScope.of(context).reminders.askToAlertOnTime,
+                child: const Text('Allow on-time alerts'),
+              ),
           ],
         ),
       ),

@@ -8,9 +8,13 @@ typedef AuthAccount = ({String email, String name});
 /// Every Supabase Auth call, as on web (`services/authService.ts`).
 /// Failures throw an [AuthException] whose message the screen can show.
 class AuthService {
-  /// Where Google and email links return to the app. Also used by desktop,
-  /// so it is already on the Supabase allow list.
-  static const callbackUrl = 'dayflow://auth/callback';
+  /// Where Google and email links send the browser: the live site's desktop
+  /// bridge page, already on the Supabase allow list. It forwards the `code`
+  /// to `dayflow://auth/callback`, which opens the app, and supabase_flutter
+  /// finishes the sign-in. Supabase won't redirect to `dayflow://` itself:
+  /// a redirect it doesn't allow falls back to the Site URL.
+  static final callbackUrl =
+      '${BrandManifest.siteUrl}/auth/desktop-oauth-bridge';
 
   /// The web's forgot-password form. The reset finishes there, in one browser.
   static final forgotPasswordUrl =

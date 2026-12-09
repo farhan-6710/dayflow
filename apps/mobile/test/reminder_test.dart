@@ -54,6 +54,16 @@ void main() {
     });
   });
 
+  test('the alert plan changes only when the alerts would', () {
+    expect(reminder().alertPlan, reminder().alertPlan);
+    expect(reminder().alertPlan, isNot(reminder(time: '9:01 AM').alertPlan));
+    expect(reminder().alertPlan, isNot(reminder(days: monAndFri).alertPlan));
+    expect(
+      reminder().alertPlan,
+      isNot(reminder(isDisabled: true, until: now).alertPlan),
+    );
+  });
+
   test('the card says when a reminder is off', () {
     final until = DateTime(2026, 12, 20);
     expect(

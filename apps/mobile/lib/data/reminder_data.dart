@@ -1,4 +1,6 @@
-import 'package:flutter/foundation.dart';
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
 
 import 'package:dayflow/data/list_store.dart';
 import 'package:dayflow/models/reminder.dart';
@@ -18,6 +20,21 @@ class ReminderData {
 
   /// Why the last load failed, or null.
   final error = ValueNotifier<String?>(null);
+
+  /// How often an open app fetches again, as the web tab does.
+  static const refreshEvery = Duration(minutes: 1);
+  Timer? _refresh;
+
+  /// While signed in and the app is in front, fetch every minute, so a
+  /// reminder added on web gets its alert even if the app never closes.
+  void keepFresh() {
+    _refresh?.cancel();
+    _refresh = Timer.periodic(refreshEvery, (_) {
+      // Null until the app first changes state: on a fresh start it is in front.
+      final state = WidgetsBinding.instance.lifecycleState;
+      if (state == null || state == AppLifecycleState.resumed) load();
+    });
+  }
 
   /// Fetches the list (also catching changes made on web) and reschedules.
   Future<void> load() async {
@@ -55,8 +72,12 @@ class ReminderData {
   Future<bool> canAlertOnTime() => _alerts.canAlertOnTime();
   Future<void> askToAlertOnTime() => _alerts.askToAlertOnTime();
 
+  /// Whether the phone lets the app show notifications at all.
+  Future<bool> canNotify() => _alerts.canNotify();
+
   /// On sign-out: forget the list and stop every alert.
   Future<void> clear() async {
+    _refresh?.cancel();
     items.value = const [];
     error.value = null;
     await _alerts.cancelAll();
@@ -73,6 +94,7 @@ class ReminderData {
   }
 
   void dispose() {
+    _refresh?.cancel();
     items.dispose();
     loading.dispose();
     error.dispose();

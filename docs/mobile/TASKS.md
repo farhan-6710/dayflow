@@ -37,7 +37,7 @@ Plan and reasons: [REMINDERS.md](./REMINDERS.md).
 
 - [x] Phase 1: Supabase client (`env.json`), sign in with email, demo and Google (browser, `dayflow://auth/callback`), create account, forgot password (opens the web form), Settings password and email through Supabase Auth, sign out (`scope: local`)
 - [x] Phase 2: Daily Reminders read and write the `reminders` table, with "Turn off for now" and "Off until" as on web; pull to refresh; loading, empty and error states
-- [x] Phase 3: local alerts with `flutter_local_notifications`, rescheduled on start, resume and every change; cancelled on sign-out; on-time hint for exact alarms
+- [x] Phase 3: local alerts with `flutter_local_notifications`, rescheduled on start, resume and every change; cancelled on sign-out; exact alarms through `USE_EXACT_ALARM` (hint only on Android 12); unchanged syncs leave alarms alone
 - [ ] Phase 4 (needs the owner): FCM change push so web edits reach a closed phone. Firebase project, a service-account secret, and approving migration `007` (`push_tokens` + webhook)
 - [x] Tasks and todos on Supabase (2026-12-09): Tasks calendar and dashboard todos read and write `tasks` and `todos` as web does (new tasks top of their day, new todos first, drag order saved as `sort_order`); dashboard, Account and Analytics counts come from the real tasks; loading, error and pull-to-refresh on the calendar
 - [ ] Next screens on Supabase, one at a time: projects and notes, clients and Conversation, client activities, notifications, settings and profile, client portal (portal RPCs), then dashboard and analytics from the loaded lists

@@ -1,8 +1,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Reminder alerts: put them back after a restart, and fire them on the minute
-         (the user allows exact alarms; see docs/mobile/REMINDERS.md). -->
+    <!-- Supabase. Debug builds get it from src/debug; release builds need it here. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Reminder alerts: put them back after a restart, and fire them on the minute.
+         Android 13+ grants USE_EXACT_ALARM at install; without it Android 14+ denies
+         SCHEDULE_EXACT_ALARM by default and alerts can come up to an hour late.
+         Android 12 uses SCHEDULE_EXACT_ALARM, on by default there.
+         See docs/mobile/REMINDERS.md. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
     <application
         android:label="DayFlow"
         android:name="${applicationName}"

@@ -11,6 +11,11 @@ class ReminderAlerts {
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _ready = false;
 
+  /// What the alerts now scheduled were built from. A sync that changes
+  /// nothing leaves them alone: rebuilding after an alert's minute (while it
+  /// waits to be shown) would move it to its next day and skip this one.
+  String? _scheduledFor;
+
   static const _details = NotificationDetails(
     android: AndroidNotificationDetails(
       'reminders',
@@ -33,7 +38,9 @@ class ReminderAlerts {
     tz_data.initializeTimeZones();
     await _plugin.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        // White mark from `bun run icons:generate`; kept from release shrinking
+        // by res/raw/keep.xml.
+        android: AndroidInitializationSettings('ic_stat_dayflow'),
         iOS: DarwinInitializationSettings(),
       ),
     );
@@ -44,6 +51,13 @@ class ReminderAlerts {
   Future<bool> canAlertOnTime() async {
     await _start();
     return await _android?.canScheduleExactNotifications() ?? true;
+  }
+
+  /// Whether notifications are on for the app (Android 13+ asks; a user can
+  /// also turn them off in Settings).
+  Future<bool> canNotify() async {
+    await _start();
+    return await _android?.areNotificationsEnabled() ?? true;
   }
 
   /// Opens the system screen that allows exact alerts.
@@ -63,6 +77,12 @@ class ReminderAlerts {
     final mode = await canAlertOnTime()
         ? AndroidScheduleMode.exactAllowWhileIdle
         : AndroidScheduleMode.inexactAllowWhileIdle;
+    final plan = [
+      zone.identifier,
+      mode.name,
+      ...reminders.map((r) => r.alertPlan),
+    ].join('\n');
+    if (plan == _scheduledFor) return;
     await _plugin.cancelAllPendingNotifications();
     var id = 0;
     for (final reminder in reminders) {
@@ -83,11 +103,13 @@ class ReminderAlerts {
         );
       }
     }
+    _scheduledFor = plan;
   }
 
   /// Cancels every scheduled alert, on sign-out.
   Future<void> cancelAll() async {
     await _start();
     await _plugin.cancelAllPendingNotifications();
+    _scheduledFor = null;
   }
 }

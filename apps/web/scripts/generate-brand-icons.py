@@ -10,7 +10,8 @@ Writes:
   apps/web/public           favicon.ico, favicon-{light,dark}.ico, favicon-{light,dark}.png, apple-touch-icon.png
   apps/web/src-tauri/icons  32x32.png, 128x128.png, 128x128@2x.png, icon.png, icon.ico, icon.icns
   apps/mobile/images/brand  logo-{light,dark}-icon.png
-  apps/mobile ios/android   AppIcon.appiconset/*.png, mipmap-*/ic_launcher.png
+  apps/mobile ios/android   AppIcon.appiconset/*.png, mipmap-*/ic_launcher.png,
+                            drawable-*/ic_stat_dayflow.png (white status-bar mark for notifications)
 
 Needs Pillow. Run from anywhere: python3 apps/web/scripts/generate-brand-icons.py
 """
@@ -38,6 +39,10 @@ MOBILE_LOGO_SIZE = 512
 TAURI_ICO_SIZES = (16, 32, 48, 64, 128, 256)
 ICNS_SIZES = (16, 32, 64, 128, 256, 512, 1024)
 ANDROID_SIZES = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
+# Android status-bar icons are 24dp and drawn from alpha only, so the mark is white on clear,
+# trimmed to its own outline with a small margin.
+NOTIFICATION_SIZES = {"mdpi": 24, "hdpi": 36, "xhdpi": 48, "xxhdpi": 72, "xxxhdpi": 96}
+NOTIFICATION_MARGIN = 0.08
 
 
 def write_web(sources: dict[str, Image.Image]) -> None:
@@ -75,12 +80,28 @@ def write_mobile(sources: dict[str, Image.Image]) -> None:
         icon.save(ANDROID / f"mipmap-{density}" / "ic_launcher.png", optimize=True)
 
 
+def write_notification_icon(source: Image.Image) -> None:
+    alpha = source.getchannel("A")
+    alpha = alpha.crop(alpha.getbbox())
+    side = max(alpha.size)
+    margin = round(side * NOTIFICATION_MARGIN)
+    square = Image.new("L", (side + 2 * margin,) * 2, 0)
+    square.paste(alpha, (margin + (side - alpha.width) // 2, margin + (side - alpha.height) // 2))
+    white = Image.new("RGBA", square.size, (255, 255, 255, 0))
+    white.putalpha(square)
+    for density, size in NOTIFICATION_SIZES.items():
+        folder = ANDROID / f"drawable-{density}"
+        folder.mkdir(exist_ok=True)
+        white.resize((size, size), Image.Resampling.LANCZOS).save(folder / "ic_stat_dayflow.png", optimize=True)
+
+
 def main() -> None:
     sources = {mode: load_source(mode) for mode in MODES}
     write_web(sources)
     write_tauri(sources["light"])
     write_mobile(sources)
-    print("Wrote web favicons, desktop icons and mobile icons from logo-{light,dark}-icon")
+    write_notification_icon(sources["light"])
+    print("Wrote web favicons, desktop icons, mobile icons and the Android notification icon from logo-{light,dark}-icon")
 
 
 if __name__ == "__main__":

@@ -70,4 +70,9 @@ class Reminder implements HasId {
     }
     return alerts;
   }
+
+  /// Everything its alerts depend on, so an unchanged reminder is not
+  /// scheduled again (ReminderAlerts).
+  String get alertPlan =>
+      [id, title, description, time, days, isDisabled, disabledUntil].join('|');
 }

@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/features/reminders/on_time_hint.dart';
 import 'package:dayflow/features/reminders/reminder_actions.dart';
 import 'package:dayflow/features/reminders/reminder_card.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/utils/time_text.dart';
+import 'package:dayflow/widgets/alerts_hint.dart';
 import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/page_scaffold.dart';
@@ -50,7 +50,7 @@ class RemindersScreen extends StatelessWidget {
                 title: 'Reminders did not load',
                 message: error,
               ),
-            if (items.isNotEmpty) const OnTimeHint(),
+            if (items.isNotEmpty) const AlertsHint(),
             if (items.isEmpty && reminders.loading.value)
               const Padding(
                 padding: EdgeInsets.all(AppSpace.xxl),

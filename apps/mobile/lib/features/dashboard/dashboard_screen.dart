@@ -10,6 +10,7 @@ import 'package:dayflow/features/dashboard/time_tracker_card.dart';
 import 'package:dayflow/features/dashboard/todo_list_card.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/metric_grid.dart';
+import 'package:dayflow/widgets/alerts_hint.dart';
 import 'package:dayflow/widgets/page_scaffold.dart';
 
 /// Home: greeting, metrics, the completion chart and the summary cards.
@@ -36,6 +37,7 @@ class DashboardScreen extends StatelessWidget {
           children: [
             DashboardHeader(name: data.account.profile.value.name, now: now),
             const SizedBox(height: AppSpace.md),
+            const AlertsHint(),
             MetricGrid(
               items: dashboardMetrics(tasks, data.projects.value, now),
             ),

@@ -71,6 +71,7 @@ class AppData {
   /// After sign-in and each return to the app: fetch what lives in Supabase.
   void loadAll() {
     reminders.load();
+    reminders.keepFresh();
     tasks.load();
     todos.load();
   }
