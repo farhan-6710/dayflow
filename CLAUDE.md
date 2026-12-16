@@ -1,38 +1,19 @@
 # DayFlow
 
-Freelancer workspace. Web app (Vite, React 19, TypeScript, Tailwind 4, shadcn/ui) with a Tauri 2 desktop shell, on one Supabase project (Auth, Postgres, RLS, one Edge Function). `apps/mobile` (Flutter UI preview) is out of scope for now; its docs are in `docs/mobile/`.
-
-## Commands (from `apps/web`, Bun; no automated tests yet)
-
-```bash
-bun run dev              # http://localhost:5173
-bun run lint
-bunx tsc -b --noEmit
-bun run build            # fails if generated theme or brand files are stale
-bun run theme:generate   # after editing shared/brand/theme.json
-bun run brand:generate   # after editing brandManifest.json
-bun run icons:generate   # after changing public/logo-*-icon.webp
-bun run tauri:dev        # desktop app
-```
+Freelancer workspace on one Supabase project (Auth, Postgres, RLS, one Edge Function): a web app with a Tauri 2 desktop shell (`apps/web`), and a Flutter app for Android and iOS (`apps/mobile`, in active development, moving from sample data to Supabase screen by screen). Each app has its own `CLAUDE.md` with its rules and commands; it loads when you work in that folder.
 
 ## Read before work
 Brand copy: `brandManifest.json` (repo root). Tokens: `shared/brand/theme.json`. When docs conflict, `docs/RULES.md` wins.
 
 @docs/RULES.md
-@docs/web/RULES.md
-@docs/PRD.md
-@docs/SECURITY.md
-@docs/DATABASE.md
-@docs/web/ARCHITECTURE.md
-@docs/web/DESIGN.md
-@docs/web/TASKS.md
 @docs/MEMORY.md
-@docs/web/MEMORY.md
+
+Read these when the task touches them: [PRD](docs/PRD.md) (scope), [SECURITY](docs/SECURITY.md), [DATABASE](docs/DATABASE.md) (schema, migrations, backups). Changes in `supabase/functions` follow [web RULES](docs/web/RULES.md).
 
 ## Non-negotiable
 
 1. Simplicity first (KISS + YAGNI): no needless layers, wrappers, hooks or helpers.
-2. No source file over 120 lines (exemptions listed in `docs/web/RULES.md`).
+2. No source file over 120 lines (exemptions listed in each app's `RULES.md`).
 3. No secrets in code or the client; never change the database, RLS or auth redirect paths. Owner-requested migrations only, applied through the Supabase MCP connector (`docs/DATABASE.md#applying-migrations`).
 4. Nothing outside the existing PRD scope.
-5. Update `docs/web/TASKS.md` and affected docs after every phase; verify (lint, type-check, build, browser) before claiming done.
+5. Update the app's `TASKS.md`, `MEMORY.md` and affected docs after every phase; verify before claiming done (checks are in each app's `CLAUDE.md`).
