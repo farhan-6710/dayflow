@@ -25,7 +25,7 @@ A workspace for freelancers to run clients, projects, tasks, notes, reminders an
 
 - One database, untouched by app work. Existing accounts and data keep working.
 - Google OAuth and email/password auth. Desktop returns via `dayflow://`.
-- Brand copy only from `brandManifest.json` (repo root). Theme tokens only from `shared/brand/theme.json`.
+- Brand copy only from `brand_manifest.ts` (repo root). Theme tokens only from `shared/brand/theme.json`.
 
 **Workspace**
 

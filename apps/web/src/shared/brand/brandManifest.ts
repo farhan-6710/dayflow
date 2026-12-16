@@ -1,10 +1,10 @@
-import brandManifestJson from "../../../../../brandManifest.json";
+import { BRAND } from "../../../../../brand_manifest";
 
 /**
  * DayFlow brand & product positioning — single source of truth for web + mobile.
- * Edit `brandManifest.json` at the repo root; do not duplicate copy.
+ * Edit `brand_manifest.ts` at the repo root; do not duplicate copy.
  */
-export const brandManifest = brandManifestJson;
+export const brandManifest = BRAND;
 
 export type BrandPortalKey = keyof typeof brandManifest.portals;
 

@@ -1,17 +1,16 @@
-#!/usr/bin/env node
-// Generates apps/mobile/lib/constants/brand_manifest.dart from brandManifest.json.
+#!/usr/bin/env bun
+// Generates apps/mobile/lib/constants/brand_manifest.dart from brand_manifest.ts (repo root).
+// Runs with Bun, which imports TypeScript directly.
 // Usage: bun run brand:generate   (write)
-//        node scripts/generate-brand-dart.mjs --check  (exit 1 if output is stale)
+//        bun scripts/generate-brand-dart.mjs --check  (exit 1 if output is stale)
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { BRAND as manifest } from "../../../brand_manifest.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
-const SOURCE = join(ROOT, "brandManifest.json");
 const OUT_FILE = join(ROOT, "apps", "mobile", "lib", "constants", "brand_manifest.dart");
 const CHECK = process.argv.includes("--check");
-
-const manifest = JSON.parse(readFileSync(SOURCE, "utf8"));
 
 /** Dart string literal: JSON escaping is valid Dart here; `$` is escaped so Dart does not interpolate it. */
 const dartString = (value) => JSON.stringify(value).replaceAll("$", "\\$");
@@ -26,10 +25,10 @@ const constants = [
 ];
 
 // "dart format off" keeps `dart format .` from rewrapping lines, which would fail --check.
-const dart = `// Generated from brandManifest.json by apps/web/scripts/generate-brand-dart.mjs. Do not edit.
+const dart = `// Generated from brand_manifest.ts by apps/web/scripts/generate-brand-dart.mjs. Do not edit.
 // dart format off
 
-/// Brand copy for the Flutter app. Edit brandManifest.json, then run bun run brand:generate.
+/// Brand copy for the Flutter app. Edit brand_manifest.ts, then run bun run brand:generate.
 abstract final class BrandManifest {
 ${constants.map(([name, value]) => `  static const ${name} = ${dartString(value)};`).join("\n")}
 }

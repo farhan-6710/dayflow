@@ -6,15 +6,16 @@
   "scripts": {
     "dev": "vite",
     "theme:generate": "node scripts/generate-theme.mjs",
-    "build": "node scripts/generate-theme.mjs --check && node scripts/generate-brand-dart.mjs --check && tsc -b && vite build",
+    "build": "node scripts/generate-theme.mjs --check && bun scripts/generate-brand-dart.mjs --check && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "seed:present-month-tasks": "bun scripts/seed-present-month-tasks.ts",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",
-    "brand:generate": "node scripts/generate-brand-dart.mjs",
+    "brand:generate": "bun scripts/generate-brand-dart.mjs",
     "share-card": "bash scripts/share-card/render.sh",
-    "icons:generate": "python3 scripts/generate-brand-icons.py"
+    "icons:generate": "python3 scripts/generate-brand-icons.py",
+    "typecheck": "tsc -b --noEmit"
   },
   "dependencies": {
     "@aejkatappaja/phantom-ui": "^1.6.1",

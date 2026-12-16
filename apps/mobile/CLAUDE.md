@@ -15,6 +15,5 @@ flutter test
 Verify before claiming done: format, analyze (no issues), tests, and a check on the Android emulator (a release build for anything network or notification related).
 
 @../../docs/mobile/RULES.md
-@../../docs/mobile/MEMORY.md
 
-Read when the task touches them: [ARCHITECTURE](../../docs/mobile/ARCHITECTURE.md), [DESIGN](../../docs/mobile/DESIGN.md), [TASKS](../../docs/mobile/TASKS.md), [REMINDERS](../../docs/mobile/REMINDERS.md).
+Read when the task needs it: `docs/mobile/ARCHITECTURE.md`, `docs/mobile/DESIGN.md`, `docs/mobile/TASKS.md`, `docs/mobile/MEMORY.md`, `docs/mobile/REMINDERS.md`.

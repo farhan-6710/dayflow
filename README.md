@@ -20,12 +20,12 @@ A workspace built for freelancers to manage clients, projects, tasks, meetings, 
 **Mobile:** Flutter (Dart SDK ^3.13.7), no packages yet.
 **Backend:** Supabase Auth, Postgres with RLS, one Edge Function. Apps never change the database.
 
-Brand copy (name, tagline, descriptions, portals) lives in [`brandManifest.json`](./brandManifest.json). Web imports it directly; mobile reads a generated Dart file. Theme tokens live in [`shared/brand/theme.json`](./shared/brand/theme.json).
+Brand copy (name, tagline, descriptions, portals) lives in [`brand_manifest.ts`](./brand_manifest.ts). Web imports it directly; mobile reads a generated Dart file. Theme tokens live in [`shared/brand/theme.json`](./shared/brand/theme.json).
 
 ## Layout
 
 ```
-brandManifest.json      Brand copy, single source
+brand_manifest.ts      Brand copy, single source
 apps/
   web/                  Vite app (src/app, features/{workspace,client,site}, services, shared)
     src-tauri/          Desktop shell
@@ -56,6 +56,17 @@ Environment variable names (no values) are in [`apps/web/.env.example`](./apps/w
 
 Mobile: `cd apps/mobile && flutter pub get && flutter run`.
 
+## Environment variables
+
+| Name | Where | Purpose | Where to get it |
+| --- | --- | --- | --- |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | `apps/web/.env` | Supabase project (public by design) | Supabase dashboard → API |
+| `VITE_APP_ORIGIN` | `apps/web/.env` | Optional origin of the desktop OAuth bridge page (defaults to `siteUrl`) | Your deployed URL |
+| `SEED_EMAIL`, `SEED_PASSWORD`, `SEED_YEAR`, `SEED_MONTH` | `apps/web/.env` | Demo seed scripts only (shared demo account) | Demo account |
+| `GEMINI_API_KEY` | Edge Function secret | The Flowy assistant | Google AI Studio |
+
+Mobile reads its values from `apps/mobile/env.json` (copy `env.example.json`).
+
 ## Scripts
 
 From `apps/web`:
@@ -65,8 +76,9 @@ From `apps/web`:
 | `bun run dev` | Vite dev server on port 5173 |
 | `bun run build` | Checks generated theme and brand files, `tsc -b`, `vite build` |
 | `bun run lint` | ESLint |
+| `bun run typecheck` | TypeScript check |
 | `bun run theme:generate` | Rebuild `shared/brand/theme.css` from `theme.json` |
-| `bun run brand:generate` | Rebuild `apps/mobile/lib/constants/brand_manifest.dart` from `brandManifest.json` |
+| `bun run brand:generate` | Rebuild `apps/mobile/lib/constants/brand_manifest.dart` from `brand_manifest.ts` |
 | `bun run icons:generate` | Rebuild favicons, desktop and mobile icons from `public/logo-{light,dark}-icon.webp` |
 | `bun run share-card` | Rebuild the 1200×630 share image |
 | `bun run tauri:dev` / `tauri:build` | Desktop app |
@@ -76,7 +88,7 @@ From `apps/mobile`: `flutter analyze`, `flutter test`, `dart format .`.
 
 ## Docs
 
-Start with [CLAUDE.md](./CLAUDE.md). Shared: [PRD](./docs/PRD.md), [RULES](./docs/RULES.md), [SECURITY](./docs/SECURITY.md), [MEMORY](./docs/MEMORY.md), [DATABASE](./docs/DATABASE.md). Per package: [docs/web/](./docs/web/) (ARCHITECTURE, DESIGN, RULES, TASKS, MEMORY) and [docs/mobile/](./docs/mobile/).
+Start with [CLAUDE.md](./CLAUDE.md). Brand values: [brand_manifest.ts](./brand_manifest.ts). Shared: [PRD](./docs/PRD.md), [RULES](./docs/RULES.md), [SECURITY](./docs/SECURITY.md), [MEMORY](./docs/MEMORY.md), [DATABASE](./docs/DATABASE.md). Per package: [docs/web/](./docs/web/) (ARCHITECTURE, DESIGN, RULES, TASKS, MEMORY) and [docs/mobile/](./docs/mobile/).
 
 ## Deploy
 

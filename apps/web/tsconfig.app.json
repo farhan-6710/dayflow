@@ -29,5 +29,5 @@
       "@dayflow/brand/*": ["../../shared/brand/*"]
     }
   },
-  "include": ["src", "../../brandManifest.json", "../../shared/brand/**/*.json"]
+  "include": ["src", "../../brand_manifest.ts", "../../shared/brand/**/*.json"]
 }

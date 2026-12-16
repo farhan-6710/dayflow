@@ -17,6 +17,7 @@ One phase at a time; the owner commits after each.
 
 ## Done
 
+- [x] Brand manifest moved to `brand_manifest.ts` (Dart generator runs with Bun); docs trimmed; `typecheck` script and Claude guardrails added (2026-12-16)
 - [x] Web rebuild: Vite + React 19 + TypeScript, theme, shell, both portals
 - [x] Auth: email/password, Google OAuth, demo login dialog, client portal link
 - [x] Workspace: dashboard, tasks calendar, projects + notes, clients + chat, activities, reminders grid, notifications, analytics, settings
@@ -37,7 +38,7 @@ One phase at a time; the owner commits after each.
 - [ ] Try the new note editor with a real note: formatting, "/" blocks, links, image paste/drop/pick in both tabs, switching between Markdown and Preview, and an older plain-text note
 
 - [ ] After deploy, paste the site URL into WhatsApp and opengraph.xyz to confirm the share card, title and description show (WhatsApp caches; a changed image may need a new filename)
-- [ ] If a custom domain is used, update `siteUrl` in `brandManifest.json`, `public/robots.txt`, `public/sitemap.xml` and the card's domain strip (`scripts/share-card/card.html`), then `bun run share-card`
+- [ ] If a custom domain is used, update `siteUrl` in `brand_manifest.ts`, `public/robots.txt`, `public/sitemap.xml` and the card's domain strip (`scripts/share-card/card.html`), then `bun run share-card`
 
 - [ ] Confirm Supabase redirect URLs for `https://dayflow-web-version.vercel.app`
 - [ ] Verify client portal with a real client login
@@ -57,7 +58,7 @@ One phase at a time; the owner commits after each.
 
 - [ ] Desktop notifications (`tauri-plugin-notification`); on Windows/Linux also `tauri-plugin-single-instance` for the sign-in link
 - [ ] Release automation (tag to GitHub Release with `.dmg` / `.exe`)
-- [ ] Read `productName` and window title in `src-tauri/tauri.conf.json` from `brandManifest.json` (a build step; they are hard-coded `DayFlow` today)
+- [ ] Read `productName` and window title in `src-tauri/tauri.conf.json` from `brand_manifest.ts` (a build step; they are hard-coded `DayFlow` today)
 - [ ] Move the long marketing copy in `features/site/constants/` (`homeContent`, `featuresContent`, `faqContent`) into the manifest or keep it as page copy by decision; only name, tagline and descriptions come from the manifest today
 - [ ] Automated tests (none today)
 - [ ] Generate Supabase database types (`supabase gen types typescript`) so services can drop their row casts; read-only, no schema change

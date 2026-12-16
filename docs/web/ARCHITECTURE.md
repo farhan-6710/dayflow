@@ -53,7 +53,7 @@ apps/web/src/
   shared/              ui, components, layouts, providers, hooks, auth, settings, …
   styles/              CSS imported by index.css: theme transition, assistant, site
 apps/web/src-tauri/    desktop shell
-brandManifest.json     brand copy (repo root, single source)
+brand_manifest.ts     brand copy (repo root, single source)
 shared/brand/          theme.json + generated theme.css (repo root)
 ```
 
@@ -76,12 +76,12 @@ No global store. Server data is fetched in hooks and kept in component state. Cr
 | Assistant | `supabase/functions/assistant` — `GEMINI_API_KEY` in `supabase/functions/.env`; model fixed to `gemini-3.5-flash-lite` |
 | Hosting | https://dayflow-web-version.vercel.app · Desktop: https://github.com/farhan-6710/dayflow/releases |
 | Demo account | Shared public account; credentials live in `src/shared/auth/constants/demoAccount.ts` and show on the login screen |
-| Brand | `src/shared/brand/brandManifest.ts` imports `brandManifest.json` from the repo root; `vite.config.ts` fills every `%BRAND_*%` placeholder in `index.html` (title, meta, Open Graph, icons, JSON-LD) |
+| Brand | `src/shared/brand/brandManifest.ts` imports `brand_manifest.ts` from the repo root; `vite.config.ts` fills every `%BRAND_*%` placeholder in `index.html` (title, meta, Open Graph, icons, JSON-LD) |
 | SEO / sharing | See the table below |
 
 ### SEO and sharing
 
-Static `index.html` only (WhatsApp and most crawlers do not run JS). Copy and URLs come from `brandManifest.json` (`siteUrl`, `seo.*`, `logo.*`). `siteUrl` is the Vercel URL above (also the desktop OAuth bridge origin when `VITE_APP_ORIGIN` is unset, via `BRAND_SITE_URL`); change it when a custom domain goes live, and update the same URL in `public/robots.txt` and `public/sitemap.xml`.
+Static `index.html` only (WhatsApp and most crawlers do not run JS). Copy and URLs come from `brand_manifest.ts` (`siteUrl`, `seo.*`, `logo.*`). `siteUrl` is the Vercel URL above (also the desktop OAuth bridge origin when `VITE_APP_ORIGIN` is unset, via `BRAND_SITE_URL`); change it when a custom domain goes live, and update the same URL in `public/robots.txt` and `public/sitemap.xml`.
 
 | Piece | Where |
 |-------|-------|
@@ -129,4 +129,4 @@ Output: `src-tauri/target/release/bundle/`. Config: `src-tauri/tauri.conf.json`.
 
 ## Assistant (Flowy)
 
-Floating control (⌘J) → `features/workspace/assistant/`. The name comes from `assistant.name` in `brandManifest.json` (`BRAND_ASSISTANT_NAME`); the Edge Function repeats it in `supabase/functions/assistant/assistantInstructions.ts`, so change both together. Edge Function holds the key and tool declarations; the browser runs tools through normal services (RLS applies). Chat streams as NDJSON; session kept in `sessionStorage` per user.
+Floating control (⌘J) → `features/workspace/assistant/`. The name comes from `assistant.name` in `brand_manifest.ts` (`BRAND_ASSISTANT_NAME`); the Edge Function repeats it in `supabase/functions/assistant/assistantInstructions.ts`, so change both together. Edge Function holds the key and tool declarations; the browser runs tools through normal services (RLS applies). Chat streams as NDJSON; session kept in `sessionStorage` per user.

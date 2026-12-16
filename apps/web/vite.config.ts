@@ -3,7 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-import brandManifest from "../../brandManifest.json" with { type: "json" };
+import { BRAND as brandManifest } from "../../brand_manifest.ts";
 
 const { seo, siteUrl, logo } = brandManifest;
 const absolute = (path: string) => new URL(path, siteUrl).href;
@@ -21,7 +21,7 @@ const jsonLd = {
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 };
 
-/** Every `%BRAND_*%` placeholder in index.html, filled from brandManifest.json. */
+/** Every `%BRAND_*%` placeholder in index.html, filled from brand_manifest.ts. */
 const placeholders: Record<string, string> = {
   BRAND_SEO_TITLE: seo.title,
   BRAND_SEO_DESCRIPTION: seo.description,

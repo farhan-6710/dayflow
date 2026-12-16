@@ -15,6 +15,6 @@ export const ASSISTANT_SUGGESTIONS: AssistantSuggestion[] = [
   { label: "Summarize my projects", icon: FolderKanban },
 ];
 
-/** From brandManifest.json; the Edge Function repeats it in supabase/functions/assistant/assistantInstructions.ts. */
+/** From brand_manifest.ts; the Edge Function repeats it in supabase/functions/assistant/assistantInstructions.ts. */
 export const ASSISTANT_NAME = BRAND_ASSISTANT_NAME;
 export const ASSISTANT_SHORTCUT_KEY = "j";
