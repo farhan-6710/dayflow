@@ -18,7 +18,7 @@ export const SPOTLIGHT = {
   title: "One calm place for every client, project and day",
   accent: "calm place",
   lead: `Freelance work spreads across chats, notes apps, calendars and spreadsheets. ${BRAND_NAME} brings it back together.`,
-  text: "Clients, projects, notes, tasks, meetings, calls and reminders share one workspace, and every client gets a portal to follow shared projects and raise requests. Nothing to stitch together, nothing to chase.",
+  text: "Clients, projects, notes, tasks, video meetings, chat and reminders share one workspace, and every client gets a portal to follow shared projects and raise requests. Nothing to stitch together, nothing to chase.",
   citation: `The ${BRAND_NAME} promise`,
   cta: "Explore features",
   badge: { note: "Workspace and client portal", role: "Built for freelancers" },
@@ -37,7 +37,7 @@ export const MARQUEE = [
   "Projects",
   "Notes",
   "Tasks calendar",
-  "Meetings & calls",
+  "Video meetings & chat",
   "Daily reminders",
   "Notifications",
   "Analytics",
@@ -50,7 +50,7 @@ export const WHY = {
   accent: "freelancers",
   items: [
     { num: "01", title: "One home for client work", text: "Clients, projects, tasks and notes share one workspace, so context is never a tab away." },
-    { num: "02", title: "Clients stay in the loop", text: "A portal shows each client their shared projects and lets them raise tasks, meetings and calls." },
+    { num: "02", title: "Clients stay in the loop", text: "A portal shows each client their shared projects and lets them raise tasks, meet on video and chat." },
     { num: "03", title: "Calm by design", text: "Warm paper tones, serif type and quiet motion keep long workdays easy on the eyes." },
     { num: "04", title: "Your data stays yours", text: "Row-level security guards every record: you see your work, clients see only what you share." },
   ],
@@ -65,7 +65,7 @@ export const PROCESS = {
 export const PROCESS_STEPS = [
   { num: "01", icon: UserPlus, title: "Create your workspace", text: "Sign up with email or Google and land straight on your dashboard." },
   { num: "02", icon: FolderPlus, title: "Add clients and projects", text: "Set up client records and the projects you run for them, or for yourself." },
-  { num: "03", icon: CalendarCheck, title: "Plan the work", text: "Schedule tasks, log meetings and calls, and set the reminders you need." },
+  { num: "03", icon: CalendarCheck, title: "Plan the work", text: "Schedule tasks, hold video meetings, and set the reminders you need." },
   { num: "04", icon: Handshake, title: "Bring clients in", text: "Give a client portal access so they follow progress and raise requests." },
 ];
 
@@ -79,9 +79,9 @@ export const USE_CASES = {
 
 export const USE_CASE_ITEMS = [
   { role: "Freelance designer", focus: "Projects and client portal", text: "Each brand gets a project, with notes for feedback rounds and links to boards and files. Clients raise revisions from their portal instead of long email threads." },
-  { role: "Web developer", focus: "Tasks calendar", text: "Sprints become tasks on the week view, priorities set, and every call with the client logged against the project." },
+  { role: "Web developer", focus: "Tasks calendar", text: "Sprints become tasks on the week view, priorities set, and every meeting with the client logged against the project." },
   { role: "Writer and editor", focus: "Notes", text: "Briefs, outlines and research live as notes inside each client project, ready when the next draft is due." },
-  { role: "Consultant", focus: "Meetings and calls", text: "Every meeting and call is logged per client, so the next session picks up exactly where the last one ended." },
+  { role: "Consultant", focus: "Meetings and chat", text: "Every meeting has its own video link and every project its own chat, so the next session picks up exactly where the last one ended." },
   { role: "Social media manager", focus: "Daily reminders", text: "Recurring reminders cover posting days and weekly reports, and the dashboard shows what is still to do." },
   { role: "Photographer", focus: "Clients", text: "Client details, shoot notes and follow-ups sit on one record, from the first enquiry to the final delivery." },
 ];

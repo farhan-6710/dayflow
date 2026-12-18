@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { AnimatePresence, useInView, useReducedMotion } from "framer-motion";
-import { BellRing, CheckCircle2, Phone } from "lucide-react";
+import { BellRing, CheckCircle2, Video } from "lucide-react";
 
 import HeroNotificationRow from "@/components/site/faux/HeroNotificationRow";
 import HeroSatellite from "@/components/site/faux/HeroSatellite";
@@ -21,7 +21,7 @@ const VISIBLE_NOTIFICATIONS = 2;
 const NOTICES = [
   { icon: BellRing, title: "Send weekly invoice", meta: "Reminder · 10:00 AM" },
   { icon: CheckCircle2, title: "Homepage copy is done", meta: "Task · Brand refresh" },
-  { icon: Phone, title: "Atlas Coffee raised a call", meta: "Client portal · Fri" },
+  { icon: Video, title: "Atlas Coffee raised a meeting", meta: "Client portal · Fri" },
 ];
 
 /**

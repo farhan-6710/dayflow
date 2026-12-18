@@ -4,8 +4,8 @@ import ClientProjectsSection from "@/components/clients/ClientProjectsSection";
 import ClientSummary from "@/components/clients/ClientSummary";
 import { cn } from "@/lib/utils";
 
-// Projects, activities and the conversation, with the client's details beside them.
-// Other tabs only hide the sections, so a chat draft is never lost.
+// Projects, activities and private notes, with the client's details beside them.
+// Other tabs only hide the sections, so a draft is never lost.
 export default function ClientDetailSections({ client, tab, projects, messages, activities }) {
   const isOverview = tab === "overview";
 

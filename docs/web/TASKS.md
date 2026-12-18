@@ -7,13 +7,16 @@ Only what is left to do. What is built: [PRD](../PRD.md) and [ARCHITECTURE](./AR
 Everything below passed on test data: 241 API checks, the main forms and every page in the browser. On the real project these work: opening every workspace page, password and Google sign-in, Google sign-up, the sign-up form with its confirmation email, setting a password, and asking the assistant a question.
 
 - [ ] Password reset and email change
+- [ ] Apply migration `009_activity_messages` to the live database. The chat needs it
+- [ ] A video meeting between two real devices on different networks, with real cameras. Passed so far with test cameras on one computer. If it stays on "Connecting", add a TURN server (`TURN_URL` in `apps/web/server/.env`)
+- [ ] A video meeting in the desktop app
 - [ ] Add, edit and delete items, a note image, drag to reorder
 
 ## 2. Go live (owner)
 
-- [ ] Choose a host for `apps/web/server`. Set its `.env` values there, and `CLIENT_ORIGIN` to the live address plus `tauri://localhost`
+- [ ] Choose a host for `apps/web/server` that allows WebSockets, and run one instance. Set its `.env` values there, and `CLIENT_ORIGIN` to the live address plus `tauri://localhost`
 - [ ] Vercel: set `VITE_API_URL` to the server's address
-- [ ] Put the server's address in the desktop CSP (`src-tauri/tauri.conf.json`)
+- [ ] Put the server's address in the desktop CSP, as `https://` and `wss://` (`src-tauri/tauri.conf.json`)
 - [ ] Only then merge `feat/express-backend` into `main`
 - [ ] After the live site works: delete the `assistant` Edge Function and its secret in Supabase, and the old `VITE_SUPABASE_…` values in Vercel
 - [ ] New desktop release. The installed ones use the old tables
@@ -35,8 +38,8 @@ Everything below passed on test data: 241 API checks, the main forms and every p
 
 ## Ideas, not planned
 
-- Chat between freelancer and client, unread counts, and notifications for the other side. Today only the freelancer sees the conversation
-- Video calls for online meetings. Needs a provider such as LiveKit, and a server route that gives out room tokens
+- Chat: unread counts, and notifications when the chat is not open
+- Meetings: screen sharing, more than two people
 - Reminders and emails sent by the server. Today alerts need an open tab
 - A "shared with client" switch per project, files on projects, private note images
 - Desktop notifications, and building desktop releases automatically

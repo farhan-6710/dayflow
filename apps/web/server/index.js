@@ -4,8 +4,8 @@ import express from "express";
 import { assistantLimit, loginLimit } from "./rateLimits";
 import { requireUser } from "./requireUser";
 import activities from "./routes/activities";
-import activityCalls from "./routes/activityCalls";
 import activityMeetings from "./routes/activityMeetings";
+import activityMessages from "./routes/activityMessages";
 import activityTasks from "./routes/activityTasks";
 import assistant from "./routes/assistant";
 import auth from "./routes/auth";
@@ -22,17 +22,18 @@ import projects from "./routes/projects";
 import reminders from "./routes/reminders";
 import tasks from "./routes/tasks";
 import todos from "./routes/todos";
+import { io } from "./socket";
 
 const app = express();
 const PORT = process.env.PORT || 4000;
 // Vite uses 5173, or 5174 when that is taken
-const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:5173,http://localhost:5174";
+const CLIENT_ORIGINS = (process.env.CLIENT_ORIGIN || "http://localhost:5173,http://localhost:5174").split(",");
 
 // The host's proxy passes on the visitor's address, which the limits below count by
 app.set("trust proxy", 1);
 
 // Browsers may call this API only from the client addresses. Bodies are JSON; long notes need the higher limit
-app.use(cors({ origin: CLIENT_ORIGIN.split(",") }));
+app.use(cors({ origin: CLIENT_ORIGINS }));
 app.use(express.json({ limit: "5mb" }));
 
 // A request without a body gets an empty one, so every controller can read req.body
@@ -61,7 +62,7 @@ app.use("/note-images", noteImages);
 app.use("/activities", activities);
 app.use("/activities/tasks", activityTasks);
 app.use("/activities/meetings", activityMeetings);
-app.use("/activities/calls", activityCalls);
+app.use("/activities/messages", activityMessages);
 app.use("/portal", portal);
 app.use("/assistant", assistantLimit, assistant);
 
@@ -87,7 +88,10 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: "Something went wrong. Please try again." });
 });
 
-app.listen(PORT, (error) => {
+const server = app.listen(PORT, (error) => {
   if (error) throw error; // such as a port that is already in use
   console.log(`Server running on http://localhost:${PORT}`);
 });
+
+// Live chat and meetings share the port of the API
+io.attach(server, { cors: { origin: CLIENT_ORIGINS } });

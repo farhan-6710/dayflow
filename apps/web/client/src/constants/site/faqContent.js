@@ -18,7 +18,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "How does the client portal work?",
-    a: "Add your client's email and turn on Portal access on their page. When they sign in to the client portal with that email, they see only the projects you share and can raise tasks, meetings and calls for you to review.",
+    a: "Add your client's email and turn on Portal access on their page. When they sign in to the client portal with that email, they see only the projects you share and can raise tasks and meetings, join video calls and chat with you.",
   },
   {
     q: "Can I track personal projects too?",

@@ -9,7 +9,7 @@ A workspace for freelancers to run clients, projects, tasks, notes, reminders an
 | User | Entry | Needs |
 |------|-------|-------|
 | Workspace owner | `/workspace` (web / desktop) | Run client work, personal tasks and daily ops |
-| Client | `/client-portal` | Follow shared projects; raise tasks, meetings and calls |
+| Client | `/client-portal` | Follow shared projects; raise tasks and meetings, join video calls, chat with the freelancer |
 
 ## Platforms
 
@@ -29,7 +29,7 @@ A workspace for freelancers to run clients, projects, tasks, notes, reminders an
 
 **Workspace**
 
-- Dashboard, tasks calendar, projects and notes, clients (with a private conversation log), client activities, reminders, notifications, analytics, settings, Flowy assistant.
+- Dashboard, tasks calendar, projects and notes, clients (with private notes), client activities (tasks, video meetings, chat), reminders, notifications, analytics, settings, Flowy assistant.
 - Light and dark theme, responsive layouts, loading / empty / error states, confirmed deletes, mutation toasts.
 
 **Client portal**
@@ -46,7 +46,7 @@ A workspace for freelancers to run clients, projects, tasks, notes, reminders an
 - Changing schema, RLS or migrations from app work (only when the owner asks, applied through the Supabase connector).
 - Server-side reminder / task notification jobs and transactional product email.
 - Mobile push.
-- Chat and video calls between freelancer and client.
+- Screen sharing and meetings with more than two people.
 
 ## Success
 

@@ -38,6 +38,7 @@ For every change in `apps/web/client` and `apps/web/server`, on top of the share
 - Values go in as `$1` parameters, never into the SQL text. Check required text with `isFilled`; the database checks the rest, and `index.js` turns its errors into clear messages.
 - A request without a body gets an empty one in `index.js`, so read `req.body` directly. Every call to another service has a time limit.
 - Only `supabase.js` calls Supabase. Login and account changes are in `controllers/authController.js` and `accountController.js`, with their helpers in `supabaseAuth.js`.
+- Live events go out only from a controller, after the row is saved, through `io` in `socket.js`, and only to the ids from `findProjectPeople`. A socket handler checks what it gets inside its `try`: an error outside it stops the server.
 - Add an endpoint: the controller function, its line in the route file, its entry in `constants/API.js`, then the service function.
 
 ## Done means verified

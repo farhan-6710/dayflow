@@ -38,7 +38,7 @@ export const ACTIVITY_VENUE_OPTIONS = [
 export const ACTIVITY_LABELS = {
   task: { tab: "Tasks", singular: "Task", plural: "tasks" },
   meeting: { tab: "Meetings", singular: "Meeting", plural: "meetings" },
-  call: { tab: "Calls", singular: "Call", plural: "calls" },
+  chat: { tab: "Chat" },
 };
 
 /** Placeholder cells for the activity list skeleton. */

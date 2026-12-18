@@ -16,6 +16,7 @@ How access is controlled today. Rules: [RULES.md](./RULES.md) · Data contract: 
 - **Web and desktop: the Express server.** It checks the Supabase login token (signature, issuer, audience, expiry) on every request, and limits every query to that user. Its database login skips RLS, so a query without the user's id would be a leak: see the Server rules in [web RULES](./web/RULES.md#server).
 - **Mobile and direct API calls: RLS.** Owners reach rows by `user_id` / `owner_user_id`. UI checks are convenience only.
 - Clients never own projects. They reach shared projects only with a confirmed email, the "Portal access" switch on, and an active client and project. They write activities only with `raised_by = 'client'`.
+- Chat and meetings follow the same rule: only the freelancer and the client of the project. The live connection needs a valid login token, a message goes out only to the people who have access at that moment, and a meeting link opens for nobody else.
 - The portal functions run as security definer and only signed-in users may call them (not `anon`); `handle_new_user()` cannot be called through the API. Every RLS policy uses `(select auth.uid())`.
 - Apps never change schema, RLS or data rules; owner-requested migrations go through the Supabase connector ([DATABASE.md](./DATABASE.md#applying-migrations)). Never grant `SELECT` on `auth.users`.
 
@@ -38,8 +39,12 @@ A shared public account whose credentials are shown on the sign-in screen (`apps
 
 ## Limits
 
-- Login routes: 100 requests per address in 15 minutes. Assistant: 30 per user in a minute (`rateLimits.js`). The server trusts one proxy in front of it for the visitor's address (`trust proxy`), so it must run behind its host's proxy.
+- Login routes: 100 requests per address in 15 minutes. Assistant: 30 per user in a minute. Chat: 60 messages per user in a minute (`rateLimits.js`). The server trusts one proxy in front of it for the visitor's address (`trust proxy`), so it must run behind its host's proxy.
 - Calls to Supabase stop after 20 seconds, to Gemini after 30. Bodies are at most 5 MB.
+
+## Video meetings
+
+Video and sound go directly between the two browsers, encrypted by WebRTC, and are never stored. To reach each other the browsers share their network addresses, and ask Google's public STUN server for their own. Camera and microphone stop when the page closes.
 
 ## Assistant
 

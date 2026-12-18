@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Circle, CircleCheck, Pencil, Trash2 } from "lucide-react";
 
-import ActivityStatusBadge from "@/components/client-activities/ActivityStatusBadge";
+import ActivityRowStatus from "@/components/client-activities/ActivityRowStatus";
 import RowActionsMenu from "@/components/shared/RowActionsMenu";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
@@ -42,9 +42,7 @@ export default function ActivityRow({ row, canEdit, keepMenuSpace, clientLabel, 
             <p className="break-words">{row.title}</p>
             <p className="text-sm text-muted-foreground">{details.join(" · ")}</p>
           </div>
-          <div className="flex shrink-0 items-center @md:min-h-10">
-            <ActivityStatusBadge status={row.status} />
-          </div>
+          <ActivityRowStatus row={row} />
         </div>
         {keepMenuSpace && <span className="size-10 shrink-0" aria-hidden="true" />}
       </li>
@@ -77,9 +75,7 @@ export default function ActivityRow({ row, canEdit, keepMenuSpace, clientLabel, 
           <p className="break-words">{row.title}</p>
           <p className="text-sm text-muted-foreground">{details.join(" · ")}</p>
         </button>
-        <div className="flex shrink-0 items-center @md:min-h-10">
-          <ActivityStatusBadge status={row.status} />
-        </div>
+        <ActivityRowStatus row={row} />
       </div>
       <RowActionsMenu
         label={`Actions for ${row.title}`}

@@ -1,16 +1,12 @@
-import { format } from "date-fns";
-
 import { PRIORITY_LABELS, VENUE_LABELS } from "@/constants/client-activities/activityOptions";
-import { parseDateValue } from "@/utils/shared/dateValue";
-
-function formatActivityDateTime(date, time) {
-  const parsed = parseDateValue(date);
-  return `${parsed ? format(parsed, "MMM d, yyyy") : date} · ${time}`;
-}
+import { buildMeetingPath } from "@/constants/routes/meetingRoutes";
+import { formatActivityDateTime } from "@/utils/client-activities/formatActivityDateTime";
+import { isActivityOpen } from "@/utils/client-activities/isActivityOpen";
 
 /**
- * Turns tasks, meetings and calls into list rows: title, status and a short meta line (when, plus
- * priority, venue or length). Client-wide lists also lead the meta with the project name.
+ * Turns tasks and meetings into list rows: title, status and a short meta line (when, plus priority or
+ * venue). An open meeting also gets `joinPath`, the link to its video call. Client-wide lists also lead
+ * the meta with the project name.
  */
 export function buildActivityRows(activities, showProject) {
   const withProject = (name, meta) => (showProject && name ? [name, ...meta] : meta);
@@ -32,18 +28,8 @@ export function buildActivityRows(activities, showProject) {
       status: item.status,
       raisedBy: item.raised_by,
       meta: withProject(item.project_name, [formatActivityDateTime(item.from_date, item.from_time), VENUE_LABELS[item.venue]]),
+      joinPath: isActivityOpen(item.status) ? buildMeetingPath(item.id) : null,
       source: { kind: "meeting", item },
-    })),
-    call: (activities?.calls ?? []).map((item) => ({
-      id: item.id,
-      title: item.title,
-      status: item.status,
-      raisedBy: item.raised_by,
-      meta: withProject(item.project_name, [
-        formatActivityDateTime(item.start_date, item.start_time),
-        `${item.duration_minutes} min`,
-      ]),
-      source: { kind: "call", item },
     })),
   };
 }

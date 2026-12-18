@@ -22,17 +22,21 @@ async function renewSession(refreshToken) {
   }
 }
 
-// Every request carries the login token. One that is about to run out is renewed first
-axios.interceptors.request.use(async (config) => {
-  if (config.url === API_URL.REFRESH_SESSION.url) return config;
-
+// The login token, renewed first when it is about to run out. Undefined when nobody is signed in
+export async function freshToken() {
   const session = getSession();
   if (session && session.expires_at - REFRESH_EARLY_MS < Date.now()) {
     refreshing ??= renewSession(session.refresh_token);
     await refreshing;
   }
+  return getSession()?.access_token;
+}
 
-  const token = getSession()?.access_token;
+// Every request carries the login token
+axios.interceptors.request.use(async (config) => {
+  if (config.url === API_URL.REFRESH_SESSION.url) return config;
+
+  const token = await freshToken();
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });

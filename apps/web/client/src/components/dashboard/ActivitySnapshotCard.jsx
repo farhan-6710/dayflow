@@ -22,7 +22,6 @@ export default function ActivitySnapshotCard() {
   const rows = [
     { label: "Open client tasks", value: counts.data?.tasks },
     { label: "Open meetings", value: counts.data?.meetings },
-    { label: "Open calls", value: counts.data?.calls },
   ];
 
   return (

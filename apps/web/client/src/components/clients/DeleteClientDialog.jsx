@@ -25,7 +25,7 @@ export default function DeleteClientDialog({ client, onClose, onDeleted }) {
   return (
     <ConfirmationModal
       title={`Delete ${client.company_name}?`}
-      description="Their conversation is deleted and their projects become personal. They lose portal access. This can't be undone."
+      description="Your private notes about them are deleted and their projects become personal. They lose portal access. This can't be undone."
       confirmLabel="Delete client"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}

@@ -83,6 +83,18 @@ Ovo and Young Serif are single-weight — never `font-bold` them. Loaded in `src
 - **3D art:** auth, empty states, sidebar quick action, error pages — never in stat cards or page headers.
 - **Forms:** dialogs + unsaved-changes guard.
 
+## Chat and video meetings
+
+Same look and flow in both portals.
+
+- **Activities** has three tabs: Tasks, Meetings, Chat. Chat has no New button, its message box is the action.
+- **Chat:** one conversation per project. Own messages sit right on `primary`, the other person's left on `background`, each with its time. The list opens at the newest message. Enter sends, Shift+Enter adds a line. Where several projects are shown (client page, client dashboard), a project select sits above the chat. A short line says when live updates are paused.
+- **Meetings:** every open meeting row has a **Join** button. It opens `/meet/<meeting id>`, the same link for both people.
+- **Meeting page**, full screen without the app shell, three steps:
+  1. **Check:** camera preview, microphone and camera buttons, Copy link, and one primary action, Join now. A blocked or missing device is explained and never stops you from joining.
+  2. **Call:** the other person fills the screen, you are a small picture in the corner. Three controls at the bottom: microphone, camera, leave. With a camera off, the person's initials show. One line says what is happening: waiting, connecting, reconnecting.
+  3. **After:** Rejoin, or back to the project.
+
 ## Feedback
 
 Every data screen: `Phantom` / `TableSkeleton` / `ChartSkeleton`, `EmptyState`, `ErrorBanner`. Toasts on mutations; `ConfirmationModal` on deletes. Works down to 310px. Render `Phantom` only while loading.

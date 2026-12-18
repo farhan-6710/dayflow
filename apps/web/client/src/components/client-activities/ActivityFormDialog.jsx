@@ -1,8 +1,7 @@
-import ActivityCallFormDialog from "@/components/client-activities/ActivityCallFormDialog";
 import ActivityMeetingFormDialog from "@/components/client-activities/ActivityMeetingFormDialog";
 import ActivityTaskFormDialog from "@/components/client-activities/ActivityTaskFormDialog";
 
-// Opens the form that belongs to the kind: task, meeting or call
+// Opens the form that belongs to the kind: task or meeting
 // row: null adds a new activity of this kind
 export default function ActivityFormDialog({
   kind,
@@ -29,22 +28,9 @@ export default function ActivityFormDialog({
     );
   }
 
-  if (kind === "meeting") {
-    return (
-      <ActivityMeetingFormDialog
-        meeting={item}
-        projectId={projectId}
-        projects={projects}
-        raisedBy={raisedBy}
-        onClose={onClose}
-        onDelete={deleteRow}
-      />
-    );
-  }
-
   return (
-    <ActivityCallFormDialog
-      call={item}
+    <ActivityMeetingFormDialog
+      meeting={item}
       projectId={projectId}
       projects={projects}
       raisedBy={raisedBy}

@@ -5,7 +5,7 @@ import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
 export default function ProjectActivityTable({ projects, activities }) {
-  const allActivities = [...activities.tasks, ...activities.meetings, ...activities.calls];
+  const allActivities = [...activities.tasks, ...activities.meetings];
 
   // Count the open and completed activities of each project
   const rows = projects.map((project) => {

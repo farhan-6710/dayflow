@@ -5,7 +5,7 @@ import UnderlineTabs from "@/components/shared/UnderlineTabs";
 import { Button } from "@/components/ui/button";
 import { ACTIVITY_LABELS } from "@/constants/client-activities/activityOptions";
 
-// The title, the Tasks, Meetings and Calls tabs with their counts, and the New button
+// The title, the Tasks, Meetings and Chat tabs, and the New button. Chat has its own message box
 // rows: null while loading, so the tabs never show a false zero
 export default function ActivityBlockHeading({
   title,
@@ -28,10 +28,10 @@ export default function ActivityBlockHeading({
             options={[
               { value: "task", label: ACTIVITY_LABELS.task.tab, count: rows?.task.length },
               { value: "meeting", label: ACTIVITY_LABELS.meeting.tab, count: rows?.meeting.length },
-              { value: "call", label: ACTIVITY_LABELS.call.tab, count: rows?.call.length },
+              { value: "chat", label: ACTIVITY_LABELS.chat.tab },
             ]}
           />
-          {canEdit && (
+          {canEdit && kind !== "chat" && (
             <Button className="h-10" onClick={onCreate}>
               <Plus aria-hidden="true" />
               New {ACTIVITY_LABELS[kind].singular}

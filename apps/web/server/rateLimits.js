@@ -9,6 +9,16 @@ export const loginLimit = rateLimit({
   message: { error: "Too many tries. Wait a few minutes and try again." },
 });
 
+// Chat with a client. Counted per user
+export const messageLimit = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 60,
+  keyGenerator: (_req, res) => res.locals.userId,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many messages at once. Wait a minute and try again." },
+});
+
 // Assistant: one question takes up to 6 requests. Counted per user, so nobody uses up the free quota alone
 export const assistantLimit = rateLimit({
   windowMs: 60 * 1000,

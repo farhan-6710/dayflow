@@ -32,11 +32,10 @@ export default function ClientAnalyticsPage() {
     activities.refetch();
   };
 
-  // Count the tasks, meetings and calls together
+  // Count the tasks and meetings together
   const statuses = [
     ...(activities.data?.tasks ?? []),
     ...(activities.data?.meetings ?? []),
-    ...(activities.data?.calls ?? []),
   ].map((activity) => activity.status);
   const completedCount = statuses.filter((status) => status === "completed").length;
   const completionRate = statuses.length > 0 ? Math.round((completedCount / statuses.length) * 100) : 0;
@@ -57,7 +56,7 @@ export default function ClientAnalyticsPage() {
               label: "All activities",
               value: statuses.length,
               icon: Layers,
-              description: "Tasks, meetings and calls",
+              description: "Tasks and meetings",
             },
             {
               id: "open",

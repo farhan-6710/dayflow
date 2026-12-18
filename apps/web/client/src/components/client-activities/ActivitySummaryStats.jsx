@@ -1,4 +1,4 @@
-import { Calendar, CircleCheck, ListTodo, Phone } from "lucide-react";
+import { Calendar, CalendarCheck, CircleCheck, ListTodo } from "lucide-react";
 
 import SummaryStats from "@/components/shared/SummaryStats";
 import { isActivityOpen } from "@/utils/client-activities/isActivityOpen";
@@ -7,16 +7,18 @@ import { isActivityOpen } from "@/utils/client-activities/isActivityOpen";
 // activities: undefined until the activities have loaded
 export default function ActivitySummaryStats({ activities }) {
   const tasks = activities?.tasks ?? [];
+  const meetings = activities?.meetings ?? [];
   const openTasks = tasks.filter((task) => isActivityOpen(task.status));
+  const openMeetings = meetings.filter((meeting) => isActivityOpen(meeting.status));
 
   return (
     <SummaryStats
       isLoading={!activities}
       items={[
         { id: "open", label: "Open Tasks", value: openTasks.length, icon: ListTodo },
-        { id: "completed", label: "Completed", value: tasks.length - openTasks.length, icon: CircleCheck },
-        { id: "meetings", label: "Meetings", value: activities?.meetings.length ?? 0, icon: Calendar },
-        { id: "calls", label: "Calls", value: activities?.calls.length ?? 0, icon: Phone },
+        { id: "completed", label: "Completed Tasks", value: tasks.length - openTasks.length, icon: CircleCheck },
+        { id: "open-meetings", label: "Open Meetings", value: openMeetings.length, icon: Calendar },
+        { id: "held", label: "Completed Meetings", value: meetings.length - openMeetings.length, icon: CalendarCheck },
       ]}
     />
   );

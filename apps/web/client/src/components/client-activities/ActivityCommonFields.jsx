@@ -3,7 +3,7 @@ import TextAreaField from "@/components/shared/TextAreaField";
 import TextField from "@/components/shared/TextField";
 import { ACTIVITY_STATUS_OPTIONS } from "@/constants/client-activities/activityOptions";
 
-// The fields that tasks, meetings and calls all have
+// The fields that tasks and meetings both have
 // onChange: gets only the field that changed
 // projects: the projects to choose from. Left out on a project page
 export default function ActivityCommonFields({ idPrefix, form, onChange, disabled, projects }) {

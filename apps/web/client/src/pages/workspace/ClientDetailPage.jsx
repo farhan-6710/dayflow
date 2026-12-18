@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Activity, Folder, LayoutGrid, MessageSquare } from "lucide-react";
+import { Activity, Folder, LayoutGrid, NotebookPen } from "lucide-react";
 import { useParams } from "react-router";
 
 import ActivitySummaryStats from "@/components/client-activities/ActivitySummaryStats";
@@ -21,7 +21,7 @@ const TABS = [
   { value: "overview", label: "Overview", icon: LayoutGrid },
   { value: "projects", label: "Projects", icon: Folder },
   { value: "activities", label: "Activities", icon: Activity },
-  { value: "conversation", label: "Conversation", icon: MessageSquare },
+  { value: "conversation", label: "Private notes", icon: NotebookPen },
 ];
 
 export default function ClientDetailPage() {
@@ -45,7 +45,7 @@ export default function ClientDetailPage() {
     queryFn: () => fetchProjectsByClientId(clientId),
   });
 
-  // Get the conversation
+  // Get the private notes about the client
   const messages = useQuery({
     queryKey: QUERY_KEYS.CLIENT_MESSAGES(clientId),
     queryFn: () => fetchClientMessages(clientId),

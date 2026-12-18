@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { MessageSquare } from "lucide-react";
+import { NotebookPen } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 
 import ClientChatComposer from "@/components/clients/ClientChatComposer";
@@ -24,7 +24,7 @@ export default function ClientChat({ client, messages }) {
 
   return (
     <Reveal as="section" className={cn(panelClassName, "flex min-w-0 flex-col p-5")}>
-      <PanelHeading icon={MessageSquare} title="Conversation" />
+      <PanelHeading icon={NotebookPen} title="Private notes" />
       {messages.length > 0 ? (
         <ul ref={listRef} className="mt-3 flex max-h-96 flex-col gap-2 overflow-y-auto pr-1">
           {messages.map((message) => (
@@ -38,7 +38,7 @@ export default function ClientChat({ client, messages }) {
         </ul>
       ) : (
         <p className="py-8 text-center text-sm text-muted-foreground">
-          No messages yet. Keep notes and updates about {client.company_name} here.
+          No notes yet. Keep updates about {client.company_name} here. Only you can see them.
         </p>
       )}
       {/* The key starts the composer again with the text of the message being edited */}

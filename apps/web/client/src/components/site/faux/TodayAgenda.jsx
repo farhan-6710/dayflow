@@ -1,4 +1,4 @@
-import { ListTodo, Phone, Users } from "lucide-react";
+import { ListTodo, Users, Video } from "lucide-react";
 
 import AgendaRow from "@/components/site/faux/AgendaRow";
 import Arrive from "@/components/site/faux/Arrive";
@@ -14,8 +14,8 @@ const STEP_CHECKED = 1;
 const STEP_RAISED = 2;
 
 /**
- * Spotlight's faux "Today" agenda: a meeting, a task and a call. The task ticks off, then a client raises a
- * review call from their portal and it slides into place, carrying the day's count with it.
+ * Spotlight's faux "Today" agenda: two meetings and a task. The task ticks off, then a client raises a
+ * review meeting from their portal and it slides into place, carrying the day's count with it.
  */
 export default function TodayAgenda() {
   const { ref, step } = useFauxTimeline(HOLDS);
@@ -35,9 +35,9 @@ export default function TodayAgenda() {
       </div>
       <AgendaRow time="9:30 AM" title="Standup with Lumen" icon={Users} done />
       <AgendaRow time="11:00 AM" title="Draft the proposal" icon={ListTodo} isTask done={checked} />
-      <AgendaRow time="2:00 PM" title="Call with Priya" icon={Phone} />
+      <AgendaRow time="2:00 PM" title="Video meeting with Priya" icon={Video} />
       <Arrive show={raised}>
-        <AgendaRow time="4:30 PM" title="Review call" icon={Users} badge="Client" />
+        <AgendaRow time="4:30 PM" title="Review meeting" icon={Users} badge="Client" />
       </Arrive>
       {/* Filler under the day: the corner badge sits over it, never over a real row. */}
       <div className="grid flex-1 grid-cols-[4.25rem_minmax(0,1fr)] gap-3 border-t border-border/70 px-4 py-3.5">

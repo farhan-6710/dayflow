@@ -1,6 +1,37 @@
 import { pool } from "../db";
 import { isFilled } from "../isFilled";
-import { canAddActivity, CAN_CHANGE_ACTIVITY } from "../projectAccess";
+import { canAddActivity, CAN_CHANGE_ACTIVITY, OWN_PROJECTS, SHARED_PROJECTS } from "../projectAccess";
+
+// How two browsers find a way to each other. STUN is enough for most networks. A strict one, such as in some
+// offices, also needs a TURN server, which passes the video on
+const ICE_SERVERS = [{ urls: "stun:stun.l.google.com:19302" }];
+if (process.env.TURN_URL) {
+  ICE_SERVERS.push({
+    urls: process.env.TURN_URL.split(","),
+    username: process.env.TURN_USERNAME,
+    credential: process.env.TURN_CREDENTIAL,
+  });
+}
+
+// Get one meeting for its freelancer or client, with their own name and side. Undefined for anyone else
+export async function findMeeting(id, userId) {
+  const { rows } = await pool.query(
+    `SELECT a.id, a.title, a.status, a.from_date, a.from_time, a.project_id, p.name AS project_name,
+       CASE WHEN p.user_id = $1 THEN 'workspace' ELSE 'client' END AS my_side,
+       COALESCE(NULLIF(trim(me.display_name), ''), 'Guest') AS my_name
+     FROM df_activity_meetings a JOIN df_projects p ON p.id = a.project_id JOIN df_profiles me ON me.id = $1
+     WHERE a.id = $2 AND (a.project_id IN (${OWN_PROJECTS}) OR a.project_id IN (${SHARED_PROJECTS}))`,
+    [userId, id],
+  );
+  return rows[0];
+}
+
+// Get a meeting, with what the browser needs to start the video call
+export async function getActivityMeeting(req, res) {
+  const meeting = await findMeeting(req.params.id, res.locals.userId);
+  if (!meeting) return res.status(404).json({ error: "Meeting not found." });
+  res.json({ ...meeting, ice_servers: ICE_SERVERS });
+}
 
 // Create a meeting on a project
 export async function createActivityMeeting(req, res) {

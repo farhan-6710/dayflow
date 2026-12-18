@@ -2,20 +2,17 @@ import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
 
 import ActivityBlockHeading from "@/components/client-activities/ActivityBlockHeading";
+import ActivityChat from "@/components/client-activities/ActivityChat";
 import ActivityFormDialog from "@/components/client-activities/ActivityFormDialog";
-import ActivityGroups from "@/components/client-activities/ActivityGroups";
+import ActivityLists from "@/components/client-activities/ActivityLists";
 import DeleteActivityDialog from "@/components/client-activities/DeleteActivityDialog";
-import EmptyState from "@/components/shared/EmptyState";
-import ErrorBanner from "@/components/shared/ErrorBanner";
 import Phantom from "@/components/shared/Phantom";
 import Reveal from "@/components/shared/Reveal";
-import TableSkeleton from "@/components/shared/TableSkeleton";
-import { ACTIVITY_LABELS, ACTIVITY_SKELETON_CELLS } from "@/constants/client-activities/activityOptions";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 import { buildActivityRows } from "@/utils/client-activities/activityRows";
 
-// Tasks, meetings and calls with a client. Used by the workspace and the client portal
+// Tasks, meetings and the chat with a client. Used by the workspace and the client portal
 // activities: the query that loads the activities, from the page
 // projectId: on a project page: new activities go to this project
 // projects: on a client page: the projects to choose from
@@ -33,9 +30,8 @@ export default function ClientActivitiesBlock({
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
 
-  // Every kind as rows. A list across projects also shows each project's name
+  // The tasks and meetings as rows. A list across projects also shows each project's name
   const rows = buildActivityRows(activities.data, !projectId);
-  const labels = ACTIVITY_LABELS[kind];
 
   // Deleting from the edit dialog closes it and asks first
   const askToDelete = (row) => {
@@ -54,29 +50,12 @@ export default function ClientActivitiesBlock({
           canEdit={canEdit}
           onCreate={() => setEditing("new")}
         />
-        {activities.isError && (
-          <div className="mt-4">
-            <ErrorBanner message="Couldn't load client activities." onRetry={() => activities.refetch()} />
-          </div>
-        )}
-        {activities.isPending && (
-          <div className="mt-3">
-            <TableSkeleton rows={3} flush cells={ACTIVITY_SKELETON_CELLS} />
-          </div>
-        )}
-        {activities.data && rows[kind].length === 0 && (
-          <EmptyState
-            bare
-            className="mt-3 py-6"
-            image="icon-empty-activities"
-            title={`No ${labels.plural} yet`}
-            description={
-              canEdit ? `Add one to keep ${labels.plural} in view for both of you.` : `${labels.tab} will show up here.`
-            }
-          />
-        )}
-        {rows[kind].length > 0 && (
-          <ActivityGroups
+        {kind === "chat" ? (
+          <ActivityChat projectId={projectId} projects={projects} canEdit={canEdit} raisedBy={raisedBy} />
+        ) : (
+          <ActivityLists
+            activities={activities}
+            kind={kind}
             rows={rows[kind]}
             canEdit={canEdit}
             raisedBy={raisedBy}

@@ -23,3 +23,15 @@ export async function canAddActivity(userId, projectId, raisedBy) {
   const { rows } = await pool.query(`SELECT 1 WHERE $2::uuid IN (${projects})`, [userId, projectId]);
   return rows.length > 0;
 }
+
+// The ids of the people on a project: its freelancer, and its client while it is shared with them
+export async function findProjectPeople(projectId) {
+  const { rows } = await pool.query(
+    `SELECT p.user_id, c.auth_user_id FROM df_projects p
+     LEFT JOIN df_clients c ON c.id = p.project_for AND c.owner_user_id = p.user_id
+       AND c.portal_enabled AND c.is_active AND p.is_active
+     WHERE p.id = $1`,
+    [projectId],
+  );
+  return rows.flatMap((row) => [row.user_id, row.auth_user_id]).filter(Boolean);
+}

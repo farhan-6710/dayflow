@@ -64,25 +64,15 @@ export async function updateActivityMeeting(id, payload) {
   return res.data;
 }
 
-export async function createActivityCall(payload) {
+export async function fetchActivityMeeting(id) {
   const res = await axios({
-    url: API_URL.CREATE_ACTIVITY_CALL.url,
-    method: API_URL.CREATE_ACTIVITY_CALL.type,
-    data: payload,
+    url: `${API_URL.GET_ACTIVITY_MEETING.url}/${id}`,
+    method: API_URL.GET_ACTIVITY_MEETING.type,
   });
   return res.data;
 }
 
-export async function updateActivityCall(id, payload) {
-  const res = await axios({
-    url: `${API_URL.UPDATE_ACTIVITY_CALL.url}/${id}`,
-    method: API_URL.UPDATE_ACTIVITY_CALL.type,
-    data: payload,
-  });
-  return res.data;
-}
-
-// kind: "task", "meeting" or "call"
+// kind: "task" or "meeting"
 export async function updateActivityStatus(kind, id, payload) {
   const res = await axios({
     url: `${API_URL.UPDATE_ACTIVITY_STATUS.url}/${kind}s/${id}`,
@@ -92,7 +82,7 @@ export async function updateActivityStatus(kind, id, payload) {
   return res.data;
 }
 
-// kind: "task", "meeting" or "call"
+// kind: "task" or "meeting"
 export async function deleteActivity(kind, id) {
   const res = await axios({
     url: `${API_URL.DELETE_ACTIVITY.url}/${kind}s/${id}`,

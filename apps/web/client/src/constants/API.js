@@ -1,5 +1,5 @@
 // Backend base URL comes from client/.env (see .env.example).
-const BASE = import.meta.env.VITE_API_URL || "http://localhost:4000";
+export const BASE = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
 export const REQUEST_TYPE = {
   GET: "get",
@@ -97,15 +97,16 @@ export const API_URL = {
   DELETE_NOTE_LINK: { url: `${BASE}/note-links`, type: REQUEST_TYPE.DELETE },
   CREATE_NOTE_IMAGE: { url: `${BASE}/note-images`, type: REQUEST_TYPE.POST },
 
-  // Client activities. A status change or a delete adds /tasks, /meetings or /calls
+  // Client activities. A status change or a delete adds /tasks or /meetings
   GET_ACTIVITIES: { url: `${BASE}/activities`, type: REQUEST_TYPE.GET },
   GET_OPEN_ACTIVITIES_COUNT: { url: `${BASE}/activities/open-count`, type: REQUEST_TYPE.GET },
   CREATE_ACTIVITY_TASK: { url: `${BASE}/activities/tasks`, type: REQUEST_TYPE.POST },
   UPDATE_ACTIVITY_TASK: { url: `${BASE}/activities/tasks`, type: REQUEST_TYPE.PUT },
   CREATE_ACTIVITY_MEETING: { url: `${BASE}/activities/meetings`, type: REQUEST_TYPE.POST },
   UPDATE_ACTIVITY_MEETING: { url: `${BASE}/activities/meetings`, type: REQUEST_TYPE.PUT },
-  CREATE_ACTIVITY_CALL: { url: `${BASE}/activities/calls`, type: REQUEST_TYPE.POST },
-  UPDATE_ACTIVITY_CALL: { url: `${BASE}/activities/calls`, type: REQUEST_TYPE.PUT },
+  GET_ACTIVITY_MEETING: { url: `${BASE}/activities/meetings`, type: REQUEST_TYPE.GET },
+  GET_ACTIVITY_MESSAGES: { url: `${BASE}/activities/messages`, type: REQUEST_TYPE.GET },
+  CREATE_ACTIVITY_MESSAGE: { url: `${BASE}/activities/messages`, type: REQUEST_TYPE.POST },
   UPDATE_ACTIVITY_STATUS: { url: `${BASE}/activities`, type: REQUEST_TYPE.PATCH },
   DELETE_ACTIVITY: { url: `${BASE}/activities`, type: REQUEST_TYPE.DELETE },
 

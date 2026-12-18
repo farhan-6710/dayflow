@@ -156,4 +156,4 @@ Four switches in Settings are saved, but nothing reads them: in-app reminders, e
 
 1. A, B and C now: yes, or only some of them?
 2. D on go-live day: yes or no?
-3. Should "Conversation" become "Private notes", or will clients be able to answer one day?
+3. Should "Conversation" become "Private notes", or will clients be able to answer one day? **Done 2026-12-19 for the words on screen:** clients now have their own chat. The code names (`ClientChat…`, `/client-messages`) still wait for approval.

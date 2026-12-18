@@ -37,5 +37,8 @@ export const QUERY_KEYS = {
   ACTIVITIES_OF_PORTAL: ["activities", "portal"],
   ACTIVITIES_OPEN_COUNT: ["activities", "open-count"],
 
+  ACTIVITY_MEETING: (meetingId) => ["activity-meeting", meetingId],
+  ACTIVITY_MESSAGES: (projectId) => ["activity-messages", projectId],
+
   USER_SETTINGS: ["user-settings"],
 };

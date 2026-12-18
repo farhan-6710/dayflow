@@ -8,23 +8,23 @@ import { showToast } from "@/utils/shared/showToast";
 export default function DeleteChatMessageDialog({ message, onClose, onDeleted }) {
   const queryClient = useQueryClient();
 
-  // Delete the message, then refresh the conversation and close the dialog
+  // Delete the note, then refresh the list and close the dialog
   const deleteMutation = useMutation({
     mutationFn: () => deleteClientMessage(message.id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENT_MESSAGES(message.client_id) });
-      showToast("success", "Message deleted.");
+      showToast("success", "Note deleted.");
       onClose();
       onDeleted();
     },
-    onError: () => showToast("error", "Couldn't delete that message. Please try again."),
+    onError: () => showToast("error", "Couldn't delete that note. Please try again."),
   });
 
   return (
     <ConfirmationModal
-      title="Delete this message?"
-      description="It will be removed from the conversation. This can't be undone."
-      confirmLabel="Delete message"
+      title="Delete this note?"
+      description="This can't be undone."
+      confirmLabel="Delete note"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}
       onClose={onClose}

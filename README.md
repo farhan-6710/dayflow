@@ -60,7 +60,7 @@ bun run dev              # http://localhost:5173
 
 Every value is explained in [`apps/web/server/.env.example`](./apps/web/server/.env.example) and [`apps/web/client/.env.example`](./apps/web/client/.env.example).
 
-**Database:** the web app uses an existing Supabase project and never changes it. The whole schema is `scripts/migrations/001`–`008`; new changes are append-only files from `009`, applied through the Supabase MCP connector when the owner asks ([DATABASE](./docs/DATABASE.md#applying-migrations)). Backups and reloading: [DATABASE](./docs/DATABASE.md).
+**Database:** the web app uses an existing Supabase project and never changes it. The whole schema is `scripts/migrations/001`–`009`; new changes are append-only files from `010`, applied through the Supabase MCP connector when the owner asks ([DATABASE](./docs/DATABASE.md#applying-migrations)). Backups and reloading: [DATABASE](./docs/DATABASE.md).
 
 Mobile: copy `apps/mobile/env.example.json` to `env.json`, fill it in, then `flutter run --dart-define-from-file=env.json`.
 
@@ -72,6 +72,7 @@ Mobile: copy `apps/mobile/env.example.json` to `env.json`, fill it in, then `flu
 | `DATABASE_URL` | `apps/web/server/.env` | Postgres connection string. **Secret** | Supabase → Connect → Session pooler |
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | `apps/web/server/.env` | Logins and note images | Supabase → Connect |
 | `GEMINI_API_KEY` | `apps/web/server/.env` | The Flowy assistant. Without it, only the assistant is off. **Secret** | Google AI Studio |
+| `TURN_URL`, `TURN_USERNAME`, `TURN_CREDENTIAL` | `apps/web/server/.env` | Optional TURN server, for video calls from strict networks. **Secret** | A TURN provider |
 | `PORT`, `CLIENT_ORIGIN` | `apps/web/server/.env` | API port and the client addresses allowed to call it | Your choice |
 | `VITE_APP_ORIGIN` | `apps/web/client/.env` | Optional origin of the desktop OAuth bridge page (defaults to `siteUrl`) | Your deployed URL |
 | `SEED_YEAR`, `SEED_MONTH` | shell | Optional month for the demo seed | Your choice |

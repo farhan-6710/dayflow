@@ -22,7 +22,6 @@ export default function ActivitiesByStatusChart({ activities }) {
   const rows = [
     countStatuses("Tasks", activities.tasks),
     countStatuses("Meetings", activities.meetings),
-    countStatuses("Calls", activities.calls),
   ];
 
   // Read out by screen readers instead of the chart

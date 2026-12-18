@@ -4,7 +4,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useUserDisplay } from "@/hooks/auth/useUserDisplay";
 
-// Every message is from the signed-in freelancer
+// Every note is from the signed-in freelancer
 export default function ClientChatMessageRow({ message, onEdit, onDelete }) {
   const { displayName } = useUserDisplay();
 
@@ -21,7 +21,7 @@ export default function ClientChatMessageRow({ message, onEdit, onDelete }) {
             variant="ghost"
             size="icon-sm"
             className="size-8 text-primary-foreground/80 hover:bg-primary-foreground/15 hover:text-primary-foreground"
-            aria-label="Edit message"
+            aria-label="Edit note"
             onClick={() => onEdit(message)}
           >
             <Pencil aria-hidden="true" />
@@ -30,7 +30,7 @@ export default function ClientChatMessageRow({ message, onEdit, onDelete }) {
             variant="ghost"
             size="icon-sm"
             className="size-8 text-primary-foreground/80 hover:bg-primary-foreground/15 hover:text-primary-foreground"
-            aria-label="Delete message"
+            aria-label="Delete note"
             onClick={() => onDelete(message)}
           >
             <Trash2 aria-hidden="true" />

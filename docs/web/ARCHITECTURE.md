@@ -10,6 +10,7 @@ Shared product and data: [PRD](../PRD.md) · [DATABASE](../DATABASE.md) · [RULE
 Web (Vite + React) ─┐
 Desktop (Tauri) ────┴─► Express (:4000) ─► Supabase: Postgres · Auth · Storage
                                       └► Gemini (the assistant)
+Browser ◄── video and sound (WebRTC) ──► Browser, introduced by Express over Socket.IO
 Mobile (Flutter) ─────► Supabase: Auth · Postgres through RLS
 ```
 
@@ -27,6 +28,7 @@ Majors from `apps/web/client/package.json`:
 | Motion | framer-motion 14, `@aejkatappaja/phantom-ui` (loading skeletons), Embla carousel 8 (site) |
 | Data and widgets | `@tanstack/react-query` 5, `axios` 1, recharts 3, `@dnd-kit` (core 6, sortable 10), date-fns 4, `react-day-picker` 10, sonner 2, next-themes 0.4, lucide-react |
 | Note editor | Tiptap 3 (`@tiptap/react`, `starter-kit`, `extension-image`, `extensions`, `markdown`, `pm`), `@floating-ui/dom`; loaded only with the note page |
+| Live | `socket.io` 4 on the server, `socket.io-client` 4; WebRTC, built into the browser |
 | Server | Express 5, `pg` 8, `jose` (login tokens), `cors`, `express-rate-limit`; JavaScript run by Bun |
 | Desktop | Tauri 2.11 (`@tauri-apps/api`, deep-link and opener plugins) |
 
@@ -38,6 +40,7 @@ Web version `0.2.0`; desktop version `0.1.17` (`src-tauri/tauri.conf.json`).
 |--------|------|--------|--------|
 | Workspace | `/workspace` | `PublicRoute` / `ProtectedRoute` | `AppLayout` |
 | Client portal | `/client-portal` | `ClientPublicRoute` / `ClientProtectedRoute` | `ClientAppLayout` |
+| Meeting | `/meet/:id` | `ProtectedRoute`, signs in through the client portal | none, full screen |
 | Website | `/`, `/features`, `/how-it-works`, `/about`, `/contact` | none | `SiteLayout` |
 
 Both app layouts share `AppShellLayout` (header, sidebar, main). Routes: `src/app/router.jsx` composes one tree per portal from `src/app/routes/`.
@@ -47,7 +50,8 @@ Both app layouts share `AppShellLayout` (header, sidebar, main). Routes: `src/ap
 ```text
 apps/web/server/
   index.js       app, CORS, route list, error messages
-  requireUser.js     checks the login token
+  verifyLogin.js     checks a login token; requireUser.js uses it for every request
+  socket.js          the live connection (Socket.IO); meetingRooms.js connects the two people of a meeting
   supabase.js        the only file that calls Supabase; supabaseAuth.js holds the login helpers
   db.js          the Postgres pool
   projectAccess.js   who may reach a project: its freelancer or its client
@@ -79,6 +83,23 @@ shared/brand/          theme.json + generated theme.css (repo root)
 3. **API calls:** every service function follows one pattern, `axios({ url: API_URL.X.url, method: API_URL.X.type, data })` and `return res.data`, with the entries in `constants/API.js`. `lib/axios.js` adds the login token, renews it shortly before it runs out, and turns a failed request into an error with the server's message.
 4. **Note images and the assistant** go through the API too. The server saves an image in Supabase Storage with the user's own token, and sends the assistant's answer piece by piece. The assistant's tools run in the browser through the same services.
 
+## Chat and video meetings
+
+`lib/socket.js` is the one live connection. It is open only while a chat or a meeting is on screen, and shows a valid login token each time it connects.
+
+**Chat**, one per project:
+1. A message is saved with a normal `POST /activities/messages`.
+2. The server sends it as `activity-message` to the freelancer and the client of that project, in all their tabs. It looks up who they are for every message, so someone who lost access hears nothing more.
+3. `useActivityMessages` adds it to the loaded list. After a lost connection it loads the list again, so nothing is missed.
+
+**Meetings:** the link is `/meet/<meeting id>`, so every meeting has one from the start and nothing extra is stored.
+1. `MeetingPage` loads the meeting. The server answers only its freelancer and its client.
+2. Camera check, then `meeting:join`. The server tells the person who is already there (`meeting:peer-joined`), and that person's browser makes the call.
+3. The two browsers exchange `meeting:signal` messages through the server, then video and sound go directly between them.
+4. `meeting:media` says whose microphone or camera is off, `meeting:peer-left` that someone left. Joining in a second tab takes over from the first (`meeting:replaced`). After a lost connection the browser joins again by itself.
+
+The direct line needs a STUN server (Google's public one). Very strict networks also need a TURN server, set with `TURN_URL`, `TURN_USERNAME` and `TURN_CREDENTIAL`. Who is in a meeting is kept in the server's memory, so it must run as **one instance**, on a host that allows WebSockets.
+
 ## Login
 
 1. `LoginForm` sends the email and password to `POST /auth/login`. The answer is a session: two tokens, their lifetime and the user. `lib/session.js` keeps it in `localStorage` (`DF-session`).
@@ -103,8 +124,9 @@ Every route needs `Authorization: Bearer <login token>`, except the first `/auth
 | `/clients` | GET, POST; `/:id` GET, PUT, DELETE | `/:id/portal-access` PUT `{ email }`, DELETE |
 | `/client-messages` | GET `?client_id=`, POST; `/:id` PUT, DELETE | |
 | `/project-links`, `/note-links` | GET `?project_id=` or `?note_id=`, POST; `/:id` PUT, DELETE | |
-| `/activities` | GET `?project_id=` or `?client_id=` | `{ tasks, meetings, calls }`; `/open-count` |
-| `/activities/tasks`, `/activities/meetings`, `/activities/calls` | POST; `/:id` PUT, PATCH `{ status }`, DELETE | Freelancer on own projects, client on what they raised |
+| `/activities` | GET `?project_id=` or `?client_id=` | `{ tasks, meetings }`; `/open-count` |
+| `/activities/tasks`, `/activities/meetings` | POST; `/:id` PUT, PATCH `{ status }`, DELETE | Freelancer on own projects, client on what they raised. `GET /activities/meetings/:id` is for the video call |
+| `/activities/messages` | GET `?project_id=`, POST `{ project_id, raised_by, body }` | The chat, at most 4,000 characters a message |
 | `/portal` | POST `/link`; GET `/projects`, `/activities` | For the client portal |
 
 Errors: `400` not valid, `401` not signed in, `404` missing or not yours, `409` duplicate client email, `429` too many requests, `500` with a general message (details only in the server log).
@@ -119,7 +141,7 @@ Server data lives in TanStack Query (`lib/queryClient.js`), cleared when the sig
 
 | Item | Where |
 |------|-------|
-| Env | `apps/web/client/.env`: optional `VITE_API_URL` (default `http://localhost:4000`) and `VITE_APP_ORIGIN` (desktop OAuth bridge). Server, `apps/web/server/.env`: `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `GEMINI_API_KEY` (only for the assistant), optional `PORT`, `CLIENT_ORIGIN` (several split by commas). Demo seed: optional `SEED_YEAR`, `SEED_MONTH`. |
+| Env | `apps/web/client/.env`: optional `VITE_API_URL` (default `http://localhost:4000`) and `VITE_APP_ORIGIN` (desktop OAuth bridge). Server, `apps/web/server/.env`: `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `GEMINI_API_KEY` (only for the assistant), optional `TURN_…` (video calls), `PORT`, `CLIENT_ORIGIN` (several split by commas). Demo seed: optional `SEED_YEAR`, `SEED_MONTH`. |
 | Seeds | `bun run seed:present-month-tasks` in `apps/web/server` — demo-account tasks for the current month (or `SEED_YEAR` / `SEED_MONTH`), ~85–90% done, rest missed / in progress. Helpers in `scripts/seed-tasks/`. |
 | Assistant | `apps/web/server/assistant/`; model fixed to the free `gemini-3.5-flash-lite` |
 | Hosting | https://dayflow-web-version.vercel.app · Desktop: https://github.com/farhan-6710/dayflow/releases |
@@ -161,7 +183,7 @@ Google is the only OAuth provider.
 Push to the connected git branch; Vercel builds every pushed branch as a preview; `main` is the live site. Live site: https://dayflow-web-version.vercel.app/
 
 - Project root directory: `apps/web` (`vercel.json` builds `client/` with Bun and sets the output and the SPA rewrite).
-- **The server is not hosted yet.** It needs a host, its `.env` values there, `CLIENT_ORIGIN` with the live address (and `tauri://localhost` for desktop), `VITE_API_URL` on Vercel, and the API address in the desktop CSP (`tauri.conf.json`).
+- **The server is not hosted yet.** It needs a host, its `.env` values there, `CLIENT_ORIGIN` with the live address (and `tauri://localhost` for desktop), `VITE_API_URL` on Vercel, and the API address in the desktop CSP (`tauri.conf.json`), with both `https://` and `wss://`. One instance, with WebSockets allowed.
 - Env on Vercel: `VITE_API_URL`, `VITE_APP_ORIGIN` (`https://dayflow-web-version.vercel.app`).
 - Add that origin’s auth redirect paths to the Supabase allow list. Keep the desktop bridge page live for released desktop builds.
 

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { CalendarDays, CircleCheck, Folder, Phone } from "lucide-react";
+import { CalendarDays, CircleCheck, Folder, Hourglass } from "lucide-react";
 
 import ClientActivitiesBlock from "@/components/client-activities/ClientActivitiesBlock";
 import ErrorBanner from "@/components/shared/ErrorBanner";
@@ -10,6 +10,7 @@ import { CLIENT_PORTAL_PROJECTS_PATH } from "@/constants/routes/clientPortalRout
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useUserDisplay } from "@/hooks/auth/useUserDisplay";
 import { fetchPortalActivities, fetchPortalProjects } from "@/services/client-portal/clientPortalService";
+import { isActivityOpen } from "@/utils/client-activities/isActivityOpen";
 import { getProgress } from "@/utils/client-portal/getProgress";
 
 export default function ClientDashboardPage() {
@@ -32,6 +33,11 @@ export default function ClientDashboardPage() {
     id: project.id,
     name: `${project.name} · ${project.provider_name}`,
   }));
+
+  // Count what is still open, tasks and meetings together
+  const openCount = [...(activities.data?.tasks ?? []), ...(activities.data?.meetings ?? [])].filter((activity) =>
+    isActivityOpen(activity.status),
+  ).length;
 
   // Render the client dashboard
   return (
@@ -68,10 +74,11 @@ export default function ClientDashboardPage() {
               ...getProgress(activities.data?.meetings ?? [], "meetings"),
             },
             {
-              id: "calls",
-              label: "Calls attended",
-              icon: Phone,
-              ...getProgress(activities.data?.calls ?? [], "calls"),
+              id: "open",
+              label: "Still open",
+              value: openCount,
+              description: "Tasks and meetings",
+              icon: Hourglass,
             },
           ]}
         />

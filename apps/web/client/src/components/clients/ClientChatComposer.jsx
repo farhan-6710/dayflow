@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Send } from "lucide-react";
 
 import SubmitButton from "@/components/shared/SubmitButton";
 import { Button } from "@/components/ui/button";
@@ -10,18 +9,18 @@ import { useRegisterUnsavedChanges } from "@/hooks/unsaved-changes/useRegisterUn
 import { createClientMessage, updateClientMessage } from "@/services/clients/clientMessagesService";
 import { showToast } from "@/utils/shared/showToast";
 
-// editing: null writes a new message
+// editing: null writes a new note
 // onDone: called after saving or cancelling an edit
 export default function ClientChatComposer({ clientId, editing, onDone }) {
   const queryClient = useQueryClient();
   const [draft, setDraft] = useState(editing?.body ?? "");
 
-  // Check the message. Send it, or save the edited one, then refresh the conversation
+  // Check the note. Save it as a new one or over the edited one, then refresh the list
   const sendMutation = useMutation({
     mutationFn: () => {
       const body = draft.trim();
       if (!body) {
-        throw new Error("Write a message first.");
+        throw new Error("Write a note first.");
       }
 
       return editing
@@ -30,7 +29,7 @@ export default function ClientChatComposer({ clientId, editing, onDone }) {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENT_MESSAGES(clientId) });
-      showToast("success", editing ? "Message updated." : "Message sent.");
+      showToast("success", editing ? "Note updated." : "Note saved.");
       setDraft("");
       onDone();
     },
@@ -59,8 +58,8 @@ export default function ClientChatComposer({ clientId, editing, onDone }) {
         onChange={(event) => setDraft(event.target.value)}
         onKeyDown={sendOnEnter}
         disabled={sendMutation.isPending}
-        placeholder={editing ? "Edit your message" : "Write a message. Enter sends, Shift+Enter adds a line."}
-        aria-label={editing ? "Edit message" : "New message"}
+        placeholder={editing ? "Edit your note" : "Write a note only you can see. Enter saves, Shift+Enter adds a line."}
+        aria-label={editing ? "Edit note" : "New note"}
         className="min-h-20 bg-background"
       />
       <div className="flex justify-end gap-2">
@@ -70,8 +69,7 @@ export default function ClientChatComposer({ clientId, editing, onDone }) {
           </Button>
         )}
         <SubmitButton loading={sendMutation.isPending}>
-          {!sendMutation.isPending && <Send aria-hidden="true" />}
-          {editing ? "Save" : "Send"}
+          Save
         </SubmitButton>
       </div>
     </form>
