@@ -3,7 +3,8 @@ import { useNavigate, useSearchParams } from "react-router";
 
 import { OAUTH_CALLBACK_MESSAGE_TYPE } from "@/constants/routes/oauthRoutes";
 import { WORKSPACE_DASHBOARD_PATH } from "@/constants/routes/workspaceRoutes";
-import { getCurrentSession } from "@/services/auth/authService";
+import { getSession } from "@/lib/session";
+import { finishAuthLink } from "@/utils/auth/finishAuthLink";
 import { formatAuthErrorMessage } from "@/utils/auth/formatAuthErrorMessage";
 import { safeNextPath } from "@/utils/auth/authUrlParams";
 import { showToast } from "@/utils/shared/showToast";
@@ -19,7 +20,7 @@ function notifyOpener(success, error) {
   return true;
 }
 
-/** The Supabase client exchanges the code in the URL by itself; this waits for that, then reports back. */
+/** AuthProvider trades the code in the address for a session; this waits for that, then reports back. */
 export function useOAuthCallback() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -36,17 +37,15 @@ export function useOAuthCallback() {
       if (error) {
         showToast("error", formatAuthErrorMessage(error));
       }
-      void navigate(nextPath, { replace: true });
+      navigate(nextPath, { replace: true });
     }
 
     if (oauthError) {
       finish(false, oauthError);
     } else {
-      void getCurrentSession()
-        .then((session) => finish(Boolean(session), session ? undefined : "Sign-in didn't complete. Please try again."))
-        .catch((error) =>
-          finish(false, error instanceof Error ? error.message : "Sign-in failed. Please try again."),
-        );
+      finishAuthLink().then(() =>
+        getSession() ? finish(true) : finish(false, "Sign-in didn't complete. Please try again."),
+      );
     }
 
     return () => {

@@ -24,7 +24,7 @@ export default function SettingsView({ settingsPath, authPath }) {
           <div className="lg:col-span-2">
             <ErrorBanner
               message="Couldn't load your saved settings. Showing the defaults."
-              onRetry={() => void refetch()}
+              onRetry={() => refetch()}
             />
           </div>
         )}

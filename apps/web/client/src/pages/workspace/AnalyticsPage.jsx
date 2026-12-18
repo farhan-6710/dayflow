@@ -8,30 +8,26 @@ import ErrorBanner from "@/components/shared/ErrorBanner";
 import PageHeader from "@/components/shared/PageHeader";
 import StatsCards from "@/components/shared/StatsCards";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { fetchNotes } from "@/services/notes/notesService";
 import { fetchProjects } from "@/services/projects/projectsService";
 import { fetchTasks } from "@/services/tasks/tasksService";
 
 export default function AnalyticsPage() {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-
   // Get the tasks
   const tasks = useQuery({
-    queryKey: QUERY_KEYS.TASKS_OF_USER(userId),
+    queryKey: QUERY_KEYS.TASKS,
     queryFn: fetchTasks,
   });
 
   // Get the projects
   const projects = useQuery({
-    queryKey: QUERY_KEYS.PROJECTS_OF_USER(userId),
+    queryKey: QUERY_KEYS.PROJECTS,
     queryFn: fetchProjects,
   });
 
   // Get the notes
   const notes = useQuery({
-    queryKey: QUERY_KEYS.NOTES_OF_USER(userId),
+    queryKey: QUERY_KEYS.NOTES,
     queryFn: fetchNotes,
   });
 
@@ -39,9 +35,9 @@ export default function AnalyticsPage() {
 
   // Load everything again after an error
   const retry = () => {
-    void tasks.refetch();
-    void projects.refetch();
-    void notes.refetch();
+    tasks.refetch();
+    projects.refetch();
+    notes.refetch();
   };
 
   const totalTasks = tasks.data?.length ?? 0;

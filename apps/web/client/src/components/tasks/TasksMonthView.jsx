@@ -9,10 +9,10 @@ const MAX_DOTS = 4;
 
 export default function TasksMonthView({ month, selectedDate, tasksByDate, onSelectDate }) {
   return (
-    <div className="mt-4 flex min-h-0 flex-1 flex-col overflow-hidden" role="grid" aria-label={format(month, "MMMM yyyy")}>
+    <div className="mt-4 flex min-h-0 flex-1 flex-col overflow-hidden" role="group" aria-label={format(month, "MMMM yyyy")}>
       <div className="grid shrink-0 grid-cols-7 gap-1 border-b border-border pb-2">
         {WEEKDAY_SHORT.map((label) => (
-          <div key={label} role="columnheader" className="text-center text-xs text-muted-foreground">
+          <div key={label} aria-hidden="true" className="text-center text-xs text-muted-foreground">
             {label}
           </div>
         ))}
@@ -26,8 +26,7 @@ export default function TasksMonthView({ month, selectedDate, tasksByDate, onSel
             <button
               key={day.toISOString()}
               type="button"
-              role="gridcell"
-              aria-selected={selected}
+              aria-pressed={selected}
               aria-current={today ? "date" : undefined}
               aria-label={`${format(day, "EEEE, MMMM d")}, ${tasks.length === 1 ? "1 task" : `${tasks.length} tasks`}`}
               onClick={() => onSelectDate(day)}

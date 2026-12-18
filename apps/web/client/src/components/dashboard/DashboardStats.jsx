@@ -15,7 +15,7 @@ const isOverdue = (task) =>
 const getTrend = (change, upIsGood) => ({
   delta: change > 0 ? `+${change}` : `${change}`,
   deltaLabel: "vs last week",
-  trend: change === 0 || change > 0 === upIsGood ? ("positive") : ("negative"),
+  trend: change === 0 || change > 0 === upIsGood ? "positive" : "negative",
 });
 
 // A period reads as words ("this month"), a custom range keeps its capitalised dates

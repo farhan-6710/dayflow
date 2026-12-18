@@ -26,41 +26,35 @@ export default function ReferenceLinkFormDialog({
   };
   const [form, setForm] = useState(savedForm);
 
-  // Update the link, or create a new one, then refresh the list and close the dialog
+  // Check the form. Update the link, or create a new one, then refresh the list and close the dialog
   const saveMutation = useMutation({
     mutationFn: () => {
-      const input = { url: form.url.trim(), label: form.label.trim() || null };
-      return link ? updateLink(link.id, input) : createLink(input);
+      if (!safeExternalHref(form.url)) {
+        throw new Error("Enter a valid web address.");
+      }
+
+      const payload = { url: form.url.trim(), label: form.label.trim() || null };
+      return link ? updateLink(link.id, payload) : createLink(payload);
     },
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey });
+      queryClient.invalidateQueries({ queryKey });
       showToast("success", link ? "Link updated." : "Link added.");
       onClose();
     },
-    onError: () => showToast("error", "Couldn't save the link. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
-
-  // Check the form, then save. Throws on failure, so the unsaved changes question stays open
-  const save = async () => {
-    if (!safeExternalHref(form.url)) {
-      showToast("error", "Enter a valid web address.");
-      throw new Error("The web address is not valid.");
-    }
-    await saveMutation.mutateAsync();
-  };
 
   const close = useUnsavedDialog({
     id: "reference-link-dialog",
     isDirty: JSON.stringify(form) !== JSON.stringify(savedForm),
     isCreate: !link,
-    onSave: save,
+    onSave: saveMutation.mutateAsync,
     onClose,
   });
 
-  // The user has already seen the error as a toast
   const onSubmit = (event) => {
     event.preventDefault();
-    save().catch(() => undefined);
+    saveMutation.mutate();
   };
 
   return (

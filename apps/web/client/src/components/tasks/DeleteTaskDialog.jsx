@@ -12,7 +12,7 @@ export default function DeleteTaskDialog({ task, onClose }) {
   const deleteMutation = useMutation({
     mutationFn: () => deleteTask(task.id),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TASKS });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TASKS });
       showToast("success", "Task deleted.");
       onClose();
     },

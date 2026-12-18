@@ -18,7 +18,9 @@ function scheduleLabel(reminder, active) {
   if (!next) {
     return reminder.reminder_time;
   }
-  const day = isToday(next) ? "Today" : isTomorrow(next) ? "Tomorrow" : format(next, "EEE, MMM d");
+  let day = format(next, "EEE, MMM d");
+  if (isToday(next)) day = "Today";
+  if (isTomorrow(next)) day = "Tomorrow";
   return `Next: ${day}, ${reminder.reminder_time}`;
 }
 

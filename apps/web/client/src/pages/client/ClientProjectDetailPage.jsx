@@ -11,21 +11,17 @@ import Phantom from "@/components/shared/Phantom";
 import ProjectChip from "@/components/shared/ProjectChip";
 import { CLIENT_PORTAL_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { usePageBreadcrumbs } from "@/hooks/layout/usePageBreadcrumbs";
-import { fetchActivitiesByProjectId } from "@/services/client-activities/clientActivitiesService";
+import { fetchActivitiesByProjectId } from "@/services/client-activities/activitiesService";
 import { fetchPortalProjects } from "@/services/client-portal/clientPortalService";
 
 export default function ClientProjectDetailPage() {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-
   // Get the project id from the URL
   const { id: projectId = "" } = useParams();
 
   // Get the projects shared with this client, and find this one
   const projects = useQuery({
-    queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL(userId),
+    queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL,
     queryFn: fetchPortalProjects,
   });
   const project = projects.data?.find((item) => item.id === projectId);
@@ -54,7 +50,7 @@ export default function ClientProjectDetailPage() {
     return (
       <div className="space-y-3">
         <BackLink to={CLIENT_PORTAL_PROJECTS_PATH}>Projects</BackLink>
-        <ErrorBanner message="Couldn't load this project." onRetry={() => void projects.refetch()} />
+        <ErrorBanner message="Couldn't load this project." onRetry={() => projects.refetch()} />
       </div>
     );
   }

@@ -10,11 +10,11 @@ export async function fetchUserSettings() {
   return res.data;
 }
 
-export async function saveUserSettings(settings) {
+export async function saveUserSettings(payload) {
   const res = await axios({
     url: API_URL.UPDATE_SETTINGS.url,
     method: API_URL.UPDATE_SETTINGS.type,
-    data: settings,
+    data: payload,
   });
   return res.data;
 }

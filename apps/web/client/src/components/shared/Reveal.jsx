@@ -29,13 +29,13 @@ export default function Reveal({ kind = "enter", as = "div", ...props }) {
     }
     let cancelled = false;
     // Waits while a shutter transition covers the screen, so the entrance is seen.
-    void entrancesReleased().then(() => {
+    entrancesReleased().then(() => {
       if (cancelled || !ref.current) {
         return;
       }
       const { hidden, duration } = ENTRANCES[kind];
       const blurs = "filter" in hidden;
-      void controls.start({
+      controls.start({
         opacity: 1,
         x: 0,
         y: 0,

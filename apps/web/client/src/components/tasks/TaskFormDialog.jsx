@@ -31,10 +31,14 @@ export default function TaskFormDialog({
   };
   const [form, setForm] = useState(savedForm);
 
-  // Update the task, or create a new one, then refresh the calendar and close the dialog
+  // Check the form. Update the task, or create a new one, then refresh the calendar and close the dialog
   const saveMutation = useMutation({
     mutationFn: () => {
-      const input = {
+      if (!form.title.trim()) {
+        throw new Error("Fill in the required fields.");
+      }
+
+      const payload = {
         title: form.title.trim(),
         description: form.description.trim() || null,
         priority: form.priority,
@@ -42,37 +46,27 @@ export default function TaskFormDialog({
         due_date: form.dueDate || null,
         due_time: form.dueDate ? form.dueTime || null : null, // a time needs a date
       };
-      return task ? updateTask(task.id, input) : createTask(input);
+      return task ? updateTask(task.id, payload) : createTask(payload);
     },
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TASKS });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TASKS });
       showToast("success", task ? "Task updated." : "Task added.");
       onClose();
     },
-    onError: () => showToast("error", "Couldn't save the task. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
-
-  // Check the form, then save. Throws on failure, so the unsaved changes question stays open
-  const save = async () => {
-    if (!form.title.trim()) {
-      showToast("error", "Fill in the required fields.");
-      throw new Error("The title is required.");
-    }
-    await saveMutation.mutateAsync();
-  };
 
   const close = useUnsavedDialog({
     id: "task-form-dialog",
     isDirty: JSON.stringify(form) !== JSON.stringify(savedForm),
     isCreate: !task,
-    onSave: save,
+    onSave: saveMutation.mutateAsync,
     onClose,
   });
 
-  // The user has already seen the error as a toast
   const onSubmit = (event) => {
     event.preventDefault();
-    save().catch(() => undefined);
+    saveMutation.mutate();
   };
 
   return (

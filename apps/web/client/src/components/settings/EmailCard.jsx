@@ -8,6 +8,7 @@ import SubmitButton from "@/components/shared/SubmitButton";
 import TextField from "@/components/shared/TextField";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useRegisterUnsavedChanges } from "@/hooks/unsaved-changes/useRegisterUnsavedChanges";
+import { saveCodeVerifier } from "@/lib/session";
 import { updateEmail } from "@/services/account/accountService";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -25,7 +26,11 @@ export default function EmailCard({ settingsPath }) {
   // Ask for the change, then empty the form. The email only changes after both links are confirmed
   const saveMutation = useMutation({
     mutationFn: async () => {
-      await updateEmail(nextEmail, `${settingsPath}?email-change=pending`);
+      const { code_verifier } = await updateEmail({
+        email: nextEmail,
+        redirect_to: `${window.location.origin}${settingsPath}?email-change=pending`,
+      });
+      saveCodeVerifier(code_verifier);
       setConfirmOpen(false);
       setNewEmail("");
       await refreshUser();
@@ -38,7 +43,7 @@ export default function EmailCard({ settingsPath }) {
   useRegisterUnsavedChanges({
     id: "settings-email",
     isDirty: isChanged,
-    onSave: () => saveMutation.mutateAsync(),
+    onSave: saveMutation.mutateAsync,
   });
 
   // Ask before sending the links

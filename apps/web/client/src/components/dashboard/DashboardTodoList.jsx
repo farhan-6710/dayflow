@@ -14,21 +14,17 @@ import TableSkeleton from "@/components/shared/TableSkeleton";
 import { Button } from "@/components/ui/button";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { cn } from "@/lib/utils";
 import { fetchTodos } from "@/services/dashboard/todosService";
 
 export default function DashboardTodoList() {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-
   // The open dialogs, null when closed
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
 
   // Get the todos
   const todos = useQuery({
-    queryKey: QUERY_KEYS.TODOS_OF_USER(userId),
+    queryKey: QUERY_KEYS.TODOS,
     queryFn: fetchTodos,
   });
 
@@ -53,7 +49,7 @@ export default function DashboardTodoList() {
         />
         {todos.isError && (
           <div className="mt-3">
-            <ErrorBanner message="Couldn't load your todos." onRetry={() => void todos.refetch()} />
+            <ErrorBanner message="Couldn't load your todos." onRetry={() => todos.refetch()} />
           </div>
         )}
         {todos.isPending && (

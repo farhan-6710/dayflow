@@ -1,14 +1,17 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
+import { queryClient } from "@/lib/queryClient";
+import { clearSession, getSession, saveSession, SESSION_CHANGED } from "@/lib/session";
 import { AuthContext } from "@/providers/authContext";
 import { fetchProfile } from "@/services/account/profilesService";
-import { queryClient } from "@/lib/queryClient";
-import { onAuthChange, refreshCurrentUser, signOut, syncAuthUserMetadata } from "@/services/auth/authService";
+import { fetchUser, logout } from "@/services/auth/authService";
+import { finishAuthLink } from "@/utils/auth/finishAuthLink";
 import { isPasswordRecoveryUrl } from "@/utils/auth/passwordRecovery";
 
-/** Same account and no change worth a re-render (keeps the user object stable across auth events). */
-function isSameUser(current, next) {
-  return current?.id === next.id && current.email === next.email && current.updated_at === next.updated_at;
+// Sign out on the server, then forget the session. The provider below closes the app
+async function signOut() {
+  await logout();
+  clearSession();
 }
 
 export default function AuthProvider({ children }) {
@@ -16,6 +19,9 @@ export default function AuthProvider({ children }) {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isPasswordRecovery, setIsPasswordRecovery] = useState(isPasswordRecoveryUrl);
+  const openUserId = useRef(null);
+
+  const clearPasswordRecovery = useCallback(() => setIsPasswordRecovery(false), []);
 
   const loadProfile = useCallback(async () => {
     try {
@@ -26,92 +32,53 @@ export default function AuthProvider({ children }) {
     }
   }, []);
 
-  const refreshProfile = useCallback(async () => {
-    if (user) {
-      await loadProfile();
-    }
-  }, [user, loadProfile]);
+  // Follow the saved session: open the app for its user, or close it when there is none
+  const followSession = useCallback(async () => {
+    const nextUser = getSession()?.user ?? null;
+    const nextUserId = nextUser?.id ?? null;
+    if (nextUserId === openUserId.current) return; // only the tokens changed
+    openUserId.current = nextUserId;
 
-  const refreshUser = useCallback(async () => {
-    const nextUser = await refreshCurrentUser();
+    // Never keep one account's data for the next person who signs in
+    queryClient.clear();
     setUser(nextUser);
     if (nextUser) {
       await loadProfile();
     } else {
       setProfile(null);
+      clearPasswordRecovery();
     }
-    return nextUser;
-  }, [loadProfile]);
-
-  const clearPasswordRecovery = useCallback(() => setIsPasswordRecovery(false), []);
-
-  useEffect(() => {
-    let active = true;
-
-    const unsubscribe = onAuthChange((nextUser, event) => {
-      if (event === "PASSWORD_RECOVERY") {
-        setIsPasswordRecovery(true);
-      }
-
-      if (event === "SIGNED_OUT") {
-        clearPasswordRecovery();
-        // Never keep one account's data for the next person who signs in
-        queryClient.clear();
-        setUser(null);
-        setProfile(null);
-        setLoading(false);
-        return;
-      }
-
-      // Token refresh does not change identity: avoid re-sync loops.
-      if (event === "TOKEN_REFRESHED") {
-        setLoading(false);
-        return;
-      }
-
-      if (!nextUser) {
-        if (event === "INITIAL_SESSION") {
-          setUser(null);
-          setProfile(null);
-          setLoading(false);
-        }
-        return;
-      }
-
-      void (async () => {
-        // Don't call updateUser during recovery: it can consume the session
-        // before the user has set a new password.
-        const syncedUser = event === "PASSWORD_RECOVERY" ? nextUser : await syncAuthUserMetadata(nextUser);
-        if (!active) {
-          return;
-        }
-
-        setUser((current) => (isSameUser(current, syncedUser) ? current : syncedUser));
-
-        await loadProfile();
-        setLoading(false);
-      })();
-    });
-
-    return () => {
-      active = false;
-      unsubscribe();
-    };
   }, [clearPasswordRecovery, loadProfile]);
 
-  const value = useMemo(
-    () => ({
-      user,
-      profile,
-      loading,
-      isPasswordRecovery,
-      clearPasswordRecovery,
-      refreshProfile,
-      refreshUser,
-      signOut,
-    }),
-    [user, profile, loading, isPasswordRecovery, clearPasswordRecovery, refreshProfile, refreshUser],
-  );
+  // Load the user and profile again, such as after an email change. Null when that fails
+  const refreshUser = useCallback(async () => {
+    try {
+      const nextUser = await fetchUser();
+      saveSession({ ...getSession(), user: nextUser });
+      setUser(nextUser);
+      await loadProfile();
+      return nextUser;
+    } catch (error) {
+      console.error("Error loading the user:", error);
+      return null;
+    }
+  }, [loadProfile]);
+
+  // Finish a sign-in link if the app was opened with one, then open the saved session
+  useEffect(() => {
+    finishAuthLink()
+      .then(followSession)
+      .then(() => setLoading(false));
+
+    window.addEventListener(SESSION_CHANGED, followSession);
+    window.addEventListener("storage", followSession);
+    return () => {
+      window.removeEventListener(SESSION_CHANGED, followSession);
+      window.removeEventListener("storage", followSession);
+    };
+  }, [followSession]);
+
+  const value = { user, profile, loading, isPasswordRecovery, clearPasswordRecovery, refreshUser, signOut };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

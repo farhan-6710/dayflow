@@ -1,6 +1,6 @@
 /**
  * Runs the assistant's tool calls in the browser through the API, so
- * the server decides what the signed-in user can see. Declarations live in supabase/functions/assistant/assistantTools.ts.
+ * the server decides what the signed-in user can see. The tools are described to the model in server/assistant/tools.js.
  */
 import { findClients, findProjects, searchNotes } from "@/utils/assistant/assistantRecordTools";
 import { getSchedule, getTasks, getTodos } from "@/utils/assistant/assistantScheduleTools";

@@ -9,19 +9,20 @@ import PasswordField from "@/components/shared/PasswordField";
 import SubmitButton from "@/components/shared/SubmitButton";
 import TextField from "@/components/shared/TextField";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
-import { signInWithEmail } from "@/services/auth/authService";
+import { saveSession } from "@/lib/session";
+import { login } from "@/services/auth/authService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
-import { formatAuthErrorMessage } from "@/utils/auth/formatAuthErrorMessage";
 
 export default function LoginForm({ authPath, homePath, showDemoLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
 
-  // Sign in. The route guard then opens the app, so there is nothing to do on success
+  // Sign in and save the session. The route guard then opens the app
   const signInMutation = useMutation({
-    mutationFn: () => signInWithEmail(email.trim(), password),
-    onError: (signInError) => setError(formatAuthErrorMessage(signInError.message)),
+    mutationFn: () => login({ email: email.trim(), password }),
+    onSuccess: saveSession,
+    onError: (signInError) => setError(signInError.message),
   });
 
   const onSubmit = (event) => {

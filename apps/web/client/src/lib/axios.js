@@ -1,16 +1,51 @@
 import axios from "axios";
 
-import { supabase } from "@/services/supabase/supabaseClient";
+import { API_URL } from "@/constants/API";
+import { clearSession, getSession, saveSession } from "@/lib/session";
+import { refreshSession } from "@/services/auth/authService";
 
-// Every API request carries the signed-in user's login token, so the server knows who is asking
+const REFRESH_EARLY_MS = 60_000;
+
+// The refresh that is running now, so requests at the same moment share it
+let refreshing = null;
+
+async function renewSession(refreshToken) {
+  try {
+    saveSession(await refreshSession({ refresh_token: refreshToken }));
+  } catch (error) {
+    // Refused: this login is over. Anything else, such as no connection, keeps it
+    const status = error.cause?.response?.status;
+    if (status !== 400 && status !== 401) throw error;
+    clearSession();
+  } finally {
+    refreshing = null;
+  }
+}
+
+// Every request carries the login token. One that is about to run out is renewed first
 axios.interceptors.request.use(async (config) => {
-  const { data } = await supabase.auth.getSession();
-  if (data.session) config.headers.Authorization = `Bearer ${data.session.access_token}`;
+  if (config.url === API_URL.REFRESH_SESSION.url) return config;
+
+  const session = getSession();
+  if (session && session.expires_at - REFRESH_EARLY_MS < Date.now()) {
+    refreshing ??= renewSession(session.refresh_token);
+    await refreshing;
+  }
+
+  const token = getSession()?.access_token;
+  if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
 
 // A failed request throws an error with the server's own message, ready to show in a toast
-axios.interceptors.response.use(undefined, (error) => {
-  const message = error.response?.data?.error ?? "Couldn't reach the server. Check your connection and try again.";
-  return Promise.reject(new Error(message, { cause: error }));
+axios.interceptors.response.use(undefined, async (error) => {
+  const { response, config } = error;
+
+  // The server no longer accepts this login
+  if (response?.status === 401 && config.headers.Authorization) clearSession();
+
+  // The assistant's answers are streams, so its errors are too
+  const data = response?.data instanceof ReadableStream ? await new Response(response.data).json() : response?.data;
+  const message = data?.error ?? "Couldn't reach the server. Check your connection and try again.";
+  throw new Error(message, { cause: error });
 });

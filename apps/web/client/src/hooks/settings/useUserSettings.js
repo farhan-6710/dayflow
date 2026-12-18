@@ -8,10 +8,9 @@ import { readSavedSettings, writeSavedSettings } from "@/utils/settings/savedSet
 // The signed-in user's on/off settings. Until they load, the last ones used in this browser
 export function useUserSettings() {
   const { user } = useAuth();
-  const userId = user?.id ?? "";
 
   const query = useQuery({
-    queryKey: QUERY_KEYS.USER_SETTINGS(userId),
+    queryKey: QUERY_KEYS.USER_SETTINGS,
     queryFn: async () => {
       const settings = await fetchUserSettings();
       writeSavedSettings(settings);

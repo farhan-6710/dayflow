@@ -4,7 +4,11 @@ export default function DirectoryTableColumnLabel({ column }) {
   if (!column.onSort) {
     return column.label;
   }
-  const Icon = column.sortDirection === "asc" ? ArrowUp : column.sortDirection === "desc" ? ArrowDown : ChevronsUpDown;
+
+  let Icon = ChevronsUpDown;
+  if (column.sortDirection === "asc") Icon = ArrowUp;
+  if (column.sortDirection === "desc") Icon = ArrowDown;
+
   return (
     <button
       type="button"

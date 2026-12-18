@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useBlocker } from "react-router";
 
 import { BRAND_NAME } from "@/constants/brand/brandManifest";
@@ -47,7 +47,7 @@ export default function UnsavedChangesProvider({ children }) {
 
   const confirmIfDirty = useCallback((options) => {
     if (dirtyRef.current.length === 0) {
-      void options.proceed();
+      options.proceed();
     } else {
       setRequested(options);
     }
@@ -63,7 +63,7 @@ export default function UnsavedChangesProvider({ children }) {
   const handleDiscard = () => {
     if (pending) {
       setRequested(null);
-      void proceedWithLeave(pending.proceed);
+      proceedWithLeave(pending.proceed);
     }
   };
 
@@ -96,10 +96,7 @@ export default function UnsavedChangesProvider({ children }) {
   useBeforeUnloadGuard(dirtyRef, allowLeaveRef);
   useDesktopCloseGuard(dirtyRef, allowLeaveRef, requestDesktopClose);
 
-  const value = useMemo(
-    () => ({ isDirty, register, unregister, confirmIfDirty, leaveWithoutPrompt: proceedWithLeave }),
-    [isDirty, register, unregister, confirmIfDirty, proceedWithLeave],
-  );
+  const value = { isDirty, register, unregister, confirmIfDirty, leaveWithoutPrompt: proceedWithLeave };
 
   return (
     <UnsavedChangesContext.Provider value={value}>
@@ -112,7 +109,7 @@ export default function UnsavedChangesProvider({ children }) {
         loading={loading}
         onKeepEditing={handleKeepEditing}
         onDiscard={handleDiscard}
-        onSave={() => void handleSave()}
+        onSave={handleSave}
       />
     </UnsavedChangesContext.Provider>
   );

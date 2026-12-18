@@ -11,20 +11,16 @@ import ErrorBanner from "@/components/shared/ErrorBanner";
 import PageHeader from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { fetchReminders } from "@/services/reminders/remindersService";
 
 export default function RemindersManagementPage() {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-
   // The open dialogs, null when closed
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
 
   // Get the reminders
   const reminders = useQuery({
-    queryKey: QUERY_KEYS.REMINDERS_OF_USER(userId),
+    queryKey: QUERY_KEYS.REMINDERS,
     queryFn: fetchReminders,
   });
 
@@ -49,7 +45,7 @@ export default function RemindersManagementPage() {
       />
       {reminders.isError && (
         <div className="mb-4">
-          <ErrorBanner message="Couldn't load your reminders." onRetry={() => void reminders.refetch()} />
+          <ErrorBanner message="Couldn't load your reminders." onRetry={() => reminders.refetch()} />
         </div>
       )}
       {reminders.data?.length === 0 ? (

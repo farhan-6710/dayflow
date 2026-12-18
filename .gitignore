@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.vite
 *.local
 
 # shadcn CLI can create this if path aliases are not resolved
@@ -34,6 +35,3 @@ dist-ssr
 
 # Generated logo/icon staging
 apps/web/client/scripts/.cache/
-
-# Local PHP cron config — do not commit after adding secrets
-scripts/php/config.php

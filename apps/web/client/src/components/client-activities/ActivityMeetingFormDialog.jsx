@@ -5,16 +5,19 @@ import ActivityMeetingFormFields from "@/components/client-activities/ActivityMe
 import FormDialog from "@/components/shared/FormDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useUnsavedDialog } from "@/hooks/unsaved-changes/useUnsavedDialog";
-import {
-  createClientActivityMeeting,
-  updateClientActivityMeeting,
-} from "@/services/client-activities/clientActivityMeetingsService";
+import { createActivityMeeting, updateActivityMeeting } from "@/services/client-activities/activitiesService";
 import { showToast } from "@/utils/shared/showToast";
 
 // meeting: null adds a new meeting
 // projectId: set on a project page. Otherwise the user picks one of `projects`
-export default function ActivityMeetingFormDialog(props) {
-  const { meeting, projectId = "", projects, raisedBy, onClose, onDelete } = props;
+export default function ActivityMeetingFormDialog({
+  meeting,
+  projectId = "",
+  projects,
+  raisedBy,
+  onClose,
+  onDelete,
+}) {
   const queryClient = useQueryClient();
 
   // The form starts from the saved meeting, or the defaults for a new one
@@ -31,56 +34,50 @@ export default function ActivityMeetingFormDialog(props) {
   };
   const [form, setForm] = useState(savedForm);
 
-  // Update the meeting, or create a new one, then refresh the activities and close the dialog
+  const endsTooEarly = form.fromDate !== "" && form.toDate !== "" && form.toDate < form.fromDate;
+
+  // Check the form. Update the meeting, or create a new one, then refresh the activities and close the dialog
   const saveMutation = useMutation({
     mutationFn: () => {
-      const input = {
-        title: form.title,
-        description: form.description,
+      const hasStart = form.fromDate && form.fromTime;
+      const hasEnd = form.toDate && form.toTime && !endsTooEarly;
+      if (!form.projectId || !form.title.trim() || !hasStart || !hasEnd) {
+        throw new Error("Fill in the required fields.");
+      }
+
+      const payload = {
+        title: form.title.trim(),
+        description: form.description.trim() || null,
         status: form.status,
         venue: form.venue,
-        fromDate: form.fromDate,
-        fromTime: form.fromTime,
-        toDate: form.toDate,
-        toTime: form.toTime,
+        from_date: form.fromDate,
+        from_time: form.fromTime,
+        to_date: form.toDate,
+        to_time: form.toTime,
       };
       return meeting
-        ? updateClientActivityMeeting(meeting.id, input)
-        : createClientActivityMeeting(form.projectId, raisedBy, input);
+        ? updateActivityMeeting(meeting.id, payload)
+        : createActivityMeeting({ project_id: form.projectId, raised_by: raisedBy, ...payload });
     },
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ACTIVITIES });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ACTIVITIES });
       showToast("success", meeting ? "Meeting updated." : "Meeting created.");
       onClose();
     },
-    onError: (error) => showToast("error", error.message || "Couldn't save the meeting."),
+    onError: (error) => showToast("error", error.message),
   });
-
-  const endsTooEarly = form.fromDate !== "" && form.toDate !== "" && form.toDate < form.fromDate;
-
-  // Check the form, then save. Throws on failure, so the unsaved changes question stays open
-  const save = async () => {
-    const hasStart = form.fromDate && form.fromTime;
-    const hasEnd = form.toDate && form.toTime && !endsTooEarly;
-    if (!form.projectId || !form.title.trim() || !hasStart || !hasEnd) {
-      showToast("error", "Fill in the required fields.");
-      throw new Error("A project, title, and a start and end in the right order are required.");
-    }
-    await saveMutation.mutateAsync();
-  };
 
   const close = useUnsavedDialog({
     id: "activity-meeting-dialog",
     isDirty: JSON.stringify(form) !== JSON.stringify(savedForm),
     isCreate: !meeting,
-    onSave: save,
+    onSave: saveMutation.mutateAsync,
     onClose,
   });
 
-  // The user has already seen the error as a toast
   const onSubmit = (event) => {
     event.preventDefault();
-    save().catch(() => undefined);
+    saveMutation.mutate();
   };
 
   return (

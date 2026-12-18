@@ -10,16 +10,12 @@ import TasksDayPanel from "@/components/tasks/TasksDayPanel";
 import ErrorBanner from "@/components/shared/ErrorBanner";
 import PageHeader from "@/components/shared/PageHeader";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { useCalendarNavigation } from "@/hooks/tasks/useCalendarNavigation";
 import { fetchTasks } from "@/services/tasks/tasksService";
 import { parseDateValue, serializeDateValue } from "@/utils/shared/dateValue";
 import { groupTasksByDate } from "@/utils/tasks/groupTasksByDate";
 
 export default function TasksCalendarPage() {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-
   // The selected day and the month, week or day on screen
   const calendar = useCalendarNavigation();
 
@@ -31,7 +27,7 @@ export default function TasksCalendarPage() {
 
   // Get the tasks
   const tasks = useQuery({
-    queryKey: QUERY_KEYS.TASKS_OF_USER(userId),
+    queryKey: QUERY_KEYS.TASKS,
     queryFn: fetchTasks,
   });
 
@@ -72,7 +68,7 @@ export default function TasksCalendarPage() {
       <PageHeader heading="Tasks Calendar" description="View and manage your tasks by month, week or day." />
       {tasks.isError && (
         <div className="mb-4">
-          <ErrorBanner message="Couldn't load your tasks." onRetry={() => void tasks.refetch()} />
+          <ErrorBanner message="Couldn't load your tasks." onRetry={() => tasks.refetch()} />
         </div>
       )}
       <div className="grid min-w-0 grid-cols-1 gap-4 xl:h-[calc(100dvh-15rem)] xl:min-h-[36rem] xl:grid-cols-[minmax(0,1.75fr)_minmax(20rem,1fr)]">

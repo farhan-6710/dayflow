@@ -18,7 +18,7 @@ export function useEmailChangeCallback() {
     }
 
     let cancelled = false;
-    void refreshUser().then((user) => {
+    refreshUser().then((user) => {
       if (cancelled) {
         return;
       }

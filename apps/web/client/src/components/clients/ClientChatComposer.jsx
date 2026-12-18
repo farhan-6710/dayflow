@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useRegisterUnsavedChanges } from "@/hooks/unsaved-changes/useRegisterUnsavedChanges";
-import { createClientChatMessage, updateClientChatMessage } from "@/services/clients/clientChatMessagesService";
+import { createClientMessage, updateClientMessage } from "@/services/clients/clientMessagesService";
 import { showToast } from "@/utils/shared/showToast";
 
 // editing: null writes a new message
@@ -16,39 +16,36 @@ export default function ClientChatComposer({ clientId, editing, onDone }) {
   const queryClient = useQueryClient();
   const [draft, setDraft] = useState(editing?.body ?? "");
 
-  // Send the message, or save the edited one, then refresh the conversation
+  // Check the message. Send it, or save the edited one, then refresh the conversation
   const sendMutation = useMutation({
-    mutationFn: (body) =>
-      editing ? updateClientChatMessage(editing.id, body) : createClientChatMessage(clientId, body),
+    mutationFn: () => {
+      const body = draft.trim();
+      if (!body) {
+        throw new Error("Write a message first.");
+      }
+
+      return editing
+        ? updateClientMessage(editing.id, { body })
+        : createClientMessage({ client_id: clientId, body });
+    },
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENT_MESSAGES(clientId) });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENT_MESSAGES(clientId) });
       showToast("success", editing ? "Message updated." : "Message sent.");
       setDraft("");
       onDone();
     },
-    onError: () => showToast("error", "Couldn't send that message. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
-
-  // Check the message, then send it. Throws on failure, so the unsaved changes question stays open
-  const send = async () => {
-    const body = draft.trim();
-    if (!body) {
-      showToast("error", "Write a message first.");
-      return;
-    }
-    await sendMutation.mutateAsync(body);
-  };
 
   useRegisterUnsavedChanges({
     id: "client-chat-composer",
     isDirty: draft.trim() !== "" && draft !== editing?.body,
-    onSave: send,
+    onSave: sendMutation.mutateAsync,
   });
 
-  // The user has already seen the error as a toast
   const onSubmit = (event) => {
     event.preventDefault();
-    send().catch(() => undefined);
+    sendMutation.mutate();
   };
 
   const sendOnEnter = (event) => {

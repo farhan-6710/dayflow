@@ -1,5 +1,5 @@
 import { NOTE_IMAGE_MAX_BYTES, NOTE_IMAGE_TYPES } from "@/constants/notes/noteEditor";
-import { uploadNoteImage } from "@/services/notes/noteImagesService";
+import { createNoteImage } from "@/services/notes/noteImagesService";
 import { showToast } from "@/utils/shared/showToast";
 
 /** The image files in a paste, drop or file picker, or an empty list. */
@@ -24,11 +24,7 @@ export function imageAltText(file) {
  * Uploads each image in turn and hands its link to `onUploaded`. Files the bucket would refuse
  * (type or size) and failed uploads are skipped with a toast, so one bad file never stops the rest.
  */
-export async function uploadNoteImages(
-  userId,
-  files,
-  onUploaded,
-) {
+export async function uploadNoteImages(files, onUploaded) {
   for (const file of files) {
     if (!NOTE_IMAGE_TYPES.includes(file.type)) {
       showToast("error", `${file.name} isn't a PNG, JPEG, GIF or WebP image.`);
@@ -39,7 +35,8 @@ export async function uploadNoteImages(
       continue;
     }
     try {
-      onUploaded(await uploadNoteImage(userId, file), file);
+      const { url } = await createNoteImage(file);
+      onUploaded(url, file);
     } catch (error) {
       console.error("Failed to upload note image:", error);
       showToast("error", `Couldn't upload ${file.name}. Try again.`);

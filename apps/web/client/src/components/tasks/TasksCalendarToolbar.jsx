@@ -27,12 +27,13 @@ export default function TasksCalendarToolbar({ title, view, onViewChange, onPrev
       </h2>
       <Tabs
         value={view}
-        onValueChange={(next) => onViewChange(next)}
+        onValueChange={onViewChange}
         className="col-start-2 row-start-2 min-w-0 justify-self-end gap-0 sm:col-start-3 sm:row-start-1"
       >
         <TabsList aria-label="Calendar view" variant="solid" size="default">
           {CALENDAR_VIEWS.map((item) => (
-            <TabsTrigger key={item.value} value={item.value}>
+            // The views are not tab panels, so there is nothing to point at
+            <TabsTrigger key={item.value} value={item.value} aria-controls={undefined}>
               {item.label}
             </TabsTrigger>
           ))}

@@ -69,11 +69,11 @@ export default function AssistantLauncher() {
               onNavigate={() => setOpen(false)}
             />
           ) : (
-            <AssistantWelcome name={assistant.displayName} onAsk={(question) => void assistant.ask(question)} />
+            <AssistantWelcome name={assistant.displayName} onAsk={assistant.ask} />
           )}
         </div>
 
-        <AssistantComposer disabled={isBusy} onSend={(question) => void assistant.ask(question)} />
+        <AssistantComposer disabled={isBusy} onSend={assistant.ask} />
       </SheetContent>
     </Sheet>
   );

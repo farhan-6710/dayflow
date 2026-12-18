@@ -3,7 +3,6 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import PreferenceToggleRow from "@/components/settings/PreferenceToggleRow";
 import { USER_SETTING_COPY } from "@/constants/settings/userSettings";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { useUserSettings } from "@/hooks/settings/useUserSettings";
 import { saveUserSettings } from "@/services/settings/userSettingsService";
 import { writeSavedSettings } from "@/utils/settings/savedSettings";
@@ -11,14 +10,13 @@ import { showToast } from "@/utils/shared/showToast";
 
 // One on/off setting, saved to the account
 export default function UserSettingToggleRow({ settingKey }) {
-  const userId = useAuth().user?.id ?? "";
   const queryClient = useQueryClient();
   const { settings } = useUserSettings();
   const { label, description, onDetail, offDetail } = USER_SETTING_COPY[settingKey];
 
   // Show the new value everywhere at once
   const changeShown = (value) =>
-    queryClient.setQueryData(QUERY_KEYS.USER_SETTINGS(userId), (current) => ({
+    queryClient.setQueryData(QUERY_KEYS.USER_SETTINGS, (current) => ({
       ...(current ?? settings),
       [settingKey]: value,
     }));

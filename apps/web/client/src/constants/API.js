@@ -10,6 +10,18 @@ export const REQUEST_TYPE = {
 };
 
 export const API_URL = {
+  // Login
+  LOGIN: { url: `${BASE}/auth/login`, type: REQUEST_TYPE.POST },
+  SIGNUP: { url: `${BASE}/auth/signup`, type: REQUEST_TYPE.POST },
+  START_GOOGLE_LOGIN: { url: `${BASE}/auth/google`, type: REQUEST_TYPE.POST },
+  EXCHANGE_CODE: { url: `${BASE}/auth/exchange`, type: REQUEST_TYPE.POST },
+  REFRESH_SESSION: { url: `${BASE}/auth/refresh`, type: REQUEST_TYPE.POST },
+  LOGOUT: { url: `${BASE}/auth/logout`, type: REQUEST_TYPE.POST },
+  GET_USER: { url: `${BASE}/auth/user`, type: REQUEST_TYPE.GET },
+  REQUEST_PASSWORD_RESET: { url: `${BASE}/auth/password-reset`, type: REQUEST_TYPE.POST },
+  UPDATE_PASSWORD: { url: `${BASE}/auth/password`, type: REQUEST_TYPE.PUT },
+  UPDATE_EMAIL: { url: `${BASE}/auth/email`, type: REQUEST_TYPE.PUT },
+
   // Profile and settings
   GET_PROFILE: { url: `${BASE}/profile`, type: REQUEST_TYPE.GET },
   UPDATE_PROFILE: { url: `${BASE}/profile`, type: REQUEST_TYPE.PUT },
@@ -59,7 +71,7 @@ export const API_URL = {
   UPDATE_CLIENT_MESSAGE: { url: `${BASE}/client-messages`, type: REQUEST_TYPE.PUT },
   DELETE_CLIENT_MESSAGE: { url: `${BASE}/client-messages`, type: REQUEST_TYPE.DELETE },
 
-  // Projects
+  // Projects and their links
   GET_PROJECTS: { url: `${BASE}/projects`, type: REQUEST_TYPE.GET },
   GET_PROJECT: { url: `${BASE}/projects`, type: REQUEST_TYPE.GET },
   CREATE_PROJECT: { url: `${BASE}/projects`, type: REQUEST_TYPE.POST },
@@ -67,45 +79,41 @@ export const API_URL = {
   UPDATE_PROJECT_STATUS: { url: `${BASE}/projects`, type: REQUEST_TYPE.PATCH },
   REORDER_PROJECTS: { url: `${BASE}/projects/order`, type: REQUEST_TYPE.PUT },
   DELETE_PROJECT: { url: `${BASE}/projects`, type: REQUEST_TYPE.DELETE },
-
-  // Project links
   GET_PROJECT_LINKS: { url: `${BASE}/project-links`, type: REQUEST_TYPE.GET },
   CREATE_PROJECT_LINK: { url: `${BASE}/project-links`, type: REQUEST_TYPE.POST },
   UPDATE_PROJECT_LINK: { url: `${BASE}/project-links`, type: REQUEST_TYPE.PUT },
   DELETE_PROJECT_LINK: { url: `${BASE}/project-links`, type: REQUEST_TYPE.DELETE },
 
-  // Notes
+  // Notes, with their links and images
   GET_NOTES: { url: `${BASE}/notes`, type: REQUEST_TYPE.GET },
   GET_NOTE: { url: `${BASE}/notes`, type: REQUEST_TYPE.GET },
   CREATE_NOTE: { url: `${BASE}/notes`, type: REQUEST_TYPE.POST },
   UPDATE_NOTE: { url: `${BASE}/notes`, type: REQUEST_TYPE.PUT },
   REORDER_NOTES: { url: `${BASE}/notes/order`, type: REQUEST_TYPE.PUT },
   DELETE_NOTE: { url: `${BASE}/notes`, type: REQUEST_TYPE.DELETE },
-
-  // Note links
   GET_NOTE_LINKS: { url: `${BASE}/note-links`, type: REQUEST_TYPE.GET },
   CREATE_NOTE_LINK: { url: `${BASE}/note-links`, type: REQUEST_TYPE.POST },
   UPDATE_NOTE_LINK: { url: `${BASE}/note-links`, type: REQUEST_TYPE.PUT },
   DELETE_NOTE_LINK: { url: `${BASE}/note-links`, type: REQUEST_TYPE.DELETE },
+  CREATE_NOTE_IMAGE: { url: `${BASE}/note-images`, type: REQUEST_TYPE.POST },
 
-  // Client activities
+  // Client activities. A status change or a delete adds /tasks, /meetings or /calls
   GET_ACTIVITIES: { url: `${BASE}/activities`, type: REQUEST_TYPE.GET },
   GET_OPEN_ACTIVITIES_COUNT: { url: `${BASE}/activities/open-count`, type: REQUEST_TYPE.GET },
-  CREATE_ACTIVITY_TASK: { url: `${BASE}/activity-tasks`, type: REQUEST_TYPE.POST },
-  UPDATE_ACTIVITY_TASK: { url: `${BASE}/activity-tasks`, type: REQUEST_TYPE.PUT },
-  UPDATE_ACTIVITY_TASK_STATUS: { url: `${BASE}/activity-tasks`, type: REQUEST_TYPE.PATCH },
-  DELETE_ACTIVITY_TASK: { url: `${BASE}/activity-tasks`, type: REQUEST_TYPE.DELETE },
-  CREATE_ACTIVITY_MEETING: { url: `${BASE}/activity-meetings`, type: REQUEST_TYPE.POST },
-  UPDATE_ACTIVITY_MEETING: { url: `${BASE}/activity-meetings`, type: REQUEST_TYPE.PUT },
-  UPDATE_ACTIVITY_MEETING_STATUS: { url: `${BASE}/activity-meetings`, type: REQUEST_TYPE.PATCH },
-  DELETE_ACTIVITY_MEETING: { url: `${BASE}/activity-meetings`, type: REQUEST_TYPE.DELETE },
-  CREATE_ACTIVITY_CALL: { url: `${BASE}/activity-calls`, type: REQUEST_TYPE.POST },
-  UPDATE_ACTIVITY_CALL: { url: `${BASE}/activity-calls`, type: REQUEST_TYPE.PUT },
-  UPDATE_ACTIVITY_CALL_STATUS: { url: `${BASE}/activity-calls`, type: REQUEST_TYPE.PATCH },
-  DELETE_ACTIVITY_CALL: { url: `${BASE}/activity-calls`, type: REQUEST_TYPE.DELETE },
+  CREATE_ACTIVITY_TASK: { url: `${BASE}/activities/tasks`, type: REQUEST_TYPE.POST },
+  UPDATE_ACTIVITY_TASK: { url: `${BASE}/activities/tasks`, type: REQUEST_TYPE.PUT },
+  CREATE_ACTIVITY_MEETING: { url: `${BASE}/activities/meetings`, type: REQUEST_TYPE.POST },
+  UPDATE_ACTIVITY_MEETING: { url: `${BASE}/activities/meetings`, type: REQUEST_TYPE.PUT },
+  CREATE_ACTIVITY_CALL: { url: `${BASE}/activities/calls`, type: REQUEST_TYPE.POST },
+  UPDATE_ACTIVITY_CALL: { url: `${BASE}/activities/calls`, type: REQUEST_TYPE.PUT },
+  UPDATE_ACTIVITY_STATUS: { url: `${BASE}/activities`, type: REQUEST_TYPE.PATCH },
+  DELETE_ACTIVITY: { url: `${BASE}/activities`, type: REQUEST_TYPE.DELETE },
 
   // Client portal
   LINK_PORTAL_USER: { url: `${BASE}/portal/link`, type: REQUEST_TYPE.POST },
   GET_PORTAL_PROJECTS: { url: `${BASE}/portal/projects`, type: REQUEST_TYPE.GET },
   GET_PORTAL_ACTIVITIES: { url: `${BASE}/portal/activities`, type: REQUEST_TYPE.GET },
+
+  // Assistant
+  ASK_ASSISTANT: { url: `${BASE}/assistant`, type: REQUEST_TYPE.POST },
 };

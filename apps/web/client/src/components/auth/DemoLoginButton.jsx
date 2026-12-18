@@ -4,14 +4,15 @@ import { ArrowRight, Loader2 } from "lucide-react";
 import AuthFormAlert from "@/components/auth/AuthFormAlert";
 import { Button } from "@/components/ui/button";
 import { DEMO_ACCOUNT } from "@/constants/auth/demoAccount";
-import { signInWithEmail } from "@/services/auth/authService";
-import { formatAuthErrorMessage } from "@/utils/auth/formatAuthErrorMessage";
+import { saveSession } from "@/lib/session";
+import { login } from "@/services/auth/authService";
 
 // The green one-click way into the shared demo workspace
 export default function DemoLoginButton({ label }) {
-  // Sign in. The route guard then opens the app, so there is nothing to do on success
+  // Sign in and save the session. The route guard then opens the app
   const signInMutation = useMutation({
-    mutationFn: () => signInWithEmail(DEMO_ACCOUNT.email, DEMO_ACCOUNT.password),
+    mutationFn: () => login(DEMO_ACCOUNT),
+    onSuccess: saveSession,
   });
 
   return (
@@ -28,7 +29,7 @@ export default function DemoLoginButton({ label }) {
         {!signInMutation.isPending && <ArrowRight aria-hidden="true" />}
       </Button>
       {signInMutation.isError && (
-        <AuthFormAlert message={formatAuthErrorMessage(signInMutation.error.message)} variant="error" />
+        <AuthFormAlert message={signInMutation.error.message} variant="error" />
       )}
     </div>
   );

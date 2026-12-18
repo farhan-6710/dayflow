@@ -6,39 +6,35 @@ import Phantom from "@/components/shared/Phantom";
 import Reveal from "@/components/shared/Reveal";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { cn } from "@/lib/utils";
 import { fetchProjects } from "@/services/projects/projectsService";
 import { fetchReminders } from "@/services/reminders/remindersService";
 import { fetchTasks } from "@/services/tasks/tasksService";
 
 export default function AccountStats() {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-
   // Get the tasks
   const tasks = useQuery({
-    queryKey: QUERY_KEYS.TASKS_OF_USER(userId),
+    queryKey: QUERY_KEYS.TASKS,
     queryFn: fetchTasks,
   });
 
   // Get the projects
   const projects = useQuery({
-    queryKey: QUERY_KEYS.PROJECTS_OF_USER(userId),
+    queryKey: QUERY_KEYS.PROJECTS,
     queryFn: fetchProjects,
   });
 
   // Get the reminders
   const reminders = useQuery({
-    queryKey: QUERY_KEYS.REMINDERS_OF_USER(userId),
+    queryKey: QUERY_KEYS.REMINDERS,
     queryFn: fetchReminders,
   });
 
   // Load everything again after an error
   const retry = () => {
-    void tasks.refetch();
-    void projects.refetch();
-    void reminders.refetch();
+    tasks.refetch();
+    projects.refetch();
+    reminders.refetch();
   };
 
   const pendingTasks = (tasks.data ?? []).filter((task) => task.status === "todo" || task.status === "in_progress");

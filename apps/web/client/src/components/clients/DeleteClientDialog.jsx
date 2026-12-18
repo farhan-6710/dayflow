@@ -13,7 +13,8 @@ export default function DeleteClientDialog({ client, onClose, onDeleted }) {
   const deleteMutation = useMutation({
     mutationFn: () => deleteClient(client.id),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENTS_OF_USER(client.owner_user_id) });
+      // exact: only the list. The deleted client's own page must not load it again
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENTS, exact: true });
       showToast("success", "Client deleted.");
       onClose();
       onDeleted?.();

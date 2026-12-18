@@ -12,7 +12,7 @@ export default function DeleteTodoDialog({ todo, onClose }) {
   const deleteMutation = useMutation({
     mutationFn: () => deleteTodo(todo.id),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TODOS });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TODOS });
       showToast("success", "Todo deleted.");
       onClose();
     },

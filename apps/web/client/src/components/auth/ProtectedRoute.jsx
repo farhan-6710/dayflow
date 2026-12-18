@@ -22,5 +22,6 @@ export default function ProtectedRoute() {
     return <Navigate to={WORKSPACE_AUTH_PATH} state={{ from: location }} replace />;
   }
 
-  return <Outlet />;
+  // The key starts every page again when another person signs in
+  return <Outlet key={user.id} />;
 }

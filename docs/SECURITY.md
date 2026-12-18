@@ -4,9 +4,10 @@ How access is controlled today. Rules: [RULES.md](./RULES.md) · Data contract: 
 
 ## Authentication
 
-- Supabase Auth: email and password, plus Google OAuth (the only provider). Client: `apps/web/client/src/services/supabase/supabaseClient.js` with PKCE, a persisted session and auto refresh.
+- Supabase Auth: email and password, plus Google (the only provider). Web and desktop reach it only through the server's `/auth` routes (`apps/web/server/controllers/authController.js`, `accountController.js`). The client keeps the login tokens in `localStorage`, renews them before they run out, and never sees a Supabase key.
+- Email links and Google use PKCE: the code in a link works only with the secret kept in the browser that asked for it.
 - Web Google sign-in opens a popup that returns to `/auth/oauth-callback`.
-- Desktop (Tauri) opens the system browser, lands on `/auth/desktop-oauth-bridge`, and returns through the `dayflow://auth/callback` deep link; the app trades the code for a session (`exchangeOAuthCode` in `services/auth/authService.js`).
+- Desktop (Tauri) opens the system browser, lands on `/auth/desktop-oauth-bridge`, and returns through the `dayflow://auth/callback` deep link; the app trades the code for a session (`utils/auth/oauthDesktop.js`).
 - Sign-out uses `scope: "local"`, so signing out one device never ends the shared demo account elsewhere.
 - Redirect paths must stay exactly as listed in the web ARCHITECTURE and on the Supabase allow list.
 
@@ -22,23 +23,27 @@ How access is controlled today. Rules: [RULES.md](./RULES.md) · Data contract: 
 
 | Value | Where | Exposure |
 |-------|-------|----------|
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | `apps/web/client/.env`, Vercel | Public by design (shipped in the bundle) |
-| `DATABASE_URL` | `apps/web/server/.env`, later the server's host | **Server only. Full access to all data** |
-| `VITE_API_URL` | `apps/web/client/.env`, Vercel | Public |
-| `VITE_APP_ORIGIN` | `apps/web/client/.env`, Vercel | Public |
-| `SEED_EMAIL` / `SEED_PASSWORD` (or `EMAIL` / `PASSWORD`) | `apps/web/client/.env`, local only | Never in the bundle; demo account only |
-| `GEMINI_API_KEY` | `supabase/functions/.env`, Supabase secrets | Server only |
+| `DATABASE_URL` | `apps/web/server/.env`, later the server's host | **Secret. Full access to all data** |
+| `GEMINI_API_KEY` | `apps/web/server/.env`, later the server's host | **Secret** |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | `apps/web/server/.env`, later the server's host | Public by design, but only the server uses them |
+| `VITE_API_URL`, `VITE_APP_ORIGIN` | `apps/web/client/.env`, Vercel | Public |
 
-- Names only in [`apps/web/client/.env.example`](../apps/web/client/.env.example) and [`supabase/functions/.env.example`](../supabase/functions/.env.example). Never commit `.env`.
-- Only `VITE_*` variables reach the browser. Never put a service-role key or other secret in one.
+- Names and explanations only: [server](../apps/web/server/.env.example), [client](../apps/web/client/.env.example). Never commit `.env`.
+- Only `VITE_*` variables reach the browser. Never put a secret in one.
+- GitHub holds no secrets: there are no workflows.
 
 ## Demo account
 
 A shared public account whose credentials are shown on the sign-in screen (`apps/web/client/src/constants/auth/demoAccount.js`). It is intentionally public: treat its data as visible to anyone. Seed scripts may only target it.
 
-## Assistant Edge Function
+## Limits
 
-`supabase/functions/assistant` rejects requests without a valid user session (401), accepts only `POST`, and caps the request size (40 turns, 4,000 characters per text part). The Gemini key stays in the function. Tools run in the browser through normal services, so the assistant sees only what the API gives the signed-in user. CORS allows any origin; the session token is still required.
+- Login routes: 100 requests per address in 15 minutes. Assistant: 30 per user in a minute (`rateLimits.js`). The server trusts one proxy in front of it for the visitor's address (`trust proxy`), so it must run behind its host's proxy.
+- Calls to Supabase stop after 20 seconds, to Gemini after 30. Bodies are at most 5 MB.
+
+## Assistant
+
+`POST /assistant` needs a signed-in user and takes at most 40 turns of 4,000 characters each. The Gemini key and the instructions stay on the server. The browser runs the tools through the normal API, so the assistant sees only what the user can see. Internal errors are logged, and the user gets a general message.
 
 ## Storage
 
@@ -49,12 +54,11 @@ A shared public account whose credentials are shown on the sign-in screen (`apps
 
 - Stored links are free text; `safeExternalHref` allows only `http`, `https` and `mailto`, so `javascript:` links never render. The note editor uses the same check for links inside a note.
 - No `dangerouslySetInnerHTML` in the app.
-- Desktop: Tauri CSP limits connections to Supabase hosts; capabilities are limited to core window, opener and deep-link permissions.
+- Desktop: Tauri CSP limits connections to the API; capabilities are limited to core window, opener and deep-link permissions.
 
-## Known gaps (TBD by the owner)
+## Known gaps
 
-- The Express server has no rate limiting yet. Add it when it is hosted.
+- Supabase sees every login come from the server's one address, so its own limits count all users together.
 - The server encrypts its database connection but does not verify the certificate (`sslmode=no-verify`).
 - Supabase "Confirm email" must stay on: portal access trusts confirmed emails.
-- No server-side rate limiting on the assistant beyond Supabase defaults.
-- The assistant's CORS is open to any origin.
+- Leaked-password protection in Supabase is off until the owner turns it on.

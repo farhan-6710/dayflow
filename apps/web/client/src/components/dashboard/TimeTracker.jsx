@@ -41,6 +41,9 @@ export default function TimeTracker() {
     setElapsedMs(0);
   };
 
+  let buttonLabel = elapsedMs > 0 ? "Resume" : "Start";
+  if (running) buttonLabel = "Pause";
+
   return (
     <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
       <PanelHeading icon={Timer} title="Time tracker" />
@@ -54,7 +57,7 @@ export default function TimeTracker() {
       <div className="mt-4 flex gap-2">
         <Button size="lg" onClick={toggle}>
           {running ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-          {running ? "Pause" : elapsedMs > 0 ? "Resume" : "Start"}
+          {buttonLabel}
         </Button>
         <Button variant="outline" size="lg" disabled={elapsedMs === 0} onClick={reset}>
           <RotateCcw aria-hidden="true" />

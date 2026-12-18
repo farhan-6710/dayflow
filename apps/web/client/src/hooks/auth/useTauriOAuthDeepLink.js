@@ -13,11 +13,11 @@ export function useTauriOAuthDeepLink() {
 
     const handleUrls = (urls) => {
       for (const url of urls) {
-        void handleDesktopOAuthCallback(url);
+        handleDesktopOAuthCallback(url);
       }
     };
 
-    void getCurrent()
+    getCurrent()
       .then((urls) => {
         if (urls?.length) {
           handleUrls(urls);
@@ -29,7 +29,7 @@ export function useTauriOAuthDeepLink() {
 
     let unlisten;
 
-    void onOpenUrl((urls) => {
+    onOpenUrl((urls) => {
       handleUrls(urls);
     }).then((off) => {
       unlisten = off;

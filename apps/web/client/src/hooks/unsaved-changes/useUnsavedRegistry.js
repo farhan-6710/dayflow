@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
 /**
  * The forms currently registered with the unsaved-changes guard. `dirtyRef` always holds the dirty
@@ -7,15 +7,12 @@ import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 export function useUnsavedRegistry() {
   const [registrations, setRegistrations] = useState({});
 
-  const dirtyRegistrations = useMemo(
-    () => Object.values(registrations).filter((registration) => registration.isDirty),
-    [registrations],
-  );
+  const dirtyRegistrations = Object.values(registrations).filter((registration) => registration.isDirty);
 
   const dirtyRef = useRef(dirtyRegistrations);
   useLayoutEffect(() => {
     dirtyRef.current = dirtyRegistrations;
-  }, [dirtyRegistrations]);
+  });
 
   const register = useCallback((registration) => {
     setRegistrations((previous) => ({ ...previous, [registration.id]: registration }));

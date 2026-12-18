@@ -40,7 +40,7 @@ export default function ThemeToggle() {
     const transition = document.startViewTransition(() => flushSync(() => applyTheme(dark)));
     transitionRef.current = transition;
     setAnimating(true);
-    void transition.finished.finally(() => {
+    transition.finished.finally(() => {
       if (transitionRef.current !== transition) {
         return;
       }

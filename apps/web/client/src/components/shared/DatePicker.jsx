@@ -9,8 +9,6 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { parseDateValue, serializeDateValue } from "@/utils/shared/dateValue";
 
-/* Form fields */
-
 // value: `yyyy-MM-dd`, or empty when nothing is selected.
 export default function DatePicker({
   id,
@@ -20,7 +18,6 @@ export default function DatePicker({
   disabled = false,
   placeholder = "Select date",
   onClear,
-  className,
 }) {
   const [open, setOpen] = useState(false);
   const selected = parseDateValue(value);
@@ -32,7 +29,7 @@ export default function DatePicker({
           id={id}
           variant="outline"
           disabled={disabled}
-          className={cn("h-10 w-full justify-start font-normal", className)}
+          className="h-10 w-full justify-start font-normal"
         >
           <CalendarIcon className="text-muted-foreground" aria-hidden="true" />
           <span className={cn(!selected && "text-muted-foreground")}>

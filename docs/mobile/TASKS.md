@@ -29,7 +29,7 @@ Every web page on mobile, on dummy data, in four phases. Each phase ends with fo
 - [x] Phase 3 — Account pages: Notifications (Reminders and Tasks, mark read; from the bell and More), Analytics (task stats, tasks by status, notes per project), Account (profile summary and edit, stats, quick links), Settings (notification toggles, appearance and page transitions, email, password). Theme and profile move into `AppData`; sign in checks the in-memory account
 - [x] Phase 4 — Client portal: More → Client Portal opens the portal as a dummy client. Tabs Home, Projects, Notifications, More. Client dashboard, shared projects, project detail with activities the client can raise (only their own stay editable), client notifications, client analytics, account and settings. Workspace Portal switches back
 
-Done 2026-12-09: 71 tests (unit, interaction, and a 310-wide dark, large-text sweep of every page on top). Not on mobile: the Flowy assistant (needs the Gemini Edge Function, so a backend), the public website (web marketing pages), note image uploads and profile pictures (need Storage and the network).
+Done 2026-12-09: 71 tests (unit, interaction, and a 310-wide dark, large-text sweep of every page on top). Not on mobile: the Flowy assistant (it runs in the Express server, so mobile would have to call it), the public website (web marketing pages), note image uploads and profile pictures (need Storage and the network).
 
 ## Supabase and reminders (started 2026-12-09)
 
@@ -40,7 +40,7 @@ Plan and reasons: [REMINDERS.md](./REMINDERS.md).
 - [x] Phase 3: local alerts with `flutter_local_notifications`, rescheduled on start, resume and every change; cancelled on sign-out; exact alarms through `USE_EXACT_ALARM` (hint only on Android 12); unchanged syncs leave alarms alone
 - [x] Alert fix (2026-12-17): phones that report an old time zone name (`Asia/Calcutta`) scheduled no alerts at all. `LocalZone` loads the full zone data (`latest_all.dart`) and falls back to UTC for an unknown name. Owner confirmed alerts on their phone with the app in the background and closed
 - [x] Reminder sound (2026-12-17): the Expo app's `notification_sound.wav` (from `54903a4`) restored to `android/app/src/main/res/raw/` and `ios/Runner/` (added to the Xcode project). Android uses the new channel `reminders_sound` and deletes the old `reminders` channel. iOS not tested (no Xcode on the Mac)
-- [ ] Phase 4 (needs the owner): FCM change push so web edits reach a closed phone. Firebase project, a service-account secret, and approving migration `007` (`push_tokens` + webhook)
+- [ ] Phase 4 (needs the owner): FCM change push so web edits reach a closed phone. Firebase project, a service-account secret, and approving a new migration (`009` or later) (`push_tokens` + webhook)
 - [x] Tasks and todos on Supabase (2026-12-09): Tasks calendar and dashboard todos read and write `tasks` and `todos` as web does (new tasks top of their day, new todos first, drag order saved as `sort_order`); dashboard, Account and Analytics counts come from the real tasks; loading, error and pull-to-refresh on the calendar
 - [ ] Next screens on Supabase, one at a time: projects and notes, clients and Conversation, client activities, notifications, settings and profile, client portal (portal RPCs), then dashboard and analytics from the loaded lists
 

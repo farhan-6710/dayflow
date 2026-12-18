@@ -56,7 +56,7 @@ export default function ClientActivitiesBlock({
         />
         {activities.isError && (
           <div className="mt-4">
-            <ErrorBanner message="Couldn't load client activities." onRetry={() => void activities.refetch()} />
+            <ErrorBanner message="Couldn't load client activities." onRetry={() => activities.refetch()} />
           </div>
         )}
         {activities.isPending && (

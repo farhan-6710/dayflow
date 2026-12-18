@@ -19,10 +19,7 @@ export default function ShellSidebarContent({
     <div className="flex h-full min-h-0 flex-col">
       <Reveal kind="shell-left" className="shrink-0 border-b border-border">
         <div
-          className={cn(
-            "flex h-[63px] items-center",
-            collapsed ? "justify-center" : "justify-center px-3",
-          )}
+          className={cn("flex h-[63px] items-center justify-center", !collapsed && "px-3")}
         >
           {collapsed ? (
             <button

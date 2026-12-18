@@ -7,20 +7,16 @@ import StarterKit from "@tiptap/starter-kit";
 
 import { NOTE_PREVIEW_PLACEHOLDER } from "@/constants/notes/noteEditor";
 import { imageAltText, imageFiles, insertOnOwnLine, uploadNoteImages } from "@/utils/notes/uploadNoteImages";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { safeExternalHref } from "@/utils/shared/safeExternalHref";
 
 /** The Preview tab's Tiptap editor: reads and writes Markdown; pasted, dropped or picked images upload into the note. */
 // content: the note body in Markdown.
 // onChange: the note body's state setter, so an upload that ends after this tab closes still lands in the text.
 export function useMarkdownEditor({ content, editable, onChange }) {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-
   function uploadImages(view, list, position) {
     const files = imageFiles(list);
     if (files.length === 0) return false;
-    void uploadNoteImages(userId, files, (src, file) => {
+    uploadNoteImages(files, (src, file) => {
       // Switched to the Markdown tab (or left) while the upload ran: add it to the end of the text instead.
       if (view.isDestroyed) {
         onChange((current) => insertOnOwnLine(current, current.length, `![${imageAltText(file)}](${src})`));

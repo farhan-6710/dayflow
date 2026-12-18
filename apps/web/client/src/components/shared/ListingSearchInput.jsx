@@ -2,7 +2,7 @@ import { Search } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 
-export default function ListingSearchInput({ value, onChange, placeholder, disabled = false }) {
+export default function ListingSearchInput({ value, onChange, placeholder }) {
   return (
     <div className="relative w-full sm:max-w-md">
       <Search
@@ -15,7 +15,6 @@ export default function ListingSearchInput({ value, onChange, placeholder, disab
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        disabled={disabled}
         className="h-10 bg-background pl-9"
       />
     </div>

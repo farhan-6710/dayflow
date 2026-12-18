@@ -14,7 +14,7 @@ export default function NotificationRow({ notification }) {
   const readMutation = useMutation({
     mutationFn: () => markNotificationRead(notification.id),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.NOTIFICATIONS });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.NOTIFICATIONS });
       showToast("success", "Marked as read.");
     },
     onError: () => showToast("error", "Couldn't update that notification. Please try again."),

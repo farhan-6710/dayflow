@@ -7,7 +7,7 @@ export function buildAuthUrl(authPath, formType) {
 
 /** The page a guard sent the visitor away from, or `fallback`. */
 export function requestedPath(locationState, fallback) {
-  const from = (locationState)?.from;
+  const from = locationState?.from;
   return from?.pathname ? `${from.pathname}${from.search ?? ""}` : fallback;
 }
 

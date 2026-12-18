@@ -1,13 +1,17 @@
 import cors from "cors";
 import express from "express";
 
-import { requireUser } from "./auth";
+import { assistantLimit, loginLimit } from "./rateLimits";
+import { requireUser } from "./requireUser";
 import activities from "./routes/activities";
 import activityCalls from "./routes/activityCalls";
 import activityMeetings from "./routes/activityMeetings";
 import activityTasks from "./routes/activityTasks";
+import assistant from "./routes/assistant";
+import auth from "./routes/auth";
 import clientMessages from "./routes/clientMessages";
 import clients from "./routes/clients";
+import noteImages from "./routes/noteImages";
 import noteLinks from "./routes/noteLinks";
 import notes from "./routes/notes";
 import notifications from "./routes/notifications";
@@ -24,9 +28,20 @@ const PORT = process.env.PORT || 4000;
 // Vite uses 5173, or 5174 when that is taken
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:5173,http://localhost:5174";
 
+// The host's proxy passes on the visitor's address, which the limits below count by
+app.set("trust proxy", 1);
+
 // Browsers may call this API only from the client addresses. Bodies are JSON; long notes need the higher limit
 app.use(cors({ origin: CLIENT_ORIGIN.split(",") }));
 app.use(express.json({ limit: "5mb" }));
+
+// A request without a body gets an empty one, so every controller can read req.body
+app.use((req, _res, next) => {
+  req.body ??= {};
+  next();
+});
+
+app.use("/auth", loginLimit, auth);
 
 // Every route below needs a signed-in user
 app.use(requireUser);
@@ -42,11 +57,13 @@ app.use("/projects", projects);
 app.use("/project-links", projectLinks);
 app.use("/notes", notes);
 app.use("/note-links", noteLinks);
+app.use("/note-images", noteImages);
 app.use("/activities", activities);
-app.use("/activity-tasks", activityTasks);
-app.use("/activity-meetings", activityMeetings);
-app.use("/activity-calls", activityCalls);
+app.use("/activities/tasks", activityTasks);
+app.use("/activities/meetings", activityMeetings);
+app.use("/activities/calls", activityCalls);
 app.use("/portal", portal);
+app.use("/assistant", assistantLimit, assistant);
 
 // Postgres error codes caused by the request, not by a server fault
 const DB_ERRORS = {
@@ -63,8 +80,8 @@ app.use((err, _req, res, _next) => {
   const dbError = DB_ERRORS[err.code ?? ""];
   if (dbError) return res.status(dbError.status).json({ error: dbError.error });
 
-  // A body that is too large or is not JSON
-  if (err.status && err.status < 500) return res.status(err.status).json({ error: "The request is not valid." });
+  // Supabase refused, or the body is too large or not JSON
+  if (err.status < 500) return res.status(err.status).json({ error: err.publicMessage ?? "The request is not valid." });
 
   console.error(err);
   res.status(500).json({ error: "Something went wrong. Please try again." });

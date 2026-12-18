@@ -10,33 +10,29 @@ import TimeTracker from "@/components/dashboard/TimeTracker";
 import WeeklyInsightsCard from "@/components/dashboard/WeeklyInsightsCard";
 import ErrorBanner from "@/components/shared/ErrorBanner";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { fetchProjects } from "@/services/projects/projectsService";
 import { fetchTasks } from "@/services/tasks/tasksService";
 
 export default function DashboardPage() {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-
   // The period the stat cards count
   const [filter, setFilter] = useState({ mode: "all" });
 
   // Get the tasks
   const tasks = useQuery({
-    queryKey: QUERY_KEYS.TASKS_OF_USER(userId),
+    queryKey: QUERY_KEYS.TASKS,
     queryFn: fetchTasks,
   });
 
   // Get the projects
   const projects = useQuery({
-    queryKey: QUERY_KEYS.PROJECTS_OF_USER(userId),
+    queryKey: QUERY_KEYS.PROJECTS,
     queryFn: fetchProjects,
   });
 
   // Load both again after an error
   const retry = () => {
-    void tasks.refetch();
-    void projects.refetch();
+    tasks.refetch();
+    projects.refetch();
   };
 
   const isLoading = tasks.isPending || projects.isPending;

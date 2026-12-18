@@ -6,7 +6,9 @@ import { cn } from "@/lib/utils";
 export default function StatCardTrend({ delta, deltaLabel, trend }) {
   const isFlat = /^[+-]?0%?$/.test(delta);
   const isBad = !isFlat && (trend ? trend === "negative" : delta.startsWith("-"));
-  const Icon = isFlat ? Minus : delta.startsWith("-") ? ArrowDownRight : ArrowUpRight;
+
+  let Icon = delta.startsWith("-") ? ArrowDownRight : ArrowUpRight;
+  if (isFlat) Icon = Minus;
 
   return (
     <span className="inline-flex min-w-0 flex-wrap items-center gap-1.5">

@@ -19,7 +19,7 @@ export function useDesktopCloseGuard(
     let unlisten;
     let cancelled = false;
 
-    void (async () => {
+    (async () => {
       try {
         const { getCurrentWindow } = await import("@tauri-apps/api/window");
         const currentWindow = getCurrentWindow();

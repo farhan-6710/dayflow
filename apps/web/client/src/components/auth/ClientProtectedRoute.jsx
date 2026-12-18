@@ -7,7 +7,7 @@ import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { CLIENT_PORTAL_AUTH_PATH, CLIENT_PORTAL_NOT_A_CLIENT_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { linkClientPortalUser } from "@/services/client-portal/clientPortalService";
+import { linkPortalUser } from "@/services/client-portal/clientPortalService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 
 // Client portal pages: only for a signed-in user who is linked to a client
@@ -16,9 +16,9 @@ export default function ClientProtectedRoute() {
   const location = useLocation();
 
   // Check that this user is someone's client, and connect them the first time
-  const isClient = useQuery({
-    queryKey: QUERY_KEYS.PORTAL_ACCESS(user?.id ?? ""),
-    queryFn: linkClientPortalUser,
+  const portalAccess = useQuery({
+    queryKey: QUERY_KEYS.PORTAL_ACCESS,
+    queryFn: linkPortalUser,
     enabled: Boolean(user) && !loading && !isPasswordRecovery,
     meta: { keepOnNavigate: true },
     gcTime: 0, // check again each time the portal opens
@@ -36,24 +36,25 @@ export default function ClientProtectedRoute() {
     return <Navigate to={CLIENT_PORTAL_AUTH_PATH} state={{ from: location }} replace />;
   }
 
-  if (isClient.isPending) {
+  if (portalAccess.isPending) {
     return <CenteredLoading />;
   }
 
   // A failed check says nothing about access, so offer to try again
-  if (isClient.isLoadingError) {
+  if (portalAccess.isLoadingError) {
     return (
       <main className="mx-auto flex min-h-svh max-w-lg items-center px-4">
         <div className="w-full">
-          <ErrorBanner message="Couldn't open the client portal. Check your connection." onRetry={() => void isClient.refetch()} />
+          <ErrorBanner message="Couldn't open the client portal. Check your connection." onRetry={() => portalAccess.refetch()} />
         </div>
       </main>
     );
   }
 
-  if (!isClient.data) {
+  if (!portalAccess.data.is_client) {
     return <Navigate to={CLIENT_PORTAL_NOT_A_CLIENT_PATH} replace />;
   }
 
-  return <Outlet />;
+  // The key starts every page again when another person signs in
+  return <Outlet key={user.id} />;
 }

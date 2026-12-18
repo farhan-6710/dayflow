@@ -31,46 +31,39 @@ export default function ProjectNoteEditor({ note, project }) {
   const isDirty =
     !note || title !== note.title || body !== (note.body ?? "") || category !== note.category;
 
-  // Update the note, or create a new one. The page then shows the saved text
+  // Check the title. Update the note, or create a new one. The page then shows the saved text
   const saveMutation = useMutation({
     mutationFn: () => {
-      const input = { title: title.trim(), body: body.trim() || null, category };
-      return note ? updateNote(note.id, input) : createNote(project.id, input);
+      if (!title.trim()) {
+        throw new Error("Give the note a title.");
+      }
+
+      const payload = { title: title.trim(), body: body.trim() || null, category };
+      return note ? updateNote(note.id, payload) : createNote({ project_id: project.id, ...payload });
     },
     onSuccess: (saved) => {
       if (note) queryClient.setQueryData(QUERY_KEYS.NOTE(note.id), saved);
       showToast("success", note ? "Note saved." : "Note created.");
     },
-    onError: () => showToast("error", "Couldn't save the note. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
-
-  // Check the title, then save. Throws on failure, so the unsaved changes question stays open
-  const save = async () => {
-    if (!title.trim()) {
-      showToast("error", "Give the note a title.");
-      throw new Error("The note title is required.");
-    }
-    return saveMutation.mutateAsync();
-  };
 
   const { leaveWithoutPrompt } = useRegisterUnsavedChanges({
     id: "project-note-editor",
     isDirty,
     isCreate: !note,
-    onSave: async () => {
-      await save();
-    },
+    onSave: saveMutation.mutateAsync,
   });
 
-  // A created note opens on its own page. The user has already seen an error as a toast
+  // A created note opens on its own page
   const onSubmit = (event) => {
     event.preventDefault();
-    save()
-      .then((saved) => {
+    saveMutation.mutate(undefined, {
+      onSuccess: (saved) => {
         if (note) return;
-        return leaveWithoutPrompt(() => navigate(buildProjectNotePath(project.id, saved.id), { replace: true }));
-      })
-      .catch(() => undefined);
+        leaveWithoutPrompt(() => navigate(buildProjectNotePath(project.id, saved.id), { replace: true }));
+      },
+    });
   };
 
   return (

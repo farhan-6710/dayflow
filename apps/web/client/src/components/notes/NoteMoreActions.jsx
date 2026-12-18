@@ -20,14 +20,15 @@ export default function NoteMoreActions({ note, project }) {
   // Copy the saved note, then open the copy
   const duplicateMutation = useMutation({
     mutationFn: () =>
-      createNote(project.id, {
+      createNote({
+        project_id: project.id,
         title: `${note.title} (copy)`,
         body: note.body,
         category: note.category,
       }),
     onSuccess: (copy) => {
       showToast("success", "Note duplicated.");
-      void navigate(buildProjectNotePath(project.id, copy.id));
+      navigate(buildProjectNotePath(project.id, copy.id));
     },
     onError: () => showToast("error", "Couldn't duplicate the note. Please try again."),
   });
@@ -55,7 +56,7 @@ export default function NoteMoreActions({ note, project }) {
             key="dialog"
             note={note}
             onClose={() => setDeleteOpen(false)}
-            onDeleted={() => void leaveWithoutPrompt(() => navigate(buildProjectPath(project.id)))}
+            onDeleted={() => leaveWithoutPrompt(() => navigate(buildProjectPath(project.id)))}
           />
         )}
       </AnimatePresence>

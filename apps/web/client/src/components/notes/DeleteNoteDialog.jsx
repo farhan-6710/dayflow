@@ -13,7 +13,7 @@ export default function DeleteNoteDialog({ note, onClose, onDeleted }) {
   const deleteMutation = useMutation({
     mutationFn: () => deleteNote(note.id),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.NOTES_OF_PROJECT(note.project_id ?? "") });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.NOTES_OF_PROJECT(note.project_id ?? "") });
       showToast("success", "Note deleted.");
       onClose();
       onDeleted?.();

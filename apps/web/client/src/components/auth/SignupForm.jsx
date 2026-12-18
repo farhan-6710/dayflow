@@ -7,8 +7,8 @@ import PasswordField from "@/components/shared/PasswordField";
 import SubmitButton from "@/components/shared/SubmitButton";
 import TextField from "@/components/shared/TextField";
 import { MIN_PASSWORD_LENGTH } from "@/constants/auth/auth";
-import { signUpWithEmail } from "@/services/auth/authService";
-import { formatAuthErrorMessage } from "@/utils/auth/formatAuthErrorMessage";
+import { saveCodeVerifier, saveSession } from "@/lib/session";
+import { signup } from "@/services/auth/authService";
 
 export default function SignupForm({ homePath }) {
   const [name, setName] = useState("");
@@ -16,25 +16,36 @@ export default function SignupForm({ homePath }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
 
-  // Create the account. Without an email to confirm, the route guard opens the app
+  // Check the form, then create the account. Without an email to confirm, the route guard opens the app
   const signUpMutation = useMutation({
-    mutationFn: () => signUpWithEmail(email.trim(), password, name.trim(), homePath),
-    onError: (signUpError) => setError(formatAuthErrorMessage(signUpError.message)),
+    mutationFn: () => {
+      if (!name.trim()) {
+        throw new Error("Enter your name.");
+      }
+      if (password.length < MIN_PASSWORD_LENGTH) {
+        throw new Error(`Use at least ${MIN_PASSWORD_LENGTH} characters for your password.`);
+      }
+
+      return signup({
+        full_name: name.trim(),
+        email: email.trim(),
+        password,
+        redirect_to: `${window.location.origin}${homePath}`,
+      });
+    },
+    onSuccess: ({ session, code_verifier }) => {
+      if (session) {
+        saveSession(session);
+      } else {
+        saveCodeVerifier(code_verifier);
+      }
+    },
+    onError: (signUpError) => setError(signUpError.message),
   });
 
-  // Check the form, then create the account
   const onSubmit = (event) => {
     event.preventDefault();
     setError(null);
-    signUpMutation.reset();
-    if (!name.trim()) {
-      setError("Enter your name.");
-      return;
-    }
-    if (password.length < MIN_PASSWORD_LENGTH) {
-      setError(`Use at least ${MIN_PASSWORD_LENGTH} characters for your password.`);
-      return;
-    }
     signUpMutation.mutate();
   };
 
@@ -70,7 +81,7 @@ export default function SignupForm({ homePath }) {
           onChange={setPassword}
           disabled={signUpMutation.isPending}
         />
-        {signUpMutation.data?.requiresEmailConfirmation && (
+        {signUpMutation.data?.session === null && (
           <AuthFormAlert message="Account created. Check your inbox for the confirmation link." variant="success" />
         )}
         {error && <AuthFormAlert message={error} variant="error" />}

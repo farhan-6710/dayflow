@@ -11,21 +11,17 @@ import PageHeader from "@/components/shared/PageHeader";
 import SummaryStats from "@/components/shared/SummaryStats";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { fetchProjects } from "@/services/projects/projectsService";
 import { newThisMonthLabel } from "@/utils/shared/newThisMonthLabel";
 
 export default function ProjectsManagementPage() {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-
   // The open dialogs, null when closed
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
 
   // Get the projects
   const projects = useQuery({
-    queryKey: QUERY_KEYS.PROJECTS_OF_USER(userId),
+    queryKey: QUERY_KEYS.PROJECTS,
     queryFn: fetchProjects,
   });
 
@@ -54,7 +50,7 @@ export default function ProjectsManagementPage() {
       />
       {projects.isError && (
         <div className="mb-4">
-          <ErrorBanner message="Couldn't load your projects." onRetry={() => void projects.refetch()} />
+          <ErrorBanner message="Couldn't load your projects." onRetry={() => projects.refetch()} />
         </div>
       )}
       {!projects.isLoadingError && (

@@ -10,7 +10,7 @@ export async function fetchNotes() {
   return res.data;
 }
 
-export async function fetchNotesByProject(projectId) {
+export async function fetchNotesByProjectId(projectId) {
   const res = await axios({
     url: API_URL.GET_NOTES.url,
     method: API_URL.GET_NOTES.type,
@@ -28,36 +28,38 @@ export async function fetchNoteById(id) {
   return res.data;
 }
 
-export async function createNote(projectId, input) {
+export async function createNote(payload) {
   const res = await axios({
     url: API_URL.CREATE_NOTE.url,
     method: API_URL.CREATE_NOTE.type,
-    data: { project_id: projectId, ...input },
+    data: payload,
   });
   return res.data;
 }
 
-export async function updateNote(id, input) {
+export async function updateNote(id, payload) {
   const res = await axios({
     url: `${API_URL.UPDATE_NOTE.url}/${id}`,
     method: API_URL.UPDATE_NOTE.type,
-    data: input,
+    data: payload,
   });
   return res.data;
 }
 
-// Save the order of these notes, first to last
+// ids: every id in the new order, first to last
 export async function reorderNotes(ids) {
-  await axios({
+  const res = await axios({
     url: API_URL.REORDER_NOTES.url,
     method: API_URL.REORDER_NOTES.type,
     data: { ids },
   });
+  return res.data;
 }
 
 export async function deleteNote(id) {
-  await axios({
+  const res = await axios({
     url: `${API_URL.DELETE_NOTE.url}/${id}`,
     method: API_URL.DELETE_NOTE.type,
   });
+  return res.data;
 }

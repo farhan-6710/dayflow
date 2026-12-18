@@ -1,17 +1,14 @@
 import { NOTE_SOURCE_PLACEHOLDER } from "@/constants/notes/noteEditor";
 import { imageAltText, imageFiles, insertOnOwnLine, uploadNoteImages } from "@/utils/notes/uploadNoteImages";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { Textarea } from "@/components/ui/textarea";
 
 /** Markdown tab: the note's raw Markdown. Pasted or dropped images upload and go in as `![name](link)` at the cursor. */
 // onChange: the note body's state setter, so uploads that finish later insert into the latest text.
 export default function NoteMarkdownSource({ value, editable, onChange }) {
-  const { user } = useAuth();
-
   const uploadAtCursor = (textarea, files) => {
     // Each image lands after the one before it, starting at the cursor.
     let position = textarea.selectionEnd;
-    void uploadNoteImages(user?.id ?? "", files, (url, file) => {
+    uploadNoteImages(files, (url, file) => {
       const snippet = `![${imageAltText(file)}](${url})`;
       const at = position;
       position += snippet.length + 2;

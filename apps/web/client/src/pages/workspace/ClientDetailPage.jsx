@@ -12,8 +12,8 @@ import UnderlineTabs from "@/components/shared/UnderlineTabs";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePageBreadcrumbs } from "@/hooks/layout/usePageBreadcrumbs";
-import { fetchActivitiesByClientId } from "@/services/client-activities/clientActivitiesService";
-import { fetchClientChatMessages } from "@/services/clients/clientChatMessagesService";
+import { fetchActivitiesByClientId } from "@/services/client-activities/activitiesService";
+import { fetchClientMessages } from "@/services/clients/clientMessagesService";
 import { fetchClientById } from "@/services/clients/clientsService";
 import { fetchProjectsByClientId } from "@/services/projects/projectsService";
 
@@ -48,7 +48,7 @@ export default function ClientDetailPage() {
   // Get the conversation
   const messages = useQuery({
     queryKey: QUERY_KEYS.CLIENT_MESSAGES(clientId),
-    queryFn: () => fetchClientChatMessages(clientId),
+    queryFn: () => fetchClientMessages(clientId),
   });
 
   // Get the client's activities, which show their own loading and error
@@ -64,9 +64,9 @@ export default function ClientDetailPage() {
 
   // Load everything that failed again
   const retry = () => {
-    if (clientQuery.isError) void clientQuery.refetch();
-    if (projects.isError) void projects.refetch();
-    if (messages.isError) void messages.refetch();
+    if (clientQuery.isError) clientQuery.refetch();
+    if (projects.isError) projects.refetch();
+    if (messages.isError) messages.refetch();
   };
 
   // If something could not be loaded, show the error message

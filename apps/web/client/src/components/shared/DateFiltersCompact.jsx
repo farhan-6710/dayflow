@@ -19,7 +19,9 @@ export default function DateFiltersCompact({ filter, onChange }) {
   const isRange = filter.mode === "range";
 
   // The dropdown is empty while a custom range is applied
-  const selected = filter.mode === "period" ? filter.period : filter.mode === "all" ? ALL : "";
+  let selected = "";
+  if (filter.mode === "all") selected = ALL;
+  if (filter.mode === "period") selected = filter.period;
 
   const selectPeriod = (value) => {
     const period = DATE_FILTER_PERIODS.find((item) => item.id === value);

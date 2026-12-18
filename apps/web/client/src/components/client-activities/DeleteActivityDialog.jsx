@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import ConfirmationModal from "@/components/shared/ConfirmationModal";
 import { ACTIVITY_LABELS } from "@/constants/client-activities/activityOptions";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { deleteActivity } from "@/services/client-activities/clientActivitiesService";
+import { deleteActivity } from "@/services/client-activities/activitiesService";
 import { showToast } from "@/utils/shared/showToast";
 
 export default function DeleteActivityDialog({ row, raisedBy, onClose }) {
@@ -14,7 +14,7 @@ export default function DeleteActivityDialog({ row, raisedBy, onClose }) {
   const deleteMutation = useMutation({
     mutationFn: () => deleteActivity(kind, row.id),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ACTIVITIES });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ACTIVITIES });
       showToast("success", `${ACTIVITY_LABELS[kind].singular} deleted.`);
       onClose();
     },

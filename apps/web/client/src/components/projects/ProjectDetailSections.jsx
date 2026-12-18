@@ -5,10 +5,10 @@ import ReferenceLinksSection from "@/components/reference-links/ReferenceLinksSe
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
 import {
-  createProjectReferenceLink,
-  deleteProjectReferenceLink,
-  updateProjectReferenceLink,
-} from "@/services/projects/projectReferenceLinksService";
+  createProjectLink,
+  deleteProjectLink,
+  updateProjectLink,
+} from "@/services/projects/projectLinksService";
 
 // Details and activities in the main column, notes and links beside them.
 // Other tabs only hide the sections, so a search or an open dialog is never lost.
@@ -37,9 +37,9 @@ export default function ProjectDetailSections({ project, tab, notes, links, acti
             canEdit={project.is_active}
             ownerLabel="project"
             queryKey={QUERY_KEYS.LINKS_OF_PROJECT(project.id)}
-            createLink={(input) => createProjectReferenceLink(project.id, input)}
-            updateLink={updateProjectReferenceLink}
-            deleteLink={deleteProjectReferenceLink}
+            createLink={(input) => createProjectLink({ project_id: project.id, ...input })}
+            updateLink={updateProjectLink}
+            deleteLink={deleteProjectLink}
           />
         </div>
       </div>

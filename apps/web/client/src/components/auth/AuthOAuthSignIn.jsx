@@ -3,8 +3,8 @@ import { Loader2 } from "lucide-react";
 
 import GoogleIcon from "@/components/auth/GoogleIcon";
 import { Button } from "@/components/ui/button";
-import { signInWithOAuthProvider } from "@/services/auth/oauthService";
 import { formatAuthErrorMessage } from "@/utils/auth/formatAuthErrorMessage";
+import { signInWithGoogle } from "@/utils/auth/signInWithGoogle";
 import { isDesktopApp } from "@/utils/shared/platform";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -17,7 +17,7 @@ export default function AuthOAuthSignIn({ disabled = false, redirectPath, onErro
     if (isDesktopApp()) {
       showToast("info", "Opening your browser to sign in with Google…");
     }
-    const result = await signInWithOAuthProvider("google", redirectPath);
+    const result = await signInWithGoogle(redirectPath);
     setLoading(false);
 
     if (result.ok) {
@@ -45,7 +45,7 @@ export default function AuthOAuthSignIn({ disabled = false, redirectPath, onErro
         size="lg"
         className="w-full"
         disabled={disabled || loading}
-        onClick={() => void handleClick()}
+        onClick={handleClick}
       >
         {loading ? <Loader2 className="animate-spin" aria-hidden="true" /> : <GoogleIcon />}
         Continue with Google

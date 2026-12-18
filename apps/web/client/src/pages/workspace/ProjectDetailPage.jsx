@@ -12,9 +12,9 @@ import UnderlineTabs from "@/components/shared/UnderlineTabs";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePageBreadcrumbs } from "@/hooks/layout/usePageBreadcrumbs";
-import { fetchActivitiesByProjectId } from "@/services/client-activities/clientActivitiesService";
-import { fetchNotesByProject } from "@/services/notes/notesService";
-import { fetchProjectReferenceLinks } from "@/services/projects/projectReferenceLinksService";
+import { fetchActivitiesByProjectId } from "@/services/client-activities/activitiesService";
+import { fetchNotesByProjectId } from "@/services/notes/notesService";
+import { fetchProjectLinks } from "@/services/projects/projectLinksService";
 import { fetchProjectById } from "@/services/projects/projectsService";
 
 const TABS = [
@@ -44,13 +44,13 @@ export default function ProjectDetailPage() {
   // Get the project's notes
   const notes = useQuery({
     queryKey: QUERY_KEYS.NOTES_OF_PROJECT(projectId),
-    queryFn: () => fetchNotesByProject(projectId),
+    queryFn: () => fetchNotesByProjectId(projectId),
   });
 
   // Get the project's reference links
   const links = useQuery({
     queryKey: QUERY_KEYS.LINKS_OF_PROJECT(projectId),
-    queryFn: () => fetchProjectReferenceLinks(projectId),
+    queryFn: () => fetchProjectLinks(projectId),
   });
 
   // Get the client activities. A personal project has none
@@ -64,9 +64,9 @@ export default function ProjectDetailPage() {
 
   // Load everything that failed again
   const retry = () => {
-    if (projectQuery.isError) void projectQuery.refetch();
-    if (notes.isError) void notes.refetch();
-    if (links.isError) void links.refetch();
+    if (projectQuery.isError) projectQuery.refetch();
+    if (notes.isError) notes.refetch();
+    if (links.isError) links.refetch();
   };
 
   // If something could not be loaded, show the error message

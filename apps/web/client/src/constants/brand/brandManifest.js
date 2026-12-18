@@ -9,7 +9,7 @@ export const brandManifest = BRAND;
 export const BRAND_NAME = brandManifest.name;
 export const BRAND_TAGLINE = brandManifest.tagline;
 export const BRAND_DESCRIPTION = brandManifest.description;
-/** The in-app assistant. The Edge Function keeps its own copy (supabase/functions/assistant/assistantInstructions.ts). */
+/** The in-app assistant. The server keeps its own copy (server/assistant/instructions.js). */
 export const BRAND_ASSISTANT_NAME = brandManifest.assistant.name;
 /** Production origin, used when `VITE_APP_ORIGIN` is not set. */
 export const BRAND_SITE_URL = brandManifest.siteUrl;

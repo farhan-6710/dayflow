@@ -1,5 +1,4 @@
 import axios from "axios";
-import { endOfDay, startOfDay } from "date-fns";
 
 import { API_URL } from "@/constants/API";
 
@@ -11,39 +10,37 @@ export async function fetchUnreadNotifications() {
   return res.data;
 }
 
-export async function countUnreadNotifications() {
+export async function fetchUnreadNotificationsCount() {
   const res = await axios({
     url: API_URL.GET_NOTIFICATIONS_COUNT.url,
     method: API_URL.GET_NOTIFICATIONS_COUNT.type,
   });
-  return res.data.count;
+  return res.data;
 }
 
-// Whether this reminder already alerted during the user's local day
-export async function hasReminderNotificationToday(reminderId) {
+// Whether a reminder already alerted between two times
+export async function fetchReminderSent(params) {
   const res = await axios({
     url: API_URL.GET_REMINDER_SENT.url,
     method: API_URL.GET_REMINDER_SENT.type,
-    params: {
-      reminder_id: reminderId,
-      from: startOfDay(new Date()).toISOString(),
-      to: endOfDay(new Date()).toISOString(),
-    },
+    params,
   });
-  return res.data.sent;
+  return res.data;
 }
 
-export async function createNotification(input) {
-  await axios({
+export async function createNotification(payload) {
+  const res = await axios({
     url: API_URL.CREATE_NOTIFICATION.url,
     method: API_URL.CREATE_NOTIFICATION.type,
-    data: input,
+    data: payload,
   });
+  return res.data;
 }
 
 export async function markNotificationRead(id) {
-  await axios({
+  const res = await axios({
     url: `${API_URL.MARK_NOTIFICATION_READ.url}/${id}`,
     method: API_URL.MARK_NOTIFICATION_READ.type,
   });
+  return res.data;
 }

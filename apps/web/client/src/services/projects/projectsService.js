@@ -28,45 +28,47 @@ export async function fetchProjectById(id) {
   return res.data;
 }
 
-export async function createProject(input) {
+export async function createProject(payload) {
   const res = await axios({
     url: API_URL.CREATE_PROJECT.url,
     method: API_URL.CREATE_PROJECT.type,
-    data: input,
+    data: payload,
   });
   return res.data;
 }
 
-export async function updateProject(id, input) {
+export async function updateProject(id, payload) {
   const res = await axios({
     url: `${API_URL.UPDATE_PROJECT.url}/${id}`,
     method: API_URL.UPDATE_PROJECT.type,
-    data: input,
+    data: payload,
   });
   return res.data;
 }
 
-export async function updateProjectStatus(id, isActive) {
+export async function updateProjectStatus(id, payload) {
   const res = await axios({
     url: `${API_URL.UPDATE_PROJECT_STATUS.url}/${id}`,
     method: API_URL.UPDATE_PROJECT_STATUS.type,
-    data: { is_active: isActive },
+    data: payload,
   });
   return res.data;
 }
 
-// Save the order of these projects, first to last
+// ids: every id in the new order, first to last
 export async function reorderProjects(ids) {
-  await axios({
+  const res = await axios({
     url: API_URL.REORDER_PROJECTS.url,
     method: API_URL.REORDER_PROJECTS.type,
     data: { ids },
   });
+  return res.data;
 }
 
 export async function deleteProject(id) {
-  await axios({
+  const res = await axios({
     url: `${API_URL.DELETE_PROJECT.url}/${id}`,
     method: API_URL.DELETE_PROJECT.type,
   });
+  return res.data;
 }

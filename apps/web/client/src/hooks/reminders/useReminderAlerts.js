@@ -1,9 +1,10 @@
 import { useEffect, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { endOfDay, startOfDay } from "date-fns";
 
 import { useAuth } from "@/hooks/auth/useAuth";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { createNotification, hasReminderNotificationToday } from "@/services/notifications/notificationsService";
+import { createNotification, fetchReminderSent } from "@/services/notifications/notificationsService";
 import { fetchReminders } from "@/services/reminders/remindersService";
 import { dayKeyForDate, isReminderActive, parseTimeToMinutes } from "@/utils/reminders/reminderSchedule";
 import { serializeDateValue } from "@/utils/shared/dateValue";
@@ -26,9 +27,20 @@ export function useReminderAlerts() {
       return;
     }
 
+    // Whether this reminder already alerted during the user's local day, perhaps in another tab
+    async function wasSentToday(reminderId) {
+      const now = new Date();
+      const { sent } = await fetchReminderSent({
+        reminder_id: reminderId,
+        from: startOfDay(now).toISOString(),
+        to: endOfDay(now).toISOString(),
+      });
+      return sent;
+    }
+
     async function alertIfDue(reminder, dayStamp) {
       const sentKey = `${reminder.id}:${dayStamp}`;
-      if (sentRef.current.has(sentKey) || (await hasReminderNotificationToday(reminder.id))) {
+      if (sentRef.current.has(sentKey) || (await wasSentToday(reminder.id))) {
         sentRef.current.add(sentKey);
         return;
       }
@@ -39,7 +51,7 @@ export function useReminderAlerts() {
         message: reminder.description?.trim() || `Reminder at ${reminder.reminder_time}.`,
         related_id: reminder.id,
       });
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.NOTIFICATIONS });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.NOTIFICATIONS });
       showToast("info", `Reminder: ${reminder.title}`, { description: `Set for ${reminder.reminder_time}` });
     }
 
@@ -64,8 +76,8 @@ export function useReminderAlerts() {
       }
     }
 
-    void check();
-    const intervalId = window.setInterval(() => void check(), CHECK_INTERVAL_MS);
+    check();
+    const intervalId = window.setInterval(() => check(), CHECK_INTERVAL_MS);
     return () => window.clearInterval(intervalId);
   }, [userId, queryClient]);
 }

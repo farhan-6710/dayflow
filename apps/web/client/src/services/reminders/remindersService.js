@@ -10,27 +10,28 @@ export async function fetchReminders() {
   return res.data;
 }
 
-export async function createReminder(input) {
+export async function createReminder(payload) {
   const res = await axios({
     url: API_URL.CREATE_REMINDER.url,
     method: API_URL.CREATE_REMINDER.type,
-    data: input,
+    data: payload,
   });
   return res.data;
 }
 
-export async function updateReminder(id, input) {
+export async function updateReminder(id, payload) {
   const res = await axios({
     url: `${API_URL.UPDATE_REMINDER.url}/${id}`,
     method: API_URL.UPDATE_REMINDER.type,
-    data: input,
+    data: payload,
   });
   return res.data;
 }
 
 export async function deleteReminder(id) {
-  await axios({
+  const res = await axios({
     url: `${API_URL.DELETE_REMINDER.url}/${id}`,
     method: API_URL.DELETE_REMINDER.type,
   });
+  return res.data;
 }

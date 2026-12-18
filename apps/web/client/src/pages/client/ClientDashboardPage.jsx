@@ -8,25 +8,22 @@ import ResponsiveGreeting from "@/components/shared/ResponsiveGreeting";
 import StatsCards from "@/components/shared/StatsCards";
 import { CLIENT_PORTAL_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { useUserDisplay } from "@/hooks/auth/useUserDisplay";
 import { fetchPortalActivities, fetchPortalProjects } from "@/services/client-portal/clientPortalService";
 import { getProgress } from "@/utils/client-portal/getProgress";
 
 export default function ClientDashboardPage() {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
   const { displayName } = useUserDisplay();
 
   // Get the projects shared with this client
   const projects = useQuery({
-    queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL(userId),
+    queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL,
     queryFn: fetchPortalProjects,
   });
 
   // Get the activities, which show their own loading and error
   const activities = useQuery({
-    queryKey: QUERY_KEYS.ACTIVITIES_OF_PORTAL(userId),
+    queryKey: QUERY_KEYS.ACTIVITIES_OF_PORTAL,
     queryFn: fetchPortalActivities,
   });
 
@@ -45,7 +42,7 @@ export default function ClientDashboardPage() {
       />
       <div className="grid min-w-0 gap-4">
         {projects.isError && (
-          <ErrorBanner message="Couldn't load your projects." onRetry={() => void projects.refetch()} />
+          <ErrorBanner message="Couldn't load your projects." onRetry={() => projects.refetch()} />
         )}
         <StatsCards
           isLoading={projects.isPending || activities.isPending}

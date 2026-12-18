@@ -13,11 +13,11 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { usePageBreadcrumbs } from "@/hooks/layout/usePageBreadcrumbs";
 import { cn } from "@/lib/utils";
 import {
-  createNoteReferenceLink,
-  deleteNoteReferenceLink,
-  fetchNoteReferenceLinks,
-  updateNoteReferenceLink,
-} from "@/services/notes/noteReferenceLinksService";
+  createNoteLink,
+  deleteNoteLink,
+  fetchNoteLinks,
+  updateNoteLink,
+} from "@/services/notes/noteLinksService";
 import { fetchNoteById } from "@/services/notes/notesService";
 import { fetchProjectById } from "@/services/projects/projectsService";
 
@@ -44,7 +44,7 @@ export default function ProjectNotePage() {
   // Get the note's reference links
   const links = useQuery({
     queryKey: QUERY_KEYS.LINKS_OF_NOTE(noteId),
-    queryFn: () => fetchNoteReferenceLinks(noteId),
+    queryFn: () => fetchNoteLinks(noteId),
     enabled: !isNew,
   });
 
@@ -57,9 +57,9 @@ export default function ProjectNotePage() {
 
   // Load everything that failed again
   const retry = () => {
-    if (projectQuery.isError) void projectQuery.refetch();
-    if (noteQuery.isError) void noteQuery.refetch();
-    if (links.isError) void links.refetch();
+    if (projectQuery.isError) projectQuery.refetch();
+    if (noteQuery.isError) noteQuery.refetch();
+    if (links.isError) links.refetch();
   };
 
   // If something could not be loaded, show the error message
@@ -92,9 +92,9 @@ export default function ProjectNotePage() {
               canEdit={project.is_active}
               ownerLabel="note"
               queryKey={QUERY_KEYS.LINKS_OF_NOTE(note.id)}
-              createLink={(input) => createNoteReferenceLink(note.id, input)}
-              updateLink={updateNoteReferenceLink}
-              deleteLink={deleteNoteReferenceLink}
+              createLink={(input) => createNoteLink({ note_id: note.id, ...input })}
+              updateLink={updateNoteLink}
+              deleteLink={deleteNoteLink}
             />
           </div>
         )}

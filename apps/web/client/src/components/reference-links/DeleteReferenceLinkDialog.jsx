@@ -16,7 +16,7 @@ export default function DeleteReferenceLinkDialog({
   const deleteMutation = useMutation({
     mutationFn: () => deleteLink(link.id),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey });
+      queryClient.invalidateQueries({ queryKey });
       showToast("success", "Link deleted.");
       onClose();
     },

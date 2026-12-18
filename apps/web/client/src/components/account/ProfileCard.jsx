@@ -9,7 +9,6 @@ import { BRAND_NAME } from "@/constants/brand/brandManifest";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useUserDisplay } from "@/hooks/auth/useUserDisplay";
 import { useRegisterUnsavedChanges } from "@/hooks/unsaved-changes/useRegisterUnsavedChanges";
-import { updateAuthDisplayName } from "@/services/account/accountService";
 import { updateProfile } from "@/services/account/profilesService";
 import { getInitials } from "@/utils/auth/authUserDisplay";
 import { showToast } from "@/utils/shared/showToast";
@@ -29,12 +28,10 @@ export default function ProfileCard() {
   // The avatar and name above the fields follow what is typed
   const shownName = form.name.trim() || displayName;
 
-  // Save the profile and the name on the login, then load the user again
+  // Save the profile, then load the user again
   const saveMutation = useMutation({
     mutationFn: async () => {
-      const name = form.name.trim();
-      await updateProfile({ display_name: name || null, avatar_url: form.avatar.trim() || null });
-      if (name) await updateAuthDisplayName(name);
+      await updateProfile({ display_name: form.name.trim() || null, avatar_url: form.avatar.trim() || null });
       await refreshUser();
     },
     onSuccess: () => showToast("success", "Profile saved."),
@@ -44,7 +41,7 @@ export default function ProfileCard() {
   useRegisterUnsavedChanges({
     id: "settings-profile",
     isDirty,
-    onSave: () => saveMutation.mutateAsync(),
+    onSave: saveMutation.mutateAsync,
   });
 
   const onSubmit = (event) => {

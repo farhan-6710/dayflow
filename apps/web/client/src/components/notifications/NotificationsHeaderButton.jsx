@@ -4,22 +4,18 @@ import { Link } from "react-router";
 
 import { WORKSPACE_NOTIFICATIONS_PATH } from "@/constants/routes/workspaceRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
-import { countUnreadNotifications } from "@/services/notifications/notificationsService";
+import { fetchUnreadNotificationsCount } from "@/services/notifications/notificationsService";
 import { Button } from "@/components/ui/button";
 
 // The bell in the header, with the number of unread notifications
 export default function NotificationsHeaderButton() {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-
   // Count the unread notifications
   const unread = useQuery({
-    queryKey: QUERY_KEYS.NOTIFICATIONS_COUNT(userId),
-    queryFn: countUnreadNotifications,
+    queryKey: QUERY_KEYS.NOTIFICATIONS_COUNT,
+    queryFn: fetchUnreadNotificationsCount,
     meta: { keepOnNavigate: true },
   });
-  const count = unread.data ?? 0;
+  const count = unread.data?.count ?? 0;
 
   return (
     <Button

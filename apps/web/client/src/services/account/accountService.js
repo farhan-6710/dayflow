@@ -1,40 +1,30 @@
-import { supabase } from "@/services/supabase/supabaseClient";
+import axios from "axios";
 
-/** Changes to the signed-in user's own login: password, email and display name. Each one throws when it fails. */
+import { API_URL } from "@/constants/API";
 
-export async function requestPasswordReset(
-  email,
-  redirectPath,
-) {
-  const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-    redirectTo: `${window.location.origin}${redirectPath}`,
+export async function requestPasswordReset(payload) {
+  const res = await axios({
+    url: API_URL.REQUEST_PASSWORD_RESET.url,
+    method: API_URL.REQUEST_PASSWORD_RESET.type,
+    data: payload,
   });
-  if (error) throw error;
+  return res.data;
 }
 
-export async function updatePassword(password) {
-  const { error } = await supabase.auth.updateUser({
-    password,
-    data: { password_set: true },
+export async function updatePassword(payload) {
+  const res = await axios({
+    url: API_URL.UPDATE_PASSWORD.url,
+    method: API_URL.UPDATE_PASSWORD.type,
+    data: payload,
   });
-  if (error) throw error;
+  return res.data;
 }
 
-/**
- * Requests an email change; Supabase emails confirmation links. With secure email
- * change, both inboxes must confirm before `user.email` updates.
- */
-export async function updateEmail(email, redirectPath) {
-  const { error } = await supabase.auth.updateUser(
-    { email: email.trim().toLowerCase() },
-    { emailRedirectTo: `${window.location.origin}${redirectPath}` },
-  );
-  if (error) throw error;
-}
-
-/** Keeps auth `user_metadata.full_name` in sync with the profile display name. */
-export async function updateAuthDisplayName(fullName) {
-  const { error } = await supabase.auth.updateUser({ data: { full_name: fullName.trim() } });
-  // The profile is already saved by now, so this only gets logged
-  if (error) console.error("Failed to sync auth display name:", error);
+export async function updateEmail(payload) {
+  const res = await axios({
+    url: API_URL.UPDATE_EMAIL.url,
+    method: API_URL.UPDATE_EMAIL.type,
+    data: payload,
+  });
+  return res.data;
 }

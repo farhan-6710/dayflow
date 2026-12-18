@@ -19,7 +19,7 @@ export default function StatCard({ card }) {
         )}
       >
         <div className="flex items-start justify-between gap-2">
-          <h3 className="min-w-0 text-sm leading-tight text-muted-foreground sm:pt-1">
+          <h2 className="min-w-0 font-sans text-sm leading-tight text-muted-foreground sm:pt-1">
             {card.href ? (
               <Link
                 to={card.href}
@@ -30,7 +30,7 @@ export default function StatCard({ card }) {
             ) : (
               card.label
             )}
-          </h3>
+          </h2>
           <span data-shimmer-no-children className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-accent border border-border sm:size-9">
             <Icon className="size-4" aria-hidden="true" />
           </span>

@@ -20,41 +20,35 @@ export default function TodoFormDialog({ todo, onClose, onDelete }) {
   };
   const [form, setForm] = useState(savedForm);
 
-  // Update the todo, or create a new one, then refresh the list and close the dialog
+  // Check the form. Update the todo, or create a new one, then refresh the list and close the dialog
   const saveMutation = useMutation({
     mutationFn: () => {
-      const input = { title: form.title.trim(), description: form.description.trim() || null };
-      return todo ? updateTodo(todo.id, input) : createTodo(input);
+      if (!form.title.trim()) {
+        throw new Error("Fill in the required fields.");
+      }
+
+      const payload = { title: form.title.trim(), description: form.description.trim() || null };
+      return todo ? updateTodo(todo.id, payload) : createTodo(payload);
     },
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TODOS });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TODOS });
       showToast("success", todo ? "Todo updated." : "Todo added.");
       onClose();
     },
-    onError: () => showToast("error", "Couldn't save the todo. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
-
-  // Check the form, then save. Throws on failure, so the unsaved changes question stays open
-  const save = async () => {
-    if (!form.title.trim()) {
-      showToast("error", "Fill in the required fields.");
-      throw new Error("The title is required.");
-    }
-    await saveMutation.mutateAsync();
-  };
 
   const close = useUnsavedDialog({
     id: "todo-form-dialog",
     isDirty: JSON.stringify(form) !== JSON.stringify(savedForm),
     isCreate: !todo,
-    onSave: save,
+    onSave: saveMutation.mutateAsync,
     onClose,
   });
 
-  // The user has already seen the error as a toast
   const onSubmit = (event) => {
     event.preventDefault();
-    save().catch(() => undefined);
+    saveMutation.mutate();
   };
 
   return (

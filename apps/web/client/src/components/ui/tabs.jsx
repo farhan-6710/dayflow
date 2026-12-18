@@ -50,7 +50,7 @@ const tabsListVariants = cva(
 const tabsTriggerVariants = cva(
   [
     "relative inline-flex flex-1 items-center justify-center border border-transparent font-medium whitespace-nowrap transition-all",
-    "text-foreground/60 hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground",
+    "text-foreground/70 hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground",
     "group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start",
     "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring",
     "disabled:pointer-events-none disabled:opacity-50 cursor-pointer",

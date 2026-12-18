@@ -6,6 +6,7 @@ import AuthFormAlert from "@/components/auth/AuthFormAlert";
 import SubmitButton from "@/components/shared/SubmitButton";
 import TextField from "@/components/shared/TextField";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
+import { saveCodeVerifier } from "@/lib/session";
 import { requestPasswordReset } from "@/services/account/accountService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 
@@ -14,11 +15,16 @@ export default function ForgotPasswordForm({ authPath }) {
 
   // Set when an old reset link sent the user here
   const { state } = useLocation();
-  const linkExpired = (state)?.linkExpired === true;
+  const linkExpired = state?.linkExpired === true;
 
   // Email a link to choose a new password
   const resetMutation = useMutation({
-    mutationFn: () => requestPasswordReset(email, buildAuthUrl(authPath, AUTH_FORM_TYPES.resetPassword)),
+    mutationFn: () =>
+      requestPasswordReset({
+        email,
+        redirect_to: `${window.location.origin}${buildAuthUrl(authPath, AUTH_FORM_TYPES.resetPassword)}`,
+      }),
+    onSuccess: ({ code_verifier }) => saveCodeVerifier(code_verifier),
   });
 
   const onSubmit = (event) => {

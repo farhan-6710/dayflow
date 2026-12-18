@@ -43,7 +43,9 @@ function hexToHsl(hex) {
   const delta = max - min;
   if (delta === 0) return { hue: 0, saturation: 0, lightness };
   const saturation = delta / (1 - Math.abs(2 * lightness - 1));
-  const sector = max === r ? ((g - b) / delta) % 6 : max === g ? (b - r) / delta + 2 : (r - g) / delta + 4;
+  let sector = (r - g) / delta + 4;
+  if (max === g) sector = (b - r) / delta + 2;
+  if (max === r) sector = ((g - b) / delta) % 6;
   return { hue: (sector * 60 + 360) % 360, saturation, lightness };
 }
 

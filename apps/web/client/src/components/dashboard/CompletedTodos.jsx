@@ -22,14 +22,14 @@ export default function CompletedTodos({ todos, onEdit, onDelete }) {
         <ChevronDown className={cn("transition-transform", open && "rotate-180")} aria-hidden="true" />
       </Button>
       {open && (
-        <ul>
-          {/* TodoRow needs a sortable list around it, but completed todos cannot be dragged */}
-          <SortableList ids={[]} onReorder={() => undefined}>
+        // TodoRow needs a sortable list around it, but completed todos cannot be dragged
+        <SortableList ids={[]} onReorder={() => undefined}>
+          <ul>
             {todos.map((todo) => (
               <TodoRow key={todo.id} todo={todo} onEdit={onEdit} onDelete={onDelete} />
             ))}
-          </SortableList>
-        </ul>
+          </ul>
+        </SortableList>
       )}
     </div>
   );

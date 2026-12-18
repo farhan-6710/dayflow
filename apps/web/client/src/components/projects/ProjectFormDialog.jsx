@@ -25,45 +25,39 @@ export default function ProjectFormDialog({ project, fixedClientId, onClose, onD
   };
   const [form, setForm] = useState(savedForm);
 
-  // Update the project, or create a new one, then refresh the projects and close the dialog
+  // Check the form. Update the project, or create a new one, then refresh the projects and close the dialog
   const saveMutation = useMutation({
     mutationFn: () => {
-      const input = {
+      if (!form.name.trim()) {
+        throw new Error("Give the project a name.");
+      }
+
+      const payload = {
         name: form.name.trim(),
         color_hex: form.color,
         project_for: form.projectFor === MYSELF ? null : form.projectFor,
       };
-      return project ? updateProject(project.id, input) : createProject(input);
+      return project ? updateProject(project.id, payload) : createProject(payload);
     },
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROJECTS });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROJECTS });
       showToast("success", project ? "Project updated." : "Project created.");
       onClose();
     },
-    onError: () => showToast("error", "Couldn't save the project. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
-
-  // Check the form, then save. Throws on failure, so the unsaved changes question stays open
-  const save = async () => {
-    if (!form.name.trim()) {
-      showToast("error", "Give the project a name.");
-      throw new Error("The project name is required.");
-    }
-    await saveMutation.mutateAsync();
-  };
 
   const close = useUnsavedDialog({
     id: "project-form-dialog",
     isDirty: JSON.stringify(form) !== JSON.stringify(savedForm),
     isCreate: !project,
-    onSave: save,
+    onSave: saveMutation.mutateAsync,
     onClose,
   });
 
-  // The user has already seen the error as a toast
   const onSubmit = (event) => {
     event.preventDefault();
-    save().catch(() => undefined);
+    saveMutation.mutate();
   };
 
   return (

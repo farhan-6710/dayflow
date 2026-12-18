@@ -11,7 +11,6 @@ import TaskRow from "@/components/tasks/TaskRow";
 import { Button } from "@/components/ui/button";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { cn } from "@/lib/utils";
 import { reorderTasks } from "@/services/tasks/tasksService";
 import { pluralize } from "@/utils/shared/pluralize";
@@ -19,26 +18,28 @@ import { reorderItems } from "@/utils/shared/reorderItems";
 import { showToast } from "@/utils/shared/showToast";
 
 export default function TasksDayPanel({ date, tasks, isLoading, onAdd, onOpen, onEdit, onDelete }) {
-  const { user } = useAuth();
   const queryClient = useQueryClient();
 
   // Save the new order, then reload it
   const reorderMutation = useMutation({
     mutationFn: reorderTasks,
     onError: () => showToast("error", "Couldn't save the new order. Check your connection and try again."),
-    onSettled: () => void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TASKS }),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TASKS });
+    },
   });
 
   // Show the new order at once, then save it. Only this day's tasks change
   const reorder = (ids) => {
     const { items, orderedIds } = reorderItems(tasks, ids);
-    queryClient.setQueryData(QUERY_KEYS.TASKS_OF_USER(user?.id ?? ""), (allTasks) =>
+    queryClient.setQueryData(QUERY_KEYS.TASKS, (allTasks) =>
       allTasks?.map((task) => items.find((item) => item.id === task.id) ?? task),
     );
     reorderMutation.mutate(orderedIds);
   };
 
-  const count = isLoading ? "Loading tasks" : tasks.length === 0 ? "No tasks" : pluralize(tasks.length, "task");
+  let count = tasks.length === 0 ? "No tasks" : pluralize(tasks.length, "task");
+  if (isLoading) count = "Loading tasks";
 
   return (
     <Phantom loading={isLoading} className="min-h-0">
@@ -54,9 +55,10 @@ export default function TasksDayPanel({ date, tasks, isLoading, onAdd, onOpen, o
           </Button>
         </div>
         <div className="mt-4 min-h-0 flex-1 overflow-y-auto">
-          {isLoading ? (
+          {isLoading && (
             <TableSkeleton rows={3} flush cells={[["A task title goes here", "A time, priority and status"], "··"]} />
-          ) : tasks.length === 0 ? (
+          )}
+          {!isLoading && tasks.length === 0 && (
             <EmptyState
               bare
               className="rounded-xl border border-dashed border-border px-4 py-8"
@@ -64,14 +66,15 @@ export default function TasksDayPanel({ date, tasks, isLoading, onAdd, onOpen, o
               title="Nothing planned"
               description="Add a task for this day, or pick another date."
             />
-          ) : (
-            <ul className="grid grid-cols-1 gap-2.5">
-              <SortableList ids={tasks.map((task) => task.id)} onReorder={reorder}>
+          )}
+          {!isLoading && tasks.length > 0 && (
+            <SortableList ids={tasks.map((task) => task.id)} onReorder={reorder}>
+              <ul className="grid grid-cols-1 gap-2.5">
                 {tasks.map((task) => (
                   <TaskRow key={task.id} task={task} onOpen={onOpen} onEdit={onEdit} onDelete={onDelete} />
                 ))}
-              </SortableList>
-            </ul>
+              </ul>
+            </SortableList>
           )}
         </div>
       </Reveal>

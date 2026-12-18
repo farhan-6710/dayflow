@@ -6,16 +6,12 @@ import PageHeader from "@/components/shared/PageHeader";
 import TableSkeleton from "@/components/shared/TableSkeleton";
 import { NOTIFICATION_SKELETON_CELLS } from "@/constants/notifications/notificationSkeleton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { fetchUnreadNotifications } from "@/services/notifications/notificationsService";
 
 export default function NotificationsPage() {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-
   // Get the unread notifications
   const notifications = useQuery({
-    queryKey: QUERY_KEYS.NOTIFICATIONS_OF_USER(userId),
+    queryKey: QUERY_KEYS.NOTIFICATIONS,
     queryFn: fetchUnreadNotifications,
   });
 
@@ -29,7 +25,7 @@ export default function NotificationsPage() {
         <div className="mb-4">
           <ErrorBanner
             message="Couldn't load your notifications."
-            onRetry={() => void notifications.refetch()}
+            onRetry={() => notifications.refetch()}
           />
         </div>
       )}

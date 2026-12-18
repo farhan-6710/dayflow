@@ -17,7 +17,7 @@ A workspace for freelancers to run clients, projects, tasks, notes, reminders an
 |---------|--------|
 | Web (`apps/web/client`, API in `apps/web/server`) | Shipped — workspace, client portal, public site |
 | Desktop (Tauri in `apps/web/client/src-tauri`) | Shipped builds — [releases](https://github.com/farhan-6710/dayflow/releases) |
-| Mobile (`apps/mobile`, Flutter) | UI milestone with sample data; database comes later |
+| Mobile (`apps/mobile`, Flutter) | Sign-in, reminders, tasks and todos use the database; other screens still use sample data |
 
 ## Requirements
 
@@ -29,7 +29,7 @@ A workspace for freelancers to run clients, projects, tasks, notes, reminders an
 
 **Workspace**
 
-- Dashboard, tasks calendar, projects and notes, clients (with chat), client activities, reminders, notifications, analytics, settings, Flowy assistant.
+- Dashboard, tasks calendar, projects and notes, clients (with a private conversation log), client activities, reminders, notifications, analytics, settings, Flowy assistant.
 - Light and dark theme, responsive layouts, loading / empty / error states, confirmed deletes, mutation toasts.
 
 **Client portal**
@@ -45,13 +45,14 @@ A workspace for freelancers to run clients, projects, tasks, notes, reminders an
 
 - Changing schema, RLS or migrations from app work (only when the owner asks, applied through the Supabase connector).
 - Server-side reminder / task notification jobs and transactional product email.
-- Mobile push and live Supabase on Flutter (after the UI milestone).
+- Mobile push.
+- Chat and video calls between freelancer and client.
 
 ## Success
 
 - Web and desktop match the product above against real data.
 - Client portal works with a real client login.
-- Mobile UI matches the reference image (`apps/mobile/images/DayFlow Mobile App Showcase.png`); then connects to the same Supabase project.
+- Mobile UI matches the reference image (`apps/mobile/images/DayFlow Mobile App Showcase.png`); every screen uses the same Supabase project.
 
 ## Docs
 

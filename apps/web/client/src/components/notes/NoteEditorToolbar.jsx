@@ -38,7 +38,7 @@ export default function NoteEditorToolbar({
         <OptionDropdown
           label="Category"
           value={category ?? ""}
-          onChange={(value) => onCategoryChange(value)}
+          onChange={onCategoryChange}
           options={NOTE_CATEGORY_OPTIONS}
           placeholder="Category"
           disabled={saving || !project.is_active}

@@ -5,7 +5,7 @@ import ActivityStatusBadge from "@/components/client-activities/ActivityStatusBa
 import RowActionsMenu from "@/components/shared/RowActionsMenu";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
-import { updateActivityStatus } from "@/services/client-activities/clientActivitiesService";
+import { updateActivityStatus } from "@/services/client-activities/activitiesService";
 import { isActivityOpen } from "@/utils/client-activities/isActivityOpen";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -20,9 +20,9 @@ export default function ActivityRow({ row, canEdit, clientLabel, onEdit, onDelet
 
   // Complete or reopen the activity, then refresh the activities
   const statusMutation = useMutation({
-    mutationFn: () => updateActivityStatus(kind, row.id, isOpen ? "completed" : "pending"),
+    mutationFn: () => updateActivityStatus(kind, row.id, { status: isOpen ? "completed" : "pending" }),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ACTIVITIES });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ACTIVITIES });
       showToast("success", isOpen ? "Marked completed." : "Moved back to open.");
     },
     onError: () => showToast("error", `Couldn't update the ${kind}. Please try again.`),

@@ -8,12 +8,12 @@ Shared product and data: [PRD](../PRD.md) · [DATABASE](../DATABASE.md) · [RULE
 
 ```text
 Web (Vite + React) ─┐
-Desktop (Tauri) ────┴─► Express (:4000) ─► Postgres ┐
-                    └─► Auth · Storage · assistant  ├ one Supabase project
-Mobile (Flutter) ─────► Auth · Postgres through RLS ┘
+Desktop (Tauri) ────┴─► Express (:4000) ─► Supabase: Postgres · Auth · Storage
+                                      └► Gemini (the assistant)
+Mobile (Flutter) ─────► Supabase: Auth · Postgres through RLS
 ```
 
-Login stays in Supabase Auth: the client sends its login token with every API request, and the server checks it with Supabase's public keys. **The server decides access** for web and desktop, because its database login skips RLS. **RLS** does the same for mobile, which calls Supabase directly. Apps do not change the schema.
+The client never talks to Supabase: Express signs people in through Supabase Auth, checks the login token on every request with Supabase's public keys, and **decides access**, because its database login skips RLS. **RLS** does the same for mobile, which calls Supabase directly. Apps do not change the schema.
 
 ## Stack
 
@@ -25,9 +25,9 @@ Majors from `apps/web/client/package.json`:
 | UI | React 19, React Router 7, Tailwind CSS 4 (`@tailwindcss/vite`), shadcn/ui on `radix-ui` 1, `class-variance-authority`, `tw-animate-css` |
 | Fonts | `@fontsource/ovo`, `young-serif`, `merriweather` |
 | Motion | framer-motion 14, `@aejkatappaja/phantom-ui` (loading skeletons), Embla carousel 8 (site) |
-| Data and widgets | `@supabase/supabase-js` 2, `@tanstack/react-query` 5, `axios` 1, recharts 3, `@dnd-kit` (core 6, sortable 10), date-fns 4, `react-day-picker` 10, sonner 2, next-themes 0.4, lucide-react |
+| Data and widgets | `@tanstack/react-query` 5, `axios` 1, recharts 3, `@dnd-kit` (core 6, sortable 10), date-fns 4, `react-day-picker` 10, sonner 2, next-themes 0.4, lucide-react |
 | Note editor | Tiptap 3 (`@tiptap/react`, `starter-kit`, `extension-image`, `extensions`, `markdown`, `pm`), `@floating-ui/dom`; loaded only with the note page |
-| Server | Express 5, `pg` 8, `jose` (login tokens), `cors`; JavaScript run by Bun |
+| Server | Express 5, `pg` 8, `jose` (login tokens), `cors`, `express-rate-limit`; JavaScript run by Bun |
 | Desktop | Tauri 2.11 (`@tauri-apps/api`, deep-link and opener plugins) |
 
 Web version `0.2.0`; desktop version `0.1.17` (`src-tauri/tauri.conf.json`).
@@ -47,20 +47,25 @@ Both app layouts share `AppShellLayout` (header, sidebar, main). Routes: `src/ap
 ```text
 apps/web/server/
   index.js       app, CORS, route list, error messages
-  auth.js        checks the login token
+  requireUser.js     checks the login token
+  supabase.js        the only file that calls Supabase; supabaseAuth.js holds the login helpers
   db.js          the Postgres pool
   projectAccess.js   who may reach a project: its freelancer or its client
-  routes/        one file per area: tasks, clients, projects, portal, …
+  rateLimits.js      limits for the login routes and the assistant
+  assistant/         what the model is told (instructions, tools) and the call to Gemini
+  routes/            addresses only, one file per area: auth, tasks, clients, portal, …
+  controllers/       the functions behind them, one file per area
+  scripts/           demo task seed
 apps/web/client/src/
   app/          App, router, routes/ (one tree per portal)
   pages/        one file per route: workspace/, client/, site/, auth/
   components/   one folder per area (dashboard/, tasks/, projects/, notes/, clients/,
                 client-activities/, …), plus shared/, layout/, site/ and ui/ (shadcn)
   hooks/        only hooks with a real reason, by area
-  services/     one axios function per endpoint, by area; supabase/ holds the login client
+  services/     one axios function per endpoint, all the same shape, by area
   constants/ utils/   by area, same names
   providers/    auth, theme, unsaved changes
-  lib/          axios setup (login token, error messages), queryClient, cn, entrance motion
+  lib/          session (who is signed in), axios setup (login token, error messages), queryClient, cn, entrance motion
   styles/       CSS imported by index.css: theme transition, assistant, site
 apps/web/client/src-tauri/    desktop shell
 brand_manifest.js     brand copy (repo root, single source)
@@ -71,15 +76,26 @@ shared/brand/          theme.json + generated theme.css (repo root)
 
 1. **Reads:** a page calls `useQuery` with a key from `constants/shared/queryKeys.js` and a function from `services/`. Components on one page that use the same key share one request. Opening a page always fetches again, with its skeleton (`app/router.jsx`).
 2. **Writes:** the component that changes data has its own `useMutation`, then invalidates the short key (such as `QUERY_KEYS.PROJECTS`), which refreshes every list and page showing it. Drag-and-drop and ticking a todo show the change at once, then reload.
-3. **API calls:** every service follows one pattern, `axios({ url: API_URL.X.url, method: API_URL.X.type, data })`, with the entries in `constants/API.js`. `lib/axios.js` adds the login token and turns a failed request into an error with the server's message.
-4. **Not through the API:** login and account changes (Supabase Auth), note image files (Supabase Storage), and the assistant's Edge Function. The assistant's tools run in the browser through the same services.
+3. **API calls:** every service function follows one pattern, `axios({ url: API_URL.X.url, method: API_URL.X.type, data })` and `return res.data`, with the entries in `constants/API.js`. `lib/axios.js` adds the login token, renews it shortly before it runs out, and turns a failed request into an error with the server's message.
+4. **Note images and the assistant** go through the API too. The server saves an image in Supabase Storage with the user's own token, and sends the assistant's answer piece by piece. The assistant's tools run in the browser through the same services.
+
+## Login
+
+1. `LoginForm` sends the email and password to `POST /auth/login`. The answer is a session: two tokens, their lifetime and the user. `lib/session.js` keeps it in `localStorage` (`DF-session`).
+2. `AuthProvider` follows that saved session, in this tab and in others: it opens the app when there is one and closes it when there is none.
+3. Links in emails (confirm, reset, change email) and Google come back with a `code` in the address. `utils/auth/finishAuthLink.js` trades it at `/auth/exchange`, together with a secret the server gave this browser earlier. A link therefore signs in only in the browser that asked for it.
+4. When the server refuses a token or its renewal, the session is removed and the sign-in page opens.
 
 ## API (`apps/web/server`)
 
-Every route needs `Authorization: Bearer <Supabase login token>`.
+Every route needs `Authorization: Bearer <login token>`, except the first `/auth` row.
 
 | Path | Methods | Notes |
 |------|---------|-------|
+| `/auth/login`, `/signup`, `/google`, `/exchange`, `/refresh`, `/password-reset` | POST | Open to everyone. `/google` answers with the address to open |
+| `/auth/user`, `/logout`, `/password`, `/email` | GET; POST; PUT; PUT | The signed-in user's own login |
+| `/note-images` | POST | The body is the image itself, up to 5 MB |
+| `/assistant` | POST | Answers with a stream of JSON lines |
 | `/profile`, `/profile/settings` | GET, PUT | The user's own |
 | `/tasks`, `/todos`, `/projects`, `/notes` | GET, POST; `/:id` PUT, DELETE; `/order` PUT `{ ids }` | `/projects?client_id=`, `/notes?project_id=`. New rows go first. `PATCH /todos/:id { status }`, `PATCH /projects/:id { is_active }`, `GET /projects/:id` and `/notes/:id` (null when missing) |
 | `/reminders` | GET, POST; `/:id` PUT, DELETE | |
@@ -88,24 +104,24 @@ Every route needs `Authorization: Bearer <Supabase login token>`.
 | `/client-messages` | GET `?client_id=`, POST; `/:id` PUT, DELETE | |
 | `/project-links`, `/note-links` | GET `?project_id=` or `?note_id=`, POST; `/:id` PUT, DELETE | |
 | `/activities` | GET `?project_id=` or `?client_id=` | `{ tasks, meetings, calls }`; `/open-count` |
-| `/activity-tasks`, `/activity-meetings`, `/activity-calls` | POST; `/:id` PUT, PATCH `{ status }`, DELETE | Freelancer on own projects, client on what they raised |
+| `/activities/tasks`, `/activities/meetings`, `/activities/calls` | POST; `/:id` PUT, PATCH `{ status }`, DELETE | Freelancer on own projects, client on what they raised |
 | `/portal` | POST `/link`; GET `/projects`, `/activities` | For the client portal |
 
-Errors: `400` not valid, `401` not signed in, `404` missing or not yours, `409` duplicate client email, `500` with a general message (details only in the server log).
+Errors: `400` not valid, `401` not signed in, `404` missing or not yours, `409` duplicate client email, `429` too many requests, `500` with a general message (details only in the server log).
 
 `components/client-activities/` is shared by both portals (`raisedBy` prop).
 
 ## State
 
-Server data lives in TanStack Query (`lib/queryClient.js`), cleared on sign-out. Cross-cutting state lives in `providers/`: theme (`next-themes`, key `DF-theme`), auth session, unsaved-changes guard. User settings are a query (`useUserSettings`) with a copy in `localStorage`. The assistant chat is kept in `sessionStorage` per user.
+Server data lives in TanStack Query (`lib/queryClient.js`), cleared when the signed-in person changes, so its keys hold no user id. Cross-cutting state lives in `providers/`: theme (`next-themes`, key `DF-theme`), auth session, unsaved-changes guard. User settings are a query (`useUserSettings`) with a copy in `localStorage`. The assistant chat is kept in `sessionStorage` per user.
 
 ## Config
 
 | Item | Where |
 |------|-------|
-| Env | `apps/web/client/.env`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`; optional `VITE_API_URL` (default `http://localhost:4000`) and `VITE_APP_ORIGIN` (desktop OAuth bridge). Server, `apps/web/server/.env`: `DATABASE_URL`, `SUPABASE_URL`, optional `PORT`, `CLIENT_ORIGIN` (several split by commas). Seed scripts only: `SEED_EMAIL` (or `EMAIL`), `SEED_PASSWORD` (or `PASSWORD`), optional `SEED_YEAR`, `SEED_MONTH`. Edge Function: `GEMINI_API_KEY` (own secret); `SUPABASE_URL`, `SUPABASE_ANON_KEY` come from Supabase |
-| Seeds | `bun run seed:present-month-tasks` — demo-account tasks for the current month (or `SEED_YEAR` / `SEED_MONTH`), ~85–90% done, rest missed / in progress. Helpers in `scripts/seed-tasks/`. |
-| Assistant | `supabase/functions/assistant` — `GEMINI_API_KEY` in `supabase/functions/.env`; model fixed to `gemini-3.5-flash-lite` |
+| Env | `apps/web/client/.env`: optional `VITE_API_URL` (default `http://localhost:4000`) and `VITE_APP_ORIGIN` (desktop OAuth bridge). Server, `apps/web/server/.env`: `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `GEMINI_API_KEY` (only for the assistant), optional `PORT`, `CLIENT_ORIGIN` (several split by commas). Demo seed: optional `SEED_YEAR`, `SEED_MONTH`. |
+| Seeds | `bun run seed:present-month-tasks` in `apps/web/server` — demo-account tasks for the current month (or `SEED_YEAR` / `SEED_MONTH`), ~85–90% done, rest missed / in progress. Helpers in `scripts/seed-tasks/`. |
+| Assistant | `apps/web/server/assistant/`; model fixed to the free `gemini-3.5-flash-lite` |
 | Hosting | https://dayflow-web-version.vercel.app · Desktop: https://github.com/farhan-6710/dayflow/releases |
 | Demo account | Shared public account; credentials live in `src/constants/auth/demoAccount.js` and show on the login screen |
 | Brand | `src/constants/brand/brandManifest.js` imports `brand_manifest.js` from the repo root; `vite.config.js` fills every `%BRAND_*%` placeholder in `index.html` (title, meta, Open Graph, icons, JSON-LD) |
@@ -146,7 +162,7 @@ Push to the connected git branch; Vercel builds every pushed branch as a preview
 
 - Project root directory: `apps/web` (`vercel.json` builds `client/` with Bun and sets the output and the SPA rewrite).
 - **The server is not hosted yet.** It needs a host, its `.env` values there, `CLIENT_ORIGIN` with the live address (and `tauri://localhost` for desktop), `VITE_API_URL` on Vercel, and the API address in the desktop CSP (`tauri.conf.json`).
-- Env on Vercel: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_APP_ORIGIN` (`https://dayflow-web-version.vercel.app`).
+- Env on Vercel: `VITE_API_URL`, `VITE_APP_ORIGIN` (`https://dayflow-web-version.vercel.app`).
 - Add that origin’s auth redirect paths to the Supabase allow list. Keep the desktop bridge page live for released desktop builds.
 
 ### Desktop (Tauri)
@@ -162,4 +178,10 @@ Output: `src-tauri/target/release/bundle/`. Config: `src-tauri/tauri.conf.json`.
 
 ## Assistant (Flowy)
 
-Floating control (⌘J) → `components/assistant/` and `hooks/assistant/`. The name comes from `assistant.name` in `brand_manifest.js` (`BRAND_ASSISTANT_NAME`); the Edge Function repeats it in `supabase/functions/assistant/assistantInstructions.ts`, so change both together. Edge Function holds the key and tool declarations; the browser runs tools through normal services (the API applies the same access rules). Chat streams as NDJSON; session kept in `sessionStorage` per user.
+The round button (⌘J) opens `components/assistant/`; `hooks/assistant/useAssistant.js` runs the chat.
+
+1. The browser sends the chat to `POST /assistant`.
+2. The server adds the instructions and the list of tools, asks Gemini, and sends the answer on as JSON lines: `text` pieces, then `done`, or `error`.
+3. When the model asks for a tool, such as `get_tasks`, the browser runs it through the normal API (`utils/assistant/`) and sends the result back. At most 6 rounds per question.
+
+The chat is kept in `sessionStorage` per user. The name comes from `assistant.name` in `brand_manifest.js`, and the server repeats it in `assistant/instructions.js`. Tool names must match in `server/assistant/tools.js` and `client/src/utils/assistant/assistantTools.js`.

@@ -25,10 +25,14 @@ export default function ReminderFormDialog({ reminder, onClose, onDelete }) {
   };
   const [form, setForm] = useState(savedForm);
 
-  // Update the reminder, or create a new one, then refresh the list and close the dialog
+  // Check the form. Update the reminder, or create a new one, then refresh the list and close the dialog
   const saveMutation = useMutation({
     mutationFn: () => {
-      const input = {
+      if (!form.title.trim() || form.daysOfWeek.length === 0) {
+        throw new Error("Fill in the required fields.");
+      }
+
+      const payload = {
         title: form.title.trim(),
         description: form.description.trim() || null,
         reminder_time: form.reminderTime,
@@ -36,37 +40,27 @@ export default function ReminderFormDialog({ reminder, onClose, onDelete }) {
         is_disabled: form.isDisabled,
         disabled_until: form.isDisabled ? form.disabledUntil || null : null,
       };
-      return reminder ? updateReminder(reminder.id, input) : createReminder(input);
+      return reminder ? updateReminder(reminder.id, payload) : createReminder(payload);
     },
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.REMINDERS });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.REMINDERS });
       showToast("success", reminder ? "Reminder updated." : "Reminder added.");
       onClose();
     },
-    onError: () => showToast("error", "Couldn't save the reminder. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
-
-  // Check the form, then save. Throws on failure, so the unsaved changes question stays open
-  const save = async () => {
-    if (!form.title.trim() || form.daysOfWeek.length === 0) {
-      showToast("error", "Fill in the required fields.");
-      throw new Error("A title and at least one day are required.");
-    }
-    await saveMutation.mutateAsync();
-  };
 
   const close = useUnsavedDialog({
     id: "reminder-dialog",
     isDirty: JSON.stringify(form) !== JSON.stringify(savedForm),
     isCreate: !reminder,
-    onSave: save,
+    onSave: saveMutation.mutateAsync,
     onClose,
   });
 
-  // The user has already seen the error as a toast
   const onSubmit = (event) => {
     event.preventDefault();
-    save().catch(() => undefined);
+    saveMutation.mutate();
   };
 
   return (

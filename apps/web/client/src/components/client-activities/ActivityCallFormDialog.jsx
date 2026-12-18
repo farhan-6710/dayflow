@@ -5,10 +5,7 @@ import ActivityCallFormFields from "@/components/client-activities/ActivityCallF
 import FormDialog from "@/components/shared/FormDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useUnsavedDialog } from "@/hooks/unsaved-changes/useUnsavedDialog";
-import {
-  createClientActivityCall,
-  updateClientActivityCall,
-} from "@/services/client-activities/clientActivityCallsService";
+import { createActivityCall, updateActivityCall } from "@/services/client-activities/activitiesService";
 import { showToast } from "@/utils/shared/showToast";
 
 const DEFAULT_CALL_MINUTES = 30;
@@ -37,52 +34,45 @@ export default function ActivityCallFormDialog({
   };
   const [form, setForm] = useState(savedForm);
 
-  // Update the call, or create a new one, then refresh the activities and close the dialog
+  // Check the form. Update the call, or create a new one, then refresh the activities and close the dialog
   const saveMutation = useMutation({
     mutationFn: () => {
-      const input = {
-        title: form.title,
-        description: form.description,
+      const hasDuration = Number(form.durationMinutes) > 0;
+      if (!form.projectId || !form.title.trim() || !form.startDate || !form.startTime || !hasDuration) {
+        throw new Error("Fill in the required fields.");
+      }
+
+      const payload = {
+        title: form.title.trim(),
+        description: form.description.trim() || null,
         status: form.status,
-        startDate: form.startDate,
-        startTime: form.startTime,
-        durationMinutes: Number(form.durationMinutes),
+        start_date: form.startDate,
+        start_time: form.startTime,
+        duration_minutes: Number(form.durationMinutes),
       };
       return call
-        ? updateClientActivityCall(call.id, input)
-        : createClientActivityCall(form.projectId, raisedBy, input);
+        ? updateActivityCall(call.id, payload)
+        : createActivityCall({ project_id: form.projectId, raised_by: raisedBy, ...payload });
     },
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ACTIVITIES });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ACTIVITIES });
       showToast("success", call ? "Call updated." : "Call created.");
       onClose();
     },
-    onError: (error) => showToast("error", error.message || "Couldn't save the call."),
+    onError: (error) => showToast("error", error.message),
   });
-
-  // Check the form, then save. Throws on failure, so the unsaved changes question stays open
-  const save = async () => {
-    const isComplete = 
-      form.projectId && form.title.trim() && form.startDate && form.startTime && Number(form.durationMinutes) > 0;
-    if (!isComplete) {
-      showToast("error", "Fill in the required fields.");
-      throw new Error("A project, title, date, time and duration are required.");
-    }
-    await saveMutation.mutateAsync();
-  };
 
   const close = useUnsavedDialog({
     id: "activity-call-dialog",
     isDirty: JSON.stringify(form) !== JSON.stringify(savedForm),
     isCreate: !call,
-    onSave: save,
+    onSave: saveMutation.mutateAsync,
     onClose,
   });
 
-  // The user has already seen the error as a toast
   const onSubmit = (event) => {
     event.preventDefault();
-    save().catch(() => undefined);
+    saveMutation.mutate();
   };
 
   return (

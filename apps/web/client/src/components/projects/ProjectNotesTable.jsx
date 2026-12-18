@@ -27,7 +27,9 @@ export default function ProjectNotesTable({ project, notes }) {
   const reorderMutation = useMutation({
     mutationFn: reorderNotes,
     onError: () => showToast("error", "Couldn't save the new order. Check your connection and try again."),
-    onSettled: () => void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.NOTES_OF_PROJECT(project.id) }),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.NOTES_OF_PROJECT(project.id) });
+    },
   });
 
   // Show the new order at once, then save it

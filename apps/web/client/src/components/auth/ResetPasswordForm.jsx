@@ -16,31 +16,28 @@ export default function ResetPasswordForm({ homePath }) {
 
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-  const [error, setError] = useState(null);
 
-  // Save the new password, then open the app
+  // Check the passwords. Save the new one, then open the app
   const saveMutation = useMutation({
-    mutationFn: () => updatePassword(password),
+    mutationFn: () => {
+      if (password.length < MIN_PASSWORD_LENGTH) {
+        throw new Error(`Use at least ${MIN_PASSWORD_LENGTH} characters for your password.`);
+      }
+      if (password !== confirm) {
+        throw new Error("Those passwords don't match.");
+      }
+
+      return updatePassword({ password });
+    },
     onSuccess: () => {
       clearPasswordRecovery();
       showToast("success", "Password updated.");
-      void navigate(homePath, { replace: true });
+      navigate(homePath, { replace: true });
     },
-    onError: (saveError) => setError(saveError.message),
   });
 
-  // Check the passwords, then save
   const onSubmit = (event) => {
     event.preventDefault();
-    setError(null);
-    if (password.length < MIN_PASSWORD_LENGTH) {
-      setError(`Use at least ${MIN_PASSWORD_LENGTH} characters for your password.`);
-      return;
-    }
-    if (password !== confirm) {
-      setError("Those passwords don't match.");
-      return;
-    }
     saveMutation.mutate();
   };
 
@@ -63,7 +60,7 @@ export default function ResetPasswordForm({ homePath }) {
         onChange={setConfirm}
         disabled={saveMutation.isPending}
       />
-      {error && <AuthFormAlert message={error} variant="error" />}
+      {saveMutation.isError && <AuthFormAlert message={saveMutation.error.message} variant="error" />}
       <SubmitButton loading={saveMutation.isPending} className="w-full">
         Update password
       </SubmitButton>

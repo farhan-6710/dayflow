@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import AppOpener from "@/components/layout/AppOpener";
 import PageOutlet from "@/components/layout/PageOutlet";
@@ -20,14 +20,13 @@ export default function AppShellLayout({
   const { collapsed, toggle } = useSidebarCollapsed();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [trail, setTrail] = useState([]);
-  const breadcrumbs = useMemo(() => ({ trail, setTrail }), [trail]);
 
   return (
     // Signed-in pages only: the opener plays when the shell first mounts (a refresh or a sign-in),
     // never on the auth screens.
     <AppOpener>
       <UnsavedChangesProvider>
-        <BreadcrumbTrailContext.Provider value={breadcrumbs}>
+        <BreadcrumbTrailContext.Provider value={{ trail, setTrail }}>
           <TooltipProvider delayDuration={200}>
             <a
               href="#main-content"

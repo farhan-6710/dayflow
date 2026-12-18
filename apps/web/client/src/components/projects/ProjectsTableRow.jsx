@@ -21,9 +21,9 @@ export default function ProjectsTableRow({ project, position, onEdit, onDelete }
 
   // Mark the project active or inactive, then refresh the projects
   const statusMutation = useMutation({
-    mutationFn: () => updateProjectStatus(project.id, !project.is_active),
+    mutationFn: () => updateProjectStatus(project.id, { is_active: !project.is_active }),
     onSuccess: (updated) => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROJECTS });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROJECTS });
       showToast("success", updated.is_active ? "Project marked active." : "Project marked inactive.");
     },
     onError: () => showToast("error", "Couldn't update the project status. Please try again."),

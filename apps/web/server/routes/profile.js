@@ -1,48 +1,12 @@
 import { Router } from "express";
 
-import { pool } from "../db";
+import { getProfile, getSettings, updateProfile, updateSettings } from "../controllers/profileController";
 
 const router = Router();
 
-const COLUMNS = "id, display_name, avatar_url";
-const SETTINGS = "page_transitions, in_app_reminders, email_updates, desktop_alerts, weekly_digest";
-
-// Get the signed-in user's profile
-router.get("/", async (_req, res) => {
-  const { rows } = await pool.query(`SELECT ${COLUMNS} FROM df_profiles WHERE id = $1`, [res.locals.userId]);
-  if (!rows.length) return res.status(404).json({ error: "Profile not found." });
-  res.json(rows[0]);
-});
-
-// Update the name and picture
-router.put("/", async (req, res) => {
-  const { display_name, avatar_url } = req.body ?? {};
-  const { rows } = await pool.query(
-    `UPDATE df_profiles SET display_name = $1, avatar_url = $2 WHERE id = $3 RETURNING ${COLUMNS}`,
-    [display_name, avatar_url, res.locals.userId],
-  );
-  if (!rows.length) return res.status(404).json({ error: "Profile not found." });
-  res.json(rows[0]);
-});
-
-// Get the on/off settings
-router.get("/settings", async (_req, res) => {
-  const { rows } = await pool.query(`SELECT ${SETTINGS} FROM df_profiles WHERE id = $1`, [res.locals.userId]);
-  if (!rows.length) return res.status(404).json({ error: "Profile not found." });
-  res.json(rows[0]);
-});
-
-// Update the on/off settings
-router.put("/settings", async (req, res) => {
-  const { page_transitions, in_app_reminders, email_updates, desktop_alerts, weekly_digest } = req.body ?? {};
-  const { rows } = await pool.query(
-    `UPDATE df_profiles
-     SET page_transitions = $1, in_app_reminders = $2, email_updates = $3, desktop_alerts = $4, weekly_digest = $5
-     WHERE id = $6 RETURNING ${SETTINGS}`,
-    [page_transitions, in_app_reminders, email_updates, desktop_alerts, weekly_digest, res.locals.userId],
-  );
-  if (!rows.length) return res.status(404).json({ error: "Profile not found." });
-  res.json(rows[0]);
-});
+router.get("/", getProfile);
+router.put("/", updateProfile);
+router.get("/settings", getSettings);
+router.put("/settings", updateSettings);
 
 export default router;

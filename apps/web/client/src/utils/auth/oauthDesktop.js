@@ -1,7 +1,8 @@
 import { openUrl } from "@tauri-apps/plugin-opener";
 
 import { DESKTOP_OAUTH_BRIDGE_PATH, DESKTOP_OAUTH_CALLBACK_SCHEME } from "@/constants/routes/oauthRoutes";
-import { exchangeOAuthCode } from "@/services/auth/authService";
+import { getCodeVerifier, saveSession } from "@/lib/session";
+import { exchangeCode } from "@/services/auth/authService";
 import { BRAND_SITE_URL } from "@/constants/brand/brandManifest";
 
 const DESKTOP_OAUTH_TIMEOUT_MS = 5 * 60 * 1000;
@@ -36,7 +37,7 @@ export async function openDesktopOAuth(oauthUrl) {
       finishDesktopOAuth({ ok: false, cancelled: true });
     }, DESKTOP_OAUTH_TIMEOUT_MS);
 
-    void openUrl(oauthUrl).catch(() => {
+    openUrl(oauthUrl).catch(() => {
       finishDesktopOAuth({
         ok: false,
         message: "Could not open your browser for Google sign-in.",
@@ -66,13 +67,12 @@ export async function handleDesktopOAuthCallback(rawUrl) {
     return;
   }
 
-  const error = await exchangeOAuthCode(code);
-  if (error) {
+  try {
+    saveSession(await exchangeCode({ code, code_verifier: getCodeVerifier() }));
+    finishDesktopOAuth({ ok: true });
+  } catch (error) {
     finishDesktopOAuth({ ok: false, message: error.message });
-    return;
   }
-
-  finishDesktopOAuth({ ok: true });
 }
 
 export function buildDesktopOAuthBridgeUrl(nextPath) {

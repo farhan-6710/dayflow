@@ -18,8 +18,9 @@ export default function AuthScreen({ config }) {
   const formType = searchParams.get(AUTH_FORM_TYPE_PARAM);
 
   const isReset = isPasswordRecovery || formType === AUTH_FORM_TYPES.resetPassword;
-  const isForgot = formType === AUTH_FORM_TYPES.forgotPassword;
-  const isSignup = formType === AUTH_FORM_TYPES.signup;
+  const isForgot = !isReset && formType === AUTH_FORM_TYPES.forgotPassword;
+  const isSignup = !isReset && formType === AUTH_FORM_TYPES.signup;
+  const isLogin = !isReset && !isForgot && !isSignup;
   // The route guard has already waited for the session, so no user here means the link didn't work.
   const resetLinkInvalid = isReset && !user;
 
@@ -39,33 +40,35 @@ export default function AuthScreen({ config }) {
     );
   }
 
-  const [title, description] = isReset
-    ? ["Choose a new password", config.resetDescription]
-    : isForgot
-      ? ["Reset your password", "We'll email you a link to choose a new one."]
-      : isSignup
-        ? ["Create your account", config.signUpDescription]
-        : ["Sign in", config.signInDescription];
+  let title = "Sign in";
+  let description = config.signInDescription;
+  if (isReset) {
+    title = "Choose a new password";
+    description = config.resetDescription;
+  } else if (isForgot) {
+    title = "Reset your password";
+    description = "We'll email you a link to choose a new one.";
+  } else if (isSignup) {
+    title = "Create your account";
+    description = config.signUpDescription;
+  }
 
   return (
     <AuthShellLayout config={config}>
-      {config.showDemoLogin && !isReset && !isForgot && !isSignup && <DemoAccountDialog />}
+      {config.showDemoLogin && isLogin && <DemoAccountDialog />}
       <header className="mb-6">
         <h1 className="text-3xl leading-tight text-balance sm:text-4xl">{title}</h1>
         <p className="mt-2 text-muted-foreground text-pretty">{description}</p>
       </header>
 
-      {isReset ? (
-        <ResetPasswordForm homePath={config.homePath} />
-      ) : isForgot ? (
-        <ForgotPasswordForm authPath={config.authPath} />
-      ) : isSignup ? (
-        <SignupForm homePath={config.homePath} />
-      ) : (
+      {isReset && <ResetPasswordForm homePath={config.homePath} />}
+      {isForgot && <ForgotPasswordForm authPath={config.authPath} />}
+      {isSignup && <SignupForm homePath={config.homePath} />}
+      {isLogin && (
         <LoginForm authPath={config.authPath} homePath={config.homePath} showDemoLogin={config.showDemoLogin} />
       )}
 
-      {!isReset && !isForgot && (
+      {(isLogin || isSignup) && (
         <p className="mt-6 text-center text-sm text-muted-foreground">
           {isSignup ? "Already have an account?" : "New here?"}{" "}
           <Link

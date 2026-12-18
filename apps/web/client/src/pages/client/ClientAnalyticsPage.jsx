@@ -9,22 +9,18 @@ import PageHeader from "@/components/shared/PageHeader";
 import StatsCards from "@/components/shared/StatsCards";
 import TableSkeleton from "@/components/shared/TableSkeleton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { fetchPortalActivities, fetchPortalProjects } from "@/services/client-portal/clientPortalService";
 
 export default function ClientAnalyticsPage() {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-
   // Get the projects shared with this client
   const projects = useQuery({
-    queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL(userId),
+    queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL,
     queryFn: fetchPortalProjects,
   });
 
   // Get every activity on those projects
   const activities = useQuery({
-    queryKey: QUERY_KEYS.ACTIVITIES_OF_PORTAL(userId),
+    queryKey: QUERY_KEYS.ACTIVITIES_OF_PORTAL,
     queryFn: fetchPortalActivities,
   });
 
@@ -32,8 +28,8 @@ export default function ClientAnalyticsPage() {
 
   // Load both again after an error
   const retry = () => {
-    void projects.refetch();
-    void activities.refetch();
+    projects.refetch();
+    activities.refetch();
   };
 
   // Count the tasks, meetings and calls together

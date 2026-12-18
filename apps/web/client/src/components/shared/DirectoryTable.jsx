@@ -14,12 +14,11 @@ import { cn } from "@/lib/utils";
 // footer: pagination, under the rows.
 export default function DirectoryTable({
   title,
-  description,
   gridClass,
   columns,
   isLoading = false,
   loadingRows = LIST_LOADING_ROWS,
-  isEmpty,
+  isEmpty = false,
   emptyTitle,
   emptyDescription,
   emptyImage,
@@ -35,8 +34,7 @@ export default function DirectoryTable({
         {(title || action) && (
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              {typeof title === "string" ? <h2 className="text-xl">{title}</h2> : title}
-              {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
+              {title}
             </div>
             {action && <div className="shrink-0">{action}</div>}
           </div>

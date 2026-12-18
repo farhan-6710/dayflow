@@ -18,14 +18,14 @@ export default function PortalAccessSwitch({ client }) {
   // Give or remove access, then refresh the client and close the question
   const accessMutation = useMutation({
     mutationFn: (isOn) =>
-      isOn ? givePortalAccess(client.id, client.email ?? "") : removePortalAccess(client.id),
+      isOn ? givePortalAccess(client.id, { email: client.email }) : removePortalAccess(client.id),
     onSuccess: (_result, isOn) => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENTS });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENTS });
       showToast("success", isOn ? "Portal access given." : "Portal access removed.");
       setConfirmOpen(false);
     },
     onError: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENTS });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENTS });
       showToast("error", "Couldn't change portal access. Check the client's email and try again.");
     },
   });

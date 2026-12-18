@@ -10,11 +10,11 @@ export async function fetchProfile() {
   return res.data;
 }
 
-export async function updateProfile(input) {
+export async function updateProfile(payload) {
   const res = await axios({
     url: API_URL.UPDATE_PROFILE.url,
     method: API_URL.UPDATE_PROFILE.type,
-    data: input,
+    data: payload,
   });
   return res.data;
 }

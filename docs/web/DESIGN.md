@@ -89,7 +89,7 @@ Every data screen: `Phantom` / `TableSkeleton` / `ChartSkeleton`, `EmptyState`, 
 
 ## Motion
 
-Entrance only through `Reveal` (+ `entranceMotion.js`). Route shutter / opener follow `page_transitions` in `user_settings`. Skip under reduced motion and when a form is dirty. Website uses its own `BlurIn` (deliberate exception). Theme switch reveals the new theme as a growing circle from the toggle (View Transitions API, keyframes in `index.css`); sidebar collapse is eased; the assistant streams text in with animated rich text.
+Entrance only through `Reveal` (+ `entranceMotion.js`). Route shutter / opener follow the "Page transitions" setting. Skip under reduced motion and when a form is dirty. Website uses its own `BlurIn` (deliberate exception). Theme switch reveals the new theme as a growing circle from the toggle (View Transitions API, keyframes in `index.css`); sidebar collapse is eased; the assistant streams text in with animated rich text.
 
 ## Website
 

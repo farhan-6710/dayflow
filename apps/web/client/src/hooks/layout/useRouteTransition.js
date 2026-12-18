@@ -65,7 +65,7 @@ export function useRouteTransition() {
       }
       stateRef.current = { ...state, busy: true };
       setIsNavigating(true);
-      pushTimer = window.setTimeout(() => void navigate(target), ANIM.ROUTER_PUSH_DELAY_MS);
+      pushTimer = window.setTimeout(() => navigate(target), ANIM.ROUTER_PUSH_DELAY_MS);
     }
 
     // Capture phase, so it runs before React Router's link handler.

@@ -13,7 +13,8 @@ export default function DeleteProjectDialog({ project, onClose, onDeleted }) {
   const deleteMutation = useMutation({
     mutationFn: () => deleteProject(project.id),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROJECTS_OF_USER(project.user_id) });
+      // exact: only the list. The deleted project's own page must not load it again
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROJECTS, exact: true });
       showToast("success", "Project deleted.");
       onClose();
       onDeleted?.();
@@ -24,7 +25,7 @@ export default function DeleteProjectDialog({ project, onClose, onDeleted }) {
   return (
     <ConfirmationModal
       title={`Delete ${project.name}?`}
-      description="This also deletes all of its notes, and can't be undone."
+      description="This also deletes its notes, links and client activities, and can't be undone."
       confirmLabel="Delete project"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}

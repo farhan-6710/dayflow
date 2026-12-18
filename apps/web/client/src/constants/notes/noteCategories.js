@@ -1,6 +1,4 @@
-export const NOTE_CATEGORIES = ["general", "meeting", "research", "decision", "reference"];
-
-export const NOTE_CATEGORY_LABELS = {
+const NOTE_CATEGORY_LABELS = {
   general: "General",
   meeting: "Meeting",
   research: "Research",
@@ -8,15 +6,14 @@ export const NOTE_CATEGORY_LABELS = {
   reference: "Reference",
 };
 
-export function isNoteCategory(value) {
-  return NOTE_CATEGORIES.includes(value);
-}
-
 export function noteCategoryLabel(category) {
-  return isNoteCategory(category) ? NOTE_CATEGORY_LABELS[category] : "No category";
+  return NOTE_CATEGORY_LABELS[category] ?? "No category";
 }
 
-export const NOTE_CATEGORY_OPTIONS = NOTE_CATEGORIES.map((category) => ({
-  value: category,
-  label: NOTE_CATEGORY_LABELS[category],
-}));
+export const NOTE_CATEGORY_OPTIONS = [
+  { value: "general", label: NOTE_CATEGORY_LABELS.general },
+  { value: "meeting", label: NOTE_CATEGORY_LABELS.meeting },
+  { value: "research", label: NOTE_CATEGORY_LABELS.research },
+  { value: "decision", label: NOTE_CATEGORY_LABELS.decision },
+  { value: "reference", label: NOTE_CATEGORY_LABELS.reference },
+];

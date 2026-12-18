@@ -27,32 +27,35 @@ export default function ClientFormDialog({ client, onClose, onDelete }) {
   };
   const [form, setForm] = useState(savedForm);
 
-  // Update the client, or create a new one, then refresh the clients and close the dialog
+  // Check the form. Update the client, or create a new one, then refresh the clients and close the dialog
   const saveMutation = useMutation({
     mutationFn: () => {
-      const input = { ...form, companyName: form.companyName.trim() };
-      return client ? updateClient(client.id, input) : createClient(input);
+      if (!form.companyName.trim()) {
+        throw new Error("Enter the company or brand name.");
+      }
+      if (form.email.trim() && !EMAIL_PATTERN.test(form.email.trim())) {
+        throw new Error("Enter a valid email address.");
+      }
+
+      const payload = {
+        company_name: form.companyName.trim(),
+        client_name: form.clientName.trim() || null,
+        mobile_number: form.mobileNumber.trim() || null,
+        email: form.email.trim() || null,
+        secondary_contact_name: form.secondaryContactName.trim() || null,
+        secondary_contact_number: form.secondaryContactNumber.trim() || null,
+        website_url: form.websiteUrl.trim() || null,
+        is_active: form.isActive,
+      };
+      return client ? updateClient(client.id, payload) : createClient(payload);
     },
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENTS });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENTS });
       showToast("success", client ? "Client updated." : "Client added.");
       onClose();
     },
-    onError: (error) => showToast("error", error.message || "Couldn't save the client. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
-
-  // Check the form, then save. Throws on failure, so the unsaved changes question stays open
-  const save = async () => {
-    if (!form.companyName.trim()) {
-      showToast("error", "Enter the company or brand name.");
-      throw new Error("The company name is required.");
-    }
-    if (form.email.trim() && !EMAIL_PATTERN.test(form.email.trim())) {
-      showToast("error", "Enter a valid email address.");
-      throw new Error("The email address is not valid.");
-    }
-    await saveMutation.mutateAsync();
-  };
 
   // A new email may be another person, so the database turns portal access off
   const losesAccess = client?.portal_enabled === true && form.email.trim().toLowerCase() !== client.email;
@@ -61,14 +64,13 @@ export default function ClientFormDialog({ client, onClose, onDelete }) {
     id: "client-dialog",
     isDirty: JSON.stringify(form) !== JSON.stringify(savedForm),
     isCreate: !client,
-    onSave: save,
+    onSave: saveMutation.mutateAsync,
     onClose,
   });
 
-  // The user has already seen the error as a toast
   const onSubmit = (event) => {
     event.preventDefault();
-    save().catch(() => undefined);
+    saveMutation.mutate();
   };
 
   return (

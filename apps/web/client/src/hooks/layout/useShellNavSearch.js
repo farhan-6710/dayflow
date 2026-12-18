@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router";
 
 export function useShellNavSearch(nav) {
@@ -8,10 +8,7 @@ export function useShellNavSearch(nav) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const needle = query.trim().toLowerCase();
-  const results = useMemo(
-    () => nav.filter((item) => item.label.toLowerCase().includes(needle)),
-    [nav, needle],
-  );
+  const results = nav.filter((item) => item.label.toLowerCase().includes(needle));
   const open = focused && needle.length > 0;
 
   function close() {
@@ -22,24 +19,23 @@ export function useShellNavSearch(nav) {
 
   function go(item) {
     close();
-    void navigate(item.to);
+    navigate(item.to);
   }
 
   function onKeyDown(event) {
-    if (event.key === "Escape") {
-      close();
-    } else if (open && results.length > 0) {
-      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-        event.preventDefault();
-        const step = event.key === "ArrowDown" ? 1 : -1;
-        setActiveIndex((activeIndex + step + results.length) % results.length);
-      } else if (event.key === "Enter") {
-        const item = results[activeIndex];
-        if (item) {
-          go(item);
-        }
-      }
+    if (event.key === "Escape") close();
+    if (!open || results.length === 0) return;
+
+    // The arrows go round: after the last result comes the first
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveIndex((activeIndex + 1) % results.length);
     }
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveIndex((activeIndex - 1 + results.length) % results.length);
+    }
+    if (event.key === "Enter") go(results[activeIndex]);
   }
 
   function onQueryChange(next) {

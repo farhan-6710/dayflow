@@ -11,7 +11,7 @@ export default function PageBanner({ title, crumb }) {
       <div aria-hidden="true" className="absolute -right-24 -bottom-24 size-80 rounded-full bg-primary-foreground/10 blur-3xl" />
       <div className="site-container relative">
         <BlurIn immediate y={30} duration={0.8}>
-          <nav aria-label="Breadcrumb" className="mb-3 flex justify-center gap-2 text-[13px] tracking-[0.12em] text-primary-foreground/75 uppercase">
+          <nav aria-label="Breadcrumb" className="mb-3 flex justify-center gap-2 text-[13px] tracking-[0.12em] text-primary-foreground/85 uppercase">
             <Link to={SITE_HOME_PATH} className="hover:text-primary-foreground">Home</Link>
             <span aria-hidden="true">/</span>
             <span>{crumb ?? title}</span>

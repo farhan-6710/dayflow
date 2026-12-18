@@ -11,21 +11,17 @@ import PageHeader from "@/components/shared/PageHeader";
 import SummaryStats from "@/components/shared/SummaryStats";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { fetchClients } from "@/services/clients/clientsService";
 import { newThisMonthLabel } from "@/utils/shared/newThisMonthLabel";
 
 export default function ClientsManagementPage() {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-
   // The open dialogs, null when closed
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
 
   // Get the clients
   const clients = useQuery({
-    queryKey: QUERY_KEYS.CLIENTS_OF_USER(userId),
+    queryKey: QUERY_KEYS.CLIENTS,
     queryFn: fetchClients,
   });
 
@@ -54,7 +50,7 @@ export default function ClientsManagementPage() {
       />
       {clients.isError && (
         <div className="mb-4">
-          <ErrorBanner message="Couldn't load your clients." onRetry={() => void clients.refetch()} />
+          <ErrorBanner message="Couldn't load your clients." onRetry={() => clients.refetch()} />
         </div>
       )}
       {!clients.isLoadingError && (

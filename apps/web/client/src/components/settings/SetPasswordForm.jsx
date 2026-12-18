@@ -14,10 +14,17 @@ export default function SetPasswordForm() {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
 
-  // Set the password, then empty the form and load the user again
+  // Check the passwords. Set the password, then empty the form and load the user again
   const saveMutation = useMutation({
     mutationFn: async () => {
-      await updatePassword(password);
+      if (password.length < MIN_PASSWORD_LENGTH) {
+        throw new Error(`Use at least ${MIN_PASSWORD_LENGTH} characters for your password.`);
+      }
+      if (password !== confirm) {
+        throw new Error("Those passwords don't match.");
+      }
+
+      await updatePassword({ password });
       setPassword("");
       setConfirm("");
       await refreshUser();
@@ -26,29 +33,15 @@ export default function SetPasswordForm() {
     onError: (error) => showToast("error", error.message),
   });
 
-  // Check the passwords, then save. Throws on failure, so the unsaved changes question stays open
-  const save = async () => {
-    if (password.length < MIN_PASSWORD_LENGTH) {
-      showToast("error", `Use at least ${MIN_PASSWORD_LENGTH} characters for your password.`);
-      throw new Error("The password is too short.");
-    }
-    if (password !== confirm) {
-      showToast("error", "Those passwords don't match.");
-      throw new Error("The passwords do not match.");
-    }
-    await saveMutation.mutateAsync();
-  };
-
   useRegisterUnsavedChanges({
     id: "settings-password",
     isDirty: password !== "" || confirm !== "",
-    onSave: save,
+    onSave: saveMutation.mutateAsync,
   });
 
-  // The user has already seen the error as a toast
   const onSubmit = (event) => {
     event.preventDefault();
-    save().catch(() => undefined);
+    saveMutation.mutate();
   };
 
   return (

@@ -62,7 +62,7 @@ export default function ClientDetailHeader({ client }) {
             key="dialog"
             client={client}
             onClose={() => setDeleteOpen(false)}
-            onDeleted={() => void navigate(WORKSPACE_CLIENTS_MANAGEMENT_PATH)}
+            onDeleted={() => navigate(WORKSPACE_CLIENTS_MANAGEMENT_PATH)}
           />
         )}
       </AnimatePresence>

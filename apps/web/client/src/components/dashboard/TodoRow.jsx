@@ -19,16 +19,18 @@ export default function TodoRow({ todo, onEdit, onDelete }) {
 
   // Tick or untick the todo. The list changes at once, then reloads the saved state
   const toggleMutation = useMutation({
-    mutationFn: (status) => updateTodoStatus(todo.id, status),
+    mutationFn: (status) => updateTodoStatus(todo.id, { status }),
     onMutate: (status) => {
-      queryClient.setQueryData(QUERY_KEYS.TODOS_OF_USER(todo.user_id), (todos) =>
+      queryClient.setQueryData(QUERY_KEYS.TODOS, (todos) =>
         todos?.map((item) => (item.id === todo.id ? { ...item, status } : item)),
       );
     },
     onSuccess: (updated) =>
       showToast("success", updated.status === "completed" ? "Todo completed." : "Todo reopened."),
     onError: () => showToast("error", "Couldn't update the todo. Please try again."),
-    onSettled: () => void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TODOS }),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TODOS });
+    },
   });
 
   // Only open todos can be dragged into a new order

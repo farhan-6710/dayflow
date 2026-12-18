@@ -1,6 +1,6 @@
 # Reminders — DayFlow (mobile)
 
-How the phone shows reminder alerts on time, at no cost, with as few moving parts as possible. Rules: [RULES.md](./RULES.md) · Data: [DATABASE.md](../DATABASE.md) · Web behaviour: `apps/web/client/src/features/workspace/reminders/`.
+How the phone shows reminder alerts on time, at no cost, with as few moving parts as possible. Rules: [RULES.md](./RULES.md) · Data: [DATABASE.md](../DATABASE.md) · Web behaviour: `apps/web/client/src/components/reminders/`.
 
 ## Requirements
 
@@ -33,11 +33,11 @@ Without a push, a reminder added or changed on the **web while the phone app is 
 
 Closing that gap needs a message from the server, and that means Firebase Cloud Messaging (FCM). FCM is free. It is still event-driven, not a cron:
 
-1. A Database Webhook on `reminders` (insert, update, delete) calls one Edge Function, `reminder-push`.
+1. A Database Webhook on `df_reminders` (insert, update, delete) calls one Edge Function, `reminder-push`.
 2. The function sends a data message with the changed reminder to that user's phones through FCM.
 3. The app's background handler schedules or cancels that one reminder locally. It does not call Supabase in the background, so there is no second session to keep in step.
 
-It needs, from the owner: a free Firebase project (`google-services.json`, and an APNs key for iOS), a service-account key as a Supabase secret, and migration `007` (a `push_tokens` table with RLS, plus the webhook). The phone still schedules every alert itself; FCM only tells it that something changed.
+It needs, from the owner: a free Firebase project (`google-services.json`, and an APNs key for iOS), a service-account key as a Supabase secret, and a new migration (`009` or later) (a `push_tokens` table with RLS, plus the webhook). The phone still schedules every alert itself; FCM only tells it that something changed.
 
 Rejected: a background fetch every 15 minutes (`workmanager`). Android may run it hours late in Doze, iOS may not run it at all, and refreshing the session in a second isolate can collide with the app's own refresh and sign the user out.
 
@@ -50,7 +50,7 @@ Rejected: FCM sending the alert itself at reminder time. That needs a job runnin
 | 1 ✅ | Supabase client, sign in (email, demo, Google), sign up, forgot password (web form), Settings password and email, sign out | `env.json` with the public URL and publishable key |
 | 2 ✅ | Reminders screen reads and writes the `reminders` table; "Turn off for now" and "Off until", as on web; pull to refresh; loading, empty and error states | — |
 | 3 ✅ | Local alerts: permissions, scheduling, sync on start, resume and every change, cancel on sign-out | — |
-| 4 | FCM change push (above) | Owner: Firebase project, secret, approve migration `007` |
+| 4 | FCM change push (above) | Owner: Firebase project, secret, approve a new migration (`009` or later) |
 
 ## Limits
 

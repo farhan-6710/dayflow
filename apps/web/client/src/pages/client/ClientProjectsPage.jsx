@@ -9,7 +9,6 @@ import PageHeader from "@/components/shared/PageHeader";
 import ProjectChip from "@/components/shared/ProjectChip";
 import { buildClientProjectPath } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { cn } from "@/lib/utils";
 import { fetchPortalProjects } from "@/services/client-portal/clientPortalService";
 import { matchesListingSearch } from "@/utils/shared/listingSearch";
@@ -17,13 +16,11 @@ import { matchesListingSearch } from "@/utils/shared/listingSearch";
 const GRID_CLASS = "md:grid-cols-[minmax(0,1fr)_minmax(0,14rem)]";
 
 export default function ClientProjectsPage() {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
   const [search, setSearch] = useState("");
 
   // Get the projects shared with this client
   const projects = useQuery({
-    queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL(userId),
+    queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL,
     queryFn: fetchPortalProjects,
   });
 
@@ -39,7 +36,7 @@ export default function ClientProjectsPage() {
       <PageHeader heading="Projects" description="Everything your freelancers have shared with you." />
       {projects.isError && (
         <div className="mb-4">
-          <ErrorBanner message="Couldn't load your projects." onRetry={() => void projects.refetch()} />
+          <ErrorBanner message="Couldn't load your projects." onRetry={() => projects.refetch()} />
         </div>
       )}
       {!projects.isLoadingError && (

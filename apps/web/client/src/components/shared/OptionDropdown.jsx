@@ -38,8 +38,7 @@ export default function OptionDropdown({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className={cn("max-h-72 w-(--radix-dropdown-menu-trigger-width) overflow-y-auto", menuClassName)}>
-        {/* Radix reports a plain string; it is always one of `options`. */}
-        <DropdownMenuRadioGroup value={value} onValueChange={(next) => onChange(next)}>
+        <DropdownMenuRadioGroup value={value} onValueChange={onChange}>
           {options.map((option) => (
             <DropdownMenuRadioItem key={option.value} value={option.value}>
               {option.label}

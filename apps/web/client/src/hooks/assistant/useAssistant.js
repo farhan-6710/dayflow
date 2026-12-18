@@ -3,7 +3,7 @@ import { useLocation } from "react-router";
 
 import { loadChat, saveChat, trimHistory } from "@/utils/assistant/assistantSession";
 import { runAssistantTool } from "@/utils/assistant/assistantTools";
-import { streamAssistantTurn } from "@/services/assistant/assistantService";
+import { streamAssistantTurn } from "@/utils/assistant/streamAssistantTurn";
 import { useAuth } from "@/hooks/auth/useAuth";
 
 /** Tool round trips allowed for one question before giving up. */

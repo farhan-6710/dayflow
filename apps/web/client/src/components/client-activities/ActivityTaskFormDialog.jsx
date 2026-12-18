@@ -5,10 +5,7 @@ import ActivityTaskFormFields from "@/components/client-activities/ActivityTaskF
 import FormDialog from "@/components/shared/FormDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useUnsavedDialog } from "@/hooks/unsaved-changes/useUnsavedDialog";
-import {
-  createClientActivityTask,
-  updateClientActivityTask,
-} from "@/services/client-activities/clientActivityTasksService";
+import { createActivityTask, updateActivityTask } from "@/services/client-activities/activitiesService";
 import { showToast } from "@/utils/shared/showToast";
 
 // task: null adds a new task
@@ -35,51 +32,44 @@ export default function ActivityTaskFormDialog({
   };
   const [form, setForm] = useState(savedForm);
 
-  // Update the task, or create a new one, then refresh the activities and close the dialog
+  // Check the form. Update the task, or create a new one, then refresh the activities and close the dialog
   const saveMutation = useMutation({
     mutationFn: () => {
-      const input = {
-        title: form.title,
-        description: form.description,
+      if (!form.projectId || !form.title.trim() || !form.etaDate || !form.etaTime) {
+        throw new Error("Fill in the required fields.");
+      }
+
+      const payload = {
+        title: form.title.trim(),
+        description: form.description.trim() || null,
         status: form.status,
         priority: form.priority,
-        etaDate: form.etaDate,
-        etaTime: form.etaTime,
+        eta_date: form.etaDate,
+        eta_time: form.etaTime,
       };
       return task
-        ? updateClientActivityTask(task.id, input)
-        : createClientActivityTask(form.projectId, raisedBy, input);
+        ? updateActivityTask(task.id, payload)
+        : createActivityTask({ project_id: form.projectId, raised_by: raisedBy, ...payload });
     },
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ACTIVITIES });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ACTIVITIES });
       showToast("success", task ? "Task updated." : "Task created.");
       onClose();
     },
-    onError: (error) => showToast("error", error.message || "Couldn't save the task."),
+    onError: (error) => showToast("error", error.message),
   });
-
-  // Check the form, then save. Throws on failure, so the unsaved changes question stays open
-  const save = async () => {
-    const isComplete = form.projectId && form.title.trim() && form.etaDate && form.etaTime;
-    if (!isComplete) {
-      showToast("error", "Fill in the required fields.");
-      throw new Error("A project, title, date and time are required.");
-    }
-    await saveMutation.mutateAsync();
-  };
 
   const close = useUnsavedDialog({
     id: "activity-task-dialog",
     isDirty: JSON.stringify(form) !== JSON.stringify(savedForm),
     isCreate: !task,
-    onSave: save,
+    onSave: saveMutation.mutateAsync,
     onClose,
   });
 
-  // The user has already seen the error as a toast
   const onSubmit = (event) => {
     event.preventDefault();
-    save().catch(() => undefined);
+    saveMutation.mutate();
   };
 
   return (

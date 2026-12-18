@@ -13,13 +13,13 @@ export default function ActivityFormDialog({
   onClose,
   onDelete,
 }) {
-  const source = row?.source;
+  const item = row?.source.item ?? null;
   const deleteRow = row ? () => onDelete(row) : undefined;
 
   if (kind === "task") {
     return (
       <ActivityTaskFormDialog
-        task={source?.kind === "task" ? source.item : null}
+        task={item}
         projectId={projectId}
         projects={projects}
         raisedBy={raisedBy}
@@ -32,7 +32,7 @@ export default function ActivityFormDialog({
   if (kind === "meeting") {
     return (
       <ActivityMeetingFormDialog
-        meeting={source?.kind === "meeting" ? source.item : null}
+        meeting={item}
         projectId={projectId}
         projects={projects}
         raisedBy={raisedBy}
@@ -44,7 +44,7 @@ export default function ActivityFormDialog({
 
   return (
     <ActivityCallFormDialog
-      call={source?.kind === "call" ? source.item : null}
+      call={item}
       projectId={projectId}
       projects={projects}
       raisedBy={raisedBy}

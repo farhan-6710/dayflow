@@ -8,19 +8,15 @@ import Reveal from "@/components/shared/Reveal";
 import { WORKSPACE_CLIENTS_MANAGEMENT_PATH } from "@/constants/routes/workspaceRoutes";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { cn } from "@/lib/utils";
-import { fetchOpenActivityCounts } from "@/services/client-activities/clientActivitiesService";
+import { fetchOpenActivitiesCount } from "@/services/client-activities/activitiesService";
 
 // Loads its own numbers, so a failure here never takes the whole dashboard down
 export default function ActivitySnapshotCard() {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-
   // Count the open activities on this user's projects
   const counts = useQuery({
-    queryKey: QUERY_KEYS.ACTIVITIES_OPEN_COUNT(userId),
-    queryFn: fetchOpenActivityCounts,
+    queryKey: QUERY_KEYS.ACTIVITIES_OPEN_COUNT,
+    queryFn: fetchOpenActivitiesCount,
   });
 
   const rows = [

@@ -4,26 +4,24 @@ Short durable facts and ops for every app. App detail: [web MEMORY](web/MEMORY.m
 
 ## Status
 
-- Web and desktop are shipped. Remaining owner checks: live deploy redirects, real client login, desktop Google sign-in on an installed build — see [web TASKS](web/TASKS.md).
-- Mobile is Flutter, UI-only with sample data first; Supabase later — see [mobile TASKS](mobile/TASKS.md). Expo was removed 2026-11-05.
+- Web: the live site works, on the version before Express. The Express version waits for a server host. Steps: [web TASKS](web/TASKS.md).
+- Desktop: released builds use the old tables and need a new build.
+- Mobile: Flutter. Sign-in, reminders, tasks and todos use Supabase; the other screens still use sample data. See [mobile TASKS](mobile/TASKS.md).
 
 ## Decisions
 
-- One Supabase project for all surfaces. Apps do not change the database.
-- `project_for`: `null` = personal, UUID = client. `raised_by`: `workspace` \| `client`. Projects use `is_active`, not archive.
-- Theme is not stored per user. Device default + local choice. `df_profiles` holds on/off prefs such as `page_transitions`.
-- 2026-12-18: new, smaller `df_` tables replaced the old ones, which stay as `old_…` until the owner drops them. Desktop and mobile builds from before then no longer work.
-- 2026-12-18: the web app goes through an Express API (`apps/web/server`), still on the Supabase database. The owner chose this over moving to Neon. Mobile keeps using Supabase directly.
-- Stored times are display text like `"10:00 AM"` so web and mobile agree.
-- Sign-out uses `scope: "local"` so the shared demo account is not signed out everywhere.
-
-- 2026-12-16: the brand manifest moved from JSON to `brand_manifest.ts` (typed, `as const`); `generate-brand-dart.mjs` now runs with Bun so it can import it. Docs trimmed: each CLAUDE.md loads only its RULES. A Stop hook in `.claude/` checks changed files (120-line limit, typecheck, lint).
-
-- 2026-12-18: the web client, the Express server and `brand_manifest.js` are plain JavaScript (owner decision). Only the `assistant` Edge Function is still TypeScript, until the AI backend replaces it.
+- One Supabase project for all apps. Apps never change the database.
+- 2026-12-18: new, smaller `df_` tables replaced the old ones. Those stay as `old_…` until the owner drops them.
+- 2026-12-18: web and desktop go through an Express API. The owner chose to keep the Supabase database instead of moving to Neon. Mobile keeps using Supabase directly.
+- 2026-12-18: client, server and `brand_manifest.js` are plain JavaScript.
+- 2026-12-18: the assistant moved from a Supabase Edge Function into Express. The old function stays online until the Express version is live, because the live site uses it.
+- `project_for`: empty means personal, an id means that client. `raised_by`: `workspace` or `client`.
+- Times are stored as text like `"10:00 AM"`, so web and mobile agree.
+- Signing out ends the session on that device only, so the shared demo account stays signed in elsewhere.
 
 ## Ops
 
-- Web: https://dayflow-web-version.vercel.app (Vercel, redeploys on push). Desktop: [GitHub Releases](https://github.com/farhan-6710/dayflow/releases).
-- Brand manifest lives at the repo root (`brand_manifest.js`). Web imports it by relative path; mobile reads a generated Dart file because Flutter cannot read TypeScript. `bun run build` fails if that file is stale.
-- Supabase: migrations the owner asks for are written in `scripts/migrations/` and applied through the Supabase MCP connector (project `woitixlwfncszdmapqll`), then verified; steps in [DATABASE.md](DATABASE.md#applying-migrations). No Drizzle or Supabase CLI migrations. The owner deploys the `assistant` Edge Function (`GEMINI_API_KEY` secret).
-- Do not commit `.env` or secrets.
+- Web: https://dayflow-web-version.vercel.app (Vercel, redeploys on push to `main`). Desktop: [GitHub Releases](https://github.com/farhan-6710/dayflow/releases).
+- `bun run build` fails when the generated theme or the mobile brand file is out of date.
+- Migrations: written in `scripts/migrations/`, applied through the Supabase connector when the owner asks ([DATABASE.md](DATABASE.md#applying-migrations)).
+- A Stop hook in `.claude/` checks changed files: 120 lines at most, and lint.

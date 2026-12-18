@@ -12,7 +12,7 @@ export default function DeleteReminderDialog({ reminder, onClose }) {
   const deleteMutation = useMutation({
     mutationFn: () => deleteReminder(reminder.id),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.REMINDERS });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.REMINDERS });
       showToast("success", "Reminder deleted.");
       onClose();
     },

@@ -10,7 +10,6 @@ import TablePagination from "@/components/shared/TablePagination";
 import { Button } from "@/components/ui/button";
 import { PROJECTS_GRID_CLASS, projectsColumns } from "@/constants/projects/directory";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { usePagination } from "@/hooks/shared/usePagination";
 import { reorderProjects } from "@/services/projects/projectsService";
 import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
@@ -19,7 +18,6 @@ import { reorderItems } from "@/utils/shared/reorderItems";
 import { showToast } from "@/utils/shared/showToast";
 
 export default function ProjectsTable({ projects, isLoading, onCreate, onEdit, onDelete }) {
-  const { user } = useAuth();
   const queryClient = useQueryClient();
 
   // The filters above the table
@@ -31,13 +29,15 @@ export default function ProjectsTable({ projects, isLoading, onCreate, onEdit, o
   const reorderMutation = useMutation({
     mutationFn: reorderProjects,
     onError: () => showToast("error", "Couldn't save the new order. Check your connection and try again."),
-    onSettled: () => void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROJECTS }),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROJECTS });
+    },
   });
 
   // Show the new order at once, then save it
   const reorder = (ids) => {
     const { items, orderedIds } = reorderItems(projects, ids);
-    queryClient.setQueryData(QUERY_KEYS.PROJECTS_OF_USER(user?.id ?? ""), items);
+    queryClient.setQueryData(QUERY_KEYS.PROJECTS, items);
     reorderMutation.mutate(orderedIds);
   };
 

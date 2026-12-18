@@ -24,17 +24,17 @@ The tables named `old_…` are the database before 2026-12-18. The app cannot re
 | `project_for` | `null` = personal; client UUID = client project |
 | `is_active` | Active / inactive (no archive) |
 | `raised_by` | `workspace` or `client` |
-| `owner_user_id` | Workspace owner of a client |
+| `owner_user_id` | The freelancer a client belongs to |
 | `portal_enabled` | The "Portal access" switch on the client's page |
 | `auth_user_id` | The client's own login, set on their first visit |
 
-Web and desktop read and write through `apps/web/server/routes/`. Mobile uses Supabase directly, with its names in `apps/mobile/lib/services/db.dart`.
+Web and desktop read and write through `apps/web/server/controllers/`. Mobile uses Supabase directly, with its names in `apps/mobile/lib/services/db.dart`.
 
 ## Client portal
 
 A client gets access when their freelancer turns on `portal_enabled` and they visit with the same confirmed email. After that only `auth_user_id` and the switch count.
 
-- Express does this for the web app in `routes/portal.js` and `projectAccess.js`.
+- Express does this for the web app in `controllers/portalController.js` and `projectAccess.js`.
 - The database has the same rules for direct access: `link_client_portal_user()` (true or false), `fetch_client_portal_projects()` and RLS. When one side changes, change the other.
 - A trigger on `df_clients` ignores `auth_user_id` from direct access, and clears it and the switch when the email changes.
 
@@ -48,7 +48,7 @@ Clients read activities on shared projects and write only with `raised_by = 'cli
 
 **Functions / triggers:** `link_client_portal_user`, `fetch_client_portal_projects`, `protect_client_login`, `handle_new_user`, `handle_updated_at`
 
-**Migrations:** `scripts/migrations/001`–`008` are the whole schema; a new database runs them in order. `007` put the old tables aside as `old_…`, `008` created the `df_` tables, and `scripts/db/copy_old_data.sql` copied the data (2026-12-18, all 14 tables matched). `006` adds the public `note-images` Storage bucket (5 MB, PNG/JPEG/GIF/WebP; signed-in users upload to and delete from only their own `<user id>/` folder); the owner had it applied on 2026-12-08. New migrations continue from `009`, append-only; never edit an applied file. The older 001–043 chain is in git history.
+**Migrations:** `scripts/migrations/001`–`008` are the whole schema; a new database runs them in order. `007` put the old tables aside as `old_…`, `008` created the `df_` tables. The data was copied on 2026-12-18 and all 14 tables matched; that script is in git history (`git show d6d94f7:scripts/db/copy_old_data.sql`). `006` adds the public `note-images` Storage bucket (5 MB, PNG/JPEG/GIF/WebP; signed-in users upload to and delete from only their own `<user id>/` folder); the owner had it applied on 2026-12-08. New migrations continue from `009`, append-only; never edit an applied file. The older 001–043 chain is in git history.
 
 ## Applying migrations
 
@@ -82,7 +82,7 @@ pg_dump -Fc -f full.dump
 pg_dump --schema=public --data-only --no-owner -f data.sql
 ```
 
-Rebuild from a backup taken **before** 2026-12-18 19:00: run `001`–`006`, load the data as below, then run `007`, `008` and `scripts/db/copy_old_data.sql`. `load_backup.py` does not know the `df_` tables; restore later backups from `full.dump` with `pg_restore`.
+Rebuild from a backup taken **before** 2026-12-18 19:00: run `001`–`006`, load the data as below, then run `007`, `008` and the copy script from git history. `load_backup.py` does not know the `df_` tables; restore later backups from `full.dump` with `pg_restore`.
 
 Loading an old backup: `scripts/db/load_backup.py` leaves out tables and columns the schema no longer has, loads parents first in one transaction, and prints row counts to compare with `row-counts.txt`:
 
