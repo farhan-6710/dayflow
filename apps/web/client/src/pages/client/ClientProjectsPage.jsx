@@ -7,8 +7,10 @@ import ErrorBanner from "@/components/shared/ErrorBanner";
 import ListingSearchInput from "@/components/shared/ListingSearchInput";
 import PageHeader from "@/components/shared/PageHeader";
 import ProjectChip from "@/components/shared/ProjectChip";
+import TablePagination from "@/components/shared/TablePagination";
 import { buildClientProjectPath } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { usePagination } from "@/hooks/shared/usePagination";
 import { cn } from "@/lib/utils";
 import { fetchPortalProjects } from "@/services/client-portal/clientPortalService";
 import { matchesListingSearch } from "@/utils/shared/listingSearch";
@@ -24,11 +26,12 @@ export default function ClientProjectsPage() {
     queryFn: fetchPortalProjects,
   });
 
-  // Get the projects that match the search
+  // Get the projects that match the search, then one page of them
   const isFiltered = search.trim() !== "";
-  const visibleProjects = (projects.data ?? []).filter((project) => 
+  const visibleProjects = (projects.data ?? []).filter((project) =>
     matchesListingSearch(search, [project.name, project.provider_name]),
   );
+  const pagination = usePagination(visibleProjects, search);
 
   // Render the projects page
   return (
@@ -50,20 +53,23 @@ export default function ClientProjectsPage() {
           emptyDescription={
             isFiltered ? "Try a different search." : "Projects appear here once a freelancer shares them with you."
           }
-          headerAside={<ListingSearchInput value={search} onChange={setSearch} placeholder="Search projects" />}
+          headerAside={<ListingSearchInput value={search} onChange={setSearch} placeholder="Search projects…" />}
+          footer={<TablePagination pagination={pagination} noun="projects" />}
         >
-          {visibleProjects.map((project) => (
+          {pagination.pageItems.map((project, index) => (
             <DirectoryTableRow
               key={project.id}
               to={buildClientProjectPath(project.id)}
               label={`Open ${project.name}`}
-              className={cn("grid items-center gap-2 md:gap-4", GRID_CLASS)}
+              className={cn("grid items-center gap-x-4 gap-y-1 md:py-2", GRID_CLASS)}
             >
               <div className="flex min-w-0 items-center gap-3">
+                <span className="w-6 shrink-0 text-right text-sm tabular-nums">{pagination.rangeStart + index}.</span>
                 <ProjectChip name={project.name} color={project.color_hex} />
                 <span className="truncate">{project.name}</span>
               </div>
-              <p className="truncate text-sm text-muted-foreground">{project.provider_name}</p>
+              {/* On phones the name sits under the project's name, past the number and the chip */}
+              <p className="truncate pl-21 text-sm text-muted-foreground md:pl-0">{project.provider_name}</p>
             </DirectoryTableRow>
           ))}
         </DirectoryTable>

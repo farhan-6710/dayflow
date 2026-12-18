@@ -36,7 +36,7 @@ export default function StatCard({ card }) {
           </span>
         </div>
         <div className="mt-2 flex min-w-0 items-baseline gap-2">
-          <p className="min-w-14 shrink-0 text-2xl leading-none tabular-nums sm:text-3xl">{card.value}</p>
+          <p className="min-w-14 shrink-0 sm:min-w-0 text-2xl leading-none tabular-nums sm:text-3xl">{card.value}</p>
           {card.description && (
             <p className="min-w-0 text-xs leading-snug text-muted-foreground text-pretty">{card.description}</p>
           )}

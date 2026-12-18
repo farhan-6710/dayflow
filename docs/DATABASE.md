@@ -72,6 +72,7 @@ Taken by the owner before any schema change with `pg_dump` (`full.dump` in custo
 |------|--------|--------------|
 | 2026-12-07 | `~/my-work/backups/dayflow/2026-12-07/` (`full.dump`, `schema.sql`, `data.sql`, `row-counts.txt`; rows added later that day are only in the live database) | The 2026-12-07 database clean-up |
 | 2026-12-18, 18:53 IST | `~/my-work/backups/dayflow/2026-12-18/` (the same four files). Checked: `full.dump` reads to the end and the row counts of all 15 tables match the live database | Migrations 007 and 008 (new `df_` tables) |
+| 2026-12-19, 02:34 IST | `~/my-work/backups/dayflow/2026-12-19-demo-account/` (`demo-account.json`, `note-images/`). Only the demo account's `df_` rows and its one image, not a full backup. Checked: row counts and ids match the live database | Deleting the demo account and signing up again. Restored into the new login the same day; every row matches |
 
 Take one (the password stays in your shell, never in a file):
 

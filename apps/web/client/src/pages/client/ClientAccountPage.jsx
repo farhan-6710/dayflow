@@ -1,4 +1,5 @@
 import {
+  CLIENT_PORTAL_ANALYTICS_PATH,
   CLIENT_PORTAL_DASHBOARD_PATH,
   CLIENT_PORTAL_PROJECTS_PATH,
   CLIENT_PORTAL_SETTINGS_PATH,
@@ -10,8 +11,8 @@ export default function ClientAccountPage() {
     <AccountView
       roleLabel="Client portal"
       homePath={CLIENT_PORTAL_DASHBOARD_PATH}
-      tasksPath={CLIENT_PORTAL_PROJECTS_PATH}
       projectsPath={CLIENT_PORTAL_PROJECTS_PATH}
+      analyticsPath={CLIENT_PORTAL_ANALYTICS_PATH}
       settingsPath={CLIENT_PORTAL_SETTINGS_PATH}
       showStats={false}
     />

@@ -39,7 +39,11 @@ export default function ClientProjectDetailPage() {
   if (projects.isPending) {
     return (
       <Phantom>
-        <PageHeader heading="A project name" description="Shared by a freelancer" />
+        <PageHeader
+          leading={<div className="size-14 rounded-xl" />}
+          heading="A project name"
+          description="Shared by a freelancer"
+        />
         <ClientActivitiesSkeleton title="Activities" />
       </Phantom>
     );
@@ -73,12 +77,8 @@ export default function ClientProjectDetailPage() {
   return (
     <>
       <PageHeader
-        heading={
-          <span className="flex min-w-0 items-center gap-3">
-            <ProjectChip name={project.name} color={project.color_hex} className="size-11 text-base" />
-            <span className="min-w-0 break-words">{project.name}</span>
-          </span>
-        }
+        leading={<ProjectChip name={project.name} color={project.color_hex} className="size-14 rounded-xl text-xl" />}
+        heading={<span className="break-words">{project.name}</span>}
         description={`Shared by ${project.provider_name}`}
       />
       <ClientActivitiesBlock activities={activities} projectId={project.id} raisedBy="client" />

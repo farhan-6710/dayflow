@@ -4,11 +4,10 @@ Only what is left to do. What is built: [PRD](../PRD.md) and [ARCHITECTURE](./AR
 
 ## 1. Try the Express version on the real project (owner)
 
-Everything below passed on test data: 241 API checks, the main forms and every page in the browser. Not tried yet: real Supabase, Google, emails and Gemini.
+Everything below passed on test data: 241 API checks, the main forms and every page in the browser. On the real project these work: opening every workspace page, password and Google sign-in, Google sign-up, the sign-up form with its confirmation email, setting a password, and asking the assistant a question.
 
-- [ ] Fill in `apps/web/server/.env`: `SUPABASE_PUBLISHABLE_KEY` and `GEMINI_API_KEY` are new
-- [ ] Sign in, Google, sign-up email, password reset, email change
-- [ ] A note image, the assistant, drag to reorder
+- [ ] Password reset and email change
+- [ ] Add, edit and delete items, a note image, drag to reorder
 
 ## 2. Go live (owner)
 

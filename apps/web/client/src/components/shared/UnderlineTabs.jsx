@@ -11,7 +11,7 @@ export default function UnderlineTabs({ label, value, onChange, options }) {
             value={optionValue}
             // These tabs filter or switch what is on the page, so there is no tab panel to point at
             aria-controls={undefined}
-            className="group flex-none font-normal"
+            className="group flex-none font-normal max-sm:px-2.5"
           >
             {Icon && <Icon className="size-4" aria-hidden="true" />}
             {optionLabel}

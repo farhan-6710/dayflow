@@ -9,7 +9,7 @@ export default function ActivityGroups({ rows, canEdit, raisedBy, onEdit, onDele
   ];
 
   return (
-    <div className="mt-3 grid gap-4 @3xl:grid-cols-2 @3xl:gap-6 @3xl:[&>*+*]:border-l @3xl:[&>*+*]:border-border @3xl:[&>*+*]:pl-6">
+    <div className="mt-5 grid gap-5 @3xl:grid-cols-2 @3xl:gap-6 @3xl:[&>*+*]:border-l @3xl:[&>*+*]:border-border @3xl:[&>*+*]:pl-6">
       {groups.map((group) => (
         <div key={group.title} className="min-w-0">
           <h3 className="mb-1 text-sm">

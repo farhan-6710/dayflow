@@ -21,6 +21,7 @@ export default function ActivityList({ rows, emptyLabel, canEdit, raisedBy, onEd
           key={row.id}
           row={row}
           canEdit={canEdit && (raisedBy === "workspace" || row.raisedBy === "client")}
+          keepMenuSpace={raisedBy === "client"}
           clientLabel={raisedBy === "client" ? "you" : "client"}
           onEdit={onEdit}
           onDelete={onDelete}

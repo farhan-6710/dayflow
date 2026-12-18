@@ -10,13 +10,14 @@ import { MIN_PASSWORD_LENGTH } from "@/constants/auth/auth";
 import { saveCodeVerifier, saveSession } from "@/lib/session";
 import { signup } from "@/services/auth/authService";
 
-export default function SignupForm({ homePath }) {
+// onConfirmationSent: called with the email when the account still needs confirming
+export default function SignupForm({ homePath, onConfirmationSent }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
 
-  // Check the form, then create the account. Without an email to confirm, the route guard opens the app
+  // Check the form, then create the account. With a session, the route guard opens the app
   const signUpMutation = useMutation({
     mutationFn: () => {
       if (!name.trim()) {
@@ -38,6 +39,7 @@ export default function SignupForm({ homePath }) {
         saveSession(session);
       } else {
         saveCodeVerifier(code_verifier);
+        onConfirmationSent(email.trim());
       }
     },
     onError: (signUpError) => setError(signUpError.message),
@@ -81,9 +83,6 @@ export default function SignupForm({ homePath }) {
           onChange={setPassword}
           disabled={signUpMutation.isPending}
         />
-        {signUpMutation.data?.session === null && (
-          <AuthFormAlert message="Account created. Check your inbox for the confirmation link." variant="success" />
-        )}
         {error && <AuthFormAlert message={error} variant="error" />}
         <SubmitButton loading={signUpMutation.isPending} className="w-full">
           Create account

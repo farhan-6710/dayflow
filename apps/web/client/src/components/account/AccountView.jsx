@@ -11,6 +11,7 @@ export default function AccountView({
   homePath,
   tasksPath,
   projectsPath,
+  analyticsPath,
   roleLabel,
   showStats,
 }) {
@@ -34,6 +35,7 @@ export default function AccountView({
             homePath={homePath}
             tasksPath={tasksPath}
             projectsPath={projectsPath}
+            analyticsPath={analyticsPath}
             settingsPath={settingsPath}
           />
         </div>
