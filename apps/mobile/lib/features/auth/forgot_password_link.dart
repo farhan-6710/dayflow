@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/services/auth_service.dart';
+import 'package:dayflow/constants/app_urls.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/safe_link.dart';
@@ -12,7 +12,7 @@ class ForgotPasswordLink extends StatelessWidget {
   const ForgotPasswordLink({super.key});
 
   Future<void> _open(BuildContext context) async {
-    final opened = await SafeLink.open(AuthService.forgotPasswordUrl);
+    final opened = await SafeLink.open(AppUrls.forgotPassword);
     if (!opened && context.mounted) {
       showAppToast(context, 'Could not open the browser');
     }

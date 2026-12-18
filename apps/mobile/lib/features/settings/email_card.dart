@@ -10,8 +10,8 @@ import 'package:dayflow/widgets/app_confirm_dialog.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
 import 'package:dayflow/widgets/app_toast.dart';
 
-/// The sign-in email, and a field to change it. On web this sends
-/// verification links; here the change applies at once, in memory.
+/// The sign-in email, and a field to change it. It changes once the links
+/// in both inboxes are opened.
 class EmailCard extends StatefulWidget {
   const EmailCard({super.key});
 

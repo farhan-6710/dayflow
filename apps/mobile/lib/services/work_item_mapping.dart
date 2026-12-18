@@ -15,14 +15,17 @@ abstract final class WorkItemMapping {
         (status) => status.dbValue == row['status'],
         orElse: () => TaskStatus.todo,
       ),
+      description: row['description'] as String?,
+      priority: row['priority'] as String,
     );
   }
 
-  /// The columns the app edits. Description and priority are left alone.
   static Map<String, Object?> taskToRow(Task task) {
     final date = task.date;
     return {
       'title': task.title,
+      'description': task.description,
+      'priority': task.priority,
       'status': task.status.dbValue,
       'due_date': date == null ? null : DateFormatters.isoDate(date),
       'due_time': task.start,

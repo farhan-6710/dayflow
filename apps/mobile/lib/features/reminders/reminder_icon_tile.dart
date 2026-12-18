@@ -1,14 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 
 /// The pale square behind a reminder's icon.
 class ReminderIconTile extends StatelessWidget {
-  const ReminderIconTile({super.key, required this.reminder});
-
-  final Reminder reminder;
+  const ReminderIconTile({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -20,9 +17,10 @@ class ReminderIconTile extends StatelessWidget {
         color: palette.tileWarm,
         borderRadius: BorderRadius.circular(AppRadius.tile),
       ),
-      child: RotationTransition(
-        turns: AlwaysStoppedAnimation(reminder.iconTurns),
-        child: Icon(reminder.icon, size: 28, color: palette.foreground),
+      child: Icon(
+        Icons.notifications_none_rounded,
+        size: 28,
+        color: palette.foreground,
       ),
     );
   }

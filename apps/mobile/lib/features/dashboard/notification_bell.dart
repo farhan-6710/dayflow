@@ -16,9 +16,7 @@ class NotificationBell extends StatelessWidget {
     return ValueListenableBuilder(
       valueListenable: AppDataScope.of(context).notifications,
       builder: (context, notifications, _) {
-        final unread = notifications
-            .where((n) => !n.read && !n.forClient)
-            .length;
+        final unread = notifications.length;
         return IconButton(
           tooltip: unread == 0
               ? 'Notifications'

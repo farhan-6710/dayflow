@@ -1,33 +1,38 @@
 import 'package:dayflow/models/has_id.dart';
 
-// The three kinds live in a part file: a sealed class's subtypes must share
+// The kinds live in a part file: a sealed class's subtypes must share
 // its library, and the part keeps each file short.
 part 'activity_kinds.dart';
 
 /// Where an activity stands, with the web's labels.
 enum ActivityStatus {
-  pending('Pending'),
-  inProgress('In progress'),
-  completed('Completed');
+  pending('Pending', 'pending'),
+  inProgress('In progress', 'in_progress'),
+  completed('Completed', 'completed');
 
-  const ActivityStatus(this.label);
+  const ActivityStatus(this.label, this.dbValue);
 
   final String label;
+
+  /// The value the API uses.
+  final String dbValue;
 
   bool get isOpen => this != completed;
 }
 
-/// The three activity types, as tabs: plural and singular labels.
+/// The two kinds of activity with a list, as tabs: plural and singular labels.
 enum ActivityKind {
   task('Tasks', 'Task'),
-  meeting('Meetings', 'Meeting'),
-  call('Calls', 'Call');
+  meeting('Meetings', 'Meeting');
 
   const ActivityKind(this.label, this.singular);
 
   final String label;
   final String singular;
 }
+
+/// A project an activity can go on.
+typedef ActivityProject = ({String id, String name});
 
 /// Who raised an activity, like `raised_by`.
 enum RaisedBy { workspace, client }
@@ -43,17 +48,20 @@ enum ActivityPriority {
 }
 
 enum MeetingVenue {
-  clientLocation('Client location'),
-  inOffice('In office'),
-  online('Online');
+  clientLocation('Client location', 'client_location'),
+  inOffice('In office', 'in_office'),
+  online('Online', 'online');
 
-  const MeetingVenue(this.label);
+  const MeetingVenue(this.label, this.dbValue);
 
   final String label;
+
+  /// The value the API uses.
+  final String dbValue;
 }
 
-/// A client activity on a project: a task, a meeting or a call (the three
-/// `client_activity_*` tables). Times are display text, as stored.
+/// A client activity on a project: a task or a meeting. Times are display
+/// text, as stored.
 sealed class ClientActivity implements HasId {
   const ClientActivity({
     required this.id,
@@ -74,14 +82,13 @@ sealed class ClientActivity implements HasId {
   final ActivityStatus status;
   final RaisedBy raisedBy;
 
-  /// When it is due (task) or starts (meeting, call).
+  /// When it is due (task) or starts (meeting).
   final DateTime date;
   final String time;
 
   ActivityKind get kind => switch (this) {
     ActivityTask() => ActivityKind.task,
     ActivityMeeting() => ActivityKind.meeting,
-    ActivityCall() => ActivityKind.call,
   };
 
   /// The same activity in another status.

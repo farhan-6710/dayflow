@@ -1,10 +1,11 @@
 # DayFlow mobile
 
-Flutter app for Android and iOS on the same Supabase project as web. Sign-in, Daily Reminders, tasks and todos use Supabase; other screens still run on sample data until their phase connects them.
+Flutter app for Android and iOS. All its data comes from the Express API in `apps/web/server`, as for web; it never talks to Supabase.
 
 ## Commands (from `apps/mobile`)
 
 ```bash
+# needs the server running (apps/web/server) and its address in env.json
 flutter run --dart-define-from-file=env.json            # env.json: copy env.example.json (git-ignored)
 flutter build apk --release --dart-define-from-file=env.json
 dart format .

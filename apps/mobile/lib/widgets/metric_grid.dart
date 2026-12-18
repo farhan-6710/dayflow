@@ -21,18 +21,22 @@ class MetricGrid extends StatelessWidget {
       spacing: AppSpace.md,
       children: [
         for (var i = 0; i < items.length; i += 2)
-          Row(
-            spacing: AppSpace.md,
-            children: [
-              Expanded(
-                child: _MetricCard(item: items[i], roundTile: roundTile),
-              ),
-              Expanded(
-                child: i + 1 < items.length
-                    ? _MetricCard(item: items[i + 1], roundTile: roundTile)
-                    : const SizedBox.shrink(),
-              ),
-            ],
+          // Both cards of a row are as high as the one with the longer label.
+          IntrinsicHeight(
+            child: Row(
+              spacing: AppSpace.md,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _MetricCard(item: items[i], roundTile: roundTile),
+                ),
+                Expanded(
+                  child: i + 1 < items.length
+                      ? _MetricCard(item: items[i + 1], roundTile: roundTile)
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            ),
           ),
       ],
     );

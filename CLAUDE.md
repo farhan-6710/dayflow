@@ -1,6 +1,6 @@
 # DayFlow
 
-Freelancer workspace with a portal for their clients, on one Supabase project (logins, Postgres, images): a web app with a Tauri 2 desktop shell (`apps/web/client`), its Express API (`apps/web/server`) and a Flutter app for Android and iOS (`apps/mobile`). Each app has its own `CLAUDE.md` with its commands; it loads when you work in that folder.
+Freelancer workspace with a portal for their clients, on one Supabase project (logins, Postgres, images): a web app with a Tauri 2 desktop shell (`apps/web/client`), a Flutter app for Android and iOS (`apps/mobile`), and the Express API both use (`apps/web/server`). Each app has its own `CLAUDE.md` with its commands; it loads when you work in that folder.
 
 Stack: Vite, React 19, JavaScript, Tailwind CSS 4, shadcn/ui, Tauri 2; Express; Flutter; Supabase; Bun.
 

@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:dayflow/models/has_id.dart';
 import 'package:dayflow/utils/time_text.dart';
 
-/// A daily reminder card: one row of the `reminders` table.
+/// A daily reminder card: one row of the API's `/reminders`.
 class Reminder implements HasId {
   const Reminder({
     required this.id,
@@ -11,14 +11,9 @@ class Reminder implements HasId {
     required this.description,
     required this.time,
     required this.days,
-    this.icon = defaultIcon,
-    this.iconTurns = 0,
     this.isDisabled = false,
     this.disabledUntil,
   });
-
-  /// The icon of every reminder that isn't sample data (the table has none).
-  static const defaultIcon = Icons.notifications_none_rounded;
 
   @override
   final String id;
@@ -27,10 +22,6 @@ class Reminder implements HasId {
 
   /// When it fires, as display text ("7:00 AM"), like `reminder_time`.
   final String time;
-  final IconData icon;
-
-  /// Rotates the icon: the Material dumbbell is diagonal, and the reference's is level.
-  final double iconTurns;
 
   /// Which days repeat, Monday first (seven values).
   final List<bool> days;

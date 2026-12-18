@@ -9,7 +9,7 @@ import 'package:dayflow/utils/time_ago.dart';
 import 'package:dayflow/widgets/app_card.dart';
 import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/app_section_header.dart';
-import 'package:dayflow/widgets/app_toast.dart';
+import 'package:dayflow/widgets/save_with_toast.dart';
 
 /// A titled card of unread notifications, newest first, each with Mark read.
 class NotificationList extends StatelessWidget {
@@ -24,30 +24,31 @@ class NotificationList extends StatelessWidget {
   final List<AppNotification> notifications;
   final String emptyMessage;
 
-  void _markRead(BuildContext context, AppNotification notification) {
-    AppDataScope.of(context).notifications.update(notification.markedRead());
-    showAppToast(context, 'Marked as read');
-  }
+  Future<bool> _markRead(BuildContext context, AppNotification notification) =>
+      saveWithToast(
+        context,
+        () => AppDataScope.of(context).notifications.markRead(notification),
+        done: 'Marked as read',
+        failed: 'Could not mark it as read',
+      );
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
     final now = DateTime.now();
-    final sorted = [...notifications]
-      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
     return AppCard(
       padding: const EdgeInsets.all(AppSpace.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           AppSectionHeader(title: title),
-          if (sorted.isEmpty)
+          if (notifications.isEmpty)
             AppEmptyState(
               icon: Icons.notifications_off_outlined,
               title: 'All caught up',
               message: emptyMessage,
             ),
-          for (final (index, notification) in sorted.indexed) ...[
+          for (final (index, notification) in notifications.indexed) ...[
             if (index > 0) const Divider(),
             Padding(
               key: ValueKey(notification.id),

@@ -1,11 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/data/list_store.dart';
 import 'package:dayflow/models/note.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
-import 'package:dayflow/widgets/app_toast.dart';
+import 'package:dayflow/widgets/save_with_toast.dart';
 
 /// The note's more menu: Duplicate, and Delete after a confirmation.
 /// Both act on the saved note.
@@ -14,15 +13,14 @@ class NoteMenu extends StatelessWidget {
 
   final Note note;
 
-  void _duplicate(BuildContext context) {
-    AppDataScope.of(context).notes.add(
-      note.copyWith(
-        id: ListStore.newId(),
-        title: '${note.displayTitle} (copy)',
-      ),
-    );
-    showAppToast(context, 'Note duplicated');
-  }
+  Future<bool> _duplicate(BuildContext context) => saveWithToast(
+    context,
+    () =>
+        AppDataScope.of(context).notes
+            .create(note.copyWith(title: '${note.displayTitle} (copy)')),
+    done: 'Note duplicated',
+    failed: 'Could not duplicate the note',
+  );
 
   Future<void> _delete(BuildContext context) async {
     final confirmed = await showAppConfirmDialog(
@@ -32,10 +30,15 @@ class NoteMenu extends StatelessWidget {
       confirmLabel: 'Delete',
     );
     if (!confirmed || !context.mounted) return;
-    AppDataScope.of(context).notes.remove(note.id);
-    showAppToast(context, 'Note deleted');
+    final navigator = Navigator.of(context);
+    final deleted = await saveWithToast(
+      context,
+      () => AppDataScope.of(context).notes.delete(note),
+      done: 'Note deleted',
+      failed: 'Could not delete the note',
+    );
     // Skips the unsaved-changes check: the note is gone either way.
-    Navigator.of(context).pop();
+    if (deleted) navigator.pop();
   }
 
   @override

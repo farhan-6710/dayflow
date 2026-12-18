@@ -9,8 +9,8 @@ import 'package:dayflow/widgets/app_card.dart';
 import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/app_section_header.dart';
-import 'package:dayflow/widgets/app_toast.dart';
 import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/save_with_toast.dart';
 
 /// Docs, tickets and articles kept with a project: add, open, edit, delete.
 class ReferenceLinksSection extends StatelessWidget {
@@ -31,8 +31,12 @@ class ReferenceLinksSection extends StatelessWidget {
       form: LinkForm(projectId: projectId),
     );
     if (link == null || !context.mounted) return;
-    store.add(link);
-    showAppToast(context, 'Link added');
+    await saveWithToast(
+      context,
+      () => store.create(link),
+      done: 'Link added',
+      failed: 'Could not save the link',
+    );
   }
 
   @override

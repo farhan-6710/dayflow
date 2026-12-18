@@ -1,6 +1,11 @@
 # Architecture — DayFlow (mobile)
 
-A Flutter app for iOS and Android. Sign-in, Daily Reminders, the Tasks calendar and dashboard todos use the shared Supabase project; every other screen still works on in-memory dummy data and moves to Supabase one phase at a time. Reminders: [REMINDERS.md](./REMINDERS.md). What to build: [DESIGN.md](./DESIGN.md). Shared product and data: [PRD](../PRD.md).
+A Flutter app for iOS and Android. Everything it shows comes from the same Express API as the web app. It never talks to Supabase. The API itself: [web ARCHITECTURE](../web/ARCHITECTURE.md#api). Reminders: [REMINDERS.md](./REMINDERS.md). Look: [DESIGN.md](./DESIGN.md).
+
+```text
+screen → <feature>_actions / widget → AppData list → service → ApiClient ─► Express (:4000) ─► Supabase
+chat screen → ChatData → ChatService ─► Express, with live messages over Socket.IO
+```
 
 ## Stack
 
@@ -8,14 +13,26 @@ Flutter `>=3.47` (built and tested on 3.50), Dart SDK `^3.13.7`, Material 3. Dep
 
 | Package | Why |
 |---------|-----|
-| `material_ui` | Flutter's official Material library. It moved out of the SDK in Flutter 3.47, and `package:flutter/material.dart` is deprecated. Import `package:material_ui/material_ui.dart`. |
-| `url_launcher` | Opens reference links, websites and email addresses outside the app (http, https and mailto only, through `utils/safe_link.dart`). |
-| `flutter_markdown_plus` | Renders a note's Markdown in its Preview tab. It still uses the SDK's old Material types, so it can't read our `material_ui` theme: `note_markdown_style.dart` sets every style from our tokens. |
-| `supabase_flutter` | Auth (email, Google through the browser and `dayflow://auth/callback`) and data. It saves the session and handles the deep link itself. |
-| `flutter_local_notifications`, `timezone`, `flutter_timezone` | Reminder alerts the phone fires on its own at local time ([REMINDERS.md](./REMINDERS.md)). |
+| `material_ui` | Flutter's official Material library. It moved out of the SDK in Flutter 3.47, and `package:flutter/material.dart` is deprecated. Import `package:material_ui/material_ui.dart` |
+| `http` | Every request to the API |
+| `socket_io_client` | New chat messages the moment they are sent |
+| `shared_preferences` | Keeps the login on the phone |
+| `app_links` | Brings Google sign-in and email links (`dayflow://auth/callback`) back to the app |
+| `url_launcher` | Opens links, websites, email addresses and video meetings outside the app |
+| `flutter_markdown_plus` | Renders a note's Markdown in its Preview tab. It still uses the SDK's old Material types, so `note_markdown_style.dart` sets every style from our tokens |
+| `flutter_local_notifications`, `timezone`, `flutter_timezone` | Reminder alerts the phone fires on its own at local time ([REMINDERS.md](./REMINDERS.md)) |
 | `flutter_lints` (dev) | Analysis, plus `always_use_package_imports` in `analysis_options.yaml` |
 
-Local state uses `StatefulWidget` and `setState`. Animation uses Flutter's built-in implicit widgets. The chart is a `CustomPainter`. Fonts (Ovo, Young Serif) are bundled. Icons come from Material's outlined set. Supabase values come from `--dart-define-from-file=env.json` (copy `env.example.json`; `env.json` is git-ignored): only `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, the same public values as web. Run with `flutter run --dart-define-from-file=env.json`. Add a package only under the rule in [DESIGN.md](./DESIGN.md#dependencies).
+State uses `setState` and `ValueNotifier`, animation the built-in implicit widgets, and the chart a `CustomPainter`. Add a package only under the rule in [DESIGN.md](./DESIGN.md#dependencies).
+
+## Addresses
+
+`env.json` (copy `env.example.json`; git-ignored) goes in through `--dart-define-from-file=env.json`. `constants/app_urls.dart` reads it.
+
+| Name | Is |
+|------|----|
+| `API_URL` | The Express API. From the Android emulator your computer is `http://10.0.2.2:4000`. From a real phone it is your computer's address on the Wi-Fi, such as `http://192.168.1.20:4000`. A release build needs an `https` address |
+| `WEB_URL` | The web app, for the video call page. Without it: the live site |
 
 ## Folders
 
@@ -25,75 +42,66 @@ apps/mobile/
   fonts/             Ovo, Young Serif
   lib/
     main.dart
-    app/             DayFlowApp (portal and tab state), AppRouter (named routes),
-                     TabShell with AppShell and ClientPortalShell, destinations,
-                     bottom bar, drawer, FadingPage
-    theme/           app_colors (the only hex values), AppPalette, text styles,
-                     dimensions, AppTheme
-    constants/       app_routes, app_assets, demo_account, demo_client, more_menu,
+    app/             DayFlowApp (who is signed in, portal and tab), AppRouter (named routes),
+                     TabShell with AppShell and ClientPortalShell, bottom bar, drawer
+    theme/           app_colors (the only theme colours), AppPalette, text styles, dimensions
+    constants/       app_urls, app_routes, app_assets, project_colors, demo_account, more_menu,
                      brand_manifest.dart (generated)
-      dummy_data/    dummy projects, clients, links, notes, tasks, todos, reminders,
-                     client activities, messages, notifications
     models/          immutable data classes (Project, Client, Note, ClientActivity, ...)
-    data/            ListStore, AppData and AccountState (in-memory), AppDataScope
+    services/        everything outside the app: ApiClient, SessionStore, one service per API
+                     area, reminder_alerts (the phone's notifications)
+    data/            AppData and its lists, PortalData, ChatData, AppDataScope
     utils/           date and time text, safe links, time ago
-    widgets/         widgets used by more than one feature (PageScaffold, AppCard, ...)
+    widgets/         widgets used by more than one feature
     features/<name>/ <name>_screen.dart plus that feature's widgets, flat
-  test/              helpers, smoke tests, interaction tests, data tests
+  test/              tests, the in-memory server (fake_server.dart) and its sample data (dummy_data/)
 ```
 
-Features are `auth`, `dashboard`, `tasks`, `projects` (with project detail and notes), `clients` (with client detail and Conversation), `client_activities`, `reminders`, `notifications`, `analytics`, `account`, `settings`, `client_portal` and `more`. Features never import each other, except `client_activities`, which the project, client and portal pages share (as on web). Each feature folder is flat: the screen and its pieces sit side by side. Add a subfolder only when a feature grows well beyond a handful of files.
+Features never import each other, except `client_activities`, which the project, client and portal pages share (as on web). A widget moves to `widgets/` only once a second feature uses it.
 
-A widget moves to `widgets/` only once a second feature uses it. Code used by only one widget stays in that file as a private class.
+## Requests and login
 
-## Layers
+- `ApiClient` sends every request. It adds the login token, renews it one minute before it runs out (requests at the same moment share one renewal), and turns a failure into an `ApiException` with the server's own message. A `401`, or a refused renewal, signs out. No connection never does.
+- `SessionStore` keeps the tokens and the user on the phone, as the web app keeps them in the browser.
+- `AuthService` calls `/auth`. Its `changes` stream drives the app: an account opens the workspace and loads everything; none shows Sign in, empties every list and cancels the alerts.
+- Google, sign-up and email-change links send the browser to the live site's `/auth/desktop-oauth-bridge` (allow-listed, also used by desktop). It forwards the `code` to `dayflow://auth/callback` (Android intent filter, iOS URL scheme), and `AuthService` trades it at `/auth/exchange`. Flutter's own deep links are off, so it does not open the link as a page.
+- Forgot password opens the web form, so the whole reset stays in one browser.
 
-| Layer | Where | Does |
-|-------|-------|------|
-| UI | `features/`, `widgets/`, `app/` | Builds widgets, forms and local UI state (filter, search text, selected day) |
-| Logic | plain Dart files in a feature (`dashboard_stats`, `completion_data`, `task_queries`, `reminder_schedule`, `activity_meta`, `analytics_stats`, `portal_scope`) and model methods (`StatusFilter.matches`, `withStatus`) | Rules and counts the UI asks for. No widgets, so unit tested |
-| Data | `models/`, `data/`, `constants/dummy_data/` | Immutable models, the in-memory stores and the dummy values |
+## Data
 
-## Dummy data and stores
+`DayFlowApp` creates one `AppData` and provides it with `AppDataScope` above `MaterialApp`, so sheets and dialogs reach it.
 
-Dummy data lives in `lib/constants/dummy_data/`, like the web app's constants: `DummyProjects`, `DummyClients`, `DummyLinks`, `DummyTodos` and `DummyReminders` are fixed lists; `DummyNotes`, `DummyActivities`, `DummyMessages` and `DummyNotifications` are dated around today. `DummyTasks.build(now)` makes tasks from three months back to the end of next month, like the web's `seed:present-month-tasks` (fixed random seed; past tasks ~88% done, the rest missed or in progress; future tasks to do).
+| Class | Holds |
+|-------|-------|
+| `ServerList<T>` | One list from the server, with `loading` and `error`. `create`, `save` and `delete` go to the server first; the list changes only once they worked, and a failure throws |
+| `OrderedList<T>` | A `ServerList` you can drag into order: todos and notes |
+| `ReminderData` | The reminders. Every load and change also schedules the phone's alerts again |
+| `PortalData` | What freelancers share with the signed-in client, and whether the user is a client at all |
+| `ChatData` | One open chat. It lives as long as the Chat tab shows |
+| `AccountState` | Profile and settings. The theme stays on the phone |
 
-`DayFlowApp` creates one `AppData` and provides it with `AppDataScope` above `MaterialApp`, so sheets and dialogs can reach it. `AppData` holds one `ListStore<T>` per list (a `ValueNotifier` with `add`, `update`, `remove`, `move`). Every change replaces the list with a new unmodifiable one. Widgets listen with `ValueListenableBuilder` (or `ListenableBuilder` for the dashboard, which follows tasks and projects). Counts such as Total, Active, Pending and the chart are always derived from the lists, never stored. Everything resets when the app restarts.
-
-`AppData` also cascades deletes as on web: a project takes its notes, links and activities with it; a client takes their Conversation, and their projects become personal. `AccountState` holds the profile (Sign in checks its email and password; Settings can change them) and the settings (theme, page transitions, notification switches).
-
-Each add or edit opens `showFormSheet` with a form (`ProjectForm`, `ClientForm`, `TaskForm`, `ReminderForm`, `TodoForm`, `LinkForm`, `ActivityForm`). The form is built on `SheetForm`, which checks every field, toasts if one is wrong, and returns the new item. The screen or row then writes it to the store and toasts. Deletes confirm first through `AppRowMenu`.
+- Tasks, todos, reminders, projects, clients, notes and notifications load on sign-in and each time the app comes back to the front. Links, activities and private notes load when their page opens. Every page can be pulled down to load again.
+- Screens save through `<feature>_actions.dart` and `saveWithToast`, which toasts the result or the reason it failed. Deleting a project or client also drops what belonged to it (`app_data_relations.dart`), as the server does.
+- Counts are always derived from the lists, never stored.
+- Rows become models in the service of that area, or in a `*_mapping.dart` beside it when there is more to convert.
+- The server replaces whole rows on `PUT`, so a model carries what the app does not show: a task's description and priority, and a longer meeting's end date.
 
 ## Navigation
 
-There is no router package. Each portal is a `TabShell`: one selected destination (a `ValueNotifier` owned by `DayFlowApp`), every page mounted in a `Stack` and faded with `FadingPage`, so pages keep their filters, search and selected day. The workspace (`AppShell`, `AppDestination`) has five tabs plus Daily Reminders in the drawer; the client portal (`ClientPortalShell`, `PortalDestination`) has Home, Projects, Alerts and More.
+There is no router package. Each portal is a `TabShell`: every tab stays mounted in a `Stack` and fades, so it keeps its filters and search. The workspace has Home, Tasks, Projects, Clients and More, plus Daily Reminders in the drawer. The client portal (More → Client Portal) has Home, Projects and More. `PortalGate` shows its pages, or says that this account is no client.
 
-Pages opened on top (project, note, client, notifications, analytics, account, settings, portal project) use named routes: names in `constants/app_routes.dart` (like the web's route constants), screens built by `AppRouter` in `app/`. Features call `Navigator.pushNamed`, so they never import each other. Shared names build the page of the portal that is showing (Analytics, Account). Account's quick links switch the shell's tab through the same notifier. Revisit `go_router` only with deep links (see below).
+Pages on top use named routes: names in `constants/app_routes.dart`, screens in `AppRouter`. Features call `Navigator.pushNamed`, so they never import each other.
 
-The client portal opens from More → Client Portal as the dummy client Eat Rite (`DemoClient`). `PortalScope` limits it to that client's projects and their activities, like the portal RPCs; the client can raise activities and edit only the ones they raised.
+## Theme and brand
 
-## State and data flow
+`AppTheme` builds light and dark from one `AppPalette` each; widgets read it through `context.palette`. Colours are copied from `shared/brand/theme.json` into `theme/app_colors.dart`. A project's `color_hex` is a key, as on web: `constants/project_colors.dart` maps the presets to their theme shades.
 
-`DayFlowApp` holds which portal shows (none means Sign in) and each portal's tab. Everything else lives in `AppData` (above); the app's theme follows `AccountState.settings`. There is no provider or state package. Nothing is persisted.
+Brand copy comes from `lib/constants/brand_manifest.dart`, generated from the root `brand_manifest.js` by `bun run brand:generate` in `apps/web/client`. Do not edit it by hand.
 
-## Theme
+## Tests
 
-`AppTheme` builds the light and dark `ThemeData` from one `AppPalette` each. The palette is a `ThemeExtension`, and widgets read it through `context.palette`. Shared component looks live in the theme: the filled and outlined button shape, plus the input fill and borders. Widgets set only what differs, such as a size or colour. Text styles are in `AppTextStyles`; spacing, radii, sizes and the card shadow are in `app_dimensions.dart`.
-
-## Tokens and brand
-
-Colours come from `shared/brand/theme.json`. For this milestone they are copied once into `theme/app_colors.dart`, and nowhere else. A later step can generate that file from the JSON, as the web does for CSS.
-
-Brand copy comes from `lib/constants/brand_manifest.dart`. `bun run brand:generate` in `apps/web/client` generates it from the root `brand_manifest.js`. Flutter cannot read a JavaScript file, so the generated file is the bridge. Do not edit it by hand. It starts with `// dart format off`, so `dart format .` leaves it alone and `bun run build`'s staleness check keeps passing.
+Widget tests run the app's real services against `test/fake_server.dart`, the API in memory, through `http`'s `MockClient`. Only the phone's alerts and the live chat connection are replaced (`fake_services.dart`).
 
 ## Deploy
 
-Not released. Bundle id is `com.dayflow.dayflow` for now (see [MEMORY.md](./MEMORY.md)).
-
-## Services and Supabase
-
-`lib/services/` holds every outside call: `supabase_setup.dart` (starts the client), `auth_service.dart`, `reminder_service.dart` (with `reminder_mapping.dart`), `task_service.dart` and `todo_service.dart` (with `work_item_mapping.dart`), `db.dart` (table and column names) and `reminder_alerts.dart` (local notifications). `AppServices` bundles them; `DayFlowApp(services: ...)` takes fakes in tests.
-
-`DayFlowApp` listens to the Supabase session: a session (saved or new) opens the workspace and loads reminders; none shows Sign in and cancels every alert. Coming back to the front reloads reminders. `AppData.reminders`, `.tasks` and `.todos` are `ReminderData`, `TaskData` and `TodoData` (list, loading, error): each save goes to Supabase first and the list changes once it worked (reminders then reschedule their alerts). `AppData.loadAll()` and `clearAll()` run on sign-in, resume and sign-out. Screens save through `<feature>_actions.dart` and `widgets/save_with_toast.dart`, which toasts the result. Other stores move the same way, one phase at a time, so screens keep their widgets.
-
-Google, sign-up and email-change links send the browser to the live site's `/auth/desktop-oauth-bridge` (allow-listed, also used by desktop), which forwards the `code` to `dayflow://auth/callback` (Android intent filter, iOS URL scheme); supabase_flutter then finishes the sign-in. Supabase does not redirect to `dayflow://` itself; Forgot password opens the web form, so the whole reset stays in one browser. Sign-out is `scope: local`, as on web. No state, router or model packages were needed.
+Not released. A release needs the hosted server's address in `API_URL`. Bundle id is `com.dayflow.dayflow` for now (see [MEMORY.md](./MEMORY.md)).

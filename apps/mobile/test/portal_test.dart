@@ -1,15 +1,20 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'fake_services.dart';
 import 'helpers.dart';
 
-/// The client portal, opened from More as the dummy client Eat Rite.
+/// The client portal, opened from More as the sample client Eat Rite.
 void main() {
   setUpAll(loadFonts);
 
-  Future<void> enterPortal(WidgetTester tester, {Size? size}) async {
+  Future<void> enterPortal(
+    WidgetTester tester, {
+    Size? size,
+    FakeServer? server,
+  }) async {
     useSize(tester, size ?? const Size(390, 844));
-    await enterApp(tester);
+    await enterApp(tester, server: server);
     await openTab(tester, 'More');
     await scrollTo(tester, find.text('Client Portal'));
     await tester.tap(find.text('Client Portal').hitTestable());
@@ -18,13 +23,16 @@ void main() {
 
   testWidgets('More opens the portal on its dashboard', (tester) async {
     await enterPortal(tester);
-    expect(find.text('Projects and activities for Eat Rite.'), findsOneWidget);
-    expect(find.text('Calls attended'), findsOneWidget);
+    expect(
+      find.text('Projects and activities shared with you.'),
+      findsOneWidget,
+    );
+    expect(find.text('Meetings completed'), findsOneWidget);
   });
 
   testWidgets('every portal tab renders on a small phone', (tester) async {
     await enterPortal(tester, size: const Size(310, 640));
-    for (final tab in ['Projects', 'Alerts', 'More', 'Home']) {
+    for (final tab in ['Projects', 'More', 'Home']) {
       await openTab(tester, tab);
       expect(tester.takeException(), isNull);
     }
@@ -57,14 +65,17 @@ void main() {
     await fillSheetAndSave(tester, ['Add a holiday banner']);
     expect(find.text('Task added'), findsOneWidget);
     await scrollTo(tester, find.text('Add a holiday banner'));
-    expect(find.textContaining('Raised by client'), findsWidgets);
+    expect(find.textContaining('Raised by you'), findsWidgets);
   });
 
-  testWidgets('Alerts lists the client\'s updates', (tester) async {
-    await enterPortal(tester);
-    await openTab(tester, 'Alerts');
-    expect(find.text('Meeting booked').hitTestable(), findsOneWidget);
-    expect(find.text('Lunch Time').hitTestable(), findsNothing);
+  testWidgets('an account that is no client is told what to do', (
+    tester,
+  ) async {
+    await enterPortal(tester, server: FakeServer()..isClient = false);
+    expect(
+      find.text("This account isn't linked to a client").hitTestable(),
+      findsOneWidget,
+    );
   });
 
   testWidgets('portal Analytics counts the client\'s activities', (

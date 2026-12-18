@@ -1,5 +1,5 @@
 /// The signed-in account as the app shows it: name and email come from the
-/// Supabase session; the password lives only in Supabase Auth.
+/// login and the profile.
 class Profile {
   const Profile({
     required this.name,

@@ -28,7 +28,7 @@ abstract final class MoreMenu {
     route: AppRoutes.settings,
   );
 
-  /// The workspace's More list. The portal has Notifications as a tab.
+  /// The workspace's More list. Only the workspace has notifications.
   static const workspace = [analytics, notifications, account, settings];
   static const clientPortal = [analytics, account, settings];
 

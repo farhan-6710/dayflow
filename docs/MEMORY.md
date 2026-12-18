@@ -6,13 +6,13 @@ Short durable facts and ops for every app. App detail: [web MEMORY](web/MEMORY.m
 
 - Web: the live site works, on the version before Express. The Express version waits for a server host. Steps: [web TASKS](web/TASKS.md).
 - Desktop: released builds use the old tables and need a new build.
-- Mobile: Flutter. Sign-in, reminders, tasks and todos use Supabase; the other screens still use sample data. See [mobile TASKS](mobile/TASKS.md).
+- Mobile: Flutter, not released. Everything goes through the Express API; not tried on a phone yet. See [mobile TASKS](mobile/TASKS.md).
 
 ## Decisions
 
 - One Supabase project for all apps. Apps never change the database.
 - 2026-12-18: new, smaller `df_` tables replaced the old ones. Those stay as `old_…` until the owner drops them.
-- 2026-12-18: web and desktop go through an Express API. The owner chose to keep the Supabase database instead of moving to Neon. Mobile keeps using Supabase directly.
+- 2026-12-18: web and desktop go through an Express API. The owner chose to keep the Supabase database instead of moving to Neon. Mobile followed on 2026-12-19, so no app talks to Supabase itself.
 - 2026-12-18: client, server and `brand_manifest.js` are plain JavaScript.
 - 2026-12-18: the assistant moved from a Supabase Edge Function into Express. The old function stays online until the Express version is live, because the live site uses it.
 - `project_for`: empty means personal, an id means that client. `raised_by`: `workspace` or `client`.

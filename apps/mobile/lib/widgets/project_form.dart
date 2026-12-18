@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/constants/dummy_data/dummy_projects.dart';
+import 'package:dayflow/constants/project_colors.dart';
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/data/list_store.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/widgets/active_switch.dart';
 import 'package:dayflow/widgets/app_dropdown_field.dart';
@@ -44,13 +43,13 @@ class _ProjectFormState extends State<ProjectForm> {
         isActive: _isActive,
       );
     }
-    const colors = DummyProjects.newColors;
+    final colors = ProjectColors.presets;
     final now = DateTime.now();
     return Project(
-      id: ListStore.newId(),
+      id: '',
       name: _name.text.trim(),
       clientId: _clientId,
-      color: colors[projectCount % colors.length],
+      colorHex: colors[projectCount % colors.length],
       createdAt: now,
       updatedAt: now,
       isActive: _isActive,

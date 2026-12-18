@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/constants/demo_client.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/account/account_stats.dart';
 import 'package:dayflow/features/account/profile_edit_card.dart';
@@ -29,19 +28,17 @@ class AccountScreen extends StatelessWidget {
     return ListenableBuilder(
       listenable: Listenable.merge([
         data.account.profile,
-        data.tasks.items,
+        data.tasks,
         data.projects,
-        data.reminders.items,
-        data.activities,
+        data.reminders,
+        data.portal.changes,
       ]),
       builder: (context, _) => DetailScaffold(
         title: 'Your profile',
         children: [
           ProfileSummaryCard(
             profile: data.account.profile.value,
-            roleLabel: portal == Portal.client
-                ? 'Client · ${data.clientName(DemoClient.id)}'
-                : 'Workspace owner',
+            roleLabel: portal == Portal.client ? 'Client' : 'Workspace owner',
           ),
           const SizedBox(height: AppSpace.lg),
           const ProfileEditCard(),

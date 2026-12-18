@@ -9,7 +9,7 @@ import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/app_section_header.dart';
 
-/// Todos from Supabase: add, tick, edit, delete, and drag the handle to
+/// The todos: add, tick, edit, delete, and drag the handle to
 /// reorder. Each change is saved, then toasted.
 class TodoListCard extends StatelessWidget {
   const TodoListCard({super.key});
@@ -32,13 +32,9 @@ class TodoListCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpace.sm),
           ListenableBuilder(
-            listenable: Listenable.merge([
-              data.items,
-              data.loading,
-              data.error,
-            ]),
+            listenable: data.changes,
             builder: (context, _) {
-              final todos = data.items.value;
+              final todos = data.value;
               if (todos.isEmpty && data.loading.value) {
                 return const Padding(
                   padding: EdgeInsets.all(AppSpace.lg),

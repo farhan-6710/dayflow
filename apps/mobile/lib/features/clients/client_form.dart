@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/data/list_store.dart';
 import 'package:dayflow/features/clients/client_extra_fields.dart';
 import 'package:dayflow/models/client.dart';
 import 'package:dayflow/widgets/active_switch.dart';
@@ -46,7 +45,7 @@ class _ClientFormState extends State<ClientForm> {
   }
 
   Client _build() => Client(
-    id: widget.initial?.id ?? ListStore.newId(),
+    id: widget.initial?.id ?? '',
     company: _company.text.trim(),
     contact: _contact.text.trim(),
     email: _mail.text.trim(),

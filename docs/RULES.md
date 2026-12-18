@@ -15,7 +15,7 @@ How code is written in every DayFlow app, for every agent and developer. App-spe
 
 ## Security and scope
 - App work never changes the database: no schema, RLS or data edits. The one exception is a migration the owner asked for, written append-only in `scripts/migrations/` and applied through the Supabase MCP connector as [DATABASE.md](./DATABASE.md#applying-migrations) describes.
-- Access is decided on the server, never in the UI: in Express for web and desktop ([web RULES](./web/RULES.md#server)), by row-level security for mobile. Owners by `user_id` / `owner_user_id`; clients only through portal access ([DATABASE.md](./DATABASE.md#client-portal)); clients write activities only with `raised_by = 'client'`.
+- Access is decided on the server, never in the UI: in Express, for every app ([web RULES](./web/RULES.md#server)). Apps never talk to Supabase themselves. Owners by `user_id` / `owner_user_id`; clients only through portal access ([DATABASE.md](./DATABASE.md#client-portal)); clients write activities only with `raised_by = 'client'`.
 - Auth redirect paths stay exactly as listed in [web ARCHITECTURE](./web/ARCHITECTURE.md#auth-redirect-paths). Use Supabase Auth sessions. Follow [SECURITY.md](./SECURITY.md).
 - Never commit `.env`, `env.json`, credentials or keys. Build only what [PRD.md](./PRD.md) covers, and check the impact before anything destructive.
 

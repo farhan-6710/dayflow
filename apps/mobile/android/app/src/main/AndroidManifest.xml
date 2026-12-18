@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Supabase. Debug builds get it from src/debug; release builds need it here. -->
+    <!-- The Express API. Debug builds get it from src/debug; release builds need it here. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Reminder alerts: put them back after a restart, and fire them on the minute.
          Android 13+ grants USE_EXACT_ALARM at install; without it Android 14+ denies
@@ -34,6 +34,8 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- app_links handles dayflow:// links, so Flutter must not open them as pages. -->
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
             <!-- Google sign-in and email links return here: dayflow://auth/callback -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>

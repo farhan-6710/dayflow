@@ -7,6 +7,7 @@ import 'package:dayflow/models/status_filter.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/app_search_field.dart';
+import 'package:dayflow/widgets/load_error.dart';
 import 'package:dayflow/widgets/metric_grid.dart';
 import 'package:dayflow/widgets/page_scaffold.dart';
 import 'package:dayflow/widgets/project_actions.dart';
@@ -42,6 +43,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
         final active = projects.where((project) => project.isActive).length;
         return PageScaffold(
           title: 'Projects',
+          onRefresh: data.projects.load,
           actions: [
             AppIconButton(
               icon: Icons.search_rounded,
@@ -58,6 +60,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
             ),
           ],
           children: [
+            LoadError(list: data.projects),
             MetricGrid(
               roundTile: true,
               items: [

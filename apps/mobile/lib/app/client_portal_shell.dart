@@ -6,10 +6,9 @@ import 'package:dayflow/constants/more_menu.dart';
 import 'package:dayflow/features/client_portal/portal_dashboard_screen.dart';
 import 'package:dayflow/features/client_portal/portal_projects_screen.dart';
 import 'package:dayflow/features/more/more_screen.dart';
-import 'package:dayflow/features/notifications/notifications_screen.dart';
 import 'package:dayflow/models/portal.dart';
 
-/// The client portal: Home, Projects, Alerts and More.
+/// The client portal: Home, Projects and More.
 class ClientPortalShell extends StatelessWidget {
   const ClientPortalShell({
     super.key,
@@ -29,9 +28,6 @@ class ClientPortalShell extends StatelessWidget {
       pageFor: (destination) => switch (destination) {
         PortalDestination.home => const PortalDashboardScreen(),
         PortalDestination.projects => const PortalProjectsScreen(),
-        PortalDestination.notifications => const NotificationsScreen(
-          forClient: true,
-        ),
         PortalDestination.more => MoreScreen(
           portal: Portal.client,
           items: MoreMenu.clientPortal,

@@ -43,7 +43,11 @@ class ClientOverview extends StatelessWidget {
         (
           icon: Icons.key_outlined,
           label: 'Portal Access',
-          value: client.hasSignedIn ? 'Signed in before' : 'Not signed in yet',
+          value: switch (client) {
+            Client(hasPortalAccess: false) => 'Off',
+            Client(hasSignedIn: true) => 'On, connected',
+            _ => 'On, not signed in yet',
+          },
         ),
       ],
     );

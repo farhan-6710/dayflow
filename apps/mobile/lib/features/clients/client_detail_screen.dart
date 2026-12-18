@@ -6,10 +6,11 @@ import 'package:dayflow/features/clients/client_sections.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/detail_scaffold.dart';
+import 'package:dayflow/widgets/load_error.dart';
 import 'package:dayflow/widgets/underline_tabs.dart';
 
 /// One client: header with its actions, then Overview, Projects, Activities
-/// and Conversation.
+/// and Private notes. Activities and notes load when the page opens.
 class ClientDetailScreen extends StatefulWidget {
   const ClientDetailScreen({super.key, required this.clientId});
 
@@ -23,6 +24,32 @@ class _ClientDetailScreenState extends State<ClientDetailScreen> {
   ClientSection _section = ClientSection.overview;
 
   @override
+  void initState() {
+    super.initState();
+    // After the first frame: loading tells the widgets that are being built.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+  }
+
+  Future<void> _load() async {
+    final data = AppDataScope.of(context);
+    final id = widget.clientId;
+    final projectIds = {
+      for (final project in data.projects.value)
+        if (project.clientId == id) project.id,
+    };
+    await Future.wait([
+      data.activities.loadPart(
+        () => data.services.activities.fetchForClient(id),
+        (activity) => projectIds.contains(activity.projectId),
+      ),
+      data.clientNotes.loadPart(
+        () => data.services.clientNotes.fetchFor(id),
+        (note) => note.clientId == id,
+      ),
+    ]);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final data = AppDataScope.of(context);
     return ListenableBuilder(
@@ -30,7 +57,7 @@ class _ClientDetailScreenState extends State<ClientDetailScreen> {
         data.clients,
         data.projects,
         data.activities,
-        data.messages,
+        data.clientNotes,
       ]),
       builder: (context, _) {
         final client = data.clients.byId(widget.clientId);
@@ -49,7 +76,10 @@ class _ClientDetailScreenState extends State<ClientDetailScreen> {
         }
         return DetailScaffold(
           title: 'Client',
+          onRefresh: _load,
           children: [
+            for (final list in [data.activities, data.clientNotes])
+              LoadError(list: list),
             ClientDetailHeader(client: client),
             const SizedBox(height: AppSpace.md),
             UnderlineTabs(

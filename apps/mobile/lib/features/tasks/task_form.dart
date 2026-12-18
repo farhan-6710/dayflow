@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/data/list_store.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/app_dropdown_field.dart';
@@ -44,11 +43,13 @@ class _TaskFormState extends State<TaskForm> {
   }
 
   Task _build() => Task(
-    id: widget.initial?.id ?? ListStore.newId(),
+    id: widget.initial?.id ?? '',
     title: _title.text.trim(),
     date: DateFormatters.dayOf(_date),
     start: _start.text.isEmpty ? null : _start.text,
     status: _status,
+    description: widget.initial?.description,
+    priority: widget.initial?.priority ?? 'medium',
   );
 
   @override

@@ -2,16 +2,10 @@ import 'package:flutter/foundation.dart';
 
 import 'package:dayflow/models/has_id.dart';
 
-/// One in-memory list that tells its listeners when it changes.
+/// One list that tells its listeners when it changes.
 /// Every change replaces the list, so a list a widget holds never changes under it.
 class ListStore<T extends HasId> extends ValueNotifier<List<T>> {
   ListStore(List<T> initial) : super(List.unmodifiable(initial));
-
-  static int _counter = 0;
-
-  /// A new unique id for an item created in the app.
-  static String newId() =>
-      'new-${DateTime.now().microsecondsSinceEpoch}-${_counter++}';
 
   /// The item with [id], or null once it has been deleted.
   T? byId(String id) {

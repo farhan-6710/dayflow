@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/constants/demo_client.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/models/metric.dart';
 import 'package:dayflow/models/portal.dart';
@@ -9,18 +8,12 @@ import 'package:dayflow/models/portal.dart';
 /// shared projects and open and finished activities for a client.
 List<Metric> accountStats(AppData data, Portal portal) {
   if (portal == Portal.client) {
-    final projectIds = {
-      for (final project in data.projects.value)
-        if (project.clientId == DemoClient.id) project.id,
-    };
-    final activities = data.activities.value.where(
-      (activity) => projectIds.contains(activity.projectId),
-    );
+    final activities = data.portal.activities.value;
     final open = activities.where((activity) => activity.status.isOpen);
     return [
       Metric(
         label: 'Projects',
-        value: '${projectIds.length}',
+        value: '${data.portal.projects.value.length}',
         icon: Icons.folder_outlined,
       ),
       Metric(
@@ -35,7 +28,7 @@ List<Metric> accountStats(AppData data, Portal portal) {
       ),
     ];
   }
-  final pending = data.tasks.items.value.where((task) => task.status.isOpen);
+  final pending = data.tasks.value.where((task) => task.status.isOpen);
   return [
     Metric(
       label: 'Pending tasks',
@@ -49,7 +42,7 @@ List<Metric> accountStats(AppData data, Portal portal) {
     ),
     Metric(
       label: 'Reminders',
-      value: '${data.reminders.items.value.length}',
+      value: '${data.reminders.value.length}',
       icon: Icons.event_repeat_outlined,
     ),
   ];

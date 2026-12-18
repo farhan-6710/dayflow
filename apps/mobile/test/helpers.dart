@@ -1,10 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:dayflow/app/app.dart';
 
-import 'fakes.dart';
+import 'fake_services.dart';
 
 /// Tests use a blocky default font, so load the real ones to measure real text widths.
 Future<void> loadFonts() async {
@@ -23,16 +24,17 @@ void useSize(WidgetTester tester, Size size) {
   addTearDown(tester.view.reset);
 }
 
-/// Starts the app on fake services (no network), signed out.
-Future<void> startApp(WidgetTester tester) async {
-  await tester.pumpWidget(DayFlowApp(services: fakeServices()));
+/// Starts the app on an in-memory server (no network), signed out.
+Future<void> startApp(WidgetTester tester, {FakeServer? server}) async {
+  SharedPreferences.setMockInitialValues({});
+  final services = FakeServices(server ?? FakeServer());
+  await tester.pumpWidget(DayFlowApp(services: services));
   await tester.pumpAndSettle();
 }
 
 /// Starts the app and taps through sign in with the demo button.
-Future<void> enterApp(WidgetTester tester) async {
-  await tester.pumpWidget(DayFlowApp(services: fakeServices()));
-  await tester.pumpAndSettle();
+Future<void> enterApp(WidgetTester tester, {FakeServer? server}) async {
+  await startApp(tester, server: server);
   final demo = find.text('Continue with demo account');
   await tester.ensureVisible(demo);
   await tester.pumpAndSettle();

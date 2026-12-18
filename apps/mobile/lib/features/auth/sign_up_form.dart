@@ -14,7 +14,7 @@ Future<void> showSignUpSheet(BuildContext context) => showFormSheet<void>(
   form: const _SignUpForm(),
 );
 
-/// Supabase's minimum, as on web.
+/// The login service's minimum, as on web.
 const _minPasswordLength = 6;
 
 class _SignUpForm extends StatefulWidget {
@@ -40,7 +40,7 @@ class _SignUpFormState extends State<_SignUpForm> {
   }
 
   /// Stays open on failure so nothing typed is lost. With email confirmation
-  /// on, Supabase sends a link that opens the app signed in.
+  /// on, a link is emailed that opens the app signed in.
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) {
       showAppToast(context, 'Fix the highlighted fields first');

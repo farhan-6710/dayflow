@@ -34,7 +34,7 @@ class ReminderCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ReminderIconTile(reminder: reminder),
+              const ReminderIconTile(),
               const SizedBox(width: AppSpace.md),
               Expanded(
                 child: Column(

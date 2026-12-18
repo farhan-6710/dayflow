@@ -38,7 +38,7 @@ class AppRouter {
       AppRoutes.project => ProjectDetailScreen(projectId: argument! as String),
       AppRoutes.note => _note(argument! as NoteRouteArgs),
       AppRoutes.client => ClientDetailScreen(clientId: argument! as String),
-      AppRoutes.notifications => NotificationsScreen(forClient: _isClient),
+      AppRoutes.notifications => const NotificationsScreen(),
       AppRoutes.analytics =>
         _isClient ? const PortalAnalyticsScreen() : const AnalyticsScreen(),
       AppRoutes.account => AccountScreen(

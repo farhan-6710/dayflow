@@ -17,7 +17,7 @@ A workspace for freelancers to run clients, projects, tasks, notes, reminders an
 |---------|--------|
 | Web (`apps/web/client`, API in `apps/web/server`) | Shipped — workspace, client portal, public site |
 | Desktop (Tauri in `apps/web/client/src-tauri`) | Shipped builds — [releases](https://github.com/farhan-6710/dayflow/releases) |
-| Mobile (`apps/mobile`, Flutter) | Sign-in, reminders, tasks and todos use the database; other screens still use sample data |
+| Mobile (`apps/mobile`, Flutter) | Built, not released — workspace and client portal on the same API as web. Not on it: the assistant, note images, portal access switch; video calls open in the browser |
 
 ## Requirements
 
@@ -29,7 +29,7 @@ A workspace for freelancers to run clients, projects, tasks, notes, reminders an
 
 **Workspace**
 
-- Dashboard, tasks calendar, projects and notes, clients (with private notes), client activities (tasks, video meetings, chat), reminders, notifications, analytics, settings, Flowy assistant.
+- Dashboard, tasks calendar, projects and notes, clients (with private notes), client activities (tasks, video meetings, chat with reactions), reminders, notifications, analytics, settings, Flowy assistant.
 - Light and dark theme, responsive layouts, loading / empty / error states, confirmed deletes, mutation toasts.
 
 **Client portal**
@@ -52,7 +52,7 @@ A workspace for freelancers to run clients, projects, tasks, notes, reminders an
 
 - Web and desktop match the product above against real data.
 - Client portal works with a real client login.
-- Mobile UI matches the reference image (`apps/mobile/images/DayFlow Mobile App Showcase.png`); every screen uses the same Supabase project.
+- Mobile UI matches the reference image (`apps/mobile/images/DayFlow Mobile App Showcase.png`); every screen uses the same API as web.
 
 ## Docs
 

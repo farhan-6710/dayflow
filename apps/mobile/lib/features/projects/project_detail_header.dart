@@ -21,9 +21,10 @@ class ProjectDetailHeader extends StatelessWidget {
   final Project project;
   final String clientName;
 
-  void _delete(BuildContext context) {
-    ProjectActions.delete(context, project);
-    Navigator.of(context).pop(); // The project is gone, so leave its page.
+  Future<void> _delete(BuildContext context) async {
+    final navigator = Navigator.of(context);
+    // The project is gone, so leave its page.
+    if (await ProjectActions.delete(context, project)) navigator.pop();
   }
 
   @override
@@ -66,7 +67,7 @@ class ProjectDetailHeader extends StatelessWidget {
         ),
         AppRowMenu(
           itemName: project.name,
-          deleteMessage: "Its notes and links go too. This can't be undone.",
+          deleteMessage: "Its notes, links, activities and chat go too. This can't be undone.",
           onEdit: () => ProjectActions.edit(context, project),
           onDelete: () => _delete(context),
           extra: [

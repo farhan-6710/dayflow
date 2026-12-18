@@ -6,7 +6,7 @@ import 'package:dayflow/models/task.dart';
 import 'package:dayflow/widgets/form_sheet.dart';
 import 'package:dayflow/widgets/save_with_toast.dart';
 
-/// Add, edit and delete for calendar tasks. Each saves to Supabase, then toasts.
+/// Add, edit and delete for calendar tasks. Each saves, then toasts.
 abstract final class TaskActions {
   static const _failed = 'Could not save the task';
 
@@ -21,7 +21,7 @@ abstract final class TaskActions {
     if (task == null || !context.mounted) return;
     await saveWithToast(
       context,
-      () => tasks.add(task),
+      () => tasks.create(task),
       done: 'Task added',
       failed: _failed,
     );
@@ -37,16 +37,16 @@ abstract final class TaskActions {
     if (edited == null || !context.mounted) return;
     await saveWithToast(
       context,
-      () => tasks.update(edited),
+      () => tasks.save(edited),
       done: 'Task updated',
       failed: _failed,
     );
   }
 
   /// [AppRowMenu] has already confirmed it.
-  static Future<void> delete(BuildContext context, Task task) => saveWithToast(
+  static Future<bool> delete(BuildContext context, Task task) => saveWithToast(
     context,
-    () => AppDataScope.of(context).tasks.remove(task.id),
+    () => AppDataScope.of(context).tasks.delete(task),
     done: 'Task deleted',
     failed: 'Could not delete the task',
   );

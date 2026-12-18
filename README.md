@@ -4,21 +4,21 @@
 
 **Organize your day. Elevate your flow.**
 
-A workspace built for freelancers to manage clients, projects, tasks, meetings, notes, reminders, and more, all in one place. One Supabase project (logins, Postgres, image storage) serves every surface. Web and desktop go through a small Express API. Mobile talks to Supabase directly.
+A workspace built for freelancers to manage clients, projects, tasks, meetings, notes, reminders, and more, all in one place. One Supabase project (logins, Postgres, image storage) serves every surface, through one small Express API.
 
 | Package | Role | Dev URL |
 | --- | --- | --- |
 | `apps/web/client` | Vite + React app: workspace, client portal, public site | `http://localhost:5173` |
-| `apps/web/server` | Express API between the web app and Postgres | `http://localhost:4000` |
+| `apps/web/server` | Express API between every app and Supabase | `http://localhost:4000` |
 | `apps/web/client/src-tauri` | Tauri 2 desktop shell around the web build (macOS, Windows) | n/a |
-| `apps/mobile` | Flutter app. Sign-in, reminders, tasks and todos are real; other screens use sample data | n/a |
+| `apps/mobile` | Flutter app for Android and iOS, on the same API | n/a |
 
 ## Stack
 
 **Web:** Vite 8, React 19, JavaScript, React Router 7, Tailwind CSS 4, shadcn/ui (Radix), framer-motion, recharts, `@dnd-kit`, date-fns, sonner, next-themes, Embla carousel, TanStack Query, axios. Package manager: Bun.
 **Desktop:** Tauri 2 (Rust), `dayflow://` deep link for Google sign-in.
-**Mobile:** Flutter (Dart SDK ^3.13.7) with `supabase_flutter` and local notifications.
-**Backend:** Express 5 with `pg` (JavaScript, run by Bun) for the web app. It checks logins, runs the SQL, stores note images and answers the Flowy assistant (Gemini). Supabase holds the logins, the Postgres database with RLS, and the images.
+**Mobile:** Flutter (Dart SDK ^3.13.7) with `http`, `socket_io_client` and local notifications.
+**Backend:** Express 5 with `pg` (JavaScript, run by Bun). It checks logins, runs the SQL, stores note images and answers the Flowy assistant (Gemini). Supabase holds the logins, the Postgres database with RLS, and the images.
 
 Brand copy (name, tagline, descriptions, portals) lives in [`brand_manifest.js`](./brand_manifest.js). Web imports it directly; mobile reads a generated Dart file. Theme tokens live in [`shared/brand/theme.json`](./shared/brand/theme.json).
 
@@ -33,7 +33,7 @@ apps/
   web/server/           Express API: routes/ (addresses), controllers/ (what they do), assistant/, scripts/ (demo tasks)
   mobile/               Flutter app
 shared/brand/           theme.json (tokens) and the generated theme.css
-scripts/                migrations/ (schema 001–008) and db/ (backup loader)
+scripts/                migrations/ (schema 001–009) and db/ (backup loader)
 docs/                   PRD, RULES, MEMORY, DATABASE + web/ and mobile/ docs
 ```
 
@@ -62,7 +62,7 @@ Every value is explained in [`apps/web/server/.env.example`](./apps/web/server/.
 
 **Database:** the web app uses an existing Supabase project and never changes it. The whole schema is `scripts/migrations/001`–`009`; new changes are append-only files from `010`, applied through the Supabase MCP connector when the owner asks ([DATABASE](./docs/DATABASE.md#applying-migrations)). Backups and reloading: [DATABASE](./docs/DATABASE.md).
 
-Mobile: copy `apps/mobile/env.example.json` to `env.json`, fill it in, then `flutter run --dart-define-from-file=env.json`.
+Mobile: [apps/mobile/README.md](./apps/mobile/README.md). It needs the server too.
 
 ## Environment variables
 
@@ -76,8 +76,7 @@ Mobile: copy `apps/mobile/env.example.json` to `env.json`, fill it in, then `flu
 | `PORT`, `CLIENT_ORIGIN` | `apps/web/server/.env` | API port and the client addresses allowed to call it | Your choice |
 | `VITE_APP_ORIGIN` | `apps/web/client/.env` | Optional origin of the desktop OAuth bridge page (defaults to `siteUrl`) | Your deployed URL |
 | `SEED_YEAR`, `SEED_MONTH` | shell | Optional month for the demo seed | Your choice |
-
-Mobile reads its values from `apps/mobile/env.json` (copy `env.example.json`).
+| `API_URL`, `WEB_URL` | `apps/mobile/env.json` | The API and the web app, as the phone reaches them | [Mobile README](./apps/mobile/README.md) |
 
 ## Scripts
 

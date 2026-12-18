@@ -17,7 +17,7 @@ df_profiles (one row per login, with the settings)
   └── df_notifications
 ```
 
-`df_activity_messages` is the chat of a project (migration `009`). Only Express reads and writes it: RLS is on without policies, so mobile needs policies before it can have a chat. `df_activity_calls` is no longer used by the web app, but mobile and the current live site still read it.
+`df_activity_messages` is the chat of a project (migration `009`). Each side has one reaction per message, in its own column. Only Express reads and writes the table: RLS is on without policies. `df_activity_calls` is no longer used, but the current live site still reads it.
 
 The tables named `old_…` are the database before 2026-12-18. The app cannot reach them. They stay until the owner asks to drop them.
 
@@ -30,14 +30,14 @@ The tables named `old_…` are the database before 2026-12-18. The app cannot re
 | `portal_enabled` | The "Portal access" switch on the client's page |
 | `auth_user_id` | The client's own login, set on their first visit |
 
-Web and desktop read and write through `apps/web/server/controllers/`. Mobile uses Supabase directly, with its names in `apps/mobile/lib/services/db.dart`.
+Every app reads and writes through `apps/web/server/controllers/`.
 
 ## Client portal
 
 A client gets access when their freelancer turns on `portal_enabled` and they visit with the same confirmed email. After that only `auth_user_id` and the switch count.
 
-- Express does this for the web app in `controllers/portalController.js` and `projectAccess.js`.
-- The database has the same rules for direct access: `link_client_portal_user()` (true or false), `fetch_client_portal_projects()` and RLS. When one side changes, change the other.
+- Express does this in `controllers/portalController.js` and `projectAccess.js`.
+- The database has the same rules for direct access, which the current live site uses: `link_client_portal_user()` (true or false), `fetch_client_portal_projects()` and RLS. When one side changes, change the other.
 - A trigger on `df_clients` ignores `auth_user_id` from direct access, and clears it and the switch when the email changes.
 
 Clients read activities on shared projects and write only with `raised_by = 'client'`. Never grant `SELECT` on `auth.users`.

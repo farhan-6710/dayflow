@@ -5,7 +5,7 @@ import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/models/metric.dart';
 import 'package:dayflow/widgets/metric_grid.dart';
 
-/// Open tasks, completed tasks, meetings and calls, for a project or client.
+/// Open and completed tasks and meetings, for a project or client.
 class ActivitySummaryStats extends StatelessWidget {
   const ActivitySummaryStats({super.key, required this.activities});
 
@@ -23,19 +23,19 @@ class ActivitySummaryStats extends StatelessWidget {
           icon: Icons.checklist_rounded,
         ),
         Metric(
-          label: 'Completed',
+          label: 'Completed Tasks',
           value: '${totals.doneTasks}',
           icon: Icons.check_circle_outline_rounded,
         ),
         Metric(
-          label: 'Meetings',
-          value: '${totals.meetings}',
+          label: 'Open Meetings',
+          value: '${totals.openMeetings}',
           icon: Icons.event_outlined,
         ),
         Metric(
-          label: 'Calls',
-          value: '${totals.calls}',
-          icon: Icons.phone_outlined,
+          label: 'Completed Meetings',
+          value: '${totals.doneMeetings}',
+          icon: Icons.event_available_outlined,
         ),
       ],
     );

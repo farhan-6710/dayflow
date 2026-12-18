@@ -36,7 +36,7 @@ void main() {
       await tester.pumpAndSettle();
 
       await open(tester, 'Projects', 'Eat Rite site upkeep');
-      for (final section in ['Notes', 'References', 'Activities']) {
+      for (final section in ['Notes', 'References', 'Activities', 'Chat']) {
         // Tabs scroll sideways on a narrow phone.
         await tester.ensureVisible(find.text(section).last);
         await tester.pumpAndSettle();
@@ -47,7 +47,7 @@ void main() {
       await back(tester);
 
       await open(tester, 'Clients', 'Eat Rite');
-      for (final section in ['Projects', 'Activities', 'Conversation']) {
+      for (final section in ['Projects', 'Activities', 'Private notes']) {
         // Tabs scroll sideways on a narrow phone.
         await tester.ensureVisible(find.text(section).last);
         await tester.pumpAndSettle();

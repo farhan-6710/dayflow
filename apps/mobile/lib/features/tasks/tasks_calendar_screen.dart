@@ -14,7 +14,7 @@ import 'package:dayflow/widgets/app_search_field.dart';
 import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/page_scaffold.dart';
 
-/// A month grid, then the selected day's tasks, from Supabase. Opens on
+/// A month grid, then the selected day's tasks. Opens on
 /// today; pull down to reload.
 class TasksCalendarScreen extends StatefulWidget {
   const TasksCalendarScreen({super.key});
@@ -36,7 +36,7 @@ class _TasksCalendarScreenState extends State<TasksCalendarScreen> {
   Widget build(BuildContext context) {
     final data = AppDataScope.of(context).tasks;
     return ListenableBuilder(
-      listenable: Listenable.merge([data.items, data.loading, data.error]),
+      listenable: data.changes,
       builder: (context, _) => PageScaffold(
         title: 'Tasks Calendar',
         onRefresh: data.load,
@@ -75,7 +75,7 @@ class _TasksCalendarScreenState extends State<TasksCalendarScreen> {
                 MonthCalendarGrid(
                   month: _month,
                   selected: _selected,
-                  statuses: statusesByDay(data.items.value),
+                  statuses: statusesByDay(data.value),
                   onSelect: (date) => setState(() => _selected = date),
                 ),
               ],
@@ -90,12 +90,12 @@ class _TasksCalendarScreenState extends State<TasksCalendarScreen> {
                 onChanged: (value) => setState(() => _query = value),
               ),
             ),
-          if (data.loading.value && data.items.value.isEmpty)
+          if (data.loading.value && data.value.isEmpty)
             const Center(child: CircularProgressIndicator())
           else
             DayTaskList(
               day: _selected,
-              tasks: tasksOn(data.items.value, _selected, query: _query),
+              tasks: tasksOn(data.value, _selected, query: _query),
             ),
         ],
       ),

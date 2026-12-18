@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/data/list_store.dart';
 import 'package:dayflow/models/reference_link.dart';
 import 'package:dayflow/utils/safe_link.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
@@ -31,7 +30,7 @@ class _LinkFormState extends State<LinkForm> {
   }
 
   ReferenceLink _build() => ReferenceLink(
-    id: widget.initial?.id ?? ListStore.newId(),
+    id: widget.initial?.id ?? '',
     projectId: widget.projectId,
     url: _url.text.trim(),
     label: _label.text.trim(),

@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/auth/sign_in_screen.dart';
 import 'package:dayflow/theme/app_theme.dart';
 
+import 'fake_services.dart';
 import 'helpers.dart';
 
 /// Small, medium and large phones, and a tablet. Any layout overflow fails these tests.
@@ -34,7 +36,10 @@ void main() {
       testWidgets('sign in renders in $themeName on a $name', (tester) async {
         useSize(tester, size);
         await tester.pumpWidget(
-          MaterialApp(theme: theme, home: const SignInScreen()),
+          AppDataScope(
+            data: AppData(services: FakeServices(FakeServer())),
+            child: MaterialApp(theme: theme, home: const SignInScreen()),
+          ),
         );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);

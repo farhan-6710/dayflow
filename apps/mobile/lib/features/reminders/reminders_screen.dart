@@ -10,7 +10,7 @@ import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/page_scaffold.dart';
 
-/// Daily Reminders: one card per reminder, from Supabase. Opened from the
+/// Daily Reminders: one card per reminder. Opened from the
 /// drawer. Pull down to reload; the phone's alerts follow every change.
 class RemindersScreen extends StatelessWidget {
   const RemindersScreen({super.key});
@@ -19,14 +19,10 @@ class RemindersScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final reminders = AppDataScope.of(context).reminders;
     return ListenableBuilder(
-      listenable: Listenable.merge([
-        reminders.items,
-        reminders.loading,
-        reminders.error,
-      ]),
+      listenable: reminders.changes,
       builder: (context, _) {
         // Earliest time first, as on web.
-        final items = [...reminders.items.value]
+        final items = [...reminders.value]
           ..sort(
             (a, b) =>
                 TimeText.minutesOf(a.time)

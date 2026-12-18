@@ -3,25 +3,22 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/app/app_destination.dart';
+import 'package:dayflow/app/app_home.dart';
 import 'package:dayflow/app/app_router.dart';
-import 'package:dayflow/app/app_shell.dart';
-import 'package:dayflow/app/client_portal_shell.dart';
 import 'package:dayflow/app/portal_destination.dart';
 import 'package:dayflow/app/system_bars.dart';
 import 'package:dayflow/constants/brand_manifest.dart';
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/features/auth/sign_in_screen.dart';
+import 'package:dayflow/models/auth_account.dart';
 import 'package:dayflow/models/portal.dart';
 import 'package:dayflow/services/app_services.dart';
-import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/theme/app_theme.dart';
 
-/// The root widget. It owns [AppData], follows the Supabase session (none
-/// shows Sign in), and keeps which portal shows and each portal's tab.
+/// The root widget: owns [AppData], follows the sign-in, keeps the open portal.
 class DayFlowApp extends StatefulWidget {
   const DayFlowApp({super.key, this.services});
 
-  /// Fakes in tests; the real Supabase services otherwise.
+  /// Fakes in tests; the real services otherwise.
   final AppServices? services;
 
   @override
@@ -31,9 +28,11 @@ class DayFlowApp extends StatefulWidget {
 class _DayFlowAppState extends State<DayFlowApp> {
   late final _data = AppData(services: widget.services);
 
-  // Pages opened on top (Account's quick links) switch tabs through this.
   final _workspaceTab = ValueNotifier(AppDestination.home);
   final _portalTab = ValueNotifier(PortalDestination.home);
+
+  /// Whose data is loaded, or null.
+  String? _accountId;
 
   /// Null shows the sign-in screen.
   Portal? _portal;
@@ -46,7 +45,10 @@ class _DayFlowAppState extends State<DayFlowApp> {
     _session = _data.auth.changes.listen(_onSession);
     // Back in front: fetch again, which also picks up changes made on web.
     _lifecycle = AppLifecycleListener(
-      onResume: () => _portal == null ? null : _data.loadAll(),
+      onResume: () {
+        if (_portal != null) _data.loadAll();
+        if (_portal == Portal.client) _data.portal.load();
+      },
     );
   }
 
@@ -60,25 +62,29 @@ class _DayFlowAppState extends State<DayFlowApp> {
     super.dispose();
   }
 
-  /// Signed in (or a saved session on start): open the workspace and load.
-  /// Signed out: back to Sign in, with the data and alerts cleared.
+  /// Signed in, now or before: open the workspace and load. Signed out: clear
+  /// everything. A renewed login of the same person can only bring a new email.
   void _onSession(AuthAccount? account) {
-    if (account == null) {
-      _data.clearAll();
-      _openPortal(null);
-    } else if (_portal == null) {
-      _data.account.showAccount(account);
-      _data.loadAll();
-      _openPortal(Portal.workspace);
+    if (account != null && account.id == _accountId) {
+      return _data.account.showEmail(account.email);
     }
+    _accountId = account?.id;
+    _data.clearAll();
+    if (account == null) return _openPortal(null);
+    _data.account.showAccount(account);
+    _data.loadAll();
+    _openPortal(Portal.workspace);
   }
 
   /// Shows a portal, or the sign-in screen for null. A portal opens on Home.
-  void _openPortal(Portal? portal) => setState(() {
-    _portal = portal;
-    _workspaceTab.value = AppDestination.home;
-    _portalTab.value = PortalDestination.home;
-  });
+  void _openPortal(Portal? portal) {
+    if (portal == Portal.client) _data.portal.load();
+    setState(() {
+      _portal = portal;
+      _workspaceTab.value = AppDestination.home;
+      _portalTab.value = PortalDestination.home;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -101,17 +107,12 @@ class _DayFlowAppState extends State<DayFlowApp> {
           onGenerateRoute: router.build,
           builder: (context, child) =>
               SystemBars(child: child ?? const SizedBox.shrink()),
-          home: switch (_portal) {
-            null => const SignInScreen(),
-            Portal.workspace => AppShell(
-              tab: _workspaceTab,
-              onOpenPortal: _openPortal,
-            ),
-            Portal.client => ClientPortalShell(
-              tab: _portalTab,
-              onOpenPortal: _openPortal,
-            ),
-          },
+          home: AppHome(
+            portal: _portal,
+            workspaceTab: _workspaceTab,
+            portalTab: _portalTab,
+            onOpenPortal: _openPortal,
+          ),
         ),
       ),
     );

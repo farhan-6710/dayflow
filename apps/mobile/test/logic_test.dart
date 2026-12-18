@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/features/dashboard/completion_data.dart';
 import 'package:dayflow/features/dashboard/dashboard_stats.dart';
@@ -73,14 +72,8 @@ void main() {
   });
 
   group('nextReminderLabel', () {
-    Reminder reminder(String time, List<bool> days) => Reminder(
-      id: 'r',
-      title: 'R',
-      description: '',
-      time: time,
-      icon: Icons.alarm,
-      days: days,
-    );
+    Reminder reminder(String time, List<bool> days) =>
+        Reminder(id: 'r', title: 'R', description: '', time: time, days: days);
     const everyDay = [true, true, true, true, true, true, true];
 
     test('is today when the time is still to come', () {

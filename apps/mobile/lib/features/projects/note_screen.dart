@@ -1,15 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/data/list_store.dart';
 import 'package:dayflow/features/projects/note_body_editor.dart';
 import 'package:dayflow/features/projects/note_menu.dart';
 import 'package:dayflow/models/note.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_dropdown_field.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
-import 'package:dayflow/widgets/app_toast.dart';
 import 'package:dayflow/widgets/detail_scaffold.dart';
+import 'package:dayflow/widgets/save_with_toast.dart';
 import 'package:dayflow/widgets/unsaved_changes_guard.dart';
 
 /// One note: title, category and the Markdown body, with Save as the one
@@ -32,6 +31,7 @@ class _NoteScreenState extends State<NoteScreen> {
   late final _body = TextEditingController(text: _saved.body);
   late NoteCategory _category = _saved.category;
   late bool _isNew = widget.noteId == null;
+  bool _busy = false;
 
   Note _load() {
     final existing = widget.noteId == null
@@ -39,7 +39,7 @@ class _NoteScreenState extends State<NoteScreen> {
         : AppDataScope.of(context).notes.byId(widget.noteId!);
     return existing ??
         Note(
-          id: ListStore.newId(),
+          id: '',
           projectId: widget.projectId,
           title: '',
           body: '',
@@ -59,20 +59,26 @@ class _NoteScreenState extends State<NoteScreen> {
       _body.text != _saved.body ||
       _category != _saved.category;
 
-  void _save() {
+  /// What is typed stays on the screen if it can't be saved.
+  Future<void> _save() async {
     final store = AppDataScope.of(context).notes;
     final note = _saved.copyWith(
       title: _title.text.trim(),
       body: _body.text,
       category: _category,
     );
-    _isNew ? store.add(note) : store.update(note);
-    setState(() {
-      _saved = note;
-      _title.text = note.title;
-      _isNew = false;
-    });
-    showAppToast(context, 'Note saved');
+    setState(() => _busy = true);
+    await saveWithToast(
+      context,
+      () async {
+        _saved = _isNew ? await store.create(note) : await store.save(note);
+        _title.text = _saved.title;
+        _isNew = false;
+      },
+      done: 'Note saved',
+      failed: 'Could not save the note',
+    );
+    if (mounted) setState(() => _busy = false);
   }
 
   @override
@@ -85,7 +91,10 @@ class _NoteScreenState extends State<NoteScreen> {
         child: DetailScaffold(
           title: _isNew ? 'New note' : 'Note',
           actions: [
-            FilledButton(onPressed: _save, child: const Text('Save')),
+            FilledButton(
+              onPressed: _busy ? null : _save,
+              child: const Text('Save'),
+            ),
             if (!_isNew) NoteMenu(note: _saved),
           ],
           children: [

@@ -4,4 +4,6 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- The API on your computer has no https. Release builds need an https API_URL. -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>

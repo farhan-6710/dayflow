@@ -25,13 +25,13 @@ class DashboardScreen extends StatelessWidget {
     final now = DateTime.now();
     return ListenableBuilder(
       listenable: Listenable.merge([
-        data.tasks.items,
+        data.tasks,
         data.projects,
-        data.activities,
+        data.openActivities,
         data.account.profile,
       ]),
       builder: (context, _) {
-        final tasks = data.tasks.items.value;
+        final tasks = data.tasks.value;
         return PageScaffold(
           actions: [const NotificationBell()],
           children: [
@@ -53,7 +53,7 @@ class DashboardScreen extends StatelessWidget {
             const SizedBox(height: AppSpace.lg),
             StatListCard(
               title: 'Activity snapshot',
-              rows: activitySnapshot(data.activities.value),
+              rows: activitySnapshot(data.openActivities.value),
             ),
             const SizedBox(height: AppSpace.lg),
             const TimeTrackerCard(),

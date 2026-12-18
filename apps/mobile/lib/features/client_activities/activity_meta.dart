@@ -1,12 +1,12 @@
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 
-/// The small details under an activity's title: project, when, and its
-/// priority, venue or length. Pure Dart, so it is unit tested.
-List<String> activityMeta(ClientActivity activity, String projectName) {
+/// The small details under an activity's title: its project when the page shows several, when, and its
+/// priority or venue. Pure Dart, so it is unit tested.
+List<String> activityMeta(ClientActivity activity, String? projectName) {
   final day = DateFormatters.weekdayMonthDay(activity.date);
   return [
-    projectName,
+    ?projectName,
     ...switch (activity) {
       ActivityTask(:final priority) => [
         'Due $day, ${activity.time}',
@@ -16,24 +16,21 @@ List<String> activityMeta(ClientActivity activity, String projectName) {
         '$day, ${activity.time} to $endTime',
         venue.label,
       ],
-      ActivityCall(:final durationMinutes) => [
-        '$day, ${activity.time}',
-        '$durationMinutes min',
-      ],
     },
   ];
 }
 
 /// The four totals shown above a project's or client's activities.
-({int openTasks, int doneTasks, int meetings, int calls}) activityTotals(
-  List<ClientActivity> activities,
-) {
-  final tasks = activities.whereType<ActivityTask>();
-  final open = tasks.where((task) => task.status.isOpen).length;
+({int openTasks, int doneTasks, int openMeetings, int doneMeetings})
+activityTotals(List<ClientActivity> activities) {
+  int count<T extends ClientActivity>({required bool isOpen}) => activities
+      .whereType<T>()
+      .where((activity) => activity.status.isOpen == isOpen)
+      .length;
   return (
-    openTasks: open,
-    doneTasks: tasks.length - open,
-    meetings: activities.whereType<ActivityMeeting>().length,
-    calls: activities.whereType<ActivityCall>().length,
+    openTasks: count<ActivityTask>(isOpen: true),
+    doneTasks: count<ActivityTask>(isOpen: false),
+    openMeetings: count<ActivityMeeting>(isOpen: true),
+    doneMeetings: count<ActivityMeeting>(isOpen: false),
   );
 }

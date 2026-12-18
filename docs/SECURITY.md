@@ -4,19 +4,20 @@ How access is controlled today. Rules: [RULES.md](./RULES.md) · Data contract: 
 
 ## Authentication
 
-- Supabase Auth: email and password, plus Google (the only provider). Web and desktop reach it only through the server's `/auth` routes (`apps/web/server/controllers/authController.js`, `accountController.js`). The client keeps the login tokens in `localStorage`, renews them before they run out, and never sees a Supabase key.
-- Email links and Google use PKCE: the code in a link works only with the secret kept in the browser that asked for it.
+- Supabase Auth: email and password, plus Google (the only provider). Every app reaches it only through the server's `/auth` routes (`apps/web/server/controllers/authController.js`, `accountController.js`). The web app keeps the login tokens in `localStorage`, the mobile app in its own private storage (`shared_preferences`, not encrypted by the app). Both renew them before they run out and never see a Supabase key.
+- Email links and Google use PKCE: the code in a link works only with the secret kept in the browser or app that asked for it.
 - Web Google sign-in opens a popup that returns to `/auth/oauth-callback`.
 - Desktop (Tauri) opens the system browser, lands on `/auth/desktop-oauth-bridge`, and returns through the `dayflow://auth/callback` deep link; the app trades the code for a session (`utils/auth/oauthDesktop.js`).
+- Mobile does the same as desktop, with `app_links` for the deep link (`services/auth_service.dart`).
 - Sign-out uses `scope: "local"`, so signing out one device never ends the shared demo account elsewhere.
 - Redirect paths must stay exactly as listed in the web ARCHITECTURE and on the Supabase allow list.
 
 ## Authorization
 
-- **Web and desktop: the Express server.** It checks the Supabase login token (signature, issuer, audience, expiry) on every request, and limits every query to that user. Its database login skips RLS, so a query without the user's id would be a leak: see the Server rules in [web RULES](./web/RULES.md#server).
-- **Mobile and direct API calls: RLS.** Owners reach rows by `user_id` / `owner_user_id`. UI checks are convenience only.
+- **The Express server decides, for every app.** It checks the Supabase login token (signature, issuer, audience, expiry) on every request, and limits every query to that user. Its database login skips RLS, so a query without the user's id would be a leak: see the Server rules in [web RULES](./web/RULES.md#server).
+- **RLS is the second wall.** No app of this version uses it, but anyone can call Supabase with its public key, and the current live site still does. Owners reach rows by `user_id` / `owner_user_id`. UI checks are convenience only.
 - Clients never own projects. They reach shared projects only with a confirmed email, the "Portal access" switch on, and an active client and project. They write activities only with `raised_by = 'client'`.
-- Chat and meetings follow the same rule: only the freelancer and the client of the project. The live connection needs a valid login token, a message goes out only to the people who have access at that moment, and a meeting link opens for nobody else.
+- Chat and meetings follow the same rule: only the freelancer and the client of the project. The live connection needs a valid login token, a message goes out only to the people who have access at that moment, and a meeting link opens for nobody else. People edit and delete only their own side's messages, and set only their own side's reaction.
 - The portal functions run as security definer and only signed-in users may call them (not `anon`); `handle_new_user()` cannot be called through the API. Every RLS policy uses `(select auth.uid())`.
 - Apps never change schema, RLS or data rules; owner-requested migrations go through the Supabase connector ([DATABASE.md](./DATABASE.md#applying-migrations)). Never grant `SELECT` on `auth.users`.
 
@@ -28,6 +29,7 @@ How access is controlled today. Rules: [RULES.md](./RULES.md) · Data contract: 
 | `GEMINI_API_KEY` | `apps/web/server/.env`, later the server's host | **Secret** |
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | `apps/web/server/.env`, later the server's host | Public by design, but only the server uses them |
 | `VITE_API_URL`, `VITE_APP_ORIGIN` | `apps/web/client/.env`, Vercel | Public |
+| `API_URL`, `WEB_URL` | `apps/mobile/env.json`, built into the app | Public |
 
 - Names and explanations only: [server](../apps/web/server/.env.example), [client](../apps/web/client/.env.example). Never commit `.env`.
 - Only `VITE_*` variables reach the browser. Never put a secret in one.
@@ -59,6 +61,7 @@ Video and sound go directly between the two browsers, encrypted by WebRTC, and a
 
 - Stored links are free text; `safeExternalHref` allows only `http`, `https` and `mailto`, so `javascript:` links never render. The note editor uses the same check for links inside a note.
 - No `dangerouslySetInnerHTML` in the app.
+- Mobile opens only `http`, `https` and `mailto` links too (`utils/safe_link.dart`). Plain `http` to the API is for development; release builds need `https`.
 - Desktop: Tauri CSP limits connections to the API; capabilities are limited to core window, opener and deep-link permissions.
 
 ## Known gaps

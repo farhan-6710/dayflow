@@ -1,6 +1,6 @@
 # Architecture — DayFlow (web)
 
-Vite SPA plus the Tauri desktop shell (`client/`), and an Express API (`server/`) that does all database reads and writes for them.
+Vite SPA plus the Tauri desktop shell (`client/`), and the Express API (`server/`) that does all reads and writes for them and for the [mobile app](../mobile/ARCHITECTURE.md).
 
 Shared product and data: [PRD](../PRD.md) · [DATABASE](../DATABASE.md) · [RULES](../RULES.md).
 
@@ -8,13 +8,12 @@ Shared product and data: [PRD](../PRD.md) · [DATABASE](../DATABASE.md) · [RULE
 
 ```text
 Web (Vite + React) ─┐
-Desktop (Tauri) ────┴─► Express (:4000) ─► Supabase: Postgres · Auth · Storage
-                                      └► Gemini (the assistant)
+Desktop (Tauri) ────┼─► Express (:4000) ─► Supabase: Postgres · Auth · Storage
+Mobile (Flutter) ───┘                  └► Gemini (the assistant)
 Browser ◄── video and sound (WebRTC) ──► Browser, introduced by Express over Socket.IO
-Mobile (Flutter) ─────► Supabase: Auth · Postgres through RLS
 ```
 
-The client never talks to Supabase: Express signs people in through Supabase Auth, checks the login token on every request with Supabase's public keys, and **decides access**, because its database login skips RLS. **RLS** does the same for mobile, which calls Supabase directly. Apps do not change the schema.
+The client never talks to Supabase: Express signs people in through Supabase Auth, checks the login token on every request with Supabase's public keys, and **decides access**, because its database login skips RLS. **RLS** has the same rules for anyone who calls Supabase directly, as the current live site does. Apps do not change the schema.
 
 ## Stack
 
@@ -90,7 +89,8 @@ shared/brand/          theme.json + generated theme.css (repo root)
 **Chat**, one per project:
 1. A message is saved with a normal `POST /activities/messages`.
 2. The server sends it as `activity-message` to the freelancer and the client of that project, in all their tabs. It looks up who they are for every message, so someone who lost access hears nothing more.
-3. `useActivityMessages` adds it to the loaded list. After a lost connection it loads the list again, so nothing is missed.
+3. Edits and reactions send the changed message the same way, deletes send `activity-message-deleted`. Each side has one reaction per message and changes only its own messages.
+4. `useActivityMessages` adds, replaces or removes it in the loaded list. After a lost connection it loads the list again, so nothing is missed.
 
 **Meetings:** the link is `/meet/<meeting id>`, so every meeting has one from the start and nothing extra is stored.
 1. `MeetingPage` loads the meeting. The server answers only its freelancer and its client.
@@ -126,7 +126,7 @@ Every route needs `Authorization: Bearer <login token>`, except the first `/auth
 | `/project-links`, `/note-links` | GET `?project_id=` or `?note_id=`, POST; `/:id` PUT, DELETE | |
 | `/activities` | GET `?project_id=` or `?client_id=` | `{ tasks, meetings }`; `/open-count` |
 | `/activities/tasks`, `/activities/meetings` | POST; `/:id` PUT, PATCH `{ status }`, DELETE | Freelancer on own projects, client on what they raised. `GET /activities/meetings/:id` is for the video call |
-| `/activities/messages` | GET `?project_id=`, POST `{ project_id, raised_by, body }` | The chat, at most 4,000 characters a message |
+| `/activities/messages` | GET `?project_id=`, POST `{ project_id, raised_by, body }`; `/:id` PUT `{ body }`, DELETE; `/:id/reaction` PUT `{ raised_by, reaction }` | The chat, at most 4,000 characters a message. A `reaction` of null takes it back |
 | `/portal` | POST `/link`; GET `/projects`, `/activities` | For the client portal |
 
 Errors: `400` not valid, `401` not signed in, `404` missing or not yours, `409` duplicate client email, `429` too many requests, `500` with a general message (details only in the server log).

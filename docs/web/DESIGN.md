@@ -87,11 +87,11 @@ Ovo and Young Serif are single-weight — never `font-bold` them. Loaded in `src
 
 Same look and flow in both portals.
 
-- **Activities** has three tabs: Tasks, Meetings, Chat. Chat has no New button, its message box is the action.
-- **Chat:** one conversation per project. Own messages sit right on `primary`, the other person's left on `background`, each with its time. The list opens at the newest message. Enter sends, Shift+Enter adds a line. Where several projects are shown (client page, client dashboard), a project select sits above the chat. A short line says when live updates are paused.
+- **Activities** has three tabs: Tasks, Meetings, Chat. The title and the New button share one row of fixed height, with the tabs on their own line below. Chat has no New button, its message box is the action, and the tabs still do not move.
+- **Chat:** one conversation per project. Own messages sit right on `primary`, the other person's left on `background`, each with its time and "Edited" when changed. The three dots beside a message hold six reactions, Copy, and Edit and Delete for own ones. Reactions show under the message. New messages slide in. The list opens at the newest message. Enter sends, Shift+Enter adds a line. Where several projects are shown (client page, client dashboard), a project select sits above the chat. A short line says when live updates are paused.
 - **Meetings:** every open meeting row has a **Join** button. It opens `/meet/<meeting id>`, the same link for both people.
 - **Meeting page**, full screen without the app shell, three steps:
-  1. **Check:** camera preview, microphone and camera buttons, Copy link, and one primary action, Join now. A blocked or missing device is explained and never stops you from joining.
+  1. **Check:** camera preview (not mirrored, so you see what the other person sees), microphone and camera buttons, Copy link, and one primary action, Join now. A blocked or missing device is explained and never stops you from joining.
   2. **Call:** the other person fills the screen, you are a small picture in the corner. Three controls at the bottom: microphone, camera, leave. With a camera off, the person's initials show. One line says what is happening: waiting, connecting, reconnecting.
   3. **After:** Rejoin, or back to the project.
 

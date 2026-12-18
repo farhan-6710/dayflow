@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/features/client_portal/portal_scope.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/models/metric.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
@@ -17,12 +16,12 @@ class PortalAnalyticsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final data = AppDataScope.of(context);
+    final portal = AppDataScope.of(context).portal;
     final palette = context.palette;
     return ListenableBuilder(
-      listenable: Listenable.merge([data.projects, data.activities]),
+      listenable: portal.changes,
       builder: (context, _) {
-        final activities = PortalScope.activities(data);
+        final activities = portal.activities.value;
         final open = activities.where((a) => a.status.isOpen).length;
         final done = activities.length - open;
         final rate = activities.isEmpty
@@ -61,7 +60,7 @@ class PortalAnalyticsScreen extends StatelessWidget {
             BarList(
               title: 'Activities by status',
               emptyTitle: 'No activities yet',
-              emptyMessage: 'Tasks, meetings and calls show here.',
+              emptyMessage: 'Tasks and meetings show here.',
               bars: [
                 for (final status in ActivityStatus.values)
                   (
@@ -77,7 +76,7 @@ class PortalAnalyticsScreen extends StatelessWidget {
               emptyTitle: 'No activities yet',
               emptyMessage: 'Each shared project is counted here.',
               bars: [
-                for (final project in PortalScope.projects(data))
+                for (final project in portal.projects.value)
                   (
                     label: project.name,
                     value: activities

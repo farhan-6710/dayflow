@@ -65,7 +65,7 @@ class ProjectSections extends StatelessWidget {
       // An inactive project keeps its history but takes no new work.
       ProjectSection.activities => ActivitiesBlock(
         activities: activities,
-        projects: [if (project.isActive) project],
+        projects: [(id: project.id, name: project.name)],
         canEdit: project.isActive,
       ),
     };

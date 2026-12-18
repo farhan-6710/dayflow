@@ -47,5 +47,5 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Supabase values for --dart-define-from-file (see env.example.json)
+# The API address for --dart-define-from-file (see env.example.json)
 /env.json

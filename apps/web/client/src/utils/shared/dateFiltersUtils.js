@@ -3,7 +3,7 @@ import { endOfDay, endOfMonth, format, isSameDay, isWithinInterval, startOfDay, 
 import { DATE_FILTER_PERIODS } from "@/constants/shared/dateFilters";
 
 // The first and last moment a filter covers, or null for "All"
-export function getDateFilterRange(filter) {
+function getDateFilterRange(filter) {
   const today = endOfDay(new Date());
 
   if (filter.mode === "all") {

@@ -6,7 +6,7 @@ import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/widgets/form_sheet.dart';
 import 'package:dayflow/widgets/save_with_toast.dart';
 
-/// Add, edit and delete for reminders. Each saves to Supabase, then toasts.
+/// Add, edit and delete for reminders. Each saves, then toasts.
 abstract final class ReminderActions {
   static const _failed = 'Could not save the reminder';
 
@@ -20,7 +20,7 @@ abstract final class ReminderActions {
     if (reminder == null || !context.mounted) return;
     await saveWithToast(
       context,
-      () => reminders.add(reminder),
+      () => reminders.create(reminder),
       done: 'Reminder added',
       failed: _failed,
     );
@@ -36,17 +36,17 @@ abstract final class ReminderActions {
     if (edited == null || !context.mounted) return;
     await saveWithToast(
       context,
-      () => reminders.update(edited),
+      () => reminders.save(edited),
       done: 'Reminder updated',
       failed: _failed,
     );
   }
 
   /// [AppRowMenu] has already confirmed it.
-  static Future<void> delete(BuildContext context, Reminder reminder) =>
+  static Future<bool> delete(BuildContext context, Reminder reminder) =>
       saveWithToast(
         context,
-        () => AppDataScope.of(context).reminders.remove(reminder.id),
+        () => AppDataScope.of(context).reminders.delete(reminder),
         done: 'Reminder deleted',
         failed: 'Could not delete the reminder',
       );

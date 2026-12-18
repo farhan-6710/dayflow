@@ -7,6 +7,7 @@ import 'package:dayflow/widgets/app_section_header.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
 import 'package:dayflow/widgets/app_toast.dart';
 import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/save_with_toast.dart';
 
 /// Changes the display name shown across the app.
 class ProfileEditCard extends StatefulWidget {
@@ -28,14 +29,17 @@ class _ProfileEditCardState extends State<ProfileEditCard> {
     super.dispose();
   }
 
-  void _save() {
+  Future<void> _save() async {
     if (!_formKey.currentState!.validate()) {
       showAppToast(context, 'Enter a display name');
       return;
     }
-    final profile = AppDataScope.of(context).account.profile;
-    profile.value = profile.value.copyWith(name: _name.text.trim());
-    showAppToast(context, 'Profile updated');
+    await saveWithToast(
+      context,
+      () => AppDataScope.of(context).account.saveName(_name.text.trim()),
+      done: 'Profile updated',
+      failed: 'Could not save your profile',
+    );
   }
 
   @override

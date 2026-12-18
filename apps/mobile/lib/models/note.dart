@@ -35,18 +35,13 @@ class Note implements HasId {
   /// The title, or "Untitled note" when it is empty (as on web).
   String get displayTitle => title.trim().isEmpty ? 'Untitled note' : title;
 
-  /// The same note with new text, marked as changed now.
-  Note copyWith({
-    String? id,
-    String? title,
-    String? body,
-    NoteCategory? category,
-  }) => Note(
-    id: id ?? this.id,
+  /// The same note with new text.
+  Note copyWith({String? title, String? body, NoteCategory? category}) => Note(
+    id: id,
     projectId: projectId,
     title: title ?? this.title,
     body: body ?? this.body,
     category: category ?? this.category,
-    updatedAt: DateTime.now(),
+    updatedAt: updatedAt,
   );
 }

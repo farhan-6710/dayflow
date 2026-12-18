@@ -4,7 +4,7 @@ Only what is left to do. What is built: [PRD](../PRD.md) and [ARCHITECTURE](./AR
 
 ## 1. Try the Express version on the real project (owner)
 
-Everything below passed on test data: 241 API checks, the main forms and every page in the browser. On the real project these work: opening every workspace page, password and Google sign-in, Google sign-up, the sign-up form with its confirmation email, setting a password, and asking the assistant a question.
+Everything below passed on test data: 293 API and live checks, 83 browser checks of chat and meetings, the main forms and every page in the browser. On the real project these work: opening every workspace page, password and Google sign-in, Google sign-up, the sign-up form with its confirmation email, setting a password, and asking the assistant a question.
 
 - [ ] Password reset and email change
 - [ ] Apply migration `009_activity_messages` to the live database. The chat needs it

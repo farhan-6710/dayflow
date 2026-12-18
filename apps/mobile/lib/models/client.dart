@@ -12,6 +12,7 @@ class Client implements HasId {
     this.secondaryNumber = '',
     this.website = '',
     this.isActive = true,
+    this.hasPortalAccess = false,
     this.hasSignedIn = false,
   });
 
@@ -25,6 +26,9 @@ class Client implements HasId {
   final String secondaryNumber;
   final String website;
   final bool isActive;
+
+  /// Whether the freelancer lets the client into the client portal.
+  final bool hasPortalAccess;
 
   /// Whether the client has signed in to the client portal yet.
   final bool hasSignedIn;

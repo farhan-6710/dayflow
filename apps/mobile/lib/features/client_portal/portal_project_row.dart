@@ -1,13 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/constants/app_routes.dart';
-import 'package:dayflow/models/project.dart';
+import 'package:dayflow/models/portal_project.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/widgets/app_status_chip.dart';
 
-/// A shared project: colour circle, name, a detail line and its status.
+/// A shared project: colour circle, name, and a detail line.
 /// Tapping it opens the project in the portal.
 class PortalProjectRow extends StatelessWidget {
   const PortalProjectRow({
@@ -16,7 +15,7 @@ class PortalProjectRow extends StatelessWidget {
     required this.detail,
   });
 
-  final Project project;
+  final PortalProject project;
 
   /// For example "2 open · 3 done".
   final String detail;
@@ -58,7 +57,7 @@ class PortalProjectRow extends StatelessWidget {
                 ],
               ),
             ),
-            AppStatusChip(isActive: project.isActive),
+            Icon(Icons.chevron_right_rounded, color: palette.mutedForeground),
           ],
         ),
       ),

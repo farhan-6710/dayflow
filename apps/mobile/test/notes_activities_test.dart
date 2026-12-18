@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'helpers.dart';
 
-/// Notes, client activities and the client Conversation.
+/// Project notes and client activities.
 void main() {
   setUpAll(loadFonts);
 
@@ -69,39 +69,28 @@ void main() {
     expect(find.text('Marked as completed'), findsOneWidget);
   });
 
-  testWidgets('the kind tabs show meetings and calls', (tester) async {
+  testWidgets('an open meeting can be joined, a finished one not', (
+    tester,
+  ) async {
     await openProject(tester, 'Activities');
     await tester.tap(find.text('Meetings'));
     await tester.pumpAndSettle();
     expect(find.text('Holiday menu review'), findsOneWidget);
-    await tester.tap(find.text('Calls'));
+    expect(find.text('Join'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Actions for Holiday menu review'));
     await tester.pumpAndSettle();
-    expect(find.text('Check-in call with Mukta'), findsOneWidget);
+    await tester.tap(find.text('Mark completed'));
+    await tester.pumpAndSettle();
+    expect(find.text('Join'), findsNothing);
   });
 
-  testWidgets('the Conversation sends and edits messages', (tester) async {
-    useSize(tester, const Size(390, 844));
-    await enterApp(tester);
-    await openTab(tester, 'Clients');
-    await tester.tap(find.text('Eat Rite').hitTestable());
+  testWidgets('the tabs stay in place when the + button goes', (tester) async {
+    await openProject(tester, 'Activities');
+    final before = tester.getTopLeft(find.text('Meetings'));
+    await tester.tap(find.text('Chat'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Conversation'));
-    await tester.pumpAndSettle();
-
-    await tester.enterText(find.byType(TextField).last, 'Invoice sent today');
-    await tester.tap(find.byTooltip('Send message'));
-    await tester.pumpAndSettle();
-    expect(find.text('Message sent'), findsOneWidget);
-    expect(find.text('Invoice sent today'), findsOneWidget);
-
-    await tester.tap(find.byTooltip('Actions for this message').last);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Edit'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).last, 'Invoice paid');
-    await tester.tap(find.byTooltip('Save message'));
-    await tester.pumpAndSettle();
-    expect(find.text('Invoice paid'), findsOneWidget);
-    expect(find.textContaining('edited'), findsWidgets);
+    expect(find.byTooltip('New task'), findsNothing);
+    expect(tester.getTopLeft(find.text('Meetings')), before);
   });
 }

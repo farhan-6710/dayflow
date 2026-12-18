@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'helpers.dart';
 
-/// Add, edit, delete, search and filter on the dummy data.
+/// Add, edit, delete, search and filter on the sample data.
 void main() {
   setUpAll(loadFonts);
 

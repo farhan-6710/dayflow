@@ -10,6 +10,7 @@ import 'package:dayflow/utils/safe_link.dart';
 import 'package:dayflow/widgets/app_row_menu.dart';
 import 'package:dayflow/widgets/app_toast.dart';
 import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/save_with_toast.dart';
 
 /// One link: tap opens it outside the app; the menu edits or deletes it.
 class ReferenceLinkRow extends StatelessWidget {
@@ -32,14 +33,20 @@ class ReferenceLinkRow extends StatelessWidget {
       form: LinkForm(projectId: link.projectId, initial: link),
     );
     if (edited == null || !context.mounted) return;
-    store.update(edited);
-    showAppToast(context, 'Link updated');
+    await saveWithToast(
+      context,
+      () => store.save(edited),
+      done: 'Link updated',
+      failed: 'Could not save the link',
+    );
   }
 
-  void _delete(BuildContext context) {
-    AppDataScope.of(context).links.remove(link.id);
-    showAppToast(context, 'Link deleted');
-  }
+  Future<bool> _delete(BuildContext context) => saveWithToast(
+    context,
+    () => AppDataScope.of(context).links.delete(link),
+    done: 'Link deleted',
+    failed: 'Could not delete the link',
+  );
 
   @override
   Widget build(BuildContext context) {

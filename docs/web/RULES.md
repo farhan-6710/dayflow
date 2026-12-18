@@ -7,7 +7,7 @@ For every change in `apps/web/client` and `apps/web/server`, on top of the share
 - Components and pages `PascalCase.jsx`, default export, one per file, named after the file; hooks `useThing.js`; services `<domain>Service.js`; utilities descriptive `camelCase.js`; constants `SCREAMING_SNAKE_CASE`; folders and route segments `kebab-case`; database columns `snake_case` as stored. Import with `@/`.
 
 ## Structure
-- `page` → `service` → Express → Postgres, through TanStack Query. The client talks only to our own server, never to Supabase or the database.
+- `page` → `service` → Express → Postgres, through TanStack Query. The client talks only to our own server, never to Supabase or the database. The mobile app uses the same server, so an API change must fit both.
 - **Every function in `services/` has the same shape:** one `axios({ url, method, data })` call with an entry from `constants/API.js`, then `return res.data`. Forms and dialogs build the `payload` with the API's field names. Anything more (opening a popup, reading a stream) goes in `utils/`. Copy `pages/workspace/RemindersManagementPage.jsx` when adding a page.
 - **A page reads top to bottom:** state, `useQuery`, values and small functions, loading and error early returns (or a skeleton inside the page), then one `return`. No hook that hides a whole page, and no shared CRUD hook: the repetition is deliberate.
 - **Whoever changes the data owns the `useMutation`:** `XFormDialog` saves, `DeleteXDialog` deletes, a row changes its own status. On success: invalidate the short key from `constants/shared/queryKeys.js`, toast, close. The page only holds which dialog is open (`editing`, `deleting`) and renders it inside `<AnimatePresence>` with a `key`, so it fades out.

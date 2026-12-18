@@ -17,9 +17,7 @@ class ActivityKindValues {
       venue = activity is ActivityMeeting
           ? activity.venue
           : MeetingVenue.online,
-      durationMinutes = activity is ActivityCall
-          ? activity.durationMinutes
-          : 30 {
+      _meeting = activity is ActivityMeeting ? activity : null {
     dateText.text = DateFormatters.fullDay(date);
   }
 
@@ -29,7 +27,20 @@ class ActivityKindValues {
   final TextEditingController endTime;
   ActivityPriority priority;
   MeetingVenue venue;
-  int durationMinutes;
+
+  /// The meeting being edited, or null.
+  final ActivityMeeting? _meeting;
+
+  /// The form has one date. A meeting over several days, made on web, keeps
+  /// its end date as long as its start stays.
+  DateTime get endDate {
+    final meeting = _meeting;
+    return meeting != null && DateFormatters.sameDay(meeting.date, date)
+        ? meeting.endDate
+        : date;
+  }
+
+  bool get endsSameDay => DateFormatters.sameDay(date, endDate);
 
   void dispose() {
     dateText.dispose();

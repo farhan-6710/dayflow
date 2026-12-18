@@ -28,7 +28,7 @@ class PageScaffold extends StatelessWidget {
   final Widget? center;
   final List<Widget> actions;
 
-  /// Pull down to reload, on pages whose data comes from Supabase.
+  /// Pull down to reload, on pages with a list from the server.
   final RefreshCallback? onRefresh;
   final List<Widget> children;
 

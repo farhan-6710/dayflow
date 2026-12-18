@@ -1,19 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/client_activities/activity_actions.dart';
-import 'package:dayflow/features/client_activities/activity_row.dart';
+import 'package:dayflow/features/client_activities/activity_chat_tab.dart';
+import 'package:dayflow/features/client_activities/activity_list.dart';
 import 'package:dayflow/models/client_activity.dart';
-import 'package:dayflow/models/project.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_card.dart';
-import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/app_section_header.dart';
 import 'package:dayflow/widgets/underline_tabs.dart';
 
-/// Client tasks, meetings and calls for a project or a client, as tabs.
-/// Shared by the workspace pages and the client portal (as on web).
+/// Tasks, meetings and the chat with a client, as tabs. Shared by the
+/// workspace pages and the client portal (as on web).
 class ActivitiesBlock extends StatefulWidget {
   const ActivitiesBlock({
     super.key,
@@ -23,11 +21,11 @@ class ActivitiesBlock extends StatefulWidget {
     this.raisedBy = RaisedBy.workspace,
   });
 
-  /// Every activity in scope; the tabs split them by kind.
+  /// Every task and meeting in scope; the tabs split them.
   final List<ClientActivity> activities;
 
-  /// Active projects new activities can go on; one means it is fixed.
-  final List<Project> projects;
+  /// The projects new activities can go on, and whose chats open here.
+  final List<ActivityProject> projects;
 
   /// False for an inactive client or project: everything is read-only.
   final bool canEdit;
@@ -41,63 +39,59 @@ class ActivitiesBlock extends StatefulWidget {
 }
 
 class _ActivitiesBlockState extends State<ActivitiesBlock> {
-  ActivityKind _kind = ActivityKind.task;
-
-  bool _canEditRow(ClientActivity activity) =>
-      widget.canEdit &&
-      (widget.raisedBy == RaisedBy.workspace ||
-          activity.raisedBy == RaisedBy.client);
+  /// The tabs: every [ActivityKind], then the chat.
+  int _tab = 0;
 
   @override
   Widget build(BuildContext context) {
-    final data = AppDataScope.of(context);
-    final rows = widget.activities.where((a) => a.kind == _kind).toList()
-      ..sort((a, b) => a.date.compareTo(b.date));
+    // Null on the chat tab.
+    final kind = ActivityKind.values.elementAtOrNull(_tab);
     final canAdd = widget.canEdit && widget.projects.isNotEmpty;
     return AppCard(
       padding: const EdgeInsets.all(AppSpace.lg),
       child: Column(
+        spacing: AppSpace.sm,
         children: [
-          AppSectionHeader(
-            title: 'Client Activities',
-            trailing: canAdd
-                ? AppIconButton(
-                    icon: Icons.add_rounded,
-                    label: 'New ${_kind.singular.toLowerCase()}',
-                    onPressed: () => ActivityActions.add(
-                      context,
-                      kind: _kind,
-                      projects: widget.projects,
-                      raisedBy: widget.raisedBy,
-                    ),
-                  )
-                : null,
+          // Keeps its height without the button, so the tabs never move.
+          SizedBox(
+            height: AppSizes.tapTarget,
+            child: AppSectionHeader(
+              title: widget.raisedBy == RaisedBy.client
+                  ? 'Activities'
+                  : 'Client Activities',
+              trailing: canAdd && kind != null
+                  ? AppIconButton(
+                      icon: Icons.add_rounded,
+                      label: 'New ${kind.singular.toLowerCase()}',
+                      onPressed: () => ActivityActions.add(
+                        context,
+                        kind: kind,
+                        projects: widget.projects,
+                        raisedBy: widget.raisedBy,
+                      ),
+                    )
+                  : null,
+            ),
           ),
           UnderlineTabs(
-            labels: [for (final kind in ActivityKind.values) kind.label],
-            selected: _kind.index,
-            onSelect: (index) =>
-                setState(() => _kind = ActivityKind.values[index]),
+            labels: [for (final k in ActivityKind.values) k.label, 'Chat'],
+            selected: _tab,
+            onSelect: (index) => setState(() => _tab = index),
           ),
-          if (rows.isEmpty)
-            AppEmptyState(
-              icon: Icons.inbox_outlined,
-              title: 'No ${_kind.label.toLowerCase()} yet',
-              message: canAdd
-                  ? 'Add one with the + button.'
-                  : 'Nothing has been added here.',
-            ),
-          for (final (index, activity) in rows.indexed) ...[
-            if (index > 0) const Divider(),
-            ActivityRow(
-              key: ValueKey(activity.id),
-              activity: activity,
-              projectName:
-                  data.projects.byId(activity.projectId)?.name ?? 'Project',
+          if (kind == null)
+            ActivityChatTab(
               projects: widget.projects,
-              canEdit: _canEditRow(activity),
+              side: widget.raisedBy,
+              canEdit: widget.canEdit,
+            )
+          else
+            ActivityList(
+              kind: kind,
+              activities: widget.activities,
+              projects: widget.projects,
+              canEdit: widget.canEdit,
+              side: widget.raisedBy,
             ),
-          ],
         ],
       ),
     );

@@ -22,8 +22,8 @@ They are sorted by risk, so you can approve them one by one.
 |-------|------|-------------|------|
 | **A** | Files, folders and functions | Nobody | Low |
 | **B** | Page addresses and words on screen | Users | Low |
-| **C** | API addresses | Nobody. Only our own web app calls them | Low while the server is not hosted |
-| **D** | Database columns and status values | Nobody, if done in the right order | High: needs migration 009, a mobile change and new desktop and mobile builds |
+| **C** | API addresses | Nobody. Only our own web and mobile apps call them | Low while the server is not hosted. The mobile services change too |
+| **D** | Database columns and status values | Nobody, if done in the right order | High: needs a new migration (`010` or later) and new desktop and mobile builds |
 
 ## A. Files, folders and functions
 
@@ -129,9 +129,9 @@ The live website reads these tables directly, with the old names. **Renaming a c
 
 1. Host the server and prepare the new web version.
 2. Take a backup.
-3. Run migration 009. It renames the columns, changes the task values, and updates the rules and functions that use them.
+3. Run the new migration. It renames the columns, changes the task values, and updates the rules and functions that use them.
 4. Publish the new web version right after it.
-5. Release new mobile and desktop builds. Mobile reads tasks, reminders and projects directly, so it needs the same names.
+5. Release new mobile and desktop builds. Both read the same API, so their services need the new names too.
 
 ## What stays as it is
 

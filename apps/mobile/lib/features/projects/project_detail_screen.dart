@@ -6,10 +6,12 @@ import 'package:dayflow/features/projects/project_sections.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/detail_scaffold.dart';
+import 'package:dayflow/widgets/load_error.dart';
 import 'package:dayflow/widgets/underline_tabs.dart';
 
 /// One project: header with its actions, then Overview, Notes, References
-/// and, for a client project, Activities.
+/// and, for a client project, Activities. Links and activities load when the
+/// page opens.
 class ProjectDetailScreen extends StatefulWidget {
   const ProjectDetailScreen({super.key, required this.projectId});
 
@@ -21,6 +23,28 @@ class ProjectDetailScreen extends StatefulWidget {
 
 class _ProjectDetailScreenState extends State<ProjectDetailScreen> {
   ProjectSection _section = ProjectSection.overview;
+
+  @override
+  void initState() {
+    super.initState();
+    // After the first frame: loading tells the widgets that are being built.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+  }
+
+  Future<void> _load() async {
+    final data = AppDataScope.of(context);
+    final id = widget.projectId;
+    await Future.wait([
+      data.links.loadPart(
+        () => data.services.links.fetchFor(id),
+        (link) => link.projectId == id,
+      ),
+      data.activities.loadPart(
+        () => data.services.activities.fetchForProject(id),
+        (activity) => activity.projectId == id,
+      ),
+    ]);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +84,10 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen> {
             : ProjectSection.overview;
         return DetailScaffold(
           title: 'Project',
+          onRefresh: _load,
           children: [
+            for (final list in [data.links, data.activities])
+              LoadError(list: list),
             ProjectDetailHeader(
               project: project,
               clientName: data.clientName(project.clientId),

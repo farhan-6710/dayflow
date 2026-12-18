@@ -4,15 +4,15 @@ For every change in `apps/mobile`, on top of the shared [RULES](../RULES.md), wh
 
 ## Code
 - Flutter and Dart built-ins (`setState`, `ValueNotifier`, `InheritedWidget`, implicit animations) before a package. No base classes or state packages without a need. Follow [Effective Dart](https://dart.dev/effective-dart).
-- 120-line exemptions: the generated `lib/constants/brand_manifest.dart` and dummy data in `lib/constants/dummy_data/`. Any other exemption is listed here with its reason.
+- 120-line exemptions: the generated `lib/constants/brand_manifest.dart` and the sample data in `test/dummy_data/`. Any other exemption is listed here with its reason.
 - Sound null safety: no `dynamic`, no needless `!` or `as`. Type public parameters, returns and fields. Every public class and widget has a short `///` comment.
 
 ## Files and naming
-- Files and folders `snake_case`; classes, enums and extensions `PascalCase`; variables, functions and constants `lowerCamelCase`; private members and widgets start with `_`. Screens are `<Name>Screen` in `<name>_screen.dart`; booleans read as claims (`isActive`, `hasError`); dummy data holders `Dummy<Things>` in `dummy_<things>.dart`.
+- Files and folders `snake_case`; classes, enums and extensions `PascalCase`; variables, functions and constants `lowerCamelCase`; private members and widgets start with `_`. Screens are `<Name>Screen` in `<name>_screen.dart`; booleans read as claims (`isActive`, `hasError`).
 - Import with `package:dayflow/...`; Material comes from `package:material_ui/material_ui.dart`.
 
 ## Structure
-- `screen` → `widget` → `AppData` store → service (`lib/services/`) → Supabase. Screens not connected yet read dummy data from `lib/constants/dummy_data/` only.
+- `screen` → `widget` → `AppData` list → service (`lib/services/`) → Express. The app talks only to our own server, never to Supabase.
 - Features never import other features, except `client_activities`. Open another feature's screen with `Navigator.pushNamed(context, AppRoutes.x)`.
 - Screens compose, widgets show and collect, reads and writes go through `AppData`. Pure logic (stats, schedules, filters) lives in plain Dart so it can be unit tested.
 - Models are immutable: replace items or lists (`copyWith`), never mutate. Derive counts instead of storing them. Dispose controllers, focus nodes and timers; check `context.mounted` after every `await`.
@@ -26,7 +26,8 @@ For every change in `apps/mobile`, on top of the shared [RULES](../RULES.md), wh
 - One primary action per page (the `+`), row actions in `AppRowMenu`. Small widget classes, not helper methods returning widgets; `const` wherever possible. Tap targets at least 48×48, labelled icon buttons. Material outlined icons. Never bold Ovo or Young Serif.
 
 ## Data and scope
-- Supabase calls only in `lib/services/`, table and column names only in `services/db.dart`; always pass `ascending:` (supabase-dart sorts descending by default). Widget tests use `test/fakes.dart`, never the network.
+- Requests only in `lib/services/`, through `ApiClient`; one service per API area. Save to the server first and change the list once it worked. Every save shows its result, and a failure shows the server's message. Every screen with server data shows loading, empty and error states.
+- Addresses come only from `constants/app_urls.dart`. Widget tests use `test/fake_server.dart`, never the network: a new API call needs its answer there.
 - No Firebase or analytics yet. The demo account is public by design. Add a package only under [DESIGN.md](./DESIGN.md#dependencies).
 
 ## Done means verified

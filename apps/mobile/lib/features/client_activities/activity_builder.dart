@@ -2,7 +2,7 @@ import 'package:dayflow/features/client_activities/activity_kind_values.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 
-/// Builds the task, meeting or call the activity form describes.
+/// Builds the task or meeting the activity form describes.
 ClientActivity buildActivity({
   required ActivityKind kind,
   required String id,
@@ -36,19 +36,9 @@ ClientActivity buildActivity({
       raisedBy: raisedBy,
       date: date,
       time: time,
+      endDate: values.endDate,
       endTime: values.endTime.text,
       venue: values.venue,
-    ),
-    ActivityKind.call => ActivityCall(
-      id: id,
-      projectId: projectId,
-      title: title,
-      description: description,
-      status: status,
-      raisedBy: raisedBy,
-      date: date,
-      time: time,
-      durationMinutes: values.durationMinutes,
     ),
   };
 }

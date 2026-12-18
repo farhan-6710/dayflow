@@ -6,7 +6,7 @@ import 'package:dayflow/models/note.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
-import 'package:dayflow/widgets/app_toast.dart';
+import 'package:dayflow/widgets/save_with_toast.dart';
 
 /// One note: drag handle, title and category; tap opens it, the bin deletes it.
 class NoteRow extends StatelessWidget {
@@ -25,8 +25,12 @@ class NoteRow extends StatelessWidget {
       confirmLabel: 'Delete',
     );
     if (!confirmed || !context.mounted) return;
-    AppDataScope.of(context).notes.remove(note.id);
-    showAppToast(context, 'Note deleted');
+    await saveWithToast(
+      context,
+      () => AppDataScope.of(context).notes.delete(note),
+      done: 'Note deleted',
+      failed: 'Could not delete the note',
+    );
   }
 
   @override

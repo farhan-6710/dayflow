@@ -5,10 +5,12 @@ import 'package:dayflow/services/work_item_mapping.dart';
 
 /// Task and todo rows in the shape web stores them.
 void main() {
-  test('a task row maps both ways and leaves priority alone', () {
+  test('a task row maps both ways and keeps what the app hides', () {
     final task = WorkItemMapping.taskFromRow({
       'id': 't1',
       'title': 'Ship it',
+      'description': 'Before lunch',
+      'priority': 'high',
       'status': 'in_progress',
       'due_date': '2026-12-09',
       'due_time': '2:00 PM',
@@ -18,6 +20,8 @@ void main() {
     expect(task.end, '3:00 PM');
     expect(WorkItemMapping.taskToRow(task), {
       'title': 'Ship it',
+      'description': 'Before lunch',
+      'priority': 'high',
       'status': 'in_progress',
       'due_date': '2026-12-09',
       'due_time': '2:00 PM',
@@ -28,6 +32,8 @@ void main() {
     final task = WorkItemMapping.taskFromRow({
       'id': 't2',
       'title': 'Someday',
+      'description': null,
+      'priority': 'low',
       'status': 'todo',
       'due_date': null,
       'due_time': null,

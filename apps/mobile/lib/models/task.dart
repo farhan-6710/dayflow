@@ -22,8 +22,8 @@ enum TaskStatus {
 }
 
 /// A calendar task: one `tasks` row. Times are display text ("2:00 PM"),
-/// as the database stores them. Description and priority stay in the
-/// database; the app never overwrites them.
+/// as the database stores them. The app doesn't show [description] and
+/// [priority], but sends them back unchanged on every save.
 class Task implements HasId {
   const Task({
     required this.id,
@@ -31,6 +31,8 @@ class Task implements HasId {
     required this.date,
     required this.start,
     this.status = TaskStatus.todo,
+    this.description,
+    this.priority = 'medium',
   });
 
   /// How long a task lasts on the calendar, as on web.
@@ -47,6 +49,8 @@ class Task implements HasId {
   /// When it starts, or null for no time.
   final String? start;
   final TaskStatus status;
+  final String? description;
+  final String priority;
 
   /// When it ends: [minutes] after [start].
   String? get end {

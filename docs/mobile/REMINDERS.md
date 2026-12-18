@@ -7,7 +7,7 @@ How the phone shows reminder alerts on time, at no cost, with as few moving part
 1. A reminder alerts at its time on its days, even when the app is closed.
 2. A reminder added, changed, turned off or deleted anywhere (phone, web, Flowy) reaches the phone.
 3. Free. No paid service, and no cron or job unless it is needed.
-4. Same data as web: the `reminders` table (`title`, `description`, `reminder_time` like `"7:00 AM"`, `days_of_week` like `{mon,wed}`, `is_disabled`, `disabled_until`). No schema change for 1.
+4. Same data as web: the API's `/reminders` (`title`, `description`, `reminder_time` like `"7:00 AM"`, `days_of_week` like `{mon,wed}`, `is_disabled`, `disabled_until`). No schema change for 1.
 
 ## Decision
 
@@ -15,7 +15,7 @@ How the phone shows reminder alerts on time, at no cost, with as few moving part
 
 Package: `flutter_local_notifications` (with `timezone` and `flutter_timezone`). `LocalZone` loads the full zone data (`latest_all.dart`), because many phones report old zone names such as `Asia/Calcutta`; an unknown name falls back to UTC. Alerts play `notification_sound.wav` (Android `res/raw`, iOS `Runner`). Android sets a channel's sound only when it is created, so changing the sound means a new channel id (now `reminders_sound`) and deleting the old one. One weekly alert per reminder per chosen day (`matchDateTimeComponents: dayOfWeekAndTime`), or one daily alert when every day is chosen. All of them are rebuilt from the list on every sync: cancel all, then schedule the active ones. A reminder that is off until a date starts its weekly alerts on the first day after that date.
 
-**When the phone syncs** (fetches `reminders` and rebuilds the alerts):
+**When the phone syncs** (fetches the reminders and rebuilds the alerts):
 
 - after sign-in and on app start with a saved session,
 - every time the app comes back to the front,
@@ -27,30 +27,20 @@ Package: `flutter_local_notifications` (with `timezone` and `flutter_timezone`).
 
 **No needless rebuilds:** a sync whose reminders, time zone and exact/inexact mode match the last one leaves the alarms alone. Rebuilding after an alert's minute, while Android still holds it, would move it to its next day and skip this one.
 
-## The one gap, and how Phase 4 closes it
+## The one gap, and how a push would close it
 
 Without a push, a reminder added or changed on the **web while the phone app is closed or in the background** reaches the phone only when the app is next opened. Reminders set up ahead of time are unaffected, since the phone already has them.
 
 Closing that gap needs a message from the server, and that means Firebase Cloud Messaging (FCM). FCM is free. It is still event-driven, not a cron:
 
-1. A Database Webhook on `df_reminders` (insert, update, delete) calls one Edge Function, `reminder-push`.
-2. The function sends a data message with the changed reminder to that user's phones through FCM.
-3. The app's background handler schedules or cancels that one reminder locally. It does not call Supabase in the background, so there is no second session to keep in step.
+1. When a reminder is saved or deleted, the Express server sends a data message with it to that user's phones through FCM.
+2. The app's background handler schedules or cancels that one reminder locally. It makes no request in the background, so there is no second login renewal to keep in step.
 
-It needs, from the owner: a free Firebase project (`google-services.json`, and an APNs key for iOS), a service-account key as a Supabase secret, and a new migration (`009` or later) (a `push_tokens` table with RLS, plus the webhook). The phone still schedules every alert itself; FCM only tells it that something changed.
+It needs, from the owner: a free Firebase project (`google-services.json`, and an APNs key for iOS), a service-account key in the server's `.env`, and a new migration (`010` or later) for a `push_tokens` table. The phone still schedules every alert itself; FCM only tells it that something changed.
 
-Rejected: a background fetch every 15 minutes (`workmanager`). Android may run it hours late in Doze, iOS may not run it at all, and refreshing the session in a second isolate can collide with the app's own refresh and sign the user out.
+Rejected: a background fetch every 15 minutes (`workmanager`). Android may run it hours late in Doze, iOS may not run it at all, and renewing the login in a second isolate can collide with the app's own refresh and sign the user out.
 
 Rejected: FCM sending the alert itself at reminder time. That needs a job running every minute.
-
-## Phases
-
-| Phase | What | Needs |
-|-------|------|-------|
-| 1 ✅ | Supabase client, sign in (email, demo, Google), sign up, forgot password (web form), Settings password and email, sign out | `env.json` with the public URL and publishable key |
-| 2 ✅ | Reminders screen reads and writes the `reminders` table; "Turn off for now" and "Off until", as on web; pull to refresh; loading, empty and error states | — |
-| 3 ✅ | Local alerts: permissions, scheduling, sync on start, resume and every change, cancel on sign-out | — |
-| 4 | FCM change push (above) | Owner: Firebase project, secret, approve a new migration (`009` or later) |
 
 ## Limits
 

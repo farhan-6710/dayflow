@@ -1,5 +1,6 @@
 import 'dart:ui' show Color;
 
+import 'package:dayflow/constants/project_colors.dart';
 import 'package:dayflow/models/has_id.dart';
 
 /// A project. [clientId] null means a personal project, like `project_for`.
@@ -8,7 +9,7 @@ class Project implements HasId {
     required this.id,
     required this.name,
     required this.clientId,
-    required this.color,
+    required this.colorHex,
     required this.createdAt,
     required this.updatedAt,
     this.isActive = true,
@@ -19,13 +20,15 @@ class Project implements HasId {
   final String name;
   final String? clientId;
 
-  /// A project's own colour, like `color_hex` in the database.
-  final Color color;
+  /// The stored colour, a key to the shade that shows ([color]).
+  final String colorHex;
   final DateTime createdAt;
   final DateTime updatedAt;
   final bool isActive;
 
-  /// The same project, marked as changed now.
+  Color get color => ProjectColors.of(colorHex);
+
+  /// The same project with these changes.
   Project copyWith({
     String? name,
     String? Function()? clientId,
@@ -34,9 +37,9 @@ class Project implements HasId {
     id: id,
     name: name ?? this.name,
     clientId: clientId == null ? this.clientId : clientId(),
-    color: color,
+    colorHex: colorHex,
     createdAt: createdAt,
-    updatedAt: DateTime.now(),
+    updatedAt: updatedAt,
     isActive: isActive ?? this.isActive,
   );
 }

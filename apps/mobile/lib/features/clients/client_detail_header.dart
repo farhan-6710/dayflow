@@ -14,9 +14,10 @@ class ClientDetailHeader extends StatelessWidget {
 
   final Client client;
 
-  void _delete(BuildContext context) {
-    ClientActions.delete(context, client);
-    Navigator.of(context).pop(); // The client is gone, so leave their page.
+  Future<void> _delete(BuildContext context) async {
+    final navigator = Navigator.of(context);
+    // The client is gone, so leave their page.
+    if (await ClientActions.delete(context, client)) navigator.pop();
   }
 
   @override

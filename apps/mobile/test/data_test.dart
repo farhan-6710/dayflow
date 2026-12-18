@@ -1,14 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/constants/dummy_data/dummy_projects.dart';
-import 'package:dayflow/constants/dummy_data/dummy_tasks.dart';
+import 'package:dayflow/constants/project_colors.dart';
 import 'package:dayflow/data/list_store.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/models/status_filter.dart';
-import 'package:dayflow/models/task.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
+
+import 'dummy_data/dummy_projects.dart';
 
 void main() {
   test('StatusFilter.matches keeps only the chosen status', () {
@@ -24,7 +24,7 @@ void main() {
       id: 'x',
       name: 'Extra',
       clientId: null,
-      color: const Color(0xFF000000),
+      colorHex: '#3b82f6',
       createdAt: day,
       updatedAt: day,
     );
@@ -45,11 +45,16 @@ void main() {
       expect(store.value.any((project) => project.id == 'x'), isFalse);
       expect(() => store.value.add(extra), throwsUnsupportedError);
     });
-
-    test('new ids are unique', () {
-      expect(ListStore.newId(), isNot(ListStore.newId()));
-    });
   });
+
+  test(
+    'a project colour is a preset shade, the colour itself or a default',
+    () {
+      expect(ProjectColors.of('#3B82F6'), const Color(0xFF5577A3));
+      expect(ProjectColors.of('#123456'), const Color(0xFF123456));
+      expect(ProjectColors.of('blue'), ProjectColors.of('#ff7e21'));
+    },
+  );
 
   group('TimeText', () {
     test('reads and writes display times', () {
@@ -74,35 +79,6 @@ void main() {
     test('sameDay ignores the time of day', () {
       expect(DateFormatters.sameDay(DateTime(2026, 11, 5, 9), date), isTrue);
       expect(DateFormatters.sameDay(DateTime(2026, 11, 6), date), isFalse);
-    });
-  });
-
-  group('DummyTasks', () {
-    final now = DateTime(2026, 12, 9, 13);
-    final tasks = DummyTasks.build(now);
-    final today = DateTime(2026, 12, 9);
-
-    test('gives the same tasks on every run', () {
-      expect(DummyTasks.build(now).map((task) => task.title), [
-        for (final task in tasks) task.title,
-      ]);
-    });
-
-    test('covers three months back to the end of next month', () {
-      final days = tasks.map((task) => task.date!);
-      expect(days.reduce((a, b) => a.isBefore(b) ? a : b), DateTime(2026, 9));
-      expect(
-        days.reduce((a, b) => a.isAfter(b) ? a : b),
-        DateTime(2027, 1, 31),
-      );
-    });
-
-    test('future tasks are to do and most past ones are done', () {
-      final future = tasks.where((task) => task.date!.isAfter(today));
-      expect(future.every((task) => task.status == TaskStatus.todo), isTrue);
-      final past = tasks.where((task) => task.date!.isBefore(today)).toList();
-      final done = past.where((task) => task.status == TaskStatus.done).length;
-      expect(done / past.length, greaterThan(0.8));
     });
   });
 }

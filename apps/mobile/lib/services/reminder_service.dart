@@ -1,49 +1,32 @@
-import 'package:supabase_flutter/supabase_flutter.dart';
-
 import 'package:dayflow/models/reminder.dart';
-import 'package:dayflow/services/db.dart';
+import 'package:dayflow/services/api_client.dart';
+import 'package:dayflow/services/list_service.dart';
 import 'package:dayflow/services/reminder_mapping.dart';
 
-/// Reads and writes the signed-in user's `reminders` rows. RLS limits every
-/// call to the user's own rows, as on web (`services/remindersService.js`).
-class ReminderService {
-  SupabaseClient get _client => Supabase.instance.client;
+/// The daily reminders (`/reminders`).
+class ReminderService implements ListService<Reminder> {
+  const ReminderService(this._api);
 
-  String get _userId {
-    final user = _client.auth.currentUser;
-    if (user == null) throw const AuthException('You are signed out.');
-    return user.id;
-  }
+  final ApiClient _api;
 
-  Future<List<Reminder>> fetchAll() async {
-    final rows = await _client
-        .from(Db.reminders)
-        .select(Db.reminderColumns)
-        .eq('user_id', _userId)
-        .order('created_at', ascending: true);
-    return rows.map(ReminderMapping.fromRow).toList();
-  }
+  Future<List<Reminder>> fetchAll() async =>
+      (await _api.rows('/reminders')).map(ReminderMapping.fromRow).toList();
 
-  /// Saves a new reminder and returns it with the id the database gave it.
-  Future<Reminder> create(Reminder reminder) async {
-    final row = await _client
-        .from(Db.reminders)
-        .insert({...ReminderMapping.toRow(reminder), 'user_id': _userId})
-        .select(Db.reminderColumns)
-        .single();
-    return ReminderMapping.fromRow(row);
-  }
+  @override
+  Future<Reminder> create(Reminder item) async => ReminderMapping.fromRow(
+    await _api.row('POST', '/reminders', body: ReminderMapping.toRow(item)),
+  );
 
-  Future<Reminder> update(Reminder reminder) async {
-    final row = await _client
-        .from(Db.reminders)
-        .update(ReminderMapping.toRow(reminder))
-        .eq('id', reminder.id)
-        .select(Db.reminderColumns)
-        .single();
-    return ReminderMapping.fromRow(row);
-  }
+  @override
+  Future<Reminder> update(Reminder item) async => ReminderMapping.fromRow(
+    await _api.row(
+      'PUT',
+      '/reminders/${item.id}',
+      body: ReminderMapping.toRow(item),
+    ),
+  );
 
-  Future<void> delete(String id) =>
-      _client.from(Db.reminders).delete().eq('id', id);
+  @override
+  Future<void> delete(Reminder item) =>
+      _api.row('DELETE', '/reminders/${item.id}');
 }

@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/models/metric.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/models/task.dart';
+import 'package:dayflow/services/activity_service.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 
 /// The four metric cards, counted from the tasks and projects.
@@ -98,14 +98,8 @@ List<(String, String)> weeklyInsights(List<Task> tasks, DateTime now) {
   ];
 }
 
-/// The Activity snapshot rows: open client tasks, meetings and calls.
-List<(String, String)> activitySnapshot(List<ClientActivity> activities) {
-  int openOf(ActivityKind kind) => activities
-      .where((activity) => activity.kind == kind && activity.status.isOpen)
-      .length;
-  return [
-    ('Open client tasks', '${openOf(ActivityKind.task)}'),
-    ('Open meetings', '${openOf(ActivityKind.meeting)}'),
-    ('Open calls', '${openOf(ActivityKind.call)}'),
-  ];
-}
+/// The Activity snapshot rows. A dash until they are counted.
+List<(String, String)> activitySnapshot(OpenActivities? open) => [
+  ('Open client tasks', '${open?.tasks ?? '–'}'),
+  ('Open meetings', '${open?.meetings ?? '–'}'),
+];

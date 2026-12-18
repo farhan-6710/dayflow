@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/data/list_store.dart';
 import 'package:dayflow/features/reminders/reminder_off_field.dart';
 import 'package:dayflow/features/reminders/repeat_days_field.dart';
 import 'package:dayflow/models/reminder.dart';
@@ -49,12 +48,10 @@ class _ReminderFormState extends State<ReminderForm> {
   }
 
   Reminder _build() => Reminder(
-    id: widget.initial?.id ?? ListStore.newId(),
+    id: widget.initial?.id ?? '',
     title: _title.text.trim(),
     description: _description.text.trim(),
     time: _time.text,
-    icon: widget.initial?.icon ?? Reminder.defaultIcon,
-    iconTurns: widget.initial?.iconTurns ?? 0,
     days: _days,
     isDisabled: _isOff,
     disabledUntil: _isOff ? _offUntil : null,

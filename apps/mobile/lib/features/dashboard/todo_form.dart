@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/data/list_store.dart';
 import 'package:dayflow/models/todo.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
 import 'package:dayflow/widgets/form_sheet.dart';
@@ -34,7 +33,7 @@ class _TodoFormState extends State<TodoForm> {
     if (initial != null) {
       return initial.copyWith(title: title, details: details);
     }
-    return Todo(id: ListStore.newId(), title: title, details: details);
+    return Todo(id: '', title: title, details: details);
   }
 
   @override

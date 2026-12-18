@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/client_activities/activities_block.dart';
 import 'package:dayflow/features/client_activities/activity_summary_stats.dart';
-import 'package:dayflow/features/clients/client_chat.dart';
+import 'package:dayflow/features/clients/client_notes.dart';
 import 'package:dayflow/features/clients/client_overview.dart';
 import 'package:dayflow/models/client.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
@@ -17,7 +17,7 @@ enum ClientSection {
   overview('Overview'),
   projects('Projects'),
   activities('Activities'),
-  conversation('Conversation');
+  notes('Private notes');
 
   const ClientSection(this.label);
 
@@ -76,14 +76,17 @@ class ClientSections extends StatelessWidget {
       ),
       ClientSection.activities => ActivitiesBlock(
         activities: activities,
-        projects: projects.where((project) => project.isActive).toList(),
+        projects: [
+          for (final project in projects)
+            if (project.isActive) (id: project.id, name: project.name),
+        ],
         canEdit: client.isActive,
       ),
-      ClientSection.conversation => ClientChat(
+      ClientSection.notes => ClientNotes(
         clientId: client.id,
         clientName: client.company,
-        messages: data.messages.value
-            .where((message) => message.clientId == client.id)
+        notes: data.clientNotes.value
+            .where((note) => note.clientId == client.id)
             .toList(),
       ),
     };

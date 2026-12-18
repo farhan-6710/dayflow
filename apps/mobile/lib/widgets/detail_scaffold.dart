@@ -9,11 +9,15 @@ class DetailScaffold extends StatelessWidget {
     super.key,
     required this.title,
     this.actions = const [],
+    this.onRefresh,
     required this.children,
   });
 
   final String title;
   final List<Widget> actions;
+
+  /// Pull down to reload.
+  final RefreshCallback? onRefresh;
   final List<Widget> children;
 
   @override
@@ -23,6 +27,7 @@ class DetailScaffold extends StatelessWidget {
         showBack: true,
         title: title,
         actions: actions,
+        onRefresh: onRefresh,
         children: children,
       ),
     );

@@ -9,6 +9,7 @@ import 'package:dayflow/models/status_filter.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/app_search_field.dart';
+import 'package:dayflow/widgets/load_error.dart';
 import 'package:dayflow/widgets/metric_grid.dart';
 import 'package:dayflow/widgets/page_scaffold.dart';
 import 'package:dayflow/widgets/status_filter_row.dart';
@@ -40,12 +41,14 @@ class _ClientsScreenState extends State<ClientsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final store = AppDataScope.of(context).clients;
     return ValueListenableBuilder(
-      valueListenable: AppDataScope.of(context).clients,
+      valueListenable: store,
       builder: (context, clients, _) {
         final active = clients.where((client) => client.isActive).length;
         return PageScaffold(
           title: 'Clients',
+          onRefresh: store.load,
           actions: [
             AppIconButton(
               icon: Icons.search_rounded,
@@ -58,6 +61,7 @@ class _ClientsScreenState extends State<ClientsScreen> {
             ),
           ],
           children: [
+            LoadError(list: store),
             MetricGrid(
               roundTile: true,
               items: [

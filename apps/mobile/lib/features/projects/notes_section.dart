@@ -9,6 +9,7 @@ import 'package:dayflow/widgets/app_card.dart';
 import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/app_section_header.dart';
+import 'package:dayflow/widgets/save_with_toast.dart';
 
 /// A project's notes: open, add, delete, and drag to reorder.
 class NotesSection extends StatelessWidget {
@@ -20,10 +21,19 @@ class NotesSection extends StatelessWidget {
   final List<Note> notes;
 
   /// Reorders within the project by moving the note in the whole notes list.
-  void _reorder(BuildContext context, int oldIndex, int newIndex) {
+  Future<bool> _reorder(BuildContext context, int oldIndex, int newIndex) {
     final store = AppDataScope.of(context).notes;
     final all = store.value;
-    store.move(all.indexOf(notes[oldIndex]), all.indexOf(notes[newIndex]));
+    return saveWithToast(
+      context,
+      () => store.moveAndSave(
+        all.indexOf(notes[oldIndex]),
+        all.indexOf(notes[newIndex]),
+        belongs: (note) => note.projectId == projectId,
+      ),
+      done: 'Order saved',
+      failed: 'Could not save the order',
+    );
   }
 
   @override

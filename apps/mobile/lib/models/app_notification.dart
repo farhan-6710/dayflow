@@ -1,9 +1,9 @@
 import 'package:dayflow/models/has_id.dart';
 
-/// What a notification is about. The client portal gets activity updates.
-enum NotificationType { reminder, task, activity }
+/// What a notification is about.
+enum NotificationType { reminder, task }
 
-/// One alert in a Notifications inbox, unread until marked read.
+/// One unread alert of the workspace.
 class AppNotification implements HasId {
   const AppNotification({
     required this.id,
@@ -11,8 +11,6 @@ class AppNotification implements HasId {
     required this.title,
     required this.message,
     required this.createdAt,
-    this.forClient = false,
-    this.read = false,
   });
 
   @override
@@ -21,18 +19,4 @@ class AppNotification implements HasId {
   final String title;
   final String message;
   final DateTime createdAt;
-
-  /// True for the client portal's inbox, false for the workspace owner's.
-  final bool forClient;
-  final bool read;
-
-  AppNotification markedRead() => AppNotification(
-    id: id,
-    type: type,
-    title: title,
-    message: message,
-    createdAt: createdAt,
-    forClient: forClient,
-    read: true,
-  );
 }
