@@ -7,7 +7,7 @@ Only what is left to do. What is built: [PRD](../PRD.md) and [ARCHITECTURE](./AR
 Everything below passed on test data: 293 API and live checks, 83 browser checks of chat and meetings, the main forms and every page in the browser. On the real project these work: opening every workspace page, password and Google sign-in, Google sign-up, the sign-up form with its confirmation email, setting a password, and asking the assistant a question.
 
 - [ ] Password reset and email change
-- [ ] Apply migration `009_activity_messages` to the live database. The chat needs it
+- [ ] Chat between a freelancer and a client (its table is live since 2026-12-19)
 - [ ] A video meeting between two real devices on different networks, with real cameras. Passed so far with test cameras on one computer. If it stays on "Connecting", add a TURN server (`TURN_URL` in `apps/web/server/.env`)
 - [ ] A video meeting in the desktop app
 - [ ] Add, edit and delete items, a note image, drag to reorder

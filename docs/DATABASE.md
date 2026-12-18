@@ -64,7 +64,7 @@ Schema changes happen only when the owner asks for them. Agents apply them throu
 6. The connector sometimes times out. A timeout does not mean nothing happened: check with `execute_sql` before retrying, and retry only if the change is not there.
 7. Update this file (contract, storage, migration list) and the app's MEMORY when a migration lands.
 
-Applied through the connector so far: `006_note_images` (2026-12-08), `007_rename_old_tables` and `008_new_tables` (2026-12-18). Not applied yet: `009_activity_messages`.
+Applied through the connector so far: `006_note_images` (2026-12-08), `007_rename_old_tables` and `008_new_tables` (2026-12-18), `009_activity_messages` (2026-12-19).
 
 ## Backups
 
