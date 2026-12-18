@@ -4,48 +4,37 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { socket } from "@/lib/socket";
 import { fetchActivityMessages } from "@/services/client-activities/activityMessagesService";
-import { mergeMessages } from "@/utils/client-activities/mergeMessages";
+import { hideMessage, showMessage } from "@/utils/client-activities/chatCache";
 
-// The chat of one project, with new messages added the moment they are sent.
+// The chat of one project. New, changed and deleted messages show the moment they are saved
 // isPaused: the live connection is lost and being tried again
 export function useActivityMessages(projectId) {
   const queryClient = useQueryClient();
   const [isPaused, setIsPaused] = useState(false);
 
-  // Load the messages, and keep any that arrived live while they were loading
+  // Get the messages
   const messages = useQuery({
     queryKey: QUERY_KEYS.ACTIVITY_MESSAGES(projectId),
-    queryFn: async () => {
-      const saved = await fetchActivityMessages(projectId);
-      return mergeMessages(saved, queryClient.getQueryData(QUERY_KEYS.ACTIVITY_MESSAGES(projectId)) ?? []);
-    },
+    queryFn: () => fetchActivityMessages(projectId),
   });
 
-  // Listen while this chat is open
+  // Listen while this chat is open. Every (re)connection loads it again, for what happened in between
   useEffect(() => {
-    const onMessage = (message) => {
-      queryClient.setQueryData(QUERY_KEYS.ACTIVITY_MESSAGES(message.project_id), (current) =>
-        mergeMessages(current ?? [], [message]),
-      );
+    const listeners = {
+      "activity-message": (message) => showMessage(queryClient, message),
+      "activity-message-deleted": (message) => hideMessage(queryClient, message),
+      connect: () => {
+        setIsPaused(false);
+        queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ACTIVITY_MESSAGES(projectId) });
+      },
+      disconnect: () => setIsPaused(true),
+      connect_error: () => setIsPaused(true),
     };
-    // Load again after every (re)connection, for messages sent in between
-    const onConnect = () => {
-      setIsPaused(false);
-      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ACTIVITY_MESSAGES(projectId) });
-    };
-    const onLost = () => setIsPaused(true);
-
-    socket.on("activity-message", onMessage);
-    socket.on("connect", onConnect);
-    socket.on("disconnect", onLost);
-    socket.on("connect_error", onLost);
+    Object.entries(listeners).forEach(([event, listener]) => socket.on(event, listener));
     socket.connect();
 
     return () => {
-      socket.off("activity-message", onMessage);
-      socket.off("connect", onConnect);
-      socket.off("disconnect", onLost);
-      socket.off("connect_error", onLost);
+      Object.entries(listeners).forEach(([event, listener]) => socket.off(event, listener));
       socket.disconnect();
     };
   }, [projectId, queryClient]);

@@ -1,11 +1,12 @@
 import Reveal from "@/components/shared/Reveal";
+import { cn } from "@/lib/utils";
 
-// leading: sits left of the heading and description, such as a project chip.
+// leading: sits left of the heading and description, such as a project chip. Then everything is centred on one line.
 export default function PageHeader({ leading, heading, description, actions }) {
   return (
     <header className="mb-6 min-w-0">
-      <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex min-w-0 items-start gap-4">
+      <div className={cn("flex min-w-0 flex-col gap-4 sm:flex-row sm:justify-between", leading ? "sm:items-center" : "sm:items-start")}>
+        <div className="flex min-w-0 items-center gap-4">
           {leading && (
             <Reveal kind="hero" className="shrink-0">
               {leading}

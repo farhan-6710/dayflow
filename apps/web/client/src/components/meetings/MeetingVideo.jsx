@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { getInitials } from "@/utils/auth/authUserDisplay";
 
 // One person in a meeting. With the camera off their initials show, and the sound goes on
-// isMe: mirrored like a mirror, and without sound, or you would hear yourself
+// isMe: without sound, or you would hear yourself
 export default function MeetingVideo({ stream, name, media, isMe = false, className }) {
   const videoRef = useRef(null);
 
@@ -23,7 +23,7 @@ export default function MeetingVideo({ stream, name, media, isMe = false, classN
         playsInline
         muted={isMe}
         aria-label={isMe ? "Your camera" : `${name}'s camera`}
-        className={cn("size-full", isMe ? "-scale-x-100 object-cover" : "object-contain", !media.camera && "invisible")}
+        className={cn("size-full", isMe ? "object-cover" : "object-contain", !media.camera && "invisible")}
       />
       {!media.camera && (
         <div className="absolute inset-0 grid place-items-center">

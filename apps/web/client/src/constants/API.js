@@ -1,13 +1,7 @@
+import { REQUEST_TYPE } from "@/constants/requestType";
+
 // Backend base URL comes from client/.env (see .env.example).
 export const BASE = import.meta.env.VITE_API_URL || "http://localhost:4000";
-
-export const REQUEST_TYPE = {
-  GET: "get",
-  POST: "post",
-  PUT: "put",
-  PATCH: "patch",
-  DELETE: "delete",
-};
 
 export const API_URL = {
   // Login
@@ -105,10 +99,15 @@ export const API_URL = {
   CREATE_ACTIVITY_MEETING: { url: `${BASE}/activities/meetings`, type: REQUEST_TYPE.POST },
   UPDATE_ACTIVITY_MEETING: { url: `${BASE}/activities/meetings`, type: REQUEST_TYPE.PUT },
   GET_ACTIVITY_MEETING: { url: `${BASE}/activities/meetings`, type: REQUEST_TYPE.GET },
-  GET_ACTIVITY_MESSAGES: { url: `${BASE}/activities/messages`, type: REQUEST_TYPE.GET },
-  CREATE_ACTIVITY_MESSAGE: { url: `${BASE}/activities/messages`, type: REQUEST_TYPE.POST },
   UPDATE_ACTIVITY_STATUS: { url: `${BASE}/activities`, type: REQUEST_TYPE.PATCH },
   DELETE_ACTIVITY: { url: `${BASE}/activities`, type: REQUEST_TYPE.DELETE },
+
+  // The chat of a project
+  GET_ACTIVITY_MESSAGES: { url: `${BASE}/activities/messages`, type: REQUEST_TYPE.GET },
+  CREATE_ACTIVITY_MESSAGE: { url: `${BASE}/activities/messages`, type: REQUEST_TYPE.POST },
+  UPDATE_ACTIVITY_MESSAGE: { url: `${BASE}/activities/messages`, type: REQUEST_TYPE.PUT },
+  REACT_TO_ACTIVITY_MESSAGE: { url: `${BASE}/activities/messages`, type: REQUEST_TYPE.PUT },
+  DELETE_ACTIVITY_MESSAGE: { url: `${BASE}/activities/messages`, type: REQUEST_TYPE.DELETE },
 
   // Client portal
   LINK_PORTAL_USER: { url: `${BASE}/portal/link`, type: REQUEST_TYPE.POST },

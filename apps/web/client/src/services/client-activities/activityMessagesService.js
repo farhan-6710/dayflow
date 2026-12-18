@@ -19,3 +19,29 @@ export async function createActivityMessage(payload) {
   });
   return res.data;
 }
+
+export async function updateActivityMessage(id, payload) {
+  const res = await axios({
+    url: `${API_URL.UPDATE_ACTIVITY_MESSAGE.url}/${id}`,
+    method: API_URL.UPDATE_ACTIVITY_MESSAGE.type,
+    data: payload,
+  });
+  return res.data;
+}
+
+export async function reactToActivityMessage(id, payload) {
+  const res = await axios({
+    url: `${API_URL.REACT_TO_ACTIVITY_MESSAGE.url}/${id}/reaction`,
+    method: API_URL.REACT_TO_ACTIVITY_MESSAGE.type,
+    data: payload,
+  });
+  return res.data;
+}
+
+export async function deleteActivityMessage(id) {
+  const res = await axios({
+    url: `${API_URL.DELETE_ACTIVITY_MESSAGE.url}/${id}`,
+    method: API_URL.DELETE_ACTIVITY_MESSAGE.type,
+  });
+  return res.data;
+}

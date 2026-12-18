@@ -41,5 +41,15 @@ export const ACTIVITY_LABELS = {
   chat: { tab: "Chat" },
 };
 
+/** The reactions of the chat. The server accepts only these (`activityMessagesController.js`). */
+export const CHAT_REACTIONS = [
+  { emoji: "👍", label: "thumbs up" },
+  { emoji: "❤️", label: "heart" },
+  { emoji: "😂", label: "laughing" },
+  { emoji: "🎉", label: "party" },
+  { emoji: "👀", label: "eyes" },
+  { emoji: "🙏", label: "thank you" },
+];
+
 /** Placeholder cells for the activity list skeleton. */
 export const ACTIVITY_SKELETON_CELLS = [["An activity title goes here", "Project, date and time, priority"], "In progress"];

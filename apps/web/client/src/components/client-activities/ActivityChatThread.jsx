@@ -1,14 +1,19 @@
-import { Loader2 } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 
 import ActivityChatComposer from "@/components/client-activities/ActivityChatComposer";
-import ActivityChatMessage from "@/components/client-activities/ActivityChatMessage";
+import ActivityChatMessages from "@/components/client-activities/ActivityChatMessages";
+import DeleteActivityMessageDialog from "@/components/client-activities/DeleteActivityMessageDialog";
 import ErrorBanner from "@/components/shared/ErrorBanner";
 import { useActivityMessages } from "@/hooks/client-activities/useActivityMessages";
 
-// The messages of one project, with the box to write a new one
+// The chat of one project, with the box to write in
 export default function ActivityChatThread({ projectId, canEdit, raisedBy }) {
   const { messages, isPaused } = useActivityMessages(projectId);
-  const otherPerson = raisedBy === "client" ? "freelancer" : "client";
+
+  // The message being edited or deleted, null when there is none
+  const [editing, setEditing] = useState(null);
+  const [deleting, setDeleting] = useState(null);
 
   // If the messages could not be loaded, show the error message
   if (messages.isLoadingError) {
@@ -17,38 +22,40 @@ export default function ActivityChatThread({ projectId, canEdit, raisedBy }) {
 
   return (
     <div className="min-w-0">
-      {/* Reversed, so the list starts at the newest message and stays there when one arrives */}
-      <div
-        role="log"
-        aria-label="Messages"
-        tabIndex={0}
-        className="flex h-96 flex-col-reverse overflow-y-auto rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-      >
-        {messages.isPending && (
-          <div className="m-auto">
-            <Loader2 className="size-5 animate-spin text-muted-foreground" aria-hidden="true" />
-            <span className="sr-only">Loading the chat</span>
-          </div>
-        )}
-        {messages.data?.length === 0 && (
-          <p className="m-auto max-w-xs text-center text-sm text-muted-foreground text-pretty">
-            No messages yet. What you write here goes straight to your {otherPerson}.
-          </p>
-        )}
-        {messages.data?.length > 0 && (
-          <ul className="mb-auto flex flex-col gap-2 p-1">
-            {messages.data.map((message) => (
-              <ActivityChatMessage key={message.id} message={message} isMine={message.raised_by === raisedBy} />
-            ))}
-          </ul>
-        )}
-      </div>
+      <ActivityChatMessages
+        messages={messages.data}
+        raisedBy={raisedBy}
+        canEdit={canEdit}
+        onEdit={setEditing}
+        onDelete={setDeleting}
+      />
       {isPaused && (
         <p role="status" className="mt-2 text-xs text-muted-foreground">
           Live updates are paused. Reconnecting…
         </p>
       )}
-      {canEdit && <ActivityChatComposer projectId={projectId} raisedBy={raisedBy} />}
+      {/* The key starts the box again with the text of the message being edited */}
+      {canEdit && (
+        <ActivityChatComposer
+          key={editing?.id ?? "new"}
+          projectId={projectId}
+          raisedBy={raisedBy}
+          editing={editing}
+          onDone={() => setEditing(null)}
+        />
+      )}
+      <AnimatePresence>
+        {deleting && (
+          <DeleteActivityMessageDialog
+            key={deleting.id}
+            message={deleting}
+            onClose={() => setDeleting(null)}
+            onDeleted={() => {
+              if (editing?.id === deleting.id) setEditing(null);
+            }}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
