@@ -10,7 +10,7 @@ How code is written in every DayFlow app, for every agent and developer. App-spe
 - Make the existing app simpler, not different: reuse working patterns, no unrelated refactors.
 
 ## One source of truth
-- Brand values (name, tagline, descriptions, portal names, assistant name) come from `brand_manifest.ts` at the repo root: web reads it through `src/shared/brand/brandManifest.ts`, mobile through the generated `brand_manifest.dart` (run `bun run brand:generate` in `apps/web` after edits). Never type them into code.
+- Brand values (name, tagline, descriptions, portal names, assistant name) come from `brand_manifest.ts` at the repo root: web reads it through `src/constants/brand/brandManifest.ts`, mobile through the generated `brand_manifest.dart` (run `bun run brand:generate` in `apps/web` after edits). Never type them into code.
 - Design tokens come only from [theme.json](../shared/brand/theme.json). After colour changes run `bun run theme:generate` in `apps/web`, then regenerate logos and icons (see [web DESIGN](./web/DESIGN.md)).
 
 ## Security and scope

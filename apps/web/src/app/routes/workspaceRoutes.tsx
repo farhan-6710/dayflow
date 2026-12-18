@@ -1,32 +1,37 @@
+import { lazy } from "react";
 import { Navigate, type RouteObject } from "react-router";
 
-import { WORKSPACE_DASHBOARD_PATH, WORKSPACE_PREFIX } from "@/app/constants/workspaceRoutes";
-import {
-  AccountPage,
-  AnalyticsPage,
-  AuthPage,
-  ClientDetailPage,
-  ClientsManagementPage,
-  DashboardPage,
-  NotificationsPage,
-  ProjectDetailPage,
-  ProjectNotePage,
-  ProjectsManagementPage,
-  RemindersManagementPage,
-  SettingsPage,
-  TasksCalendarPage,
-} from "@/app/routes/workspacePages";
-import { ProtectedRoute } from "@/features/workspace/auth/components/ProtectedRoute";
-import { PublicRoute } from "@/features/workspace/auth/components/PublicRoute";
-import { AppLayout } from "@/features/workspace/layouts/AppLayout";
-import { RouteErrorPage } from "@/shared/pages/RouteErrorPage";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import PublicRoute from "@/components/auth/PublicRoute";
+import AppLayout from "@/components/layout/AppLayout";
+import LoadingBoundary from "@/components/layout/LoadingBoundary";
+import { WORKSPACE_DASHBOARD_PATH, WORKSPACE_PREFIX } from "@/constants/routes/workspaceRoutes";
+import RouteErrorPage from "@/pages/RouteErrorPage";
 
-/** The owner's workspace under `/workspace`: sign-in, then every page inside `AppLayout`. */
+// Each page loads on its first visit
+const AuthPage = lazy(() => import("@/pages/auth/AuthPage"));
+const DashboardPage = lazy(() => import("@/pages/workspace/DashboardPage"));
+const TasksCalendarPage = lazy(() => import("@/pages/workspace/TasksCalendarPage"));
+const ProjectsManagementPage = lazy(() => import("@/pages/workspace/ProjectsManagementPage"));
+const ProjectDetailPage = lazy(() => import("@/pages/workspace/ProjectDetailPage"));
+const ProjectNotePage = lazy(() => import("@/pages/workspace/ProjectNotePage"));
+const ClientsManagementPage = lazy(() => import("@/pages/workspace/ClientsManagementPage"));
+const ClientDetailPage = lazy(() => import("@/pages/workspace/ClientDetailPage"));
+const RemindersManagementPage = lazy(() => import("@/pages/workspace/RemindersManagementPage"));
+const NotificationsPage = lazy(() => import("@/pages/workspace/NotificationsPage"));
+const AnalyticsPage = lazy(() => import("@/pages/workspace/AnalyticsPage"));
+const AccountPage = lazy(() => import("@/pages/workspace/AccountPage"));
+const SettingsPage = lazy(() => import("@/pages/workspace/SettingsPage"));
+
+// The freelancer workspace under /workspace: sign-in, then every page inside AppLayout
 export const workspaceRoute: RouteObject = {
   path: WORKSPACE_PREFIX,
   errorElement: <RouteErrorPage />,
   children: [
-    { element: <PublicRoute />, children: [{ path: "auth", element: <AuthPage /> }] },
+    {
+      element: <PublicRoute />,
+      children: [{ element: <LoadingBoundary />, children: [{ path: "auth", element: <AuthPage /> }] }],
+    },
     {
       element: <ProtectedRoute />,
       children: [

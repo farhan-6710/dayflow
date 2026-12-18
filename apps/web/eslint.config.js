@@ -21,7 +21,12 @@ export default defineConfig([
   },
   {
     // shadcn ui files export variants alongside components
-    files: ["src/shared/ui/**/*.tsx"],
+    files: ["src/components/ui/**/*.tsx"],
+    rules: { "react-refresh/only-export-components": "off" },
+  },
+  {
+    // route files export route objects next to the lazy pages
+    files: ["src/app/routes/*.tsx"],
     rules: { "react-refresh/only-export-components": "off" },
   },
 ]);

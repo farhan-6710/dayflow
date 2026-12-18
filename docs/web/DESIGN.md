@@ -18,7 +18,7 @@ Shared rules: [docs/RULES.md](../RULES.md). Conventions: [RULES.md](./RULES.md).
 - Semantic classes only (`bg-background`, `bg-card`, `text-muted-foreground`, …). No hex in components except a project’s `color_hex` from the DB.
 - Dark mode: `.dark` via next-themes. Check every screen in both themes.
 - Sidebar uses `sidebar-*`. Charts use `chart-1…5`.
-- Project colours: the stored `color_hex` is a key. `resolveProjectColor` (`shared/constants/projectColors.ts`) maps it to the nearest `project-*` token (light + dark in theme.json), greys to `project-slate`. `ProjectChip` shows the project's initials in that colour, with a tinted border, on a `card` surface. Never rewrite `color_hex` in the DB to restyle.
+- Project colours: the stored `color_hex` is a key. `resolveProjectColor` (`constants/projects/projectColors.ts`) maps it to the nearest `project-*` token (light + dark in theme.json), greys to `project-slate`. `ProjectChip` shows the project's initials in that colour, with a tinted border, on a `card` surface. Never rewrite `color_hex` in the DB to restyle.
 
 ## Colour tokens
 
@@ -93,13 +93,13 @@ Entrance only through `Reveal` (+ `entranceMotion.ts`). Route shutter / opener f
 
 ## Website
 
-`features/site/` — marketing pages in DayFlow tokens. Name, tagline and descriptions come from `brand_manifest.ts`; page copy lives in `features/site/constants/`. No invented people, reviews or user counts. Faux UI is illustration sample data, not product claims.
+`pages/site/` and `components/site/` — marketing pages in DayFlow tokens. Name, tagline and descriptions come from `brand_manifest.ts`; page copy lives in `constants/site/`. No invented people, reviews or user counts. Faux UI is illustration sample data, not product claims.
 
 ## Brand assets
 
 Share card (`public/share-card.jpg`): cream tile, DayFlow wordmark, Young Serif headline with the coral accent word, Ovo supporting line, domain strip, and the real dashboard screenshot in a tilted browser frame as the signature visual. Source `scripts/share-card/card.html`, built by `bun run share-card`. Logo icons all come from `public/logo-{light,dark}-icon.webp`, keeping their framing (the mark sits slightly right of the box centre on purpose): `favicon-{light,dark}.png` (192px) and `favicon*.ico` (16/32/48) zoom in 8% from every side; `apple-touch-icon.png` (180px) and the mobile app icons put the light mark on cream; the desktop icons put it on a rounded cream tile; the Android notification icon (`drawable-*/ic_stat_dayflow.png`) is the mark alone in white, trimmed to its outline.
 
-Logos/favicons in `apps/web/public/`. After theme colour changes: `theme:generate` → `scripts/recolor-logos.py` (rewrites the masters and webps, then runs `bun run icons:generate`). After editing the logo art alone: `bun run icons:generate`. WebP icons/illustrations under `public/images/dayflow/`; paths in `shared/constants/dayflowImages.ts`.
+Logos/favicons in `apps/web/public/`. After theme colour changes: `theme:generate` → `scripts/recolor-logos.py` (rewrites the masters and webps, then runs `bun run icons:generate`). After editing the logo art alone: `bun run icons:generate`. WebP icons/illustrations under `public/images/dayflow/`; paths in `constants/shared/dayflowImages.ts`.
 
 ## Accessibility
 

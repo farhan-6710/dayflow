@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-import { App } from "@/app/App";
+import App from "@/app/App";
 import "./index.css";
 
 // Set the theme before first paint so dark users don't get a light flash: the saved choice, else the device's.

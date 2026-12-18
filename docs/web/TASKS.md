@@ -6,6 +6,26 @@
 
 Seven phases: docs and standards, shared layer, services, workspace features, site and portal, clean-up, database. Decisions are in [MEMORY.md](./MEMORY.md); the per-phase plan is in git history (commit `f5cdc0d` and before).
 
+## Refactor to the Cafe Portal style — done 2026-12-18
+
+Goal: the web app reads like the owner's Cafe Portal client. KISS and YAGNI first; repeated code is fine when it reads better. No change to features, design or the database. Comes before the Express backend (next task), which will only need to replace what is inside `services/`.
+
+What Cafe Portal does, and DayFlow will do too:
+
+- Folders by kind, then by area: `components/dashboard/`, `types/dashboard/`, `services/tasks/`. The same area name in every folder.
+- A page reads top to bottom: state, `useQuery`, `useMutation`, loading, error, values, one `return`. No hook that hides a whole page.
+- A component that changes data owns its own `useMutation`. Forms keep plain `useState` per field.
+- One component per file, default export. One plain comment above each step.
+
+Phases (typecheck after each):
+
+- [x] 1. Move files: `features/` and `shared/` become `pages/`, `components/`, `hooks/`, `services/`, `types/`, `constants/`, `utils/`, `providers/`
+- [x] 2. TanStack Query, `constants/shared/queryKeys.ts`; remove `useLoadData` and the notifications window event
+- [x] 3. Workspace pages and forms: queries and mutations in the page or component that uses them; remove the page hooks and `useDialogForm`
+- [x] 4. Client portal, account, settings and sign-in forms, the same way
+- [x] 5. Split files that hold several components; props types beside their component; `{condition && <X />}` instead of `? : null`
+- [x] 6. Lint, typecheck, build, browser check; update the docs
+
 ## UI/UX pass — started 2026-12-08
 
 One phase at a time; the owner commits after each.
@@ -35,6 +55,8 @@ One phase at a time; the owner commits after each.
 
 ## Needs the owner
 
+- [ ] Click through both portals on the live database after the 2026-12-18 refactor. It was checked against an in-memory stand-in, because Supabase could not be reached from the dev machine
+- [ ] Also try there: drag to reorder, Google sign-in, note images, the assistant and the desktop app
 - [ ] Try the new note editor with a real note: formatting, "/" blocks, links, image paste/drop/pick in both tabs, switching between Markdown and Preview, and an older plain-text note
 
 - [ ] After deploy, paste the site URL into WhatsApp and opengraph.xyz to confirm the share card, title and description show (WhatsApp caches; a changed image may need a new filename)
@@ -59,7 +81,7 @@ One phase at a time; the owner commits after each.
 - [ ] Desktop notifications (`tauri-plugin-notification`); on Windows/Linux also `tauri-plugin-single-instance` for the sign-in link
 - [ ] Release automation (tag to GitHub Release with `.dmg` / `.exe`)
 - [ ] Read `productName` and window title in `src-tauri/tauri.conf.json` from `brand_manifest.ts` (a build step; they are hard-coded `DayFlow` today)
-- [ ] Move the long marketing copy in `features/site/constants/` (`homeContent`, `featuresContent`, `faqContent`) into the manifest or keep it as page copy by decision; only name, tagline and descriptions come from the manifest today
+- [ ] Move the long marketing copy in `constants/site/` (`homeContent`, `featuresContent`, `faqContent`) into the manifest or keep it as page copy by decision; only name, tagline and descriptions come from the manifest today
 - [ ] Automated tests (none today)
 - [ ] Generate Supabase database types (`supabase gen types typescript`) so services can drop their row casts; read-only, no schema change
 - [ ] Real testimonials / founder photo on the site only if the owner wants them (needs consent)

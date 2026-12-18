@@ -25,7 +25,7 @@ profiles
 | `raised_by` | `workspace` or `client` |
 | `owner_user_id` | Workspace owner of a client |
 
-Column selects: `apps/web/src/services/db.ts`. Mobile will keep its own names in Dart when it connects.
+Column selects: `apps/web/src/services/supabase/db.ts`. Mobile will keep its own names in Dart when it connects.
 
 ## Client portal
 

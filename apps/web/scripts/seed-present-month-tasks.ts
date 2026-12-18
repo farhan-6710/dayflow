@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 
-import { DEMO_ACCOUNT } from "../src/shared/auth/constants/demoAccount";
+import { DEMO_ACCOUNT } from "../src/constants/auth/demoAccount";
 import { countsForMonth, MAX_TASKS_PER_DAY, MIN_TASKS_PER_DAY, shuffle, statusesForCount, type SeedStatus } from "./seed-tasks/dailyCounts";
 import { formatDate, resolveTargetMonth, timestampFromDue } from "./seed-tasks/monthDates";
 import { TASK_POOL, TASK_TIMES } from "./seed-tasks/taskPool";

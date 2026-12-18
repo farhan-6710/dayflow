@@ -1,23 +1,20 @@
+import { lazy } from "react";
 import type { RouteObject } from "react-router";
 
-import { DESKTOP_OAUTH_BRIDGE_PATH, OAUTH_CALLBACK_PATH } from "@/app/constants/oauthRoutes";
-import { lazyRoutePage } from "@/app/lazyRoute";
-import { CenteredLoading } from "@/shared/components/CenteredLoading";
-import { RouteErrorPage } from "@/shared/pages/RouteErrorPage";
+import LoadingBoundary from "@/components/layout/LoadingBoundary";
+import { DESKTOP_OAUTH_BRIDGE_PATH, OAUTH_CALLBACK_PATH } from "@/constants/routes/oauthRoutes";
+import RouteErrorPage from "@/pages/RouteErrorPage";
 
-const OAuthCallbackPage = lazyRoutePage(
-  () => import("@/shared/auth/pages/OAuthCallbackPage"),
-  "OAuthCallbackPage",
-  <CenteredLoading />,
-);
-const DesktopOAuthBridgePage = lazyRoutePage(
-  () => import("@/shared/auth/pages/DesktopOAuthBridgePage"),
-  "DesktopOAuthBridgePage",
-  <CenteredLoading />,
-);
+// Each page loads on its first visit
+const OAuthCallbackPage = lazy(() => import("@/pages/auth/OAuthCallbackPage"));
+const DesktopOAuthBridgePage = lazy(() => import("@/pages/auth/DesktopOAuthBridgePage"));
 
-/** Google sign-in return pages: the web popup callback and the browser-to-desktop bridge. */
-export const oauthRoutes: RouteObject[] = [
-  { path: OAUTH_CALLBACK_PATH, element: <OAuthCallbackPage />, errorElement: <RouteErrorPage /> },
-  { path: DESKTOP_OAUTH_BRIDGE_PATH, element: <DesktopOAuthBridgePage />, errorElement: <RouteErrorPage /> },
-];
+// Where Google sign-in returns to: the web popup, and the browser-to-desktop bridge
+export const oauthRoute: RouteObject = {
+  element: <LoadingBoundary />,
+  errorElement: <RouteErrorPage />,
+  children: [
+    { path: OAUTH_CALLBACK_PATH, element: <OAuthCallbackPage /> },
+    { path: DESKTOP_OAUTH_BRIDGE_PATH, element: <DesktopOAuthBridgePage /> },
+  ],
+};

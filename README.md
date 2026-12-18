@@ -27,7 +27,7 @@ Brand copy (name, tagline, descriptions, portals) lives in [`brand_manifest.ts`]
 ```
 brand_manifest.ts      Brand copy, single source
 apps/
-  web/                  Vite app (src/app, features/{workspace,client,site}, services, shared)
+  web/                  Vite app (src: pages, components, hooks, services, types, constants, utils)
     src-tauri/          Desktop shell
     scripts/            Theme / brand generators, logo scripts, demo seeds
   mobile/               Flutter app (lib/{app,core,features,shared})

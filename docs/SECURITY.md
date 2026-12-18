@@ -4,9 +4,9 @@ How access is controlled today. Rules: [RULES.md](./RULES.md) · Data contract: 
 
 ## Authentication
 
-- Supabase Auth: email and password, plus Google OAuth (the only provider). Client: `apps/web/src/services/supabaseClient.ts` with PKCE, a persisted session and auto refresh.
+- Supabase Auth: email and password, plus Google OAuth (the only provider). Client: `apps/web/src/services/supabase/supabaseClient.ts` with PKCE, a persisted session and auto refresh.
 - Web Google sign-in opens a popup that returns to `/auth/oauth-callback`.
-- Desktop (Tauri) opens the system browser, lands on `/auth/desktop-oauth-bridge`, and returns through the `dayflow://auth/callback` deep link; the app trades the code for a session (`exchangeOAuthCode` in `services/authService.ts`).
+- Desktop (Tauri) opens the system browser, lands on `/auth/desktop-oauth-bridge`, and returns through the `dayflow://auth/callback` deep link; the app trades the code for a session (`exchangeOAuthCode` in `services/auth/authService.ts`).
 - Sign-out uses `scope: "local"`, so signing out one device never ends the shared demo account elsewhere.
 - Redirect paths must stay exactly as listed in the web ARCHITECTURE and on the Supabase allow list.
 
@@ -31,7 +31,7 @@ How access is controlled today. Rules: [RULES.md](./RULES.md) · Data contract: 
 
 ## Demo account
 
-A shared public account whose credentials are shown on the sign-in screen (`apps/web/src/shared/auth/constants/demoAccount.ts`). It is intentionally public: treat its data as visible to anyone. Seed scripts may only target it.
+A shared public account whose credentials are shown on the sign-in screen (`apps/web/src/constants/auth/demoAccount.ts`). It is intentionally public: treat its data as visible to anyone. Seed scripts may only target it.
 
 ## Assistant Edge Function
 

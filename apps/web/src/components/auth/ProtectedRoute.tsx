@@ -1,0 +1,26 @@
+import { Navigate, Outlet, useLocation } from "react-router";
+
+import { WORKSPACE_AUTH_PATH } from "@/constants/routes/workspaceRoutes";
+import CenteredLoading from "@/components/shared/CenteredLoading";
+import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { buildAuthUrl } from "@/utils/auth/authUrlParams";
+
+export default function ProtectedRoute() {
+  const { loading, user, isPasswordRecovery } = useAuth();
+  const location = useLocation();
+
+  if (loading) {
+    return <CenteredLoading />;
+  }
+
+  if (isPasswordRecovery) {
+    return <Navigate to={buildAuthUrl(WORKSPACE_AUTH_PATH, AUTH_FORM_TYPES.resetPassword)} replace />;
+  }
+
+  if (!user) {
+    return <Navigate to={WORKSPACE_AUTH_PATH} state={{ from: location }} replace />;
+  }
+
+  return <Outlet />;
+}

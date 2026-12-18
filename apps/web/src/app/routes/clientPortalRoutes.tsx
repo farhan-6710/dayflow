@@ -1,44 +1,34 @@
+import { lazy } from "react";
 import { Navigate, type RouteObject } from "react-router";
 
-import { CLIENT_PORTAL_DASHBOARD_PATH, CLIENT_PORTAL_PREFIX } from "@/app/constants/clientPortalRoutes";
-import { lazyRoutePage } from "@/app/lazyRoute";
-import { ClientProtectedRoute } from "@/features/client/auth/components/ClientProtectedRoute";
-import { ClientPublicRoute } from "@/features/client/auth/components/ClientPublicRoute";
-import { ClientAppLayout } from "@/features/client/layouts/ClientAppLayout";
-import { CenteredLoading } from "@/shared/components/CenteredLoading";
-import { RouteErrorPage } from "@/shared/pages/RouteErrorPage";
+import ClientProtectedRoute from "@/components/auth/ClientProtectedRoute";
+import ClientPublicRoute from "@/components/auth/ClientPublicRoute";
+import ClientAppLayout from "@/components/layout/ClientAppLayout";
+import LoadingBoundary from "@/components/layout/LoadingBoundary";
+import { CLIENT_PORTAL_DASHBOARD_PATH, CLIENT_PORTAL_PREFIX } from "@/constants/routes/clientPortalRoutes";
+import RouteErrorPage from "@/pages/RouteErrorPage";
 
-const ClientAuthPage = lazyRoutePage(
-  () => import("@/features/client/auth/pages/ClientAuthPage"),
-  "ClientAuthPage",
-  <CenteredLoading />,
-);
-const NotAClientPage = lazyRoutePage(
-  () => import("@/features/client/auth/pages/NotAClientPage"),
-  "NotAClientPage",
-  <CenteredLoading />,
-);
-const DashboardPage = lazyRoutePage(() => import("@/features/client/pages/ClientDashboardPage"), "ClientDashboardPage");
-const ProjectsPage = lazyRoutePage(() => import("@/features/client/pages/ClientProjectsPage"), "ClientProjectsPage");
-const ProjectDetailPage = lazyRoutePage(
-  () => import("@/features/client/pages/ClientProjectDetailPage"),
-  "ClientProjectDetailPage",
-);
-const NotificationsPage = lazyRoutePage(
-  () => import("@/features/client/pages/ClientNotificationsPage"),
-  "ClientNotificationsPage",
-);
-const AnalyticsPage = lazyRoutePage(() => import("@/features/client/pages/ClientAnalyticsPage"), "ClientAnalyticsPage");
-const AccountPage = lazyRoutePage(() => import("@/features/client/pages/ClientAccountPage"), "ClientAccountPage");
-const SettingsPage = lazyRoutePage(() => import("@/features/client/pages/ClientSettingsPage"), "ClientSettingsPage");
+// Each page loads on its first visit
+const ClientAuthPage = lazy(() => import("@/pages/auth/ClientAuthPage"));
+const NotAClientPage = lazy(() => import("@/pages/auth/NotAClientPage"));
+const ClientDashboardPage = lazy(() => import("@/pages/client/ClientDashboardPage"));
+const ClientProjectsPage = lazy(() => import("@/pages/client/ClientProjectsPage"));
+const ClientProjectDetailPage = lazy(() => import("@/pages/client/ClientProjectDetailPage"));
+const ClientNotificationsPage = lazy(() => import("@/pages/client/ClientNotificationsPage"));
+const ClientAnalyticsPage = lazy(() => import("@/pages/client/ClientAnalyticsPage"));
+const ClientAccountPage = lazy(() => import("@/pages/client/ClientAccountPage"));
+const ClientSettingsPage = lazy(() => import("@/pages/client/ClientSettingsPage"));
 
-/** The client portal under `/client-portal`: sign-in, the not-a-client page, then every page inside `ClientAppLayout`. */
+// The client portal under /client-portal: sign-in, then every page inside ClientAppLayout
 export const clientPortalRoute: RouteObject = {
   path: CLIENT_PORTAL_PREFIX,
   errorElement: <RouteErrorPage />,
   children: [
-    { element: <ClientPublicRoute />, children: [{ path: "auth", element: <ClientAuthPage /> }] },
-    { path: "not-a-client", element: <NotAClientPage /> },
+    {
+      element: <ClientPublicRoute />,
+      children: [{ element: <LoadingBoundary />, children: [{ path: "auth", element: <ClientAuthPage /> }] }],
+    },
+    { element: <LoadingBoundary />, children: [{ path: "not-a-client", element: <NotAClientPage /> }] },
     {
       element: <ClientProtectedRoute />,
       children: [
@@ -46,13 +36,13 @@ export const clientPortalRoute: RouteObject = {
           element: <ClientAppLayout />,
           children: [
             { index: true, element: <Navigate to="dashboard" replace /> },
-            { path: "dashboard", element: <DashboardPage /> },
-            { path: "projects", element: <ProjectsPage /> },
-            { path: "projects/:id", element: <ProjectDetailPage /> },
-            { path: "notifications", element: <NotificationsPage /> },
-            { path: "analytics", element: <AnalyticsPage /> },
-            { path: "account", element: <AccountPage /> },
-            { path: "settings", element: <SettingsPage /> },
+            { path: "dashboard", element: <ClientDashboardPage /> },
+            { path: "projects", element: <ClientProjectsPage /> },
+            { path: "projects/:id", element: <ClientProjectDetailPage /> },
+            { path: "notifications", element: <ClientNotificationsPage /> },
+            { path: "analytics", element: <ClientAnalyticsPage /> },
+            { path: "account", element: <ClientAccountPage /> },
+            { path: "settings", element: <ClientSettingsPage /> },
             { path: "*", element: <Navigate to={CLIENT_PORTAL_DASHBOARD_PATH} replace /> },
           ],
         },

@@ -9,6 +9,9 @@ Short durable facts for web and desktop. Shared decisions: [docs/MEMORY.md](../M
 
 ## Decisions
 
+- 2026-12-18 Cafe Portal style: the owner prefers simple, longer, repeated code over abstractions (KISS and YAGNI first, DRY later). Folders are by kind then area, TanStack Query replaced the custom `useLoadData`, and each page or dialog owns its queries and mutations. File paths in older entries below are from before this change.
+- Dialogs are rendered only while open, inside `AnimatePresence`, so the shadcn fade-out still plays (owner wants it kept).
+- Every page visit fetches again and shows its skeleton, never cached data from an earlier visit (owner decision). `app/router.tsx` drops page queries when the path changes; shell queries opt out with `meta: { keepOnNavigate: true }`.
 - 2026-12-07 simplicity-first refactor (seven phases, plan in git history): web only, mobile skipped for now. Brand source stays `brand_manifest.ts` (Vite, web and the Dart generator read it), not a `brand_manifest.ts`. Docs keep the shared `docs/` plus `docs/web/` layout; `docs/SECURITY.md` added. No test framework added; each phase is checked with lint, type-check, build and a browser smoke test. Hard limit of 120 lines per source file, with exemptions listed in [RULES.md](./RULES.md#2-file-size-hard-rule).
 
 - Phase 2 (2026-12-07): prop types moved into their components; routes split per portal under `app/routes/`; CSS split under `src/styles/` (Tailwind v4 bundles the `@import`s, so `@utility` rules there still work). The unsaved-changes system is kept on purpose: it is the only guard for in-app navigation, tab close and desktop window close.
@@ -28,13 +31,13 @@ Short durable facts for web and desktop. Shared decisions: [docs/MEMORY.md](../M
 - 2026-12-08: `styles/surfaces.css` removed. The `project-chip` gradient went with it (chips use plain Tailwind classes; colour swatches in the project form are a flat `backgroundColor`), and the site-only `hero-shine` moved to `styles/site.css`.
 
 - Theme choice is stored locally under `DF-theme`, not in the database.
-- Reminder alerts run in the browser (`features/workspace/reminders/hooks/useReminderAlerts.ts`, mounted by `AppLayout`) while a workspace tab is open. There is no server job.
+- Reminder alerts run in the browser (`hooks/reminders/useReminderAlerts.ts`, mounted by `AppLayout`) while a workspace tab is open. There is no server job.
 - The completion chart uses `tasks.updated_at`, because there is no completed-at column.
 - Projects have only `is_active` (no On Hold or Completed). Notes are Markdown text in `notes.body`.
 - The public site has no invented people, reviews or user counts.
 - The assistant is named Flowy (see [ARCHITECTURE.md](./ARCHITECTURE.md#assistant-flowy)).
 - Desktop id `com.dayflow.app` is kept for releases. `serde_json` must stay in `src-tauri/Cargo.toml`.
-- Help & support links to GitHub issues (`shared/constants/support.ts`).
+- Help & support links to GitHub issues (`constants/layout/support.ts`).
 - New notes default to category `general`. Incomplete form submits toast instead of disabling the button with no feedback.
 - Shipped images are WebP in `public/`. `apps/web/design/brand/` keeps only the logo masters the icon generator, recolour script, share card and README use; the old PNG masters of icons and illustrations were removed in Phase 6 (recoverable from git history before 2026-12-07).
 - Logo icons: `public/logo-{light,dark}-icon.webp` set the framing for every icon. `bun run icons:generate` (`scripts/generate-brand-icons.py`) rebuilds the favicons, apple-touch icon, desktop icons and mobile icons from them without re-centring, reading the same art at full size from `design/brand/logo-{light,dark}-icon.png`; it stops if a master and its webp differ.
