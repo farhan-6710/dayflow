@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@dayflow/brand/*": ["../../../shared/brand/*"]
+    }
+  },
+  "include": ["src", "vite.config.js", "scripts"]
+}

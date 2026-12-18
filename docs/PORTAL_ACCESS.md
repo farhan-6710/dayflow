@@ -1,6 +1,6 @@
 # Portal access: problems and plan
 
-Status: migrations 007 and 008 and the copy script are written and tested on a throwaway database with a copy of the real data. Nothing is applied to the live database. The web and mobile code is changed and tested against a stand-in with the real migrations, and waits for go-live. Checked on 2026-12-18 against the code, `scripts/migrations/001`–`006` and the live database (read-only).
+Status: live since 2026-12-18. Migrations 007 and 008 and the data copy are applied, and the web version is on `main`. Left: the live tests in step 5, and new desktop and mobile builds.
 
 Goal: one email is one login. That login can use the workspace, the client portal, or both. The database decides access; the frontend only shows it.
 
@@ -158,9 +158,9 @@ Accepted risk: a freelancer can put any email on a client, so a stranger's proje
 - [x] 2. Owner: take a backup (2026-12-18, 18:53 IST, see [DATABASE.md](./DATABASE.md#backups)).
 - [x] 3. Write 007, 008 and the copy script, and test them on a throwaway database.
 - [x] 4. Change the web and mobile code to the `df_` tables and build the portal changes. The live database is untouched until this is finished and checked.
-- [ ] 4a. With the owner's clear yes: run 007, 008 and the copy, verify, and deploy the new web version right after. Then new desktop and mobile builds.
+- [x] 4a. With the owner's clear yes: run 007, 008 and the copy, verify, and deploy the new web version right after. Then new desktop and mobile builds.
 - [ ] 5. Test with four logins: freelancer only, client of one, client of two, and both roles. Also: sign up without opening the confirmation email, and change the email of a client with access. Try directly through the API: reading another client's project, moving an activity into it, setting `auth_user_id`. All must fail or return nothing.
-- [ ] 6. Update DATABASE, SECURITY, PRD, web ARCHITECTURE, TASKS and MEMORY, then delete this file.
+- [ ] 6. Docs are updated. Delete this file after step 5.
 
 ## Left out on purpose
 

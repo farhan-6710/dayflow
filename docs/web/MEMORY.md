@@ -9,6 +9,10 @@ Short durable facts for web and desktop. Shared decisions: [docs/MEMORY.md](../M
 
 ## Decisions
 
+- 2026-12-18 TypeScript to JavaScript, client and server: only the types were removed. The built client was identical before and after. Comments on props moved above their component. There is no type check any more, so lint, the build and a browser check have to catch mistakes. Older entries below still name `.ts` files.
+- 2026-12-18 Express backend, Cafe Portal style: `apps/web` is split into `client/` (Vite's default port) and `server/` (port 4000). Routes are one file per area instead of Cafe Portal's single file, because of the 120-line limit. Access is written in each query. Running queries through RLS instead would cost three more round trips per request.
+- Login, note image files and the assistant's Edge Function still use Supabase directly. The AI backend comes later as its own project.
+- The settings for in-app reminders, email updates, desktop notifications and weekly digest are saved but nothing reads them yet.
 - 2026-12-18 Cafe Portal style: the owner prefers simple, longer, repeated code over abstractions (KISS and YAGNI first, DRY later). Folders are by kind then area, TanStack Query replaced the custom `useLoadData`, and each page or dialog owns its queries and mutations. File paths in older entries below are from before this change.
 - Dialogs are rendered only while open, inside `AnimatePresence`, so the shadcn fade-out still plays (owner wants it kept).
 - Every page visit fetches again and shows its skeleton, never cached data from an earlier visit (owner decision). `app/router.tsx` drops page queries when the path changes; shell queries opt out with `meta: { keepOnNavigate: true }`.

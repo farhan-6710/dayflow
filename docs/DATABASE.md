@@ -5,18 +5,19 @@ One Supabase project for web, desktop and mobile. **Apps never change the databa
 ## Model
 
 ```text
-profiles
-  ├── projects (user_id, project_for, is_active)
-  │     ├── notes → note_reference_links
-  │     ├── project_reference_links
-  │     └── client_activity_tasks | client_activity_meetings | client_activity_calls  (raised_by)
-  ├── clients (owner_user_id, auth_user_id, email)
-  │     └── client_conversation_messages
-  ├── tasks, todos
-  ├── reminders
-  ├── notifications
-  └── user_settings
+df_profiles (one row per login, with the settings)
+  ├── df_projects (user_id, project_for, is_active)
+  │     ├── df_notes → df_note_links
+  │     ├── df_project_links
+  │     └── df_activity_tasks | df_activity_meetings | df_activity_calls  (raised_by)
+  ├── df_clients (owner_user_id, auth_user_id, email, portal_enabled)
+  │     └── df_client_messages
+  ├── df_tasks, df_todos
+  ├── df_reminders
+  └── df_notifications
 ```
+
+The tables named `old_…` are the database before 2026-12-18. The app cannot reach them. They stay until the owner asks to drop them.
 
 | Field | Meaning |
 |-------|---------|
@@ -24,34 +25,36 @@ profiles
 | `is_active` | Active / inactive (no archive) |
 | `raised_by` | `workspace` or `client` |
 | `owner_user_id` | Workspace owner of a client |
+| `portal_enabled` | The "Portal access" switch on the client's page |
+| `auth_user_id` | The client's own login, set on their first visit |
 
-Column selects: `apps/web/src/services/supabase/db.ts`. Mobile will keep its own names in Dart when it connects.
+Web and desktop read and write through `apps/web/server/routes/`. Mobile uses Supabase directly, with its names in `apps/mobile/lib/services/db.dart`.
 
 ## Client portal
 
-Clients never own `projects`. Access only through:
+A client gets access when their freelancer turns on `portal_enabled` and they visit with the same confirmed email. After that only `auth_user_id` and the switch count.
 
-- `link_client_portal_user()` — link login email to a `clients` row
-- `fetch_client_portal_projects()` — projects shared with the client
-- `client_portal_can_access_project(uuid)` — per-project check
+- Express does this for the web app in `routes/portal.js` and `projectAccess.js`.
+- The database has the same rules for direct access: `link_client_portal_user()` (true or false), `fetch_client_portal_projects()` and RLS. When one side changes, change the other.
+- A trigger on `df_clients` ignores `auth_user_id` from direct access, and clears it and the switch when the email changes.
 
-Clients read activities on accessible projects and write only with `raised_by = 'client'`. Never grant `SELECT` on `auth.users`.
+Clients read activities on shared projects and write only with `raised_by = 'client'`. Never grant `SELECT` on `auth.users`.
 
 ## Contract (do not change from app work)
 
 **Storage:** bucket `note-images` (images inside notes; links are stored in `notes.body` as Markdown)
 
-**Tables:** `profiles`, `projects`, `notes`, `note_reference_links`, `project_reference_links`, `clients`, `client_conversation_messages`, `tasks`, `todos`, `reminders`, `notifications`, `client_activity_tasks`, `client_activity_meetings`, `client_activity_calls`, `user_settings`
+**Tables:** `df_profiles`, `df_clients`, `df_client_messages`, `df_projects`, `df_project_links`, `df_notes`, `df_note_links`, `df_tasks`, `df_todos`, `df_reminders`, `df_notifications`, `df_activity_tasks`, `df_activity_meetings`, `df_activity_calls`
 
-**RPCs / triggers:** `link_client_portal_user`, `fetch_client_portal_projects`, `client_portal_can_access_project`, `client_portal_session_email`, `client_portal_resolved_email`, `handle_new_user`, `handle_updated_at`
+**Functions / triggers:** `link_client_portal_user`, `fetch_client_portal_projects`, `protect_client_login`, `handle_new_user`, `handle_updated_at`
 
-**Migrations:** `scripts/migrations/001`–`006` are the whole schema, readable top to bottom; a new database runs them in order. `006` adds the public `note-images` Storage bucket (5 MB, PNG/JPEG/GIF/WebP; signed-in users upload to and delete from only their own `<user id>/` folder); the owner had it applied on 2026-12-08. New migrations continue from `007`, append-only; never edit an applied file. The older 001–043 chain is in git history.
+**Migrations:** `scripts/migrations/001`–`008` are the whole schema; a new database runs them in order. `007` put the old tables aside as `old_…`, `008` created the `df_` tables, and `scripts/db/copy_old_data.sql` copied the data (2026-12-18, all 14 tables matched). `006` adds the public `note-images` Storage bucket (5 MB, PNG/JPEG/GIF/WebP; signed-in users upload to and delete from only their own `<user id>/` folder); the owner had it applied on 2026-12-08. New migrations continue from `009`, append-only; never edit an applied file. The older 001–043 chain is in git history.
 
 ## Applying migrations
 
 Schema changes happen only when the owner asks for them. Agents apply them through the **Supabase MCP connector**; there is no Drizzle, Prisma or Supabase CLI migration setup in this repo.
 
-1. Write the SQL as the next numbered file in `scripts/migrations/` (`007_<what_it_does>.sql`, then `008`, …). Keep it minimal and additive; never edit an applied file.
+1. Write the SQL as the next numbered file in `scripts/migrations/` (`009_<what_it_does>.sql`, then `010`, …). Keep it minimal and additive; never edit an applied file.
 2. Before anything destructive (dropping or rewriting columns, tables or data), the owner takes a backup (see below).
 3. Inspect first with `execute_sql` (read-only queries) so names and current state are known.
 4. Apply with the connector's `apply_migration` on project `woitixlwfncszdmapqll` (DayFlow; the other project in the account is unrelated). Use the file name without `.sql` as the migration name and the file's SQL as the query.
@@ -59,7 +62,7 @@ Schema changes happen only when the owner asks for them. Agents apply them throu
 6. The connector sometimes times out. A timeout does not mean nothing happened: check with `execute_sql` before retrying, and retry only if the change is not there.
 7. Update this file (contract, storage, migration list) and the app's MEMORY when a migration lands.
 
-Applied through the connector so far: `006_note_images` (2026-12-08).
+Applied through the connector so far: `006_note_images` (2026-12-08), `007_rename_old_tables` and `008_new_tables` (2026-12-18).
 
 ## Backups
 
@@ -79,7 +82,9 @@ pg_dump -Fc -f full.dump
 pg_dump --schema=public --data-only --no-owner -f data.sql
 ```
 
-Rebuild on a new database: run `001`–`006`, then load the data. `scripts/db/load_backup.py` leaves out tables and columns the schema no longer has, loads parents first in one transaction, and prints row counts to compare with `row-counts.txt`:
+Rebuild from a backup taken **before** 2026-12-18 19:00: run `001`–`006`, load the data as below, then run `007`, `008` and `scripts/db/copy_old_data.sql`. `load_backup.py` does not know the `df_` tables; restore later backups from `full.dump` with `pg_restore`.
+
+Loading an old backup: `scripts/db/load_backup.py` leaves out tables and columns the schema no longer has, loads parents first in one transaction, and prints row counts to compare with `row-counts.txt`:
 
 ```bash
 python3 scripts/db/load_backup.py ~/my-work/backups/dayflow/2026-12-07/data.sql > load.sql

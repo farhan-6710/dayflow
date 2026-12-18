@@ -1,6 +1,6 @@
 # Reminders — DayFlow (mobile)
 
-How the phone shows reminder alerts on time, at no cost, with as few moving parts as possible. Rules: [RULES.md](./RULES.md) · Data: [DATABASE.md](../DATABASE.md) · Web behaviour: `apps/web/src/features/workspace/reminders/`.
+How the phone shows reminder alerts on time, at no cost, with as few moving parts as possible. Rules: [RULES.md](./RULES.md) · Data: [DATABASE.md](../DATABASE.md) · Web behaviour: `apps/web/client/src/features/workspace/reminders/`.
 
 ## Requirements
 

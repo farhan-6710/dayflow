@@ -1,6 +1,6 @@
 /**
  * Tool declarations sent to Gemini. The browser runs them
- * (apps/web/src/utils/assistant/assistantTools.ts) with the signed-in user's own
+ * (apps/web/client/src/utils/assistant/assistantTools.js) with the signed-in user's own
  * Supabase session, so RLS still applies. Keep names in sync.
  */
 const DATE = { type: "string", description: "Date as YYYY-MM-DD." };

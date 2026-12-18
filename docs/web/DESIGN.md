@@ -9,7 +9,7 @@ Warm paper surfaces, charcoal primary, one coral accent, serif-forward type. Cal
 - Every data screen has loading, empty and error states, in both themes, down to 310px.
 - Illustration is sample data, never an invented claim (no fake people, reviews or user counts).
 
-**Tokens:** [theme.json](../../shared/brand/theme.json) is the source of truth. In `apps/web`, `bun run theme:generate` writes `shared/brand/theme.css` (imported by `src/index.css`). Never edit generated files or hard-code token values; `bun run build` fails if they are stale.
+**Tokens:** [theme.json](../../shared/brand/theme.json) is the source of truth. In `apps/web/client`, `bun run theme:generate` writes `shared/brand/theme.css` (imported by `src/index.css`). Never edit generated files or hard-code token values; `bun run build` fails if they are stale.
 
 Shared rules: [docs/RULES.md](../RULES.md). Conventions: [RULES.md](./RULES.md).
 
@@ -18,7 +18,7 @@ Shared rules: [docs/RULES.md](../RULES.md). Conventions: [RULES.md](./RULES.md).
 - Semantic classes only (`bg-background`, `bg-card`, `text-muted-foreground`, …). No hex in components except a project’s `color_hex` from the DB.
 - Dark mode: `.dark` via next-themes. Check every screen in both themes.
 - Sidebar uses `sidebar-*`. Charts use `chart-1…5`.
-- Project colours: the stored `color_hex` is a key. `resolveProjectColor` (`constants/projects/projectColors.ts`) maps it to the nearest `project-*` token (light + dark in theme.json), greys to `project-slate`. `ProjectChip` shows the project's initials in that colour, with a tinted border, on a `card` surface. Never rewrite `color_hex` in the DB to restyle.
+- Project colours: the stored `color_hex` is a key. `resolveProjectColor` (`constants/projects/projectColors.js`) maps it to the nearest `project-*` token (light + dark in theme.json), greys to `project-slate`. `ProjectChip` shows the project's initials in that colour, with a tinted border, on a `card` surface. Never rewrite `color_hex` in the DB to restyle.
 
 ## Colour tokens
 
@@ -89,17 +89,17 @@ Every data screen: `Phantom` / `TableSkeleton` / `ChartSkeleton`, `EmptyState`, 
 
 ## Motion
 
-Entrance only through `Reveal` (+ `entranceMotion.ts`). Route shutter / opener follow `page_transitions` in `user_settings`. Skip under reduced motion and when a form is dirty. Website uses its own `BlurIn` (deliberate exception). Theme switch reveals the new theme as a growing circle from the toggle (View Transitions API, keyframes in `index.css`); sidebar collapse is eased; the assistant streams text in with animated rich text.
+Entrance only through `Reveal` (+ `entranceMotion.js`). Route shutter / opener follow `page_transitions` in `user_settings`. Skip under reduced motion and when a form is dirty. Website uses its own `BlurIn` (deliberate exception). Theme switch reveals the new theme as a growing circle from the toggle (View Transitions API, keyframes in `index.css`); sidebar collapse is eased; the assistant streams text in with animated rich text.
 
 ## Website
 
-`pages/site/` and `components/site/` — marketing pages in DayFlow tokens. Name, tagline and descriptions come from `brand_manifest.ts`; page copy lives in `constants/site/`. No invented people, reviews or user counts. Faux UI is illustration sample data, not product claims.
+`pages/site/` and `components/site/` — marketing pages in DayFlow tokens. Name, tagline and descriptions come from `brand_manifest.js`; page copy lives in `constants/site/`. No invented people, reviews or user counts. Faux UI is illustration sample data, not product claims.
 
 ## Brand assets
 
 Share card (`public/share-card.jpg`): cream tile, DayFlow wordmark, Young Serif headline with the coral accent word, Ovo supporting line, domain strip, and the real dashboard screenshot in a tilted browser frame as the signature visual. Source `scripts/share-card/card.html`, built by `bun run share-card`. Logo icons all come from `public/logo-{light,dark}-icon.webp`, keeping their framing (the mark sits slightly right of the box centre on purpose): `favicon-{light,dark}.png` (192px) and `favicon*.ico` (16/32/48) zoom in 8% from every side; `apple-touch-icon.png` (180px) and the mobile app icons put the light mark on cream; the desktop icons put it on a rounded cream tile; the Android notification icon (`drawable-*/ic_stat_dayflow.png`) is the mark alone in white, trimmed to its outline.
 
-Logos/favicons in `apps/web/public/`. After theme colour changes: `theme:generate` → `scripts/recolor-logos.py` (rewrites the masters and webps, then runs `bun run icons:generate`). After editing the logo art alone: `bun run icons:generate`. WebP icons/illustrations under `public/images/dayflow/`; paths in `constants/shared/dayflowImages.ts`.
+Logos/favicons in `apps/web/client/public/`. After theme colour changes: `theme:generate` → `scripts/recolor-logos.py` (rewrites the masters and webps, then runs `bun run icons:generate`). After editing the logo art alone: `bun run icons:generate`. WebP icons/illustrations under `public/images/dayflow/`; paths in `constants/shared/dayflowImages.js`.
 
 ## Accessibility
 

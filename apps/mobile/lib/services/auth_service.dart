@@ -5,7 +5,7 @@ import 'package:dayflow/constants/brand_manifest.dart';
 /// Who is signed in, as the app needs it.
 typedef AuthAccount = ({String email, String name});
 
-/// Every Supabase Auth call, as on web (`services/authService.ts`).
+/// Every Supabase Auth call, as on web (`services/authService.js`).
 /// Failures throw an [AuthException] whose message the screen can show.
 class AuthService {
   /// Where Google and email links send the browser: the live site's desktop

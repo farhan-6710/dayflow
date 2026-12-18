@@ -33,7 +33,7 @@ dist-ssr
 .env.production.local
 
 # Generated logo/icon staging
-apps/web/scripts/.cache/
+apps/web/client/scripts/.cache/
 
 # Local PHP cron config — do not commit after adding secrets
 scripts/php/config.php

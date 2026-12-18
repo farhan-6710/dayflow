@@ -6,7 +6,7 @@ import 'package:dayflow/services/work_item_mapping.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 
 /// Reads and writes the signed-in user's `tasks` rows, as web does
-/// (`services/tasksService.ts`). RLS limits every call to their own rows.
+/// (`services/tasksService.js`). RLS limits every call to their own rows.
 class TaskService {
   SupabaseClient get _client => Supabase.instance.client;
 

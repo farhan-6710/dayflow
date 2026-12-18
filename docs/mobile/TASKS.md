@@ -14,7 +14,7 @@
 - [x] Phase 7: Daily Reminders
 - [x] Phase 8: Sign in and shared overlays
 - [x] Phase 9: polish and smoke tests across phone sizes, both themes and large text (`test/app_test.dart`)
-- [x] Brand copy read from the generated `brand_manifest.dart` (source: root `brand_manifest.ts`)
+- [x] Brand copy read from the generated `brand_manifest.dart` (source: root `brand_manifest.js`)
 - [x] Docs moved to `docs/mobile/`; `UI_SPEC.md` renamed to `DESIGN.md`
 - [x] Refactor (2026-12-09): flat `lib/` folders (`app`, `theme`, `constants`, `models`, `data`, `utils`, `widgets`, flat `features/<name>/`), `package:` imports, `material_ui`, shared button and input looks in the theme, duplicated pieces merged (`BrandTitle`, `StatusFilter.matches`, `DemoAccount`), files under 120 lines, doc comments, interaction and data tests (27 tests). Every screen was pixel-compared with the previous build in light and dark, and all 22 captures match
 

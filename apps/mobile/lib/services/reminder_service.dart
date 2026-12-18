@@ -5,7 +5,7 @@ import 'package:dayflow/services/db.dart';
 import 'package:dayflow/services/reminder_mapping.dart';
 
 /// Reads and writes the signed-in user's `reminders` rows. RLS limits every
-/// call to the user's own rows, as on web (`services/remindersService.ts`).
+/// call to the user's own rows, as on web (`services/remindersService.js`).
 class ReminderService {
   SupabaseClient get _client => Supabase.instance.client;
 

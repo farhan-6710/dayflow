@@ -1,0 +1,62 @@
+/* Web styles. Theme tokens are generated from shared/brand/theme.json (see shared/brand/theme.css). */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource/ovo/400.css";
+@import "@fontsource/young-serif/400.css";
+@import "@fontsource/merriweather/400.css";
+@import "@fontsource/merriweather/700.css";
+@import "../../../../shared/brand/theme.css";
+@import "./styles/theme-transition.css";
+@import "./styles/assistant.css";
+@import "./styles/site.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    letter-spacing: var(--tracking-normal);
+  }
+  h1,
+  h2 {
+    font-family: var(--font-heading);
+    font-weight: 400; /* Young Serif ships Regular only. */
+  }
+}
+
+@layer base {
+  html,
+  body {
+    font-synthesis-weight: none; /* Ovo has one weight: never fake a bold. */
+    scrollbar-color: var(--border) transparent;
+  }
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  /* Tailwind v4 dropped the pointer cursor on buttons; bring it back for every clickable one. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* phantom-ui draws the element's box, so text must be only as wide as its words while loading. */
+phantom-ui[loading] :is(h1, h2, h3, h4, p, dt, dd, label) {
+  width: fit-content;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .hero-shine,
+  .animate-stream-word,
+  .animate-stream-char,
+  .animate-message-in,
+  .animate-orbit {
+    animation: none;
+  }
+}

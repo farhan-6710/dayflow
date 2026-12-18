@@ -1,7 +1,7 @@
-// Generated from brand_manifest.ts by apps/web/scripts/generate-brand-dart.mjs. Do not edit.
+// Generated from brand_manifest.js by apps/web/client/scripts/generate-brand-dart.mjs. Do not edit.
 // dart format off
 
-/// Brand copy for the Flutter app. Edit brand_manifest.ts, then run bun run brand:generate.
+/// Brand copy for the Flutter app. Edit brand_manifest.js, then run bun run brand:generate.
 abstract final class BrandManifest {
   static const name = "DayFlow";
   static const tagline = "Organize your day. Elevate your flow.";

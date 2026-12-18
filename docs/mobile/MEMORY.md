@@ -24,7 +24,7 @@ Short facts for future sessions. Project-wide decisions: [docs/MEMORY.md](../MEM
 - Main tab headers show `BrandTitle` (logo mark + name). Android is edge-to-edge: transparent system nav, the tab bar paints behind it and its `SafeArea` lifts the icons (gesture and three-button).
 
 - 2026-12-09: the owner chose phone-scheduled reminder alerts with no paid service and no cron ([REMINDERS.md](./REMINDERS.md)). Remote push (FCM) is only for telling a closed phone that a reminder changed elsewhere, and waits on the owner (Phase 4). `workmanager` background fetch was rejected: late or skipped runs, and a second isolate refreshing the session can collide with the app's refresh and sign the user out.
-- Run with `flutter run --dart-define-from-file=env.json`. `env.json` holds only the public Supabase URL and publishable key (same as `apps/web/.env`) and is git-ignored.
+- Run with `flutter run --dart-define-from-file=env.json`. `env.json` holds only the public Supabase URL and publishable key (same as `apps/web/client/.env`) and is git-ignored.
 - 2026-12-10: the first installed release build could not reach Supabase ("Failed host lookup"): `INTERNET` was only in the debug and profile manifests. It is in `src/main/AndroidManifest.xml` now. Google sign-in landed on `localhost:5173` because Supabase did not accept `dayflow://auth/callback` as `redirectTo` and fell back to the Site URL; mobile now uses the desktop bridge page instead.
 - 2026-12-10: owner saw no reminder alert on the release build. Two causes, both reproduced on the emulator: a reminder added on web while the app was open was never fetched (now: refresh every minute while in front; `lifecycleState` is null on a fresh start, so null counts as in front), and with "Alarms & reminders" off (the Android 14+ default, reset on reinstall) alarms get a one-hour window. The hint card is on Home now, not only on Reminders. After granting it, a web-added reminder fired at the exact second with the app open.
 - 2026-12-10 (later): still late on the owner's phone. Fix: `USE_EXACT_ALARM` (granted at install on Android 13+; `SCHEDULE_EXACT_ALARM` now only up to API 32), and `ReminderAlerts` skips a sync that changes nothing (`Reminder.alertPlan`), because the every-minute rebuild moved an alert still waiting in its window to next week. Verified on the emulator with "Alarms & reminders" denied: alarms `window=0 exactAllowReason=policy_permission`; fired on the minute with the app open (13:12:00.014) and with the process killed (18:00:00.141); alarms unchanged across a minute's resync. Release builds need `--dart-define-from-file=env.json`, or the app stops at start.
@@ -42,7 +42,7 @@ Short facts for future sessions. Project-wide decisions: [docs/MEMORY.md](../MEM
 
 - Its last commit is `54903a4`. Read any file with `git show 54903a4:apps/mobile/<path>`, or list them with `git ls-tree -r 54903a4 --name-only apps/mobile`. It was never released to a store.
 - Useful files to read there: `scripts/generate-brand-assets.py` (app icons), `assets/sounds/notification_sound.wav`, and `src/services/` for the reminder logic below.
-- `.env.local` and `google-services.json` were untracked and are gone. The Supabase values are the same as in `apps/web/.env`. Re-download `google-services.json` from Firebase if push resumes.
+- `.env.local` and `google-services.json` were untracked and are gone. The Supabase values are the same as in `apps/web/client/.env`. Re-download `google-services.json` from Firebase if push resumes.
 
 ## What it learned, for when the database is connected
 
@@ -56,9 +56,9 @@ Short facts for future sessions. Project-wide decisions: [docs/MEMORY.md](../MEM
 ## Images
 
 - `images/brand/`: logo marks, generated (512px) from the web logo webps.
-- `images/illustrations/`: copied from `apps/web/public/images/dayflow/illustrations/` as screens need them.
+- `images/illustrations/`: copied from `apps/web/client/public/images/dayflow/illustrations/` as screens need them.
 - `images/DayFlow Mobile App Showcase.png`: the visual specification. It isn't bundled in the app.
-- The iOS `AppIcon.appiconset`, Android `mipmap-*/ic_launcher.png` and the notification icon `drawable-*/ic_stat_dayflow.png` (white mark on clear, trimmed to the mark, 24dp) are generated too. `res/raw/keep.xml` keeps the notification icon in release builds, which drop resources only looked up by name. If the logo changes, run `bun run icons:generate` in `apps/web`. Android adaptive and iOS dark / tinted variants are not made yet.
+- The iOS `AppIcon.appiconset`, Android `mipmap-*/ic_launcher.png` and the notification icon `drawable-*/ic_stat_dayflow.png` (white mark on clear, trimmed to the mark, 24dp) are generated too. `res/raw/keep.xml` keeps the notification icon in release builds, which drop resources only looked up by name. If the logo changes, run `bun run icons:generate` in `apps/web/client`. Android adaptive and iOS dark / tinted variants are not made yet.
 - Unused `images/app-icons/` (Expo leftovers) and `images/icons/` (empty-state art no screen used) were removed on 2026-12-07.
 
 ## Decisions for the owner, before the database is connected

@@ -5,7 +5,7 @@ import 'package:dayflow/services/db.dart';
 import 'package:dayflow/services/work_item_mapping.dart';
 
 /// Reads and writes the signed-in user's `todos` rows, as web does
-/// (`services/todosService.ts`). The list order is `sort_order`. Note:
+/// (`services/todosService.js`). The list order is `sort_order`. Note:
 /// supabase-dart sorts descending unless `ascending: true` is passed.
 class TodoService {
   SupabaseClient get _client => Supabase.instance.client;

@@ -84,7 +84,7 @@ The client portal opens from More → Client Portal as the dummy client Eat Rite
 
 Colours come from `shared/brand/theme.json`. For this milestone they are copied once into `theme/app_colors.dart`, and nowhere else. A later step can generate that file from the JSON, as the web does for CSS.
 
-Brand copy comes from `lib/constants/brand_manifest.dart`. `bun run brand:generate` in `apps/web` generates it from the root `brand_manifest.ts`. Flutter cannot read a TypeScript file, so the generated file is the bridge. Do not edit it by hand. It starts with `// dart format off`, so `dart format .` leaves it alone and `bun run build`'s staleness check keeps passing.
+Brand copy comes from `lib/constants/brand_manifest.dart`. `bun run brand:generate` in `apps/web/client` generates it from the root `brand_manifest.js`. Flutter cannot read a TypeScript file, so the generated file is the bridge. Do not edit it by hand. It starts with `// dart format off`, so `dart format .` leaves it alone and `bun run build`'s staleness check keeps passing.
 
 ## Deploy
 

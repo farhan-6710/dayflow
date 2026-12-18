@@ -2,7 +2,7 @@
 
 What the UI-only milestone builds. The visual specification is `apps/mobile/images/DayFlow Mobile App Showcase.png`. Rules: [RULES.md](./RULES.md). Structure: [ARCHITECTURE.md](./ARCHITECTURE.md). Progress: [TASKS.md](./TASKS.md).
 
-**What decides the look:** the reference image first, then this file, then the [web DESIGN](../web/DESIGN.md) for anything the image does not show. Colours come only from [theme.json](../../shared/brand/theme.json); brand copy only from [brand_manifest.ts](../../brand_manifest.ts).
+**What decides the look:** the reference image first, then this file, then the [web DESIGN](../web/DESIGN.md) for anything the image does not show. Colours come only from [theme.json](../../shared/brand/theme.json); brand copy only from [brand_manifest.js](../../brand_manifest.js).
 
 ## Principles
 
@@ -68,7 +68,7 @@ Workspace: bottom navigation with five tabs (Home, Tasks, Projects, Clients, Mor
 - The image's phone frames, status bars and top banner are presentation only and are not built.
 - The image's paper colour looks warmer than the tokens. The tokens win (owner decision, 2026-11-05).
 - Dummy data lives in `lib/constants/dummy_data/` (15 projects and 11 clients, as in the image). Dashboard numbers are counted from the dummy tasks, so they differ from the image's 14 pending and 604 completed (owner request, 2026-12-09).
-- Icons are Material's outlined set. Illustrations in `images/illustrations/` are copied from web; `images/brand/` and `images/illustrations/` are bundled in `pubspec.yaml`. Logo marks and the iOS / Android launcher icons are generated from the web logo webps by `bun run icons:generate` in `apps/web`.
+- Icons are Material's outlined set. Illustrations in `images/illustrations/` are copied from web; `images/brand/` and `images/illustrations/` are bundled in `pubspec.yaml`. Logo marks and the iOS / Android launcher icons are generated from the web logo webps by `bun run icons:generate` in `apps/web/client`.
 
 ## Dependencies
 

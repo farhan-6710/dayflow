@@ -15,8 +15,8 @@ A workspace for freelancers to run clients, projects, tasks, notes, reminders an
 
 | Surface | Status |
 |---------|--------|
-| Web (`apps/web`) | Shipped — workspace, client portal, public site |
-| Desktop (Tauri in `apps/web/src-tauri`) | Shipped builds — [releases](https://github.com/farhan-6710/dayflow/releases) |
+| Web (`apps/web/client`, API in `apps/web/server`) | Shipped — workspace, client portal, public site |
+| Desktop (Tauri in `apps/web/client/src-tauri`) | Shipped builds — [releases](https://github.com/farhan-6710/dayflow/releases) |
 | Mobile (`apps/mobile`, Flutter) | UI milestone with sample data; database comes later |
 
 ## Requirements
@@ -25,7 +25,7 @@ A workspace for freelancers to run clients, projects, tasks, notes, reminders an
 
 - One database, untouched by app work. Existing accounts and data keep working.
 - Google OAuth and email/password auth. Desktop returns via `dayflow://`.
-- Brand copy only from `brand_manifest.ts` (repo root). Theme tokens only from `shared/brand/theme.json`.
+- Brand copy only from `brand_manifest.js` (repo root). Theme tokens only from `shared/brand/theme.json`.
 
 **Workspace**
 
@@ -34,8 +34,8 @@ A workspace for freelancers to run clients, projects, tasks, notes, reminders an
 
 **Client portal**
 
-- Dashboard, shared projects, raise activities, notifications, analytics, settings.
-- Clients never own projects; access only through portal RPCs and RLS.
+- Dashboard, shared projects from every freelancer (with their name), raise activities, analytics, settings.
+- Access starts only when the freelancer turns on "Portal access" for the client and confirms the email. Clients never own projects.
 
 **Public site**
 

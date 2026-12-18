@@ -10,12 +10,12 @@ How code is written in every DayFlow app, for every agent and developer. App-spe
 - Make the existing app simpler, not different: reuse working patterns, no unrelated refactors.
 
 ## One source of truth
-- Brand values (name, tagline, descriptions, portal names, assistant name) come from `brand_manifest.ts` at the repo root: web reads it through `src/constants/brand/brandManifest.ts`, mobile through the generated `brand_manifest.dart` (run `bun run brand:generate` in `apps/web` after edits). Never type them into code.
-- Design tokens come only from [theme.json](../shared/brand/theme.json). After colour changes run `bun run theme:generate` in `apps/web`, then regenerate logos and icons (see [web DESIGN](./web/DESIGN.md)).
+- Brand values (name, tagline, descriptions, portal names, assistant name) come from `brand_manifest.js` at the repo root: web reads it through `src/constants/brand/brandManifest.js`, mobile through the generated `brand_manifest.dart` (run `bun run brand:generate` in `apps/web/client` after edits). Never type them into code.
+- Design tokens come only from [theme.json](../shared/brand/theme.json). After colour changes run `bun run theme:generate` in `apps/web/client`, then regenerate logos and icons (see [web DESIGN](./web/DESIGN.md)).
 
 ## Security and scope
 - App work never changes the database: no schema, RLS or data edits. The one exception is a migration the owner asked for, written append-only in `scripts/migrations/` and applied through the Supabase MCP connector as [DATABASE.md](./DATABASE.md#applying-migrations) describes.
-- Row-level security is the access contract. Owners by `user_id` / `owner_user_id`; clients only through the portal RPCs in [DATABASE.md](./DATABASE.md); clients write activities only with `raised_by = 'client'`.
+- Access is decided on the server, never in the UI: in Express for web and desktop ([web RULES](./web/RULES.md#server)), by row-level security for mobile. Owners by `user_id` / `owner_user_id`; clients only through portal access ([DATABASE.md](./DATABASE.md#client-portal)); clients write activities only with `raised_by = 'client'`.
 - Auth redirect paths stay exactly as listed in [web ARCHITECTURE](./web/ARCHITECTURE.md#auth-redirect-paths). Use Supabase Auth sessions. Follow [SECURITY.md](./SECURITY.md).
 - Never commit `.env`, `env.json`, credentials or keys. Build only what [PRD.md](./PRD.md) covers, and check the impact before anything destructive.
 

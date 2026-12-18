@@ -1,4 +1,4 @@
-/// Table and column names, the only place they appear (web: `services/db.ts`).
+/// Table and column names, the only place they appear (web: `services/db.js`).
 abstract final class Db {
   static const reminders = 'df_reminders';
   static const reminderColumns =

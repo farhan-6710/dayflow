@@ -26,6 +26,20 @@ Phases (typecheck after each):
 - [x] 5. Split files that hold several components; props types beside their component; `{condition && <X />}` instead of `? : null`
 - [x] 6. Lint, typecheck, build, browser check; update the docs
 
+## Client portal access and new tables — live since 2026-12-18
+
+- [x] Portal access switch, one project list across freelancers, `df_` tables (migrations 007 and 008)
+- [ ] Test live with four logins and the direct API attacks in [PORTAL_ACCESS.md](../PORTAL_ACCESS.md), then delete that file
+- [ ] New desktop and mobile builds: the installed ones still use the old tables
+
+## Express backend — built 2026-12-18, not live
+
+- [x] `apps/web/client` and `apps/web/server`; every database read and write goes through the API
+- [x] Checked against an in-memory Postgres with the real migrations: 176 API checks, every page of both portals
+- [ ] Owner: create `server/.env`, move `apps/web/.env` to `client/.env`, and try both portals on the live database
+- [ ] Choose a host for the server, then set `VITE_API_URL`, `CLIENT_ORIGIN` and the desktop CSP. Do not merge to `main` before that
+- [ ] Rate limiting on the server, once hosted
+
 ## UI/UX pass — started 2026-12-08
 
 One phase at a time; the owner commits after each.
@@ -37,7 +51,7 @@ One phase at a time; the owner commits after each.
 
 ## Done
 
-- [x] Brand manifest moved to `brand_manifest.ts` (Dart generator runs with Bun); docs trimmed; `typecheck` script and Claude guardrails added (2026-12-16)
+- [x] Brand manifest moved to `brand_manifest.js` (Dart generator runs with Bun); docs trimmed; `typecheck` script and Claude guardrails added (2026-12-16)
 - [x] Web rebuild: Vite + React 19 + TypeScript, theme, shell, both portals
 - [x] Auth: email/password, Google OAuth, demo login dialog, client portal link
 - [x] Workspace: dashboard, tasks calendar, projects + notes, clients + chat, activities, reminders grid, notifications, analytics, settings
@@ -60,7 +74,7 @@ One phase at a time; the owner commits after each.
 - [ ] Try the new note editor with a real note: formatting, "/" blocks, links, image paste/drop/pick in both tabs, switching between Markdown and Preview, and an older plain-text note
 
 - [ ] After deploy, paste the site URL into WhatsApp and opengraph.xyz to confirm the share card, title and description show (WhatsApp caches; a changed image may need a new filename)
-- [ ] If a custom domain is used, update `siteUrl` in `brand_manifest.ts`, `public/robots.txt`, `public/sitemap.xml` and the card's domain strip (`scripts/share-card/card.html`), then `bun run share-card`
+- [ ] If a custom domain is used, update `siteUrl` in `brand_manifest.js`, `public/robots.txt`, `public/sitemap.xml` and the card's domain strip (`scripts/share-card/card.html`), then `bun run share-card`
 
 - [ ] Confirm Supabase redirect URLs for `https://dayflow-web-version.vercel.app`
 - [ ] Verify client portal with a real client login
@@ -80,7 +94,7 @@ One phase at a time; the owner commits after each.
 
 - [ ] Desktop notifications (`tauri-plugin-notification`); on Windows/Linux also `tauri-plugin-single-instance` for the sign-in link
 - [ ] Release automation (tag to GitHub Release with `.dmg` / `.exe`)
-- [ ] Read `productName` and window title in `src-tauri/tauri.conf.json` from `brand_manifest.ts` (a build step; they are hard-coded `DayFlow` today)
+- [ ] Read `productName` and window title in `src-tauri/tauri.conf.json` from `brand_manifest.js` (a build step; they are hard-coded `DayFlow` today)
 - [ ] Move the long marketing copy in `constants/site/` (`homeContent`, `featuresContent`, `faqContent`) into the manifest or keep it as page copy by decision; only name, tagline and descriptions come from the manifest today
 - [ ] Automated tests (none today)
 - [ ] Generate Supabase database types (`supabase gen types typescript`) so services can drop their row casts; read-only, no schema change
