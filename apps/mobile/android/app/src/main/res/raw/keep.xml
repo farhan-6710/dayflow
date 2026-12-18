@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Release builds drop resources the code doesn't reference directly. The notification
-     icon is looked up by name (ReminderAlerts), so keep it. -->
+     icon and the reminder sound are looked up by name (ReminderAlerts), so keep them. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/ic_stat_dayflow" />
+    tools:keep="@drawable/ic_stat_dayflow,@raw/notification_sound" />

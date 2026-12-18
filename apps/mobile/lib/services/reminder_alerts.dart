@@ -1,9 +1,8 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 import 'package:dayflow/models/reminder.dart';
+import 'package:dayflow/services/local_zone.dart';
 
 /// Hands reminder alerts to the phone's operating system, which fires them
 /// on time even when the app is closed. See docs/mobile/REMINDERS.md.
@@ -16,15 +15,21 @@ class ReminderAlerts {
   /// waits to be shown) would move it to its next day and skip this one.
   String? _scheduledFor;
 
+  /// Android fixes a channel's sound when it is first made, so the custom
+  /// sound needs a new channel; the old default-sound one is deleted.
+  static const _oldChannelId = 'reminders';
+
+  /// The DayFlow chime, `notification_sound.wav`: Android `res/raw`, iOS `Runner`.
   static const _details = NotificationDetails(
     android: AndroidNotificationDetails(
-      'reminders',
+      'reminders_sound',
       'Reminders',
       channelDescription: 'Alerts for your daily reminders',
       importance: Importance.high,
       priority: Priority.high,
+      sound: RawResourceAndroidNotificationSound('notification_sound'),
     ),
-    iOS: DarwinNotificationDetails(),
+    iOS: DarwinNotificationDetails(sound: 'notification_sound.wav'),
   );
 
   AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
@@ -35,7 +40,6 @@ class ReminderAlerts {
   /// Starts the plugin once per run.
   Future<void> _start() async {
     if (_ready) return;
-    tz_data.initializeTimeZones();
     await _plugin.initialize(
       settings: const InitializationSettings(
         // White mark from `bun run icons:generate`; kept from release shrinking
@@ -44,6 +48,7 @@ class ReminderAlerts {
         iOS: DarwinInitializationSettings(),
       ),
     );
+    await _android?.deleteNotificationChannel(channelId: _oldChannelId);
     _ready = true;
   }
 
@@ -72,13 +77,12 @@ class ReminderAlerts {
   Future<void> scheduleAll(List<Reminder> reminders) async {
     await _start();
     await _android?.requestNotificationsPermission();
-    final zone = await FlutterTimezone.getLocalTimezone();
-    tz.setLocalLocation(tz.getLocation(zone.identifier));
+    final zone = await LocalZone.apply();
     final mode = await canAlertOnTime()
         ? AndroidScheduleMode.exactAllowWhileIdle
         : AndroidScheduleMode.inexactAllowWhileIdle;
     final plan = [
-      zone.identifier,
+      zone,
       mode.name,
       ...reminders.map((r) => r.alertPlan),
     ].join('\n');

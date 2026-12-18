@@ -13,7 +13,7 @@ How the phone shows reminder alerts on time, at no cost, with as few moving part
 
 **The phone schedules its own alerts.** A reminder is a fixed weekly schedule, so the phone can hand it to the operating system once, and the OS fires it at the right minute, offline, with the app closed. No server sends anything at reminder time, so no cron and no job.
 
-Package: `flutter_local_notifications` (with `timezone` and `flutter_timezone`). One weekly alert per reminder per chosen day (`matchDateTimeComponents: dayOfWeekAndTime`), or one daily alert when every day is chosen. All of them are rebuilt from the list on every sync: cancel all, then schedule the active ones. A reminder that is off until a date starts its weekly alerts on the first day after that date.
+Package: `flutter_local_notifications` (with `timezone` and `flutter_timezone`). `LocalZone` loads the full zone data (`latest_all.dart`), because many phones report old zone names such as `Asia/Calcutta`; an unknown name falls back to UTC. Alerts play `notification_sound.wav` (Android `res/raw`, iOS `Runner`). Android sets a channel's sound only when it is created, so changing the sound means a new channel id (now `reminders_sound`) and deleting the old one. One weekly alert per reminder per chosen day (`matchDateTimeComponents: dayOfWeekAndTime`), or one daily alert when every day is chosen. All of them are rebuilt from the list on every sync: cancel all, then schedule the active ones. A reminder that is off until a date starts its weekly alerts on the first day after that date.
 
 **When the phone syncs** (fetches `reminders` and rebuilds the alerts):
 
