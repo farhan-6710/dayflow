@@ -2,12 +2,12 @@ import { useQuery } from "@tanstack/react-query";
 import { Navigate, Outlet, useLocation } from "react-router";
 
 import CenteredLoading from "@/components/shared/CenteredLoading";
+import ErrorBanner from "@/components/shared/ErrorBanner";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { CLIENT_PORTAL_AUTH_PATH, CLIENT_PORTAL_NOT_A_CLIENT_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import ClientPortalProvider from "@/providers/ClientPortalProvider";
-import { resolveClientPortalProfile } from "@/services/client-portal/clientPortalService";
+import { linkClientPortalUser } from "@/services/client-portal/clientPortalService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 
 // Client portal pages: only for a signed-in user who is linked to a client
@@ -15,13 +15,12 @@ export default function ClientProtectedRoute() {
   const { loading, user, isPasswordRecovery } = useAuth();
   const location = useLocation();
 
-  // Find the client this user signs in as, and link them the first time
-  const client = useQuery({
-    queryKey: QUERY_KEYS.CLIENT_PROFILE(user?.id ?? ""),
-    queryFn: resolveClientPortalProfile,
+  // Check that this user is someone's client, and connect them the first time
+  const isClient = useQuery({
+    queryKey: QUERY_KEYS.PORTAL_ACCESS(user?.id ?? ""),
+    queryFn: linkClientPortalUser,
     enabled: Boolean(user) && !loading && !isPasswordRecovery,
     meta: { keepOnNavigate: true },
-    retry: false, // the service already tries three times
     gcTime: 0, // check again each time the portal opens
   });
 
@@ -37,18 +36,24 @@ export default function ClientProtectedRoute() {
     return <Navigate to={CLIENT_PORTAL_AUTH_PATH} state={{ from: location }} replace />;
   }
 
-  if (client.isPending) {
+  if (isClient.isPending) {
     return <CenteredLoading />;
   }
 
-  if (!client.data) {
-    const linkError = client.error ? client.error.message || "Failed to link client profile." : null;
-    return <Navigate to={CLIENT_PORTAL_NOT_A_CLIENT_PATH} state={{ linkError }} replace />;
+  // A failed check says nothing about access, so offer to try again
+  if (isClient.isLoadingError) {
+    return (
+      <main className="mx-auto flex min-h-svh max-w-lg items-center px-4">
+        <div className="w-full">
+          <ErrorBanner message="Couldn't open the client portal. Check your connection." onRetry={() => void isClient.refetch()} />
+        </div>
+      </main>
+    );
   }
 
-  return (
-    <ClientPortalProvider client={client.data}>
-      <Outlet />
-    </ClientPortalProvider>
-  );
+  if (!isClient.data) {
+    return <Navigate to={CLIENT_PORTAL_NOT_A_CLIENT_PATH} replace />;
+  }
+
+  return <Outlet />;
 }

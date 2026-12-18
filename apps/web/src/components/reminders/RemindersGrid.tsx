@@ -23,7 +23,6 @@ const PLACEHOLDERS: Reminder[] = ["1", "2", "3", "4"].map((id) => ({
   is_disabled: false,
   disabled_until: null,
   created_at: "",
-  updated_at: "",
 }));
 
 /** Two cards a row above 640px, one below. Earliest time first. */

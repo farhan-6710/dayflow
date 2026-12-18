@@ -9,9 +9,8 @@ import {
   createClientActivityTask,
   updateClientActivityTask,
 } from "@/services/client-activities/clientActivityTasksService";
-import type { ActivityTaskForm } from "@/types/client-activities/activityForms";
+import type { ActivityProjectOption, ActivityTaskForm } from "@/types/client-activities/activityForms";
 import type { ClientActivityTask, ClientActivityRaisedBy } from "@/types/client-activities/clientActivity";
-import type { Project } from "@/types/projects/project";
 import { showToast } from "@/utils/shared/showToast";
 
 type ActivityTaskFormDialogProps = {
@@ -19,7 +18,7 @@ type ActivityTaskFormDialogProps = {
   task: ClientActivityTask | null;
   /** Set on a project page. Otherwise the user picks one of `projects` */
   projectId?: string;
-  projects?: Project[];
+  projects?: ActivityProjectOption[];
   raisedBy: ClientActivityRaisedBy;
   onClose: () => void;
   onDelete?: () => void;

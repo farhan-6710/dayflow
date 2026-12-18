@@ -10,11 +10,11 @@ import type {
 
 const MEETINGS = DB.CLIENT_ACTIVITY_MEETINGS;
 
-export async function fetchClientActivityMeetingsByProjectId(projectId: string): Promise<ClientActivityMeeting[]> {
+export async function fetchClientActivityMeetingsByProjectIds(projectIds: string[]): Promise<ClientActivityMeeting[]> {
   const { data, error } = await supabase
     .from(MEETINGS.TABLE)
     .select(MEETINGS.SELECT)
-    .eq("project_id", projectId)
+    .in("project_id", projectIds)
     .order("from_date", { ascending: true });
 
   if (error) throw error;

@@ -14,6 +14,7 @@ export default function AccountPage() {
       tasksPath={WORKSPACE_TASKS_CALENDAR_PATH}
       projectsPath={WORKSPACE_PROJECTS_MANAGEMENT_PATH}
       settingsPath={WORKSPACE_SETTINGS_PATH}
+      showStats
     />
   );
 }

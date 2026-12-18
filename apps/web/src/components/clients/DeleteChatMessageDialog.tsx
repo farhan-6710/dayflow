@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import ConfirmationModal from "@/components/shared/ConfirmationModal";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { deleteWorkspaceClientChatMessage } from "@/services/clients/clientChatMessagesService";
+import { deleteClientChatMessage } from "@/services/clients/clientChatMessagesService";
 import type { ClientChatMessage } from "@/types/clients/clientChatMessage";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -17,7 +17,7 @@ export default function DeleteChatMessageDialog({ message, onClose, onDeleted }:
 
   // Delete the message, then refresh the conversation and close the dialog
   const deleteMutation = useMutation({
-    mutationFn: () => deleteWorkspaceClientChatMessage(message.id),
+    mutationFn: () => deleteClientChatMessage(message.id),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENT_MESSAGES(message.client_id) });
       showToast("success", "Message deleted.");

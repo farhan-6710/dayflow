@@ -9,31 +9,31 @@ import ErrorBanner from "@/components/shared/ErrorBanner";
 import PageHeader from "@/components/shared/PageHeader";
 import Phantom from "@/components/shared/Phantom";
 import ProjectChip from "@/components/shared/ProjectChip";
-import StatusPill from "@/components/shared/StatusPill";
 import { CLIENT_PORTAL_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useAuth } from "@/hooks/auth/useAuth";
 import { usePageBreadcrumbs } from "@/hooks/layout/usePageBreadcrumbs";
-import { useClientPortal } from "@/hooks/client-portal/useClientPortal";
-import { fetchActivitiesByProjectId } from "@/services/client-activities/clientActivitiesService";
-import { fetchProjectsForClientPortal } from "@/services/client-portal/clientPortalService";
+import { fetchActivitiesByProjectIds } from "@/services/client-activities/clientActivitiesService";
+import { fetchPortalProjects } from "@/services/client-portal/clientPortalService";
 
 export default function ClientProjectDetailPage() {
-  const { client } = useClientPortal();
+  const { user } = useAuth();
+  const userId = user?.id ?? "";
 
   // Get the project id from the URL
   const { id: projectId = "" } = useParams();
 
   // Get the projects shared with this client, and find this one
   const projects = useQuery({
-    queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL(client.id),
-    queryFn: () => fetchProjectsForClientPortal(client.company_name),
+    queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL(userId),
+    queryFn: fetchPortalProjects,
   });
   const project = projects.data?.find((item) => item.id === projectId);
 
   // Get the project's activities
   const activities = useQuery({
     queryKey: QUERY_KEYS.ACTIVITIES_OF_PROJECT(projectId),
-    queryFn: () => fetchActivitiesByProjectId(projectId),
+    queryFn: () => fetchActivitiesByProjectIds([projectId]),
     enabled: Boolean(project),
   });
 
@@ -43,7 +43,7 @@ export default function ClientProjectDetailPage() {
   if (projects.isPending) {
     return (
       <Phantom>
-        <PageHeader heading="A project name" description="Active" />
+        <PageHeader heading="A project name" description="Shared by a freelancer" />
         <ClientActivitiesSkeleton title="Activities" />
       </Phantom>
     );
@@ -83,14 +83,9 @@ export default function ClientProjectDetailPage() {
             <span className="min-w-0 break-words">{project.name}</span>
           </span>
         }
-        description={<StatusPill active={project.is_active}>{project.is_active ? "Active" : "Inactive"}</StatusPill>}
+        description={`Shared by ${project.provider_name}`}
       />
-      <ClientActivitiesBlock
-        activities={activities}
-        projectId={project.id}
-        canEdit={project.is_active}
-        raisedBy="client"
-      />
+      <ClientActivitiesBlock activities={activities} projectId={project.id} raisedBy="client" />
     </>
   );
 }

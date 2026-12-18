@@ -1,12 +1,15 @@
 import { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
-import { ChevronDown, CircleHelp, LogOut, Settings, UserRound } from "lucide-react";
-import { Link, useNavigate } from "react-router";
+import { useQuery } from "@tanstack/react-query";
+import { ArrowLeftRight, ChevronDown, CircleHelp, LogOut, Settings, UserRound } from "lucide-react";
+import { Link, useLocation } from "react-router";
 import { AnimatePresence } from "framer-motion";
 
-import ConfirmationModal from "@/components/shared/ConfirmationModal";
+import LogOutDialog from "@/components/layout/LogOutDialog";
 import UserAvatar from "@/components/shared/UserAvatar";
 import { SUPPORT_URL } from "@/constants/layout/support";
+import { CLIENT_PORTAL_DASHBOARD_PATH, CLIENT_PORTAL_PREFIX } from "@/constants/routes/clientPortalRoutes";
+import { WORKSPACE_DASHBOARD_PATH } from "@/constants/routes/workspaceRoutes";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useUserDisplay } from "@/hooks/auth/useUserDisplay";
 import {
@@ -17,7 +20,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { showToast } from "@/utils/shared/showToast";
+import { linkClientPortalUser } from "@/services/client-portal/clientPortalService";
 
 type PortalUserHeaderMenuProps = {
   accountPath: string;
@@ -30,16 +33,18 @@ export default function PortalUserHeaderMenu({
   settingsPath,
   signOutRedirect,
 }: PortalUserHeaderMenuProps) {
-  const { signOut } = useAuth();
+  const { user } = useAuth();
   const { displayName, firstName, initials, avatarUrl, email } = useUserDisplay();
-  const navigate = useNavigate();
   const [confirmOpen, setConfirmOpen] = useState(false);
 
-  // Sign out and go back to the sign-in page
-  const signOutMutation = useMutation({
-    mutationFn: signOut,
-    onSuccess: () => navigate(signOutRedirect, { replace: true }),
-    onError: () => showToast("error", "Couldn't log you out. Check your connection and try again."),
+  const isInClientPortal = useLocation().pathname.startsWith(CLIENT_PORTAL_PREFIX);
+
+  // In the workspace, check if this user is also someone's client
+  const isClient = useQuery({
+    queryKey: QUERY_KEYS.PORTAL_MENU_LINK(user?.id ?? ""),
+    queryFn: linkClientPortalUser,
+    enabled: Boolean(user) && !isInClientPortal,
+    meta: { keepOnNavigate: true },
   });
 
   return (
@@ -72,6 +77,14 @@ export default function PortalUserHeaderMenu({
               Settings
             </Link>
           </DropdownMenuItem>
+          {(isInClientPortal || isClient.data) && (
+            <DropdownMenuItem asChild>
+              <Link to={isInClientPortal ? WORKSPACE_DASHBOARD_PATH : CLIENT_PORTAL_DASHBOARD_PATH}>
+                <ArrowLeftRight aria-hidden="true" />
+                {isInClientPortal ? "My workspace" : "Client portal"}
+              </Link>
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem asChild>
             <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">
               <CircleHelp aria-hidden="true" />
@@ -87,18 +100,7 @@ export default function PortalUserHeaderMenu({
       </DropdownMenu>
 
       <AnimatePresence>
-        {confirmOpen && (
-          <ConfirmationModal
-            key="dialog"
-            title="Log out?"
-            description="You'll need to sign in again to get back to your account."
-            confirmLabel="Log Out"
-            confirmVariant="default"
-            loading={signOutMutation.isPending}
-            onConfirm={() => signOutMutation.mutate()}
-            onClose={() => setConfirmOpen(false)}
-          />
-        )}
+        {confirmOpen && <LogOutDialog key="dialog" redirectTo={signOutRedirect} onClose={() => setConfirmOpen(false)} />}
       </AnimatePresence>
     </>
   );

@@ -17,10 +17,10 @@ export default function ActivitySnapshotCard() {
   const { user } = useAuth();
   const userId = user?.id ?? "";
 
-  // Count the open activities across every project
+  // Count the open activities on this user's projects
   const counts = useQuery({
     queryKey: QUERY_KEYS.ACTIVITIES_OPEN_COUNT(userId),
-    queryFn: fetchOpenActivityCounts,
+    queryFn: () => fetchOpenActivityCounts(userId),
   });
 
   const rows = [

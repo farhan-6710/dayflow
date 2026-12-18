@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { DEFAULT_USER_SETTINGS } from "@/constants/settings/userSettings";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { fetchUserSettings } from "@/services/settings/userSettingsService";
@@ -14,7 +13,7 @@ export function useUserSettings() {
   const query = useQuery({
     queryKey: QUERY_KEYS.USER_SETTINGS(userId),
     queryFn: async () => {
-      const settings = (await fetchUserSettings(userId)) ?? DEFAULT_USER_SETTINGS;
+      const settings = await fetchUserSettings(userId);
       writeSavedSettings(settings);
       return settings;
     },

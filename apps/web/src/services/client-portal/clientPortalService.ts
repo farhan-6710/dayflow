@@ -1,45 +1,35 @@
-import { bySortOrder, mapProject, type ProjectRow } from "@/services/projects/projectMapping";
+import { fetchActivitiesByProjectIds } from "@/services/client-activities/clientActivitiesService";
 import { supabase } from "@/services/supabase/supabaseClient";
-import type { Client } from "@/types/clients/client";
-import type { Project } from "@/types/projects/project";
+import type { ClientActivities } from "@/types/client-activities/clientActivity";
+import type { PortalProject } from "@/types/client-portal/portalProject";
 
-const LINK_RPC = "link_client_portal_user";
-const LINK_RETRY_DELAYS_MS = [0, 400, 1200];
-
-function wait(ms: number) {
-  return new Promise((resolve) => {
-    setTimeout(resolve, ms);
-  });
+/** True when the signed-in user is someone's client. Connects them to every client with their email and access on. */
+export async function linkClientPortalUser(): Promise<boolean> {
+  const { data, error } = await supabase.rpc("link_client_portal_user");
+  if (error) throw error;
+  return data as boolean;
 }
 
-/**
- * Finds or links the signed-in user's client profile by matching their login
- * email to `clients.email`. Retries briefly so new sessions can finish establishing.
- */
-export async function resolveClientPortalProfile(): Promise<Client | null> {
-  for (const delayMs of LINK_RETRY_DELAYS_MS) {
-    if (delayMs > 0) {
-      await wait(delayMs);
-    }
-
-    const { data, error } = await supabase.rpc(LINK_RPC);
-    if (error) {
-      throw error;
-    }
-    if (data) {
-      return data as Client;
-    }
-  }
-
-  return null;
-}
-
-/** Projects shared with the signed-in client, through the portal RPC (clients never own projects). */
-export async function fetchProjectsForClientPortal(clientCompanyName: string): Promise<Project[]> {
+/** The projects shared with the signed-in client, from every freelancer. */
+export async function fetchPortalProjects(): Promise<PortalProject[]> {
   const { data, error } = await supabase.rpc("fetch_client_portal_projects");
   if (error) throw error;
 
-  return ((data ?? []) as Omit<ProjectRow, "project_for_client">[])
-    .map((row) => ({ ...mapProject(row), project_for_label: clientCompanyName }))
-    .sort(bySortOrder);
+  return ((data ?? []) as (PortalProject & { provider_name: string | null })[]).map((project) => ({
+    ...project,
+    provider_name: project.provider_name?.trim() || "Your freelancer",
+  }));
+}
+
+/** Every activity on the shared projects, with its project's name. Never the user's own workspace projects. */
+export async function fetchPortalActivities(): Promise<ClientActivities> {
+  const projects = await fetchPortalProjects();
+  const { tasks, meetings, calls } = await fetchActivitiesByProjectIds(projects.map((project) => project.id));
+
+  const projectName = (projectId: string) => projects.find((project) => project.id === projectId)?.name;
+  return {
+    tasks: tasks.map((task) => ({ ...task, project_name: projectName(task.project_id) })),
+    meetings: meetings.map((meeting) => ({ ...meeting, project_name: projectName(meeting.project_id) })),
+    calls: calls.map((call) => ({ ...call, project_name: projectName(call.project_id) })),
+  };
 }

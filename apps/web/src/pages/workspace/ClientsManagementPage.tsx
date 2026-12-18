@@ -38,7 +38,7 @@ export default function ClientsManagementPage() {
 
   const clientList = clients.data ?? [];
   const activeCount = clientList.filter((client) => client.is_active).length;
-  const portalCount = clientList.filter((client) => client.auth_user_id).length;
+  const portalCount = clientList.filter((client) => client.portal_enabled).length;
 
   // Render the clients page
   return (

@@ -8,36 +8,40 @@ import ResponsiveGreeting from "@/components/shared/ResponsiveGreeting";
 import StatsCards from "@/components/shared/StatsCards";
 import { CLIENT_PORTAL_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useAuth } from "@/hooks/auth/useAuth";
 import { useUserDisplay } from "@/hooks/auth/useUserDisplay";
-import { useClientPortal } from "@/hooks/client-portal/useClientPortal";
-import { fetchActivitiesByClientId } from "@/services/client-activities/clientActivitiesService";
-import { fetchProjectsForClientPortal } from "@/services/client-portal/clientPortalService";
+import { fetchPortalActivities, fetchPortalProjects } from "@/services/client-portal/clientPortalService";
 import { getProgress } from "@/utils/client-portal/getProgress";
 
 export default function ClientDashboardPage() {
-  const { client } = useClientPortal();
+  const { user } = useAuth();
+  const userId = user?.id ?? "";
   const { displayName } = useUserDisplay();
 
   // Get the projects shared with this client
   const projects = useQuery({
-    queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL(client.id),
-    queryFn: () => fetchProjectsForClientPortal(client.company_name),
+    queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL(userId),
+    queryFn: fetchPortalProjects,
   });
 
   // Get the activities, which show their own loading and error
   const activities = useQuery({
-    queryKey: QUERY_KEYS.ACTIVITIES_OF_CLIENT(client.id),
-    queryFn: () => fetchActivitiesByClientId(client.id),
+    queryKey: QUERY_KEYS.ACTIVITIES_OF_PORTAL(userId),
+    queryFn: fetchPortalActivities,
   });
 
-  const activeProjects = (projects.data ?? []).filter((project) => project.is_active);
+  // The projects to choose from in a new activity, with the freelancer's name
+  const projectOptions = (projects.data ?? []).map((project) => ({
+    id: project.id,
+    name: `${project.name} · ${project.provider_name}`,
+  }));
 
   // Render the client dashboard
   return (
     <>
       <PageHeader
         heading={<ResponsiveGreeting name={displayName} />}
-        description={`Projects and activities for ${client.company_name}.`}
+        description="Projects and activities shared with you."
       />
       <div className="grid min-w-0 gap-4">
         {projects.isError && (
@@ -49,7 +53,7 @@ export default function ClientDashboardPage() {
             {
               id: "projects",
               label: "Active projects",
-              value: activeProjects.length,
+              value: projectOptions.length,
               description: "Shared with you",
               icon: Folder,
               href: CLIENT_PORTAL_PROJECTS_PATH,
@@ -74,7 +78,7 @@ export default function ClientDashboardPage() {
             },
           ]}
         />
-        <ClientActivitiesBlock activities={activities} projects={activeProjects} raisedBy="client" />
+        <ClientActivitiesBlock activities={activities} projects={projectOptions} raisedBy="client" />
       </div>
     </>
   );

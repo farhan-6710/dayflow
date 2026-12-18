@@ -11,6 +11,8 @@ type AccountViewProps = {
   tasksPath: string;
   projectsPath: string;
   roleLabel: string;
+  /** The workspace numbers. Left out in the client portal */
+  showStats: boolean;
 };
 
 export default function AccountView({
@@ -19,6 +21,7 @@ export default function AccountView({
   tasksPath,
   projectsPath,
   roleLabel,
+  showStats,
 }: AccountViewProps) {
   const { user, profile } = useAuth();
 
@@ -32,10 +35,10 @@ export default function AccountView({
         <div className="grid min-w-0 gap-4">
           <AccountProfileSummary roleLabel={roleLabel} memberSince={user?.created_at ?? null} />
           {/* The key starts the form again from the saved profile after each save */}
-          <ProfileCard key={profile?.updated_at ?? "no-profile"} />
+          <ProfileCard key={`${profile?.display_name}|${profile?.avatar_url}`} />
         </div>
         <div className="grid min-w-0 gap-4">
-          <AccountStats />
+          {showStats && <AccountStats />}
           <AccountQuickLinks
             homePath={homePath}
             tasksPath={tasksPath}

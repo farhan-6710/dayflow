@@ -6,12 +6,8 @@ import SubmitButton from "@/components/shared/SubmitButton";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { useRegisterUnsavedChanges } from "@/hooks/unsaved-changes/useRegisterUnsavedChanges";
-import {
-  createWorkspaceClientChatMessage,
-  updateWorkspaceClientChatMessage,
-} from "@/services/clients/clientChatMessagesService";
+import { createClientChatMessage, updateClientChatMessage } from "@/services/clients/clientChatMessagesService";
 import type { ClientChatMessage } from "@/types/clients/clientChatMessage";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -24,16 +20,13 @@ type ClientChatComposerProps = {
 };
 
 export default function ClientChatComposer({ clientId, editing, onDone }: ClientChatComposerProps) {
-  const { user } = useAuth();
   const queryClient = useQueryClient();
   const [draft, setDraft] = useState(editing?.body ?? "");
 
   // Send the message, or save the edited one, then refresh the conversation
   const sendMutation = useMutation({
     mutationFn: (body: string) =>
-      editing
-        ? updateWorkspaceClientChatMessage(editing.id, body)
-        : createWorkspaceClientChatMessage(clientId, user?.id ?? "", body),
+      editing ? updateClientChatMessage(editing.id, body) : createClientChatMessage(clientId, body),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENT_MESSAGES(clientId) });
       showToast("success", editing ? "Message updated." : "Message sent.");

@@ -17,7 +17,7 @@ export const QUERY_KEYS = {
   PROJECTS: ["projects"],
   PROJECTS_OF_USER: (userId: string) => ["projects", "user", userId],
   PROJECTS_OF_CLIENT: (clientId: string) => ["projects", "client", clientId],
-  PROJECTS_OF_PORTAL: (clientId: string) => ["projects", "portal", clientId],
+  PROJECTS_OF_PORTAL: (userId: string) => ["projects", "portal", userId],
   PROJECT: (projectId: string) => ["projects", "one", projectId],
 
   NOTES: ["notes"],
@@ -32,11 +32,15 @@ export const QUERY_KEYS = {
   CLIENTS_OF_USER: (userId: string) => ["clients", "user", userId],
   CLIENT: (clientId: string) => ["clients", "one", clientId],
   CLIENT_MESSAGES: (clientId: string) => ["client-messages", clientId],
-  CLIENT_PROFILE: (userId: string) => ["client-profile", userId],
+
+  // The portal guard always checks again, the workspace menu keeps its answer, so each has its own key
+  PORTAL_ACCESS: (userId: string) => ["portal-access", userId],
+  PORTAL_MENU_LINK: (userId: string) => ["portal-menu-link", userId],
 
   ACTIVITIES: ["activities"],
   ACTIVITIES_OF_PROJECT: (projectId: string) => ["activities", "project", projectId],
   ACTIVITIES_OF_CLIENT: (clientId: string) => ["activities", "client", clientId],
+  ACTIVITIES_OF_PORTAL: (userId: string) => ["activities", "portal", userId],
   ACTIVITIES_OPEN_COUNT: (userId: string) => ["activities", "open-count", userId],
 
   USER_SETTINGS: (userId: string) => ["user-settings", userId],

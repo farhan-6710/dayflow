@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
-import { Link, Navigate, useLocation, useNavigate } from "react-router";
+import { Link, Navigate, useNavigate } from "react-router";
 
 import CenteredLoading from "@/components/shared/CenteredLoading";
 import DayflowImage from "@/components/shared/DayflowImage";
@@ -10,29 +10,25 @@ import { BRAND_NAME } from "@/constants/brand/brandManifest";
 import { CLIENT_PORTAL_AUTH_PATH, CLIENT_PORTAL_DASHBOARD_PATH } from "@/constants/routes/clientPortalRoutes";
 import { WORKSPACE_DASHBOARD_PATH } from "@/constants/routes/workspaceRoutes";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { resolveClientPortalProfile } from "@/services/client-portal/clientPortalService";
+import { linkClientPortalUser } from "@/services/client-portal/clientPortalService";
 import { showToast } from "@/utils/shared/showToast";
 
 const NO_MATCH =
-  "Still no match. Ask your provider to check that your client email matches your login email exactly.";
-const CHECK_FAILED = "Couldn't check your client profile. Check your connection and try again.";
+  "Still no access. Ask your freelancer to check your email address and turn on Portal access.";
+const CHECK_FAILED = "Couldn't check your access. Check your connection and try again.";
 
 export default function NotAClientPage() {
   const { user, loading, refreshUser, signOut } = useAuth();
   const navigate = useNavigate();
 
-  // Why the portal sent the user here, if linking failed
-  const { state } = useLocation();
-  const linkError = (state as { linkError?: string | null } | null)?.linkError;
-
-  // Look for a matching client again, and open the portal when there is one
+  // Check the access again, and open the portal when there is any
   const retryMutation = useMutation({
     mutationFn: async () => {
       await refreshUser();
-      return resolveClientPortalProfile();
+      return linkClientPortalUser();
     },
-    onSuccess: (client) => {
-      if (client) void navigate(CLIENT_PORTAL_DASHBOARD_PATH, { replace: true });
+    onSuccess: (isClient) => {
+      if (isClient) void navigate(CLIENT_PORTAL_DASHBOARD_PATH, { replace: true });
     },
   });
 
@@ -60,19 +56,18 @@ export default function NotAClientPage() {
       <div className="space-y-2">
         <h1 className="text-3xl text-balance">This account isn't linked to a client</h1>
         <p className="text-muted-foreground text-pretty">
-          No active client profile matches {user.email}. Ask your provider to add you with this
-          email, or open the workspace if you run your own {BRAND_NAME} account.
+          Nobody has given {user.email} portal access. Ask your freelancer to use this email and turn
+          on Portal access, or open the workspace if you run your own {BRAND_NAME} account.
         </p>
       </div>
       <div className="w-full text-left empty:hidden">
-        {retryMutation.isIdle && linkError && <ErrorBanner message={linkError} />}
         {retryMutation.isError && <ErrorBanner message={CHECK_FAILED} />}
         {retryMutation.isSuccess && !retryMutation.data && <ErrorBanner message={NO_MATCH} />}
       </div>
       <div className="flex flex-wrap items-center justify-center gap-2">
         <Button size="lg" disabled={retryMutation.isPending} onClick={() => retryMutation.mutate()}>
           {retryMutation.isPending && <Loader2 className="animate-spin" aria-hidden="true" />}
-          Try linking again
+          Try again
         </Button>
         <Button asChild size="lg" variant="outline">
           <Link to={WORKSPACE_DASHBOARD_PATH}>Open workspace</Link>

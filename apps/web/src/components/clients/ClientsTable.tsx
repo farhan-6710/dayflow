@@ -10,6 +10,7 @@ import { CLIENT_SORT_COLUMNS, CLIENTS_GRID_CLASS, type ClientSortKey } from "@/c
 import type { ActiveStatusFilterId } from "@/constants/shared/activeStatusFilter";
 import { usePagination } from "@/hooks/shared/usePagination";
 import type { Client } from "@/types/clients/client";
+import { getPortalStatus } from "@/utils/clients/getPortalStatus";
 import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
 import { matchesListingSearch } from "@/utils/shared/listingSearch";
 
@@ -39,8 +40,7 @@ export default function ClientsTable({ clients, isLoading, onCreate, onEdit, onD
 
   // Get the clients that match every filter, sorted, then one page of them
   const sortedClients = filterByActiveStatus(clients, status)
-    .filter((client) => portal !== "linked" || client.auth_user_id)
-    .filter((client) => portal !== "unlinked" || !client.auth_user_id)
+    .filter((client) => portal === "all" || getPortalStatus(client) === portal)
     .filter((client) =>
       matchesListingSearch(search, [client.company_name, client.client_name, client.email, client.mobile_number]),
     )

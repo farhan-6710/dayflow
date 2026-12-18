@@ -27,7 +27,6 @@ export type ClientActivityTask = {
   eta_time: string;
   raised_by: ClientActivityRaisedBy;
   created_at: string;
-  updated_at: string;
 };
 
 export type ClientActivityMeeting = {
@@ -44,7 +43,6 @@ export type ClientActivityMeeting = {
   venue: ClientActivityMeetingVenue;
   raised_by: ClientActivityRaisedBy;
   created_at: string;
-  updated_at: string;
 };
 
 export type ClientActivityCall = {
@@ -59,7 +57,6 @@ export type ClientActivityCall = {
   duration_minutes: number;
   raised_by: ClientActivityRaisedBy;
   created_at: string;
-  updated_at: string;
 };
 
 export type CreateClientActivityTaskInput = {

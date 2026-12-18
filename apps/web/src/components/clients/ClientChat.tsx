@@ -8,7 +8,6 @@ import DeleteChatMessageDialog from "@/components/clients/DeleteChatMessageDialo
 import PanelHeading from "@/components/shared/PanelHeading";
 import Reveal from "@/components/shared/Reveal";
 import { panelClassName } from "@/constants/shared/layoutStyles";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { cn } from "@/lib/utils";
 import type { Client } from "@/types/clients/client";
 import type { ClientChatMessage } from "@/types/clients/clientChatMessage";
@@ -19,7 +18,6 @@ type ClientChatProps = {
 };
 
 export default function ClientChat({ client, messages }: ClientChatProps) {
-  const { user } = useAuth();
   const listRef = useRef<HTMLUListElement>(null);
 
   // The message being edited or deleted, null when there is none
@@ -40,8 +38,6 @@ export default function ClientChat({ client, messages }: ClientChatProps) {
             <ClientChatMessageRow
               key={message.id}
               message={message}
-              clientLabel={client.company_name}
-              isOwn={message.author_user_id === user?.id}
               onEdit={setEditing}
               onDelete={setDeleting}
             />

@@ -4,10 +4,10 @@ import Reveal from "@/components/shared/Reveal";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 import type { ClientActivities } from "@/types/client-activities/clientActivity";
-import type { Project } from "@/types/projects/project";
+import type { PortalProject } from "@/types/client-portal/portalProject";
 
 type ProjectActivityTableProps = {
-  projects: Project[];
+  projects: PortalProject[];
   activities: ClientActivities;
 };
 

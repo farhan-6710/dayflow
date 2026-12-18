@@ -44,7 +44,7 @@ export default function ClientProjectsSection({ client, projects }: ClientProjec
           className="py-6"
           image="icon-empty-projects"
           title="No projects yet"
-          description="Projects you create for this client appear in their portal."
+          description="Projects you create for this client appear in their portal while they have access."
         />
       ) : (
         <ul className="mt-2">

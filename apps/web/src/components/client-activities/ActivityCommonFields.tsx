@@ -2,8 +2,7 @@ import SelectField from "@/components/shared/SelectField";
 import TextAreaField from "@/components/shared/TextAreaField";
 import TextField from "@/components/shared/TextField";
 import { ACTIVITY_STATUS_OPTIONS } from "@/constants/client-activities/activityOptions";
-import type { ActivityCommonForm } from "@/types/client-activities/activityForms";
-import type { Project } from "@/types/projects/project";
+import type { ActivityCommonForm, ActivityProjectOption } from "@/types/client-activities/activityForms";
 
 type ActivityCommonFieldsProps = {
   idPrefix: string;
@@ -12,7 +11,7 @@ type ActivityCommonFieldsProps = {
   onChange: (changes: Partial<ActivityCommonForm>) => void;
   disabled: boolean;
   /** The projects to choose from. Left out on a project page */
-  projects?: Project[];
+  projects?: ActivityProjectOption[];
 };
 
 // The fields that tasks, meetings and calls all have

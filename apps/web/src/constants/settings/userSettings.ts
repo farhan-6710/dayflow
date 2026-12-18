@@ -1,7 +1,7 @@
 import { BRAND_NAME } from "@/constants/brand/brandManifest";
 import type { UserSettingKey, UserSettings } from "@/types/settings/userSettings";
 
-/** Matches the column defaults in migration 040: a user with no row gets these. */
+/** Matches the column defaults in migration 008. Used until the saved settings load. */
 export const DEFAULT_USER_SETTINGS: UserSettings = {
   page_transitions: true,
   in_app_reminders: true,

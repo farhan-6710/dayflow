@@ -3,14 +3,13 @@ import DatePicker from "@/components/shared/DatePicker";
 import SelectField from "@/components/shared/SelectField";
 import TimeSelect from "@/components/shared/TimeSelect";
 import { ACTIVITY_PRIORITY_OPTIONS } from "@/constants/client-activities/activityOptions";
-import type { ActivityTaskForm } from "@/types/client-activities/activityForms";
-import type { Project } from "@/types/projects/project";
+import type { ActivityProjectOption, ActivityTaskForm } from "@/types/client-activities/activityForms";
 
 type ActivityTaskFormFieldsProps = {
   form: ActivityTaskForm;
   onChange: (form: ActivityTaskForm) => void;
   disabled: boolean;
-  projects?: Project[];
+  projects?: ActivityProjectOption[];
 };
 
 export default function ActivityTaskFormFields({ form, onChange, disabled, projects }: ActivityTaskFormFieldsProps) {

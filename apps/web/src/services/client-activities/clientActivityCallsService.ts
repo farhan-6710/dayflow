@@ -11,11 +11,11 @@ import type {
 const CALLS = DB.CLIENT_ACTIVITY_CALLS;
 const DURATION_ERROR = "Call duration must be greater than zero.";
 
-export async function fetchClientActivityCallsByProjectId(projectId: string): Promise<ClientActivityCall[]> {
+export async function fetchClientActivityCallsByProjectIds(projectIds: string[]): Promise<ClientActivityCall[]> {
   const { data, error } = await supabase
     .from(CALLS.TABLE)
     .select(CALLS.SELECT)
-    .eq("project_id", projectId)
+    .in("project_id", projectIds)
     .order("start_date", { ascending: true });
 
   if (error) throw error;

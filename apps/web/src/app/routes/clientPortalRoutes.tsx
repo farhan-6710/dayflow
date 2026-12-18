@@ -14,7 +14,6 @@ const NotAClientPage = lazy(() => import("@/pages/auth/NotAClientPage"));
 const ClientDashboardPage = lazy(() => import("@/pages/client/ClientDashboardPage"));
 const ClientProjectsPage = lazy(() => import("@/pages/client/ClientProjectsPage"));
 const ClientProjectDetailPage = lazy(() => import("@/pages/client/ClientProjectDetailPage"));
-const ClientNotificationsPage = lazy(() => import("@/pages/client/ClientNotificationsPage"));
 const ClientAnalyticsPage = lazy(() => import("@/pages/client/ClientAnalyticsPage"));
 const ClientAccountPage = lazy(() => import("@/pages/client/ClientAccountPage"));
 const ClientSettingsPage = lazy(() => import("@/pages/client/ClientSettingsPage"));
@@ -39,7 +38,6 @@ export const clientPortalRoute: RouteObject = {
             { path: "dashboard", element: <ClientDashboardPage /> },
             { path: "projects", element: <ClientProjectsPage /> },
             { path: "projects/:id", element: <ClientProjectDetailPage /> },
-            { path: "notifications", element: <ClientNotificationsPage /> },
             { path: "analytics", element: <ClientAnalyticsPage /> },
             { path: "account", element: <ClientAccountPage /> },
             { path: "settings", element: <ClientSettingsPage /> },

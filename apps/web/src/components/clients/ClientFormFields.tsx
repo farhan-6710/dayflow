@@ -8,9 +8,11 @@ type ClientFormFieldsProps = {
   disabled: boolean;
   /** A new client is always active, so the switch is left out */
   isNew: boolean;
+  /** The email changed and the client has portal access */
+  losesAccess: boolean;
 };
 
-export default function ClientFormFields({ form, onChange, disabled, isNew }: ClientFormFieldsProps) {
+export default function ClientFormFields({ form, onChange, disabled, isNew, losesAccess }: ClientFormFieldsProps) {
   return (
     <>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -34,6 +36,7 @@ export default function ClientFormFields({ form, onChange, disabled, isNew }: Cl
           label="Email"
           type="email"
           value={form.email}
+          hint={losesAccess ? "Portal access turns off until you give it again." : undefined}
           onChange={(email) => onChange({ ...form, email })}
           disabled={disabled}
         />

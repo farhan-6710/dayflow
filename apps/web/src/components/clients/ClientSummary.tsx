@@ -1,5 +1,6 @@
 import { Globe, Info, KeyRound, Mail, Phone, User, UserPlus } from "lucide-react";
 
+import PortalAccessSwitch from "@/components/clients/PortalAccessSwitch";
 import DetailsPanel from "@/components/shared/DetailsPanel";
 import type { Client } from "@/types/clients/client";
 import { safeExternalHref } from "@/utils/shared/safeExternalHref";
@@ -46,7 +47,7 @@ export default function ClientSummary({ client }: ClientSummaryProps) {
           client.website_url
         ),
     },
-    { icon: KeyRound, label: "Portal Access", value: client.auth_user_id ? "Signed in before" : "Not signed in yet" },
+    { icon: KeyRound, label: "Portal Access", value: <PortalAccessSwitch client={client} /> },
   ];
 
   return (

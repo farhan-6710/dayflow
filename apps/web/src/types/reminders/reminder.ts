@@ -12,7 +12,6 @@ export type Reminder = {
   is_disabled: boolean;
   disabled_until: string | null;
   created_at: string;
-  updated_at: string;
 };
 
 /** What the reminder form holds while it is being filled in */

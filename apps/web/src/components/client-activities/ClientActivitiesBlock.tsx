@@ -14,9 +14,9 @@ import TableSkeleton from "@/components/shared/TableSkeleton";
 import { ACTIVITY_LABELS, ACTIVITY_SKELETON_CELLS } from "@/constants/client-activities/activityOptions";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
+import type { ActivityProjectOption } from "@/types/client-activities/activityForms";
 import type { ActivityKind, ActivityListRow } from "@/types/client-activities/activityRow";
 import type { ClientActivities, ClientActivityRaisedBy } from "@/types/client-activities/clientActivity";
-import type { Project } from "@/types/projects/project";
 import { buildActivityRows } from "@/utils/client-activities/activityRows";
 
 type ClientActivitiesBlockProps = {
@@ -25,7 +25,7 @@ type ClientActivitiesBlockProps = {
   /** On a project page: new activities go to this project */
   projectId?: string;
   /** On a client page: the projects to choose from */
-  projects?: Project[];
+  projects?: ActivityProjectOption[];
   canEdit?: boolean;
   /** "client" in the client portal, where clients can only change what they raised themselves */
   raisedBy?: ClientActivityRaisedBy;

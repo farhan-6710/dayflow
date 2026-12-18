@@ -48,7 +48,7 @@ export async function countUnreadNotifications(userId: string): Promise<number> 
 export async function markNotificationRead(notificationId: string): Promise<void> {
   const { error } = await supabase
     .from(DB.NOTIFICATIONS.TABLE)
-    .update({ status: "read", read_at: new Date().toISOString() })
+    .update({ status: "read" })
     .eq("id", notificationId);
   if (error) throw error;
 }

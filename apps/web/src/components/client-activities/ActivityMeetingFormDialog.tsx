@@ -9,9 +9,8 @@ import {
   createClientActivityMeeting,
   updateClientActivityMeeting,
 } from "@/services/client-activities/clientActivityMeetingsService";
-import type { ActivityMeetingForm } from "@/types/client-activities/activityForms";
+import type { ActivityMeetingForm, ActivityProjectOption } from "@/types/client-activities/activityForms";
 import type { ClientActivityMeeting, ClientActivityRaisedBy } from "@/types/client-activities/clientActivity";
-import type { Project } from "@/types/projects/project";
 import { showToast } from "@/utils/shared/showToast";
 
 type ActivityMeetingFormDialogProps = {
@@ -19,7 +18,7 @@ type ActivityMeetingFormDialogProps = {
   meeting: ClientActivityMeeting | null;
   /** Set on a project page. Otherwise the user picks one of `projects` */
   projectId?: string;
-  projects?: Project[];
+  projects?: ActivityProjectOption[];
   raisedBy: ClientActivityRaisedBy;
   onClose: () => void;
   onDelete?: () => void;

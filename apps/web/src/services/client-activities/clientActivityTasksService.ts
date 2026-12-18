@@ -10,11 +10,11 @@ import type {
 
 const TASKS = DB.CLIENT_ACTIVITY_TASKS;
 
-export async function fetchClientActivityTasksByProjectId(projectId: string): Promise<ClientActivityTask[]> {
+export async function fetchClientActivityTasksByProjectIds(projectIds: string[]): Promise<ClientActivityTask[]> {
   const { data, error } = await supabase
     .from(TASKS.TABLE)
     .select(TASKS.SELECT)
-    .eq("project_id", projectId)
+    .in("project_id", projectIds)
     .order("created_at", { ascending: false });
 
   if (error) throw error;

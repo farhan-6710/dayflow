@@ -11,5 +11,4 @@ export type AppNotification = {
   status: "unread" | "read";
   related_id: string | null;
   created_at: string;
-  read_at: string | null;
 };

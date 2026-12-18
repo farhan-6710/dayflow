@@ -9,9 +9,8 @@ import {
   createClientActivityCall,
   updateClientActivityCall,
 } from "@/services/client-activities/clientActivityCallsService";
-import type { ActivityCallForm } from "@/types/client-activities/activityForms";
+import type { ActivityCallForm, ActivityProjectOption } from "@/types/client-activities/activityForms";
 import type { ClientActivityCall, ClientActivityRaisedBy } from "@/types/client-activities/clientActivity";
-import type { Project } from "@/types/projects/project";
 import { showToast } from "@/utils/shared/showToast";
 
 const DEFAULT_CALL_MINUTES = 30;
@@ -21,7 +20,7 @@ type ActivityCallFormDialogProps = {
   call: ClientActivityCall | null;
   /** Set on a project page. Otherwise the user picks one of `projects` */
   projectId?: string;
-  projects?: Project[];
+  projects?: ActivityProjectOption[];
   raisedBy: ClientActivityRaisedBy;
   onClose: () => void;
   onDelete?: () => void;

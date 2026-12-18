@@ -4,6 +4,12 @@ import type {
   ClientActivityStatus,
 } from "@/types/client-activities/clientActivity";
 
+/** A project to choose from in a new activity */
+export type ActivityProjectOption = {
+  id: string;
+  name: string;
+};
+
 /** What each activity form holds while it is being filled in */
 export type ActivityCommonForm = {
   projectId: string;

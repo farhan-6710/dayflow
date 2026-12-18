@@ -5,7 +5,6 @@ import {
   CLIENT_PORTAL_ANALYTICS_PATH,
   CLIENT_PORTAL_AUTH_PATH,
   CLIENT_PORTAL_DASHBOARD_PATH,
-  CLIENT_PORTAL_NOTIFICATIONS_PATH,
   CLIENT_PORTAL_PROJECTS_PATH,
   CLIENT_PORTAL_SETTINGS_PATH,
 } from "@/constants/routes/clientPortalRoutes";
@@ -17,7 +16,6 @@ const sidebarConfig: ShellSidebarConfig = {
   nav: [
     { label: "Dashboard", to: CLIENT_PORTAL_DASHBOARD_PATH, icon: "dashboard" },
     { label: "Projects", to: CLIENT_PORTAL_PROJECTS_PATH, icon: "projects" },
-    { label: "Notifications", to: CLIENT_PORTAL_NOTIFICATIONS_PATH, icon: "notifications" },
     { label: "Analytics", to: CLIENT_PORTAL_ANALYTICS_PATH, icon: "analytics" },
     { label: "Account", to: CLIENT_PORTAL_ACCOUNT_PATH, icon: "account" },
     { label: "Settings", to: CLIENT_PORTAL_SETTINGS_PATH, icon: "settings" },

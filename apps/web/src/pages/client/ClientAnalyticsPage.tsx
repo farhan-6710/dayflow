@@ -9,23 +9,23 @@ import PageHeader from "@/components/shared/PageHeader";
 import StatsCards from "@/components/shared/StatsCards";
 import TableSkeleton from "@/components/shared/TableSkeleton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useClientPortal } from "@/hooks/client-portal/useClientPortal";
-import { fetchActivitiesByClientId } from "@/services/client-activities/clientActivitiesService";
-import { fetchProjectsForClientPortal } from "@/services/client-portal/clientPortalService";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { fetchPortalActivities, fetchPortalProjects } from "@/services/client-portal/clientPortalService";
 
 export default function ClientAnalyticsPage() {
-  const { client } = useClientPortal();
+  const { user } = useAuth();
+  const userId = user?.id ?? "";
 
   // Get the projects shared with this client
   const projects = useQuery({
-    queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL(client.id),
-    queryFn: () => fetchProjectsForClientPortal(client.company_name),
+    queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL(userId),
+    queryFn: fetchPortalProjects,
   });
 
   // Get every activity on those projects
   const activities = useQuery({
-    queryKey: QUERY_KEYS.ACTIVITIES_OF_CLIENT(client.id),
-    queryFn: () => fetchActivitiesByClientId(client.id),
+    queryKey: QUERY_KEYS.ACTIVITIES_OF_PORTAL(userId),
+    queryFn: fetchPortalActivities,
   });
 
   const isLoading = projects.isPending || activities.isPending;

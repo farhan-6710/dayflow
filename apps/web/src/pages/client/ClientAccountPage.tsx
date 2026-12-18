@@ -13,6 +13,7 @@ export default function ClientAccountPage() {
       tasksPath={CLIENT_PORTAL_PROJECTS_PATH}
       projectsPath={CLIENT_PORTAL_PROJECTS_PATH}
       settingsPath={CLIENT_PORTAL_SETTINGS_PATH}
+      showStats={false}
     />
   );
 }

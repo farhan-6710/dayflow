@@ -2,14 +2,13 @@ import ActivityCommonFields from "@/components/client-activities/ActivityCommonF
 import DatePicker from "@/components/shared/DatePicker";
 import TextField from "@/components/shared/TextField";
 import TimeSelect from "@/components/shared/TimeSelect";
-import type { ActivityCallForm } from "@/types/client-activities/activityForms";
-import type { Project } from "@/types/projects/project";
+import type { ActivityCallForm, ActivityProjectOption } from "@/types/client-activities/activityForms";
 
 type ActivityCallFormFieldsProps = {
   form: ActivityCallForm;
   onChange: (form: ActivityCallForm) => void;
   disabled: boolean;
-  projects?: Project[];
+  projects?: ActivityProjectOption[];
 };
 
 export default function ActivityCallFormFields({ form, onChange, disabled, projects }: ActivityCallFormFieldsProps) {

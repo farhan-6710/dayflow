@@ -10,5 +10,4 @@ export type Todo = {
   status: TodoStatus;
   sort_order: number;
   created_at: string;
-  updated_at: string;
 };

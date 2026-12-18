@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 
 import { DEMO_ACCOUNT } from "../src/constants/auth/demoAccount";
+import { DB } from "../src/services/supabase/db";
 import { countsForMonth, MAX_TASKS_PER_DAY, MIN_TASKS_PER_DAY, shuffle, statusesForCount, type SeedStatus } from "./seed-tasks/dailyCounts";
 import { formatDate, resolveTargetMonth, timestampFromDue } from "./seed-tasks/monthDates";
 import { TASK_POOL, TASK_TIMES } from "./seed-tasks/taskPool";
@@ -47,7 +48,7 @@ async function main() {
   const monthStart = formatDate(year, month, 1);
   const monthEnd = formatDate(year, month, days);
   const { error: deleteError, count: deleted } = await supabase
-    .from("tasks")
+    .from(DB.TASKS.TABLE)
     .delete({ count: "exact" })
     .eq("user_id", userId)
     .gte("due_date", monthStart)
@@ -83,7 +84,7 @@ async function main() {
       };
     });
 
-    const { error } = await supabase.from("tasks").insert(rows);
+    const { error } = await supabase.from(DB.TASKS.TABLE).insert(rows);
     if (error) throw new Error(`Failed to insert tasks for ${dueDate}: ${error.message}`);
     added += rows.length;
     console.log(`  ${dueDate}: ${rows.length} tasks`);

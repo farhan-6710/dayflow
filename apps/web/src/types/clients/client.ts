@@ -9,6 +9,9 @@ export type Client = {
   secondary_contact_number: string | null;
   website_url: string | null;
   is_active: boolean;
+  /** The "Portal access" switch */
+  portal_enabled: boolean;
+  /** The client's own login, set on their first visit */
   auth_user_id: string | null;
   created_at: string;
   updated_at: string;

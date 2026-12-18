@@ -12,7 +12,7 @@ import UnderlineTabs from "@/components/shared/UnderlineTabs";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePageBreadcrumbs } from "@/hooks/layout/usePageBreadcrumbs";
-import { fetchActivitiesByProjectId } from "@/services/client-activities/clientActivitiesService";
+import { fetchActivitiesByProjectIds } from "@/services/client-activities/clientActivitiesService";
 import { fetchNotesByProject } from "@/services/notes/notesService";
 import { fetchProjectReferenceLinks } from "@/services/projects/projectReferenceLinksService";
 import { fetchProjectById } from "@/services/projects/projectsService";
@@ -56,7 +56,7 @@ export default function ProjectDetailPage() {
   // Get the client activities. A personal project has none
   const activities = useQuery({
     queryKey: QUERY_KEYS.ACTIVITIES_OF_PROJECT(projectId),
-    queryFn: () => fetchActivitiesByProjectId(projectId),
+    queryFn: () => fetchActivitiesByProjectIds([projectId]),
     enabled: Boolean(project?.project_for),
   });
 

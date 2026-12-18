@@ -4,7 +4,6 @@ export type ReferenceLink = {
   url: string;
   label: string | null;
   created_at: string;
-  updated_at: string;
 };
 
 export type ProjectReferenceLink = ReferenceLink & { project_id: string };

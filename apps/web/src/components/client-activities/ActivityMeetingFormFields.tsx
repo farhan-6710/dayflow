@@ -3,14 +3,13 @@ import DatePicker from "@/components/shared/DatePicker";
 import SelectField from "@/components/shared/SelectField";
 import TimeSelect from "@/components/shared/TimeSelect";
 import { ACTIVITY_VENUE_OPTIONS } from "@/constants/client-activities/activityOptions";
-import type { ActivityMeetingForm } from "@/types/client-activities/activityForms";
-import type { Project } from "@/types/projects/project";
+import type { ActivityMeetingForm, ActivityProjectOption } from "@/types/client-activities/activityForms";
 
 type ActivityMeetingFormFieldsProps = {
   form: ActivityMeetingForm;
   onChange: (form: ActivityMeetingForm) => void;
   disabled: boolean;
-  projects?: Project[];
+  projects?: ActivityProjectOption[];
   /** The end date is before the start date */
   endsTooEarly: boolean;
 };

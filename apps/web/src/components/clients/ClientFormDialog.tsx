@@ -63,6 +63,9 @@ export default function ClientFormDialog({ client, onClose, onDelete }: ClientFo
     await saveMutation.mutateAsync();
   };
 
+  // A new email may be another person, so the database turns portal access off
+  const losesAccess = client?.portal_enabled === true && form.email.trim().toLowerCase() !== client.email;
+
   const close = useUnsavedDialog({
     id: "client-dialog",
     isDirty: JSON.stringify(form) !== JSON.stringify(savedForm),
@@ -88,7 +91,13 @@ export default function ClientFormDialog({ client, onClose, onDelete }: ClientFo
       onSubmit={onSubmit}
       onDelete={client ? () => onDelete(client) : undefined}
     >
-      <ClientFormFields form={form} onChange={setForm} disabled={saveMutation.isPending} isNew={!client} />
+      <ClientFormFields
+        form={form}
+        onChange={setForm}
+        disabled={saveMutation.isPending}
+        isNew={!client}
+        losesAccess={losesAccess}
+      />
     </FormDialog>
   );
 }
