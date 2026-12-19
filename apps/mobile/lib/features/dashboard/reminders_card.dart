@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/constants/app_assets.dart';
 import 'package:dayflow/features/dashboard/home_queries.dart';
 import 'package:dayflow/features/reminders/reminder_form.dart';
 import 'package:dayflow/features/reminders/reminder_icon.dart';
@@ -34,6 +35,7 @@ class RemindersCard extends StatelessWidget {
     final now = DateTime.now();
     final alerts = nextAlerts(reminders, now);
     return SectionCard(
+      art: AppAssets.remindersArt,
       title: 'Reminders',
       summary: alerts.isEmpty ? 'No alerts set' : 'Your next alerts',
       trailing: AppAddButton(

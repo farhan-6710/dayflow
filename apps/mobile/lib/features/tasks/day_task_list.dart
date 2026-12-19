@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/constants/app_assets.dart';
 import 'package:dayflow/features/tasks/task_form.dart';
 import 'package:dayflow/features/tasks/task_list_item.dart';
 import 'package:dayflow/models/task.dart';
@@ -32,6 +33,7 @@ class DayTaskList extends StatelessWidget {
     final done = tasks.where((task) => task.status == TaskStatus.done).length;
     final isToday = DateFormatters.sameDay(day, DateTime.now());
     return SectionCard(
+      art: AppAssets.tasksArt,
       title: isToday ? 'Today' : DateFormatters.longDay(day),
       summary: tasks.isEmpty ? 'No tasks' : '$done of ${tasks.length} done',
       trailing: AppAddButton(

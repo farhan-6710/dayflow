@@ -11,6 +11,12 @@ abstract final class AppAssets {
   /// Faint waves behind the top of a page, see `BannerArt`.
   static const bannerWaves = 'images/illustrations/banner-waves.svg';
 
+  /// What a card is about, faint behind its heading: see `SectionCard`.
+  static const tasksArt = 'images/illustrations/card-tasks.svg';
+  static const todosArt = 'images/illustrations/card-todos.svg';
+  static const remindersArt = 'images/illustrations/card-reminders.svg';
+  static const projectsArt = 'images/illustrations/card-projects.svg';
+
   /// The logo that reads on the current theme's background.
   static String logoFor(Brightness brightness) =>
       brightness == Brightness.dark ? logoDark : logoLight;

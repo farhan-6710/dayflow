@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/constants/app_assets.dart';
 import 'package:dayflow/features/projects/project_list_item.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
@@ -42,6 +43,7 @@ class _ProjectListState extends State<ProjectList> {
     final inactive = all.where((project) => !project.isActive).toList();
     final shown = [all, active, inactive][_tab].where(_matches).toList();
     return SectionCard(
+      art: AppAssets.projectsArt,
       title: 'Your projects',
       summary: 'Notes, links and client activities',
       trailing: AppAddButton(label: 'New project', onPressed: widget.onAdd),

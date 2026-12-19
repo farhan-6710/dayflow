@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/constants/app_assets.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/reminders/reminder_form.dart';
 import 'package:dayflow/features/reminders/reminder_row.dart';
@@ -34,6 +35,7 @@ class RemindersScreen extends StatelessWidget {
                     TimeText.minutesOf(a.time) - TimeText.minutesOf(b.time),
               );
             return SectionCard(
+              art: AppAssets.remindersArt,
               title: 'Daily reminders',
               summary: 'They alert you even when the app is closed',
               trailing: AppAddButton(

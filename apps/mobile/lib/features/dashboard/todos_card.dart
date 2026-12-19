@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/constants/app_assets.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/dashboard/todo_form.dart';
 import 'package:dayflow/features/dashboard/todo_row.dart';
@@ -47,6 +48,7 @@ class _TodosCardState extends State<TodosCard> {
     final open = _open;
     final done = _done;
     return SectionCard(
+      art: AppAssets.todosArt,
       title: 'To-do list',
       summary: open.isEmpty
           ? 'Quick things without a date'

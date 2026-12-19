@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_card.dart';
+import 'package:dayflow/widgets/card_heading.dart';
 
 /// The card every page is built from: a heading with a line that sums it up,
 /// an optional button on the right, its content, and an optional text button at
@@ -13,6 +12,7 @@ class SectionCard extends StatelessWidget {
     super.key,
     required this.title,
     required this.summary,
+    this.art,
     this.trailing,
     this.bodyPadding = EdgeInsets.zero,
     required this.children,
@@ -31,6 +31,9 @@ class SectionCard extends StatelessWidget {
   final String title;
   final String summary;
 
+  /// A drawing from `AppAssets` behind the heading. Null shows none.
+  final String? art;
+
   /// Usually an `AppAddButton`.
   final Widget? trailing;
   final EdgeInsets bodyPadding;
@@ -42,43 +45,16 @@ class SectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
     final footer = this.footer;
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpace.lg,
-              AppSpace.md,
-              AppSpace.sm,
-              AppSpace.sm,
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: AppTextStyles.pageTitle.copyWith(
-                          color: palette.foreground,
-                        ),
-                      ),
-                      Text(
-                        summary,
-                        style: AppTextStyles.bodySmall.copyWith(
-                          color: palette.mutedForeground,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                ?trailing,
-              ],
-            ),
+          CardHeading(
+            title: title,
+            summary: summary,
+            art: art,
+            trailing: trailing,
           ),
           Padding(
             padding: bodyPadding,

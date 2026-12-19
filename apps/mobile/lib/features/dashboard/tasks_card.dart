@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/constants/app_assets.dart';
 import 'package:dayflow/features/dashboard/home_queries.dart';
 import 'package:dayflow/features/dashboard/home_task_row.dart';
 import 'package:dayflow/features/tasks/task_form.dart';
@@ -52,6 +53,7 @@ class _TasksCardState extends State<TasksCard> {
       'Nothing planned after today.',
     ][_tab];
     return SectionCard(
+      art: AppAssets.tasksArt,
       title: 'Tasks',
       summary: all.isEmpty
           ? 'No tasks today'
