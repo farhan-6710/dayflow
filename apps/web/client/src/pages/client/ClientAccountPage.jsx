@@ -6,6 +6,7 @@ import {
 } from "@/constants/routes/clientPortalRoutes";
 import AccountView from "@/components/account/AccountView";
 
+// Client portal account page
 export default function ClientAccountPage() {
   return (
     <AccountView

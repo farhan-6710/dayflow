@@ -3,6 +3,7 @@ import DayFlowLogo from "@/components/shared/DayFlowLogo";
 import ThemeToggle from "@/components/shared/ThemeToggle";
 import { BRAND_NAME, brandManifest } from "@/constants/brand/brandManifest";
 
+// The frame of every sign-in page: brand panel and form
 export default function AuthShellLayout({ config, children }) {
   return (
     <div className="relative grid min-h-svh overflow-x-clip bg-background text-foreground lg:grid-cols-[1.1fr_1fr]">

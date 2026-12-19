@@ -12,6 +12,7 @@ const config = {
   resetDescription: "Enter a new password for your client account.",
 };
 
+// Client portal sign-in page
 export default function ClientAuthPage() {
   return <AuthScreen config={config} />;
 }

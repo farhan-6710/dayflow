@@ -29,7 +29,7 @@ export default function ActivityRow({ row, canEdit, keepMenuSpace, clientLabel, 
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ACTIVITIES });
       showToast("success", isOpen ? "Marked completed." : "Moved back to open.");
     },
-    onError: () => showToast("error", `Couldn't update the ${kind}. Please try again.`),
+    onError: (error) => showToast("error", error.message),
   });
 
   // Without edit rights the row only shows the activity

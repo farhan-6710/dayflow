@@ -17,6 +17,7 @@ export default function DesktopOAuthBridgePage() {
   const [searchParams] = useSearchParams();
   const oauthError = searchParams.get("error_description") ?? searchParams.get("error");
 
+  // Send the sign-in on to the desktop app
   useEffect(() => {
     if (!oauthError) {
       openDesktopApp();

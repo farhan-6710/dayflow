@@ -8,6 +8,7 @@ import { buildProjectNotePath } from "@/constants/routes/workspaceRoutes";
 import { useSortableRow } from "@/hooks/shared/useSortableRow";
 import { cn } from "@/lib/utils";
 
+// One note in the project's notes table
 export default function ProjectNotesTableRow({ projectId, note, onDelete }) {
   const { setNodeRef, style, handleProps, isDragging } = useSortableRow(note.id);
   const title = note.title.trim() || "Untitled note";

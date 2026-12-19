@@ -8,6 +8,7 @@ export function useLocalMedia() {
   const [problem, setProblem] = useState(null);
   const [media, setMedia] = useState({ mic: false, camera: false });
 
+  // Open the camera and microphone, and switch them off when the screen closes
   useEffect(() => {
     let closed = false;
     let opened = null;

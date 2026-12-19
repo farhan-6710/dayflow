@@ -6,6 +6,7 @@ import ProcessSection from "@/components/site/home/ProcessSection";
 import UseCasesSection from "@/components/site/home/UseCasesSection";
 import { useSiteTitle } from "@/hooks/site/useSiteTitle";
 
+// Public website: how it works
 export default function HowItWorksPage() {
   useSiteTitle("How it works");
   return (

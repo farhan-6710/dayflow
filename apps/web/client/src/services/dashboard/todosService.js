@@ -2,6 +2,7 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
+// Get all todos
 export async function fetchTodos() {
   const res = await axios({
     url: API_URL.GET_TODOS.url,
@@ -10,6 +11,7 @@ export async function fetchTodos() {
   return res.data;
 }
 
+// Add a todo
 export async function createTodo(payload) {
   const res = await axios({
     url: API_URL.CREATE_TODO.url,
@@ -19,6 +21,7 @@ export async function createTodo(payload) {
   return res.data;
 }
 
+// Change a todo
 export async function updateTodo(id, payload) {
   const res = await axios({
     url: `${API_URL.UPDATE_TODO.url}/${id}`,
@@ -28,6 +31,7 @@ export async function updateTodo(id, payload) {
   return res.data;
 }
 
+// Tick or untick a todo
 export async function updateTodoStatus(id, payload) {
   const res = await axios({
     url: `${API_URL.UPDATE_TODO_STATUS.url}/${id}`,
@@ -37,6 +41,7 @@ export async function updateTodoStatus(id, payload) {
   return res.data;
 }
 
+// Save the order after dragging
 // ids: every id in the new order, first to last
 export async function reorderTodos(ids) {
   const res = await axios({
@@ -47,6 +52,7 @@ export async function reorderTodos(ids) {
   return res.data;
 }
 
+// Delete a todo
 export async function deleteTodo(id) {
   const res = await axios({
     url: `${API_URL.DELETE_TODO.url}/${id}`,

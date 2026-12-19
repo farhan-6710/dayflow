@@ -13,12 +13,13 @@ import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchReminders } from "@/services/reminders/remindersService";
 
+// The list of reminders
 export default function RemindersManagementPage() {
   // The open dialogs, null when closed
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
 
-  // Get the reminders
+  // Fetch the reminders using the reminders API
   const reminders = useQuery({
     queryKey: QUERY_KEYS.REMINDERS,
     queryFn: fetchReminders,

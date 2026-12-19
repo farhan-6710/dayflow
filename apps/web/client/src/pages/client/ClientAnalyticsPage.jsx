@@ -11,20 +11,24 @@ import TableSkeleton from "@/components/shared/TableSkeleton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchPortalActivities, fetchPortalProjects } from "@/services/client-portal/clientPortalService";
 
+// Charts about the activities on the shared projects
 export default function ClientAnalyticsPage() {
-  // Get the projects shared with this client
+  // Fetch the projects shared with this client using the portal API
   const projects = useQuery({
     queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL,
     queryFn: fetchPortalProjects,
   });
 
-  // Get every activity on those projects
+  // Fetch every activity on those projects using the portal API
   const activities = useQuery({
     queryKey: QUERY_KEYS.ACTIVITIES_OF_PORTAL,
     queryFn: fetchPortalActivities,
   });
 
   const isLoading = projects.isPending || activities.isPending;
+
+  // Without data there is nothing to count, so only the error message shows
+  const hasFailed = projects.isLoadingError || activities.isLoadingError;
 
   // Load both again after an error
   const retry = () => {
@@ -48,39 +52,41 @@ export default function ClientAnalyticsPage() {
         {(projects.isError || activities.isError) && (
           <ErrorBanner message="Couldn't load your projects and activities." onRetry={retry} />
         )}
-        <StatsCards
-          isLoading={isLoading}
-          cards={[
-            {
-              id: "total",
-              label: "All activities",
-              value: statuses.length,
-              icon: Layers,
-              description: "Tasks and meetings",
-            },
-            {
-              id: "open",
-              label: "Open",
-              value: statuses.length - completedCount,
-              icon: Hourglass,
-              description: "Pending or in progress",
-            },
-            {
-              id: "completed",
-              label: "Completed",
-              value: completedCount,
-              icon: CircleCheck,
-              description: "Finished so far",
-            },
-            {
-              id: "rate",
-              label: "Completion rate",
-              value: `${completionRate}%`,
-              icon: ChartPie,
-              description: "Share of activities done",
-            },
-          ]}
-        />
+        {!hasFailed && (
+          <StatsCards
+            isLoading={isLoading}
+            cards={[
+              {
+                id: "total",
+                label: "All activities",
+                value: statuses.length,
+                icon: Layers,
+                description: "Tasks and meetings",
+              },
+              {
+                id: "open",
+                label: "Open",
+                value: statuses.length - completedCount,
+                icon: Hourglass,
+                description: "Pending or in progress",
+              },
+              {
+                id: "completed",
+                label: "Completed",
+                value: completedCount,
+                icon: CircleCheck,
+                description: "Finished so far",
+              },
+              {
+                id: "rate",
+                label: "Completion rate",
+                value: `${completionRate}%`,
+                icon: ChartPie,
+                description: "Share of activities done",
+              },
+            ]}
+          />
+        )}
         <div className="grid min-w-0 items-start gap-4 lg:grid-cols-2">
           {isLoading && (
             <>

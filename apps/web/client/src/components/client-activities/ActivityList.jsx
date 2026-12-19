@@ -2,6 +2,7 @@ import { CircleCheck } from "lucide-react";
 
 import ActivityRow from "@/components/client-activities/ActivityRow";
 
+// One list of activities, or its empty line
 export default function ActivityList({ rows, emptyLabel, canEdit, raisedBy, onEdit, onDelete }) {
   // If the group is empty, say so
   if (rows.length === 0) {

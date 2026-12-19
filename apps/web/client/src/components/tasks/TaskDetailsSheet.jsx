@@ -8,6 +8,7 @@ import { TASK_PRIORITY_LABELS } from "@/constants/tasks/taskStatus";
 import { parseDateValue } from "@/utils/shared/dateValue";
 import { formatTaskTimeRange } from "@/utils/tasks/taskTimeline";
 
+// The side sheet with a task's details
 export default function TaskDetailsSheet({ task, onClose, onEdit, onDelete }) {
   const due = parseDateValue(task?.due_date);
   const rows = task

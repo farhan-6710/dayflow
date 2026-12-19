@@ -7,6 +7,7 @@ import {
   updateClientMessage,
 } from "../controllers/clientMessagesController";
 
+// Addresses for the freelancer's private notes about a client, under /client-messages
 const router = Router();
 
 router.get("/", getClientMessages);

@@ -17,6 +17,7 @@ export function useRegisterUnsavedChanges({
     onSaveRef.current = onSave;
   }, [onSave]);
 
+  // Tell the provider when this form changes
   useEffect(() => {
     register({ id, isDirty, isCreate, onSave: () => onSaveRef.current() });
     return () => unregister(id);

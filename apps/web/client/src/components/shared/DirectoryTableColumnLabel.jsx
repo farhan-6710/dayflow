@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
 
+// One column title of a table
 export default function DirectoryTableColumnLabel({ column }) {
   if (!column.onSort) {
     return column.label;

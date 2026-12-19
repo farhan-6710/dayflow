@@ -2,6 +2,7 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
+// Get the private notes about a client
 export async function fetchClientMessages(clientId) {
   const res = await axios({
     url: API_URL.GET_CLIENT_MESSAGES.url,
@@ -11,6 +12,7 @@ export async function fetchClientMessages(clientId) {
   return res.data;
 }
 
+// Add a private note
 export async function createClientMessage(payload) {
   const res = await axios({
     url: API_URL.CREATE_CLIENT_MESSAGE.url,
@@ -20,6 +22,7 @@ export async function createClientMessage(payload) {
   return res.data;
 }
 
+// Change a private note
 export async function updateClientMessage(id, payload) {
   const res = await axios({
     url: `${API_URL.UPDATE_CLIENT_MESSAGE.url}/${id}`,
@@ -29,6 +32,7 @@ export async function updateClientMessage(id, payload) {
   return res.data;
 }
 
+// Delete a private note
 export async function deleteClientMessage(id) {
   const res = await axios({
     url: `${API_URL.DELETE_CLIENT_MESSAGE.url}/${id}`,

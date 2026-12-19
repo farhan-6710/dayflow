@@ -4,6 +4,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { shellNavIcons } from "@/constants/layout/shellNavIcons";
 import { cn } from "@/lib/utils";
 
+// One page link in the sidebar
 export default function ShellNavLink({ item, collapsed, onNavigate }) {
   const Icon = shellNavIcons[item.icon];
   // A plain string class: Tooltip's Slot would stringify NavLink's className function.

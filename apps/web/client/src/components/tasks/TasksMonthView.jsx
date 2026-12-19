@@ -7,6 +7,7 @@ import { buildMonthDays, WEEKDAY_SHORT } from "@/utils/tasks/calendarGrid";
 
 const MAX_DOTS = 4;
 
+// The calendar for a month
 export default function TasksMonthView({ month, selectedDate, tasksByDate, onSelectDate }) {
   return (
     <div className="mt-4 flex min-h-0 flex-1 flex-col overflow-hidden" role="group" aria-label={format(month, "MMMM yyyy")}>

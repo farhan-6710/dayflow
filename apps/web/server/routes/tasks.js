@@ -2,6 +2,7 @@ import { Router } from "express";
 
 import { createTask, deleteTask, getTasks, reorderTasks, updateTask } from "../controllers/tasksController";
 
+// Addresses for the tasks calendar, under /tasks
 const router = Router();
 
 router.get("/", getTasks);

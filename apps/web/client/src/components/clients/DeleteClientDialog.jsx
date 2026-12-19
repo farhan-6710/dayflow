@@ -19,7 +19,7 @@ export default function DeleteClientDialog({ client, onClose, onDeleted }) {
       onClose();
       onDeleted?.();
     },
-    onError: () => showToast("error", "Couldn't delete the client. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
 
   return (

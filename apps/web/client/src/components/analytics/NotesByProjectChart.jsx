@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 
 const ROW_HEIGHT = 36;
 
+// Bar chart: how many notes each project has
 export default function NotesByProjectChart({ projects, notes }) {
   // Count the notes per project, most notes first
   const projectRows = projects

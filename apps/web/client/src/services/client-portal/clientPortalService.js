@@ -2,6 +2,7 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
+// Check if the user is someone's client, and connect them the first time
 export async function linkPortalUser() {
   const res = await axios({
     url: API_URL.LINK_PORTAL_USER.url,
@@ -10,6 +11,7 @@ export async function linkPortalUser() {
   return res.data;
 }
 
+// Get the projects shared with this client
 export async function fetchPortalProjects() {
   const res = await axios({
     url: API_URL.GET_PORTAL_PROJECTS.url,
@@ -18,6 +20,7 @@ export async function fetchPortalProjects() {
   return res.data;
 }
 
+// Get the activities on those projects
 export async function fetchPortalActivities() {
   const res = await axios({
     url: API_URL.GET_PORTAL_ACTIVITIES.url,

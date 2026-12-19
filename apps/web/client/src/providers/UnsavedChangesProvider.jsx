@@ -11,6 +11,7 @@ import { useUnsavedRegistry } from "@/hooks/unsaved-changes/useUnsavedRegistry";
 const DEFAULT_TITLE = "Unsaved changes";
 const DEFAULT_DESCRIPTION = "You have changes that haven't been saved. Save before leaving, or close without saving.";
 
+// Asks before leaving a form with unsaved changes, for the whole app
 export default function UnsavedChangesProvider({ children }) {
   const { dirtyRegistrations, dirtyRef, register, unregister } = useUnsavedRegistry();
   const [requested, setRequested] = useState(null);

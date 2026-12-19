@@ -14,7 +14,7 @@ export default function LogOutDialog({ redirectTo, onClose }) {
   const signOutMutation = useMutation({
     mutationFn: signOut,
     onSuccess: () => navigate(redirectTo, { replace: true }),
-    onError: () => showToast("error", "Couldn't log you out. Check your connection and try again."),
+    onError: (error) => showToast("error", error.message),
   });
 
   return (

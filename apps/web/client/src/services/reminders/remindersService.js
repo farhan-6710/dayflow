@@ -2,6 +2,7 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
+// Get all reminders
 export async function fetchReminders() {
   const res = await axios({
     url: API_URL.GET_REMINDERS.url,
@@ -10,6 +11,7 @@ export async function fetchReminders() {
   return res.data;
 }
 
+// Add a reminder
 export async function createReminder(payload) {
   const res = await axios({
     url: API_URL.CREATE_REMINDER.url,
@@ -19,6 +21,7 @@ export async function createReminder(payload) {
   return res.data;
 }
 
+// Change a reminder
 export async function updateReminder(id, payload) {
   const res = await axios({
     url: `${API_URL.UPDATE_REMINDER.url}/${id}`,
@@ -28,6 +31,7 @@ export async function updateReminder(id, payload) {
   return res.data;
 }
 
+// Delete a reminder
 export async function deleteReminder(id) {
   const res = await axios({
     url: `${API_URL.DELETE_REMINDER.url}/${id}`,

@@ -10,6 +10,7 @@ import { saveCodeVerifier } from "@/lib/session";
 import { requestPasswordReset } from "@/services/account/accountService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 
+// Asks for the email and sends a link to choose a new password
 export default function ForgotPasswordForm({ authPath }) {
   const [email, setEmail] = useState("");
 

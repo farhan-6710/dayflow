@@ -24,6 +24,7 @@ const TABS = [
 ];
 const ACTIVITIES_TAB = { value: "activities", label: "Activities", icon: Activity };
 
+// One project: notes, links and client activities
 export default function ProjectDetailPage() {
   const { user } = useAuth();
 
@@ -32,7 +33,7 @@ export default function ProjectDetailPage() {
 
   const [tab, setTab] = useState("overview");
 
-  // Get the project
+  // Fetch the project using the projects API
   const projectQuery = useQuery({
     queryKey: QUERY_KEYS.PROJECT(projectId),
     queryFn: () => fetchProjectById(projectId),
@@ -41,19 +42,19 @@ export default function ProjectDetailPage() {
   // Only the owner opens a project here
   const project = projectQuery.data?.user_id === user?.id ? projectQuery.data : null;
 
-  // Get the project's notes
+  // Fetch the project's notes using the notes API
   const notes = useQuery({
     queryKey: QUERY_KEYS.NOTES_OF_PROJECT(projectId),
     queryFn: () => fetchNotesByProjectId(projectId),
   });
 
-  // Get the project's reference links
+  // Fetch the project's reference links using the project links API
   const links = useQuery({
     queryKey: QUERY_KEYS.LINKS_OF_PROJECT(projectId),
     queryFn: () => fetchProjectLinks(projectId),
   });
 
-  // Get the client activities. A personal project has none
+  // Fetch the client activities using the activities API. A personal project has none
   const activities = useQuery({
     queryKey: QUERY_KEYS.ACTIVITIES_OF_PROJECT(projectId),
     queryFn: () => fetchActivitiesByProjectId(projectId),
@@ -97,7 +98,9 @@ export default function ProjectDetailPage() {
             options={project.project_for ? [...TABS, ACTIVITIES_TAB] : TABS}
           />
         </div>
-        {project.project_for && tab === "overview" && <ActivitySummaryStats activities={activities.data} />}
+        {project.project_for && tab === "overview" && !activities.isLoadingError && (
+          <ActivitySummaryStats activities={activities.data} />
+        )}
         <ProjectDetailSections
           project={project}
           tab={tab}

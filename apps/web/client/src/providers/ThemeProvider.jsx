@@ -2,6 +2,7 @@ import { ThemeProvider as NextThemesProvider } from "next-themes";
 
 import ThemeEffects from "@/components/layout/ThemeEffects";
 
+// Keeps the light or dark theme, for the whole app
 export default function ThemeProvider({ children }) {
   return (
     <NextThemesProvider

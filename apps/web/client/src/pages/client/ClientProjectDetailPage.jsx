@@ -15,18 +15,19 @@ import { usePageBreadcrumbs } from "@/hooks/layout/usePageBreadcrumbs";
 import { fetchActivitiesByProjectId } from "@/services/client-activities/activitiesService";
 import { fetchPortalProjects } from "@/services/client-portal/clientPortalService";
 
+// One shared project with its activities
 export default function ClientProjectDetailPage() {
   // Get the project id from the URL
   const { id: projectId = "" } = useParams();
 
-  // Get the projects shared with this client, and find this one
+  // Fetch the shared projects using the portal API, and find this one
   const projects = useQuery({
     queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL,
     queryFn: fetchPortalProjects,
   });
   const project = projects.data?.find((item) => item.id === projectId);
 
-  // Get the project's activities
+  // Fetch the project's activities using the activities API
   const activities = useQuery({
     queryKey: QUERY_KEYS.ACTIVITIES_OF_PROJECT(projectId),
     queryFn: () => fetchActivitiesByProjectId(projectId),

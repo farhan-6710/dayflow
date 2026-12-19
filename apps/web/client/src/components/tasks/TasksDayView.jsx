@@ -13,10 +13,12 @@ import {
 } from "@/constants/tasks/calendar";
 import { untimedTasks } from "@/utils/tasks/taskTimeline";
 
+// The calendar for one day, hour by hour
 export default function TasksDayView({ date, tasks, onAddAt, onOpenTask }) {
   const scrollerRef = useRef(null);
   const untimed = untimedTasks(tasks);
 
+  // Start at the working hours instead of midnight
   useEffect(() => {
     scrollerRef.current?.scrollTo({ top: (TIMELINE_SCROLL_HOUR - TIMELINE_START_HOUR) * TIMELINE_HOUR_HEIGHT_PX });
   }, []);

@@ -5,6 +5,7 @@ import { deleteActivityMessage } from "@/services/client-activities/activityMess
 import { hideMessage } from "@/utils/client-activities/chatCache";
 import { showToast } from "@/utils/shared/showToast";
 
+// Asks before a chat message is deleted
 export default function DeleteActivityMessageDialog({ message, onClose, onDeleted }) {
   const queryClient = useQueryClient();
 

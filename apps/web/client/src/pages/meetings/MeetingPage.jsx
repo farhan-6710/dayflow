@@ -13,6 +13,7 @@ import { fetchActivityMeeting } from "@/services/client-activities/activitiesSer
 import { linkPortalUser } from "@/services/client-portal/clientPortalService";
 import { isActivityOpen } from "@/utils/client-activities/isActivityOpen";
 
+// A video meeting: camera check, call, and the screen after it
 export default function MeetingPage() {
   // Get the meeting id from the URL
   const { id: meetingId = "" } = useParams();
@@ -20,7 +21,8 @@ export default function MeetingPage() {
   // Why the call ended, null until then
   const [ended, setEnded] = useState(null);
 
-  // Get the meeting. A client may open this link before their first visit to the portal, so connect them first
+  // Fetch the meeting using the activities API. A client may open this link before their first visit to the
+  // portal, so connect them first
   const meetingQuery = useQuery({
     queryKey: QUERY_KEYS.ACTIVITY_MEETING(meetingId),
     queryFn: async () => {

@@ -28,6 +28,7 @@ export default function AuthScreen({ config }) {
   // The route guard has already waited for the session, so no user here means the link didn't work.
   const resetLinkInvalid = isReset && !user;
 
+  // A reset link that did not work ends the reset
   useEffect(() => {
     if (resetLinkInvalid) {
       clearPasswordRecovery();

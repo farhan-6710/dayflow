@@ -8,8 +8,9 @@ import { NOTIFICATION_SKELETON_CELLS } from "@/constants/notifications/notificat
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchUnreadNotifications } from "@/services/notifications/notificationsService";
 
+// Unread notifications
 export default function NotificationsPage() {
-  // Get the unread notifications
+  // Fetch the unread notifications using the notifications API
   const notifications = useQuery({
     queryKey: QUERY_KEYS.NOTIFICATIONS,
     queryFn: fetchUnreadNotifications,
@@ -29,12 +30,13 @@ export default function NotificationsPage() {
           />
         </div>
       )}
-      {notifications.isPending ? (
+      {notifications.isPending && (
         <div className="grid min-w-0 items-start gap-4 lg:grid-cols-2">
           <TableSkeleton rows={2} panel title="Reminders" cells={NOTIFICATION_SKELETON_CELLS} />
           <TableSkeleton rows={2} panel title="Tasks" cells={NOTIFICATION_SKELETON_CELLS} />
         </div>
-      ) : (
+      )}
+      {notifications.data && (
         <div className="grid min-w-0 items-start gap-4 lg:grid-cols-2">
           <NotificationList
             title="Reminders"

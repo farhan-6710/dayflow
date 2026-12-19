@@ -7,6 +7,7 @@ import WhyChooseSection from "@/components/site/home/WhyChooseSection";
 import { useSiteTitle } from "@/hooks/site/useSiteTitle";
 import { BRAND_NAME } from "@/constants/brand/brandManifest";
 
+// Public website: about
 export default function AboutPage() {
   useSiteTitle("About");
   return (

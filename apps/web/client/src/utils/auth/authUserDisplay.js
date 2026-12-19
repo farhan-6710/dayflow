@@ -1,3 +1,4 @@
+// The profile name, else the login name, else the first part of the email
 export function getDisplayName(user, profileName) {
   const fromProfile = profileName?.trim();
   if (fromProfile) {
@@ -9,6 +10,7 @@ export function getDisplayName(user, profileName) {
   return user.full_name?.trim() || user.email?.split("@")[0] || "User";
 }
 
+// "Asha Rao" becomes "AR"
 export function getInitials(name) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   const first = parts[0]?.[0] ?? "";

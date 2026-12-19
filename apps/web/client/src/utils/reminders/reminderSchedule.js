@@ -15,6 +15,7 @@ export const REMINDER_DAYS = [
 /** date-fns / Date `getDay()` order, Sunday first. */
 const DAY_KEYS_BY_INDEX = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 
+// The weekday of a date as it is stored, such as "mon"
 export function dayKeyForDate(date) {
   return DAY_KEYS_BY_INDEX[date.getDay()] ?? "mon";
 }
@@ -51,6 +52,7 @@ export function nextOccurrenceDate(reminder, now = new Date()) {
   return null;
 }
 
+// Sort reminders by time, earliest first
 export function byTime(a, b) {
   return (parseTimeToMinutes(a.reminder_time) ?? 0) - (parseTimeToMinutes(b.reminder_time) ?? 0);
 }

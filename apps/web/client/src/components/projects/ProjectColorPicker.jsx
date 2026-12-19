@@ -2,6 +2,7 @@ import { PROJECT_COLOR_PRESETS, resolveProjectColor } from "@/constants/projects
 import { formFieldGroupClassName, formLabelClassName } from "@/constants/shared/formStyles";
 import { cn } from "@/lib/utils";
 
+// The colour dots in the project form
 export default function ProjectColorPicker({ value, onChange }) {
   return (
     <div className={formFieldGroupClassName}>

@@ -12,6 +12,7 @@ export function useEmailChangeCallback() {
   const [searchParams, setSearchParams] = useSearchParams();
   const hasCallback = CALLBACK_PARAMS.some((param) => searchParams.has(param));
 
+  // Say how it went after opening a link to change the email
   useEffect(() => {
     if (!hasCallback) {
       return;

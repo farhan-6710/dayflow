@@ -18,7 +18,7 @@ export default function DeleteNoteDialog({ note, onClose, onDeleted }) {
       onClose();
       onDeleted?.();
     },
-    onError: () => showToast("error", "Couldn't delete the note. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
 
   return (

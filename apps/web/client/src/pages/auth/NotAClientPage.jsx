@@ -17,6 +17,7 @@ const NO_MATCH =
   "Still no access. Ask your freelancer to check your email address and turn on Portal access.";
 const CHECK_FAILED = "Couldn't check your access. Check your connection and try again.";
 
+// Shown in the client portal to someone no freelancer has given access
 export default function NotAClientPage() {
   const { user, loading, refreshUser, signOut } = useAuth();
   const navigate = useNavigate();

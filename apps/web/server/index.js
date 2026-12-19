@@ -32,6 +32,11 @@ const CLIENT_ORIGINS = (process.env.CLIENT_ORIGIN || "http://localhost:5173,http
 // The host's proxy passes on the visitor's address, which the limits below count by
 app.set("trust proxy", 1);
 
+// Tells Render and UptimeRobot that the server is awake. It comes first, so no limit or login check can block it
+app.get("/health", (_req, res) => {
+  res.json({ status: "ok" });
+});
+
 // Browsers may call this API only from the client addresses. Bodies are JSON; long notes need the higher limit
 app.use(cors({ origin: CLIENT_ORIGINS }));
 app.use(express.json({ limit: "5mb" }));
@@ -47,6 +52,7 @@ app.use("/auth", loginLimit, auth);
 // Every route below needs a signed-in user
 app.use(requireUser);
 
+// Each address goes to its route file, which picks the function in controllers/
 app.use("/profile", profile);
 app.use("/tasks", tasks);
 app.use("/todos", todos);

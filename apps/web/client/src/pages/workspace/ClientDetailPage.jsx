@@ -24,6 +24,7 @@ const TABS = [
   { value: "conversation", label: "Private notes", icon: NotebookPen },
 ];
 
+// One client: projects, activities and private notes
 export default function ClientDetailPage() {
   const { user } = useAuth();
   const userId = user?.id ?? "";
@@ -33,25 +34,25 @@ export default function ClientDetailPage() {
 
   const [tab, setTab] = useState("overview");
 
-  // Get the client
+  // Fetch the client using the clients API
   const clientQuery = useQuery({
     queryKey: QUERY_KEYS.CLIENT(clientId),
     queryFn: () => fetchClientById(clientId),
   });
 
-  // Get the client's projects
+  // Fetch the client's projects using the projects API
   const projects = useQuery({
     queryKey: QUERY_KEYS.PROJECTS_OF_CLIENT(clientId),
     queryFn: () => fetchProjectsByClientId(clientId),
   });
 
-  // Get the private notes about the client
+  // Fetch the private notes about the client using the client messages API
   const messages = useQuery({
     queryKey: QUERY_KEYS.CLIENT_MESSAGES(clientId),
     queryFn: () => fetchClientMessages(clientId),
   });
 
-  // Get the client's activities, which show their own loading and error
+  // Fetch the client's activities using the activities API. The section shows its own loading and error
   const activities = useQuery({
     queryKey: QUERY_KEYS.ACTIVITIES_OF_CLIENT(clientId),
     queryFn: () => fetchActivitiesByClientId(clientId),
@@ -92,7 +93,7 @@ export default function ClientDetailPage() {
         <div className="border-b border-border">
           <UnderlineTabs label="Client sections" value={tab} onChange={setTab} options={TABS} />
         </div>
-        {tab === "overview" && <ActivitySummaryStats activities={activities.data} />}
+        {tab === "overview" && !activities.isLoadingError && <ActivitySummaryStats activities={activities.data} />}
         <ClientDetailSections
           client={client}
           tab={tab}

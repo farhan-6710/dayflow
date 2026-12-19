@@ -10,6 +10,7 @@ import {
   updateProjectStatus,
 } from "../controllers/projectsController";
 
+// Addresses for projects, under /projects
 const router = Router();
 
 router.get("/", getProjects);

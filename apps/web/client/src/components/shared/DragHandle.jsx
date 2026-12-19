@@ -2,6 +2,7 @@ import { GripVertical } from "lucide-react";
 
 import { stopDirectoryRowNav } from "@/utils/shared/directoryTableRow";
 
+// The grip to drag a row into a new order
 export default function DragHandle({ label, handleProps }) {
   return (
     <button

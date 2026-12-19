@@ -7,6 +7,7 @@ import { panelClassName } from "@/constants/shared/layoutStyles";
 import { useUserDisplay } from "@/hooks/auth/useUserDisplay";
 import { cn } from "@/lib/utils";
 
+// Name, picture, email and join date on the account page
 export default function AccountProfileSummary({ roleLabel, memberSince }) {
   const { displayName, avatarUrl, initials, email } = useUserDisplay();
   const joined = memberSince ? format(new Date(memberSince), "MMM d, yyyy") : null;

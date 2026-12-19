@@ -6,6 +6,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteActivity } from "@/services/client-activities/activitiesService";
 import { showToast } from "@/utils/shared/showToast";
 
+// Asks before a task or meeting is deleted
 export default function DeleteActivityDialog({ row, raisedBy, onClose }) {
   const queryClient = useQueryClient();
   const { kind } = row.source;
@@ -18,7 +19,7 @@ export default function DeleteActivityDialog({ row, raisedBy, onClose }) {
       showToast("success", `${ACTIVITY_LABELS[kind].singular} deleted.`);
       onClose();
     },
-    onError: () => showToast("error", `Couldn't delete the ${kind}. Please try again.`),
+    onError: (error) => showToast("error", error.message),
   });
 
   return (

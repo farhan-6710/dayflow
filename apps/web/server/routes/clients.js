@@ -10,6 +10,7 @@ import {
   updateClient,
 } from "../controllers/clientsController";
 
+// Addresses for clients, under /clients
 const router = Router();
 
 router.get("/", getClients);

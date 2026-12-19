@@ -4,6 +4,7 @@ import Reveal from "@/components/shared/Reveal";
 import { DATE_FILTER_PERIODS } from "@/constants/shared/dateFilters";
 import { formatDateFilterLabel } from "@/utils/shared/dateFiltersUtils";
 
+// The date filter as buttons in a row
 export default function DateFiltersBar({ filter, onChange }) {
   const activePeriod = filter.mode === "period" ? filter.period : null;
   const label = formatDateFilterLabel(filter);

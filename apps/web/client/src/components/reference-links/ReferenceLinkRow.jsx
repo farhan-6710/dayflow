@@ -3,6 +3,7 @@ import { ExternalLink, Pencil, Trash2 } from "lucide-react";
 import RowActionsMenu from "@/components/shared/RowActionsMenu";
 import { safeExternalHref } from "@/utils/shared/safeExternalHref";
 
+// One saved link
 export default function ReferenceLinkRow({ link, canEdit, onEdit, onDelete }) {
   const label = link.label?.trim();
   const name = label || link.url;

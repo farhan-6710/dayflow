@@ -5,6 +5,7 @@ import TextField from "@/components/shared/TextField";
 import TimeSelect from "@/components/shared/TimeSelect";
 import { TASK_PRIORITY_OPTIONS, TASK_STATUS_OPTIONS } from "@/constants/tasks/taskStatus";
 
+// The inputs of the task form. TaskFormDialog saves them
 export default function TaskFormFields({ form, onChange, disabled }) {
   return (
     <>

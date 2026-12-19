@@ -6,6 +6,7 @@ import { AUTH_FORM_TYPE_PARAM, AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { requestedPath } from "@/utils/auth/authUrlParams";
 
+// Workspace sign-in page: someone already signed in goes straight to the dashboard
 export default function PublicRoute() {
   const { loading, user, isPasswordRecovery } = useAuth();
   const location = useLocation();

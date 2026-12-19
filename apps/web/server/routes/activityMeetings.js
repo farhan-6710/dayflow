@@ -8,6 +8,7 @@ import {
   updateActivityMeetingStatus,
 } from "../controllers/activityMeetingsController";
 
+// Addresses for meetings with a client, under /activities/meetings
 const router = Router();
 
 router.get("/:id", getActivityMeeting);

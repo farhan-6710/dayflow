@@ -5,6 +5,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteTodo } from "@/services/dashboard/todosService";
 import { showToast } from "@/utils/shared/showToast";
 
+// Asks before a todo is deleted
 export default function DeleteTodoDialog({ todo, onClose }) {
   const queryClient = useQueryClient();
 
@@ -16,7 +17,7 @@ export default function DeleteTodoDialog({ todo, onClose }) {
       showToast("success", "Todo deleted.");
       onClose();
     },
-    onError: () => showToast("error", "Couldn't delete the todo. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
 
   return (

@@ -3,13 +3,13 @@ import { SHARED_PROJECTS } from "../projectAccess";
 import { findActivities } from "./activitiesController";
 
 // Connect the user to every client that has their confirmed email and portal access on.
-// Answers if this user is someone's client
+// Nobody becomes their own client. Answers if this user is someone's client
 export async function linkPortalUser(_req, res) {
   await pool.query(
     `UPDATE df_clients c SET auth_user_id = u.id
      FROM auth.users u
      WHERE u.id = $1 AND u.email_confirmed_at IS NOT NULL AND lower(u.email) = c.email
-       AND c.auth_user_id IS NULL AND c.is_active AND c.portal_enabled`,
+       AND c.owner_user_id <> u.id AND c.auth_user_id IS NULL AND c.is_active AND c.portal_enabled`,
     [res.locals.userId],
   );
   const { rows } = await pool.query(

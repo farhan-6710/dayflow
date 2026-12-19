@@ -1,20 +1,18 @@
 # DayFlow mobile
 
-Flutter app for Android and iOS. All its data comes from the Express API in `apps/web/server`, as for web; it never talks to Supabase.
+Flutter app for Android and iOS. Needs the server running.
 
-## Commands (from `apps/mobile`)
+Copy `env.example.json` to `env.json` and set `API_URL`:
+- Android emulator: `http://10.0.2.2:4000`
+- iOS simulator: `http://localhost:4000`
+- A phone on the same Wi-Fi: your computer's address, such as `http://192.168.1.20:4000`
 
 ```bash
-# needs the server running (apps/web/server) and its address in env.json
-flutter run --dart-define-from-file=env.json            # env.json: copy env.example.json (git-ignored)
+flutter run --dart-define-from-file=env.json
 flutter build apk --release --dart-define-from-file=env.json
 dart format .
 flutter analyze
 flutter test
 ```
 
-Verify before claiming done: format, analyze (no issues), tests, and a check on the Android emulator (a release build for anything network or notification related).
-
-@../../docs/mobile/RULES.md
-
-Read when the task needs it: `docs/mobile/ARCHITECTURE.md`, `docs/mobile/DESIGN.md`, `docs/mobile/TASKS.md`, `docs/mobile/MEMORY.md`, `docs/mobile/REMINDERS.md`.
+Before calling work done: format, analyze, tests, and a look at the changed screens.

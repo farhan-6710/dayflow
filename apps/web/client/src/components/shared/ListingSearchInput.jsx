@@ -2,6 +2,7 @@ import { Search } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 
+// The search box above a table
 export default function ListingSearchInput({ value, onChange, placeholder }) {
   return (
     <div className="relative w-full sm:max-w-md">

@@ -12,6 +12,7 @@ import { getPortalStatus } from "@/utils/clients/getPortalStatus";
 import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
 import { matchesListingSearch } from "@/utils/shared/listingSearch";
 
+// The table of clients, with its filters, pages and empty state
 export default function ClientsTable({ clients, isLoading, onCreate, onEdit, onDelete }) {
   // The filters above the table
   const [status, setStatus] = useState("all");

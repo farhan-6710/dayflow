@@ -7,6 +7,7 @@ export function usePageBreadcrumbs(items) {
   const { setTrail } = useContext(BreadcrumbTrailContext);
   const key = JSON.stringify(items);
 
+  // Show the steps while the page is open, and remove them after
   useEffect(() => {
     setTrail(JSON.parse(key));
     return () => setTrail([]);

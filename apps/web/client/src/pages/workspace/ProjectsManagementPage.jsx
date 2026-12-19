@@ -14,12 +14,13 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchProjects } from "@/services/projects/projectsService";
 import { newThisMonthLabel } from "@/utils/shared/newThisMonthLabel";
 
+// The list of projects
 export default function ProjectsManagementPage() {
   // The open dialogs, null when closed
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
 
-  // Get the projects
+  // Fetch the projects using the projects API
   const projects = useQuery({
     queryKey: QUERY_KEYS.PROJECTS,
     queryFn: fetchProjects,

@@ -11,6 +11,7 @@ export function parseDateValue(value) {
   return isValid(date) ? date : undefined;
 }
 
+// A date as it is stored, such as "2026-12-18"
 export function serializeDateValue(date) {
   return format(date, DATE_VALUE_FORMAT);
 }

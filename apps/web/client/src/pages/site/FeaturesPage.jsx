@@ -5,6 +5,7 @@ import PortalsSection from "@/components/site/home/PortalsSection";
 import WhyChooseSection from "@/components/site/home/WhyChooseSection";
 import { useSiteTitle } from "@/hooks/site/useSiteTitle";
 
+// Public website: features
 export default function FeaturesPage() {
   useSiteTitle("Features");
   return (

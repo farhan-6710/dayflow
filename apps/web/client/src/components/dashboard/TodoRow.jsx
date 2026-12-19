@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { updateTodoStatus } from "@/services/dashboard/todosService";
 import { showToast } from "@/utils/shared/showToast";
 
+// One todo, with its checkbox and menu
 export default function TodoRow({ todo, onEdit, onDelete }) {
   const queryClient = useQueryClient();
   const { setNodeRef, style, handleProps, isDragging } = useSortableRow(todo.id);
@@ -27,7 +28,7 @@ export default function TodoRow({ todo, onEdit, onDelete }) {
     },
     onSuccess: (updated) =>
       showToast("success", updated.status === "completed" ? "Todo completed." : "Todo reopened."),
-    onError: () => showToast("error", "Couldn't update the todo. Please try again."),
+    onError: (error) => showToast("error", error.message),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TODOS });
     },

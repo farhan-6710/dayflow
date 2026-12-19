@@ -2,6 +2,7 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
+// Get the chat of a project
 export async function fetchActivityMessages(projectId) {
   const res = await axios({
     url: API_URL.GET_ACTIVITY_MESSAGES.url,
@@ -11,6 +12,7 @@ export async function fetchActivityMessages(projectId) {
   return res.data;
 }
 
+// Send a chat message
 export async function createActivityMessage(payload) {
   const res = await axios({
     url: API_URL.CREATE_ACTIVITY_MESSAGE.url,
@@ -20,6 +22,7 @@ export async function createActivityMessage(payload) {
   return res.data;
 }
 
+// Change the text of an own message
 export async function updateActivityMessage(id, payload) {
   const res = await axios({
     url: `${API_URL.UPDATE_ACTIVITY_MESSAGE.url}/${id}`,
@@ -29,6 +32,7 @@ export async function updateActivityMessage(id, payload) {
   return res.data;
 }
 
+// Add or remove a reaction
 export async function reactToActivityMessage(id, payload) {
   const res = await axios({
     url: `${API_URL.REACT_TO_ACTIVITY_MESSAGE.url}/${id}/reaction`,
@@ -38,6 +42,7 @@ export async function reactToActivityMessage(id, payload) {
   return res.data;
 }
 
+// Delete an own message
 export async function deleteActivityMessage(id) {
   const res = await axios({
     url: `${API_URL.DELETE_ACTIVITY_MESSAGE.url}/${id}`,

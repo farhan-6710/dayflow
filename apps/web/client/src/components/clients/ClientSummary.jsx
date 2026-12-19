@@ -6,6 +6,7 @@ import { safeExternalHref } from "@/utils/shared/safeExternalHref";
 
 const LINK_CLASS = "underline-offset-4 hover:underline";
 
+// The client's contact details
 export default function ClientSummary({ client }) {
   const websiteHref = client.website_url ? safeExternalHref(client.website_url) : undefined;
   const secondary = [client.secondary_contact_name, client.secondary_contact_number].filter(Boolean).join(" · ");

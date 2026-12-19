@@ -12,7 +12,7 @@ export function useActivityMessages(projectId) {
   const queryClient = useQueryClient();
   const [isPaused, setIsPaused] = useState(false);
 
-  // Get the messages
+  // Fetch the chat messages using the activity messages API
   const messages = useQuery({
     queryKey: QUERY_KEYS.ACTIVITY_MESSAGES(projectId),
     queryFn: () => fetchActivityMessages(projectId),

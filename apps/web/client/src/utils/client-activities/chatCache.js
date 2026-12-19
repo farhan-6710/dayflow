@@ -16,6 +16,7 @@ export function showMessage(queryClient, message) {
   );
 }
 
+// Take a deleted message out of the loaded chat
 export function hideMessage(queryClient, { id, project_id }) {
   changeChat(queryClient, project_id, (messages) => messages.filter((item) => item.id !== id));
 }

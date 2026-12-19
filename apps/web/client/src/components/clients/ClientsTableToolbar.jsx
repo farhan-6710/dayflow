@@ -6,6 +6,7 @@ import ListingToolbar from "@/components/shared/ListingToolbar";
 import OptionDropdown from "@/components/shared/OptionDropdown";
 import { CLIENT_PORTAL_FILTERS } from "@/constants/clients/directory";
 
+// Search and status filter above the clients table
 export default function ClientsTableToolbar({
   clients,
   isLoading,

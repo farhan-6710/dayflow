@@ -1,6 +1,7 @@
 import { formFieldGroupClassName, formLabelClassName } from "@/constants/shared/formStyles";
 import { Input } from "@/components/ui/input";
 
+// A labelled input for forms
 export default function TextField({ id, label, hint, onChange, ...inputProps }) {
   return (
     <div className={formFieldGroupClassName}>

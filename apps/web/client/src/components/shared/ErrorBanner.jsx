@@ -2,6 +2,7 @@ import { CircleAlert } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
+// Shown when data could not be loaded. onRetry adds a "Try again" button
 export default function ErrorBanner({ message, onRetry }) {
   return (
     <div

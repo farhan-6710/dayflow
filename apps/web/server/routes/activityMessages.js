@@ -9,6 +9,7 @@ import {
 } from "../controllers/activityMessagesController";
 import { messageLimit } from "../rateLimits";
 
+// Addresses for the chat of a project, under /activities/messages
 const router = Router();
 
 router.get("/", getActivityMessages);

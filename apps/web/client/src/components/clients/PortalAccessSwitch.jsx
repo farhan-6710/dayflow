@@ -24,9 +24,9 @@ export default function PortalAccessSwitch({ client }) {
       showToast("success", isOn ? "Portal access given." : "Portal access removed.");
       setConfirmOpen(false);
     },
-    onError: () => {
+    onError: (error) => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENTS });
-      showToast("error", "Couldn't change portal access. Check the client's email and try again.");
+      showToast("error", error.message);
     },
   });
 

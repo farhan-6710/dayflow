@@ -7,6 +7,7 @@ import {
   updateActivityTaskStatus,
 } from "../controllers/activityTasksController";
 
+// Addresses for tasks on a client project, under /activities/tasks
 const router = Router();
 
 router.post("/", createActivityTask);

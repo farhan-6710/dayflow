@@ -6,6 +6,7 @@ import {
 } from "@/constants/routes/workspaceRoutes";
 import AccountView from "@/components/account/AccountView";
 
+// Workspace account page
 export default function AccountPage() {
   return (
     <AccountView

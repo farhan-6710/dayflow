@@ -1,6 +1,7 @@
 import Phantom from "@/components/shared/Phantom";
 import StatCard from "@/components/shared/StatCard";
 
+// The row of number cards on dashboards and analytics
 export default function StatsCards({ cards, isLoading = false }) {
   return (
     <Phantom loading={isLoading}>

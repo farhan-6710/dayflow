@@ -16,7 +16,7 @@ export default function TodoListItems({ todos, onEdit, onDelete }) {
   // Save the new order, then reload it
   const reorderMutation = useMutation({
     mutationFn: reorderTodos,
-    onError: () => showToast("error", "Couldn't save the new order. Check your connection and try again."),
+    onError: (error) => showToast("error", error.message),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TODOS });
     },

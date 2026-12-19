@@ -1,6 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router";
 
+// A link back to the list, above a page that could not open
 export default function BackLink({ to, children }) {
   return (
     <Link

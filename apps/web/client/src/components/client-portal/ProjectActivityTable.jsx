@@ -4,6 +4,7 @@ import Reveal from "@/components/shared/Reveal";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
+// Open and completed activities for each project
 export default function ProjectActivityTable({ projects, activities }) {
   const allActivities = [...activities.tasks, ...activities.meetings];
 

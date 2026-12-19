@@ -5,6 +5,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteTask } from "@/services/tasks/tasksService";
 import { showToast } from "@/utils/shared/showToast";
 
+// Asks before a task is deleted
 export default function DeleteTaskDialog({ task, onClose }) {
   const queryClient = useQueryClient();
 
@@ -16,7 +17,7 @@ export default function DeleteTaskDialog({ task, onClose }) {
       showToast("success", "Task deleted.");
       onClose();
     },
-    onError: () => showToast("error", "Couldn't delete the task. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
 
   return (

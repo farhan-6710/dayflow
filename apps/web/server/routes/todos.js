@@ -9,6 +9,7 @@ import {
   updateTodoStatus,
 } from "../controllers/todosController";
 
+// Addresses for the todo list on the dashboard, under /todos
 const router = Router();
 
 router.get("/", getTodos);

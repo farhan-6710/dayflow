@@ -1,6 +1,7 @@
 import { TASK_STATUS_DOT_CLASS, TASK_STATUS_LABELS } from "@/constants/tasks/taskStatus";
 import { cn } from "@/lib/utils";
 
+// The status of a task in its colour
 export default function TaskStatusBadge({ status }) {
   return (
     <span className="inline-flex h-6 w-fit shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 text-xs">

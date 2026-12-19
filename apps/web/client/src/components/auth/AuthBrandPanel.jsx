@@ -2,6 +2,7 @@ import DayflowImage from "@/components/shared/DayflowImage";
 import DayFlowLogo from "@/components/shared/DayFlowLogo";
 import { BRAND_DESCRIPTION, BRAND_NAME, BRAND_TAGLINE, brandManifest } from "@/constants/brand/brandManifest";
 
+// The brand and features beside the sign-in form, on wide screens
 export default function AuthBrandPanel({ config }) {
   const { features, subtitle } = brandManifest.portals[config.portal];
 

@@ -17,6 +17,7 @@ import { matchesListingSearch } from "@/utils/shared/listingSearch";
 import { reorderItems } from "@/utils/shared/reorderItems";
 import { showToast } from "@/utils/shared/showToast";
 
+// The table of projects, with its filters, pages, empty state and drag to reorder
 export default function ProjectsTable({ projects, isLoading, onCreate, onEdit, onDelete }) {
   const queryClient = useQueryClient();
 
@@ -28,7 +29,7 @@ export default function ProjectsTable({ projects, isLoading, onCreate, onEdit, o
   // Save the new order, then reload it
   const reorderMutation = useMutation({
     mutationFn: reorderProjects,
-    onError: () => showToast("error", "Couldn't save the new order. Check your connection and try again."),
+    onError: (error) => showToast("error", error.message),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROJECTS });
     },

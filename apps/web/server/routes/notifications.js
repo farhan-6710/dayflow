@@ -8,6 +8,7 @@ import {
   markNotificationRead,
 } from "../controllers/notificationsController";
 
+// Addresses for the bell and the notifications page, under /notifications
 const router = Router();
 
 router.get("/", getNotifications);

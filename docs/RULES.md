@@ -1,24 +1,68 @@
-# Rules — DayFlow (every app)
+# Rules
 
-How code is written in every DayFlow app, for every agent and developer. App-specific rules: [web](./web/RULES.md) · [mobile](./mobile/RULES.md). When two options work, pick the simpler one.
+For every change, in every app. When two options work, take the simpler one.
 
-## Code
-- Simple first: the simplest clear solution that is correct and production-ready, and that a beginner can follow. Add an abstraction, helper, hook, layer or dependency only when something needs it now. Repetition is fine when it reads better.
-- One function, one job. Early returns instead of nested conditions. Native language features before libraries.
-- Source files stay under 120 lines, split by real responsibility rather than to hit the number. Each app's RULES lists its exemptions. The Stop hook checks changed files.
-- Handle loading, empty, error, invalid and disabled states on purpose. Never swallow an error.
-- Make the existing app simpler, not different: reuse working patterns, no unrelated refactors.
+## Simple first
+- **KISS:** the easiest solution that works, that a beginner can read from top to bottom.
+- **YAGNI:** build only what is needed now. No "maybe later" options, props or helpers.
+- **KISS and YAGNI beat DRY.** Repeating a few clear lines is better than a shared abstraction.
+- No extra layers: no repositories, base classes, factories, wrappers or generic CRUD hooks.
+- Follow the pattern that is already there. Same problem, same solution, everywhere.
+- One function does one job. Return early instead of nesting.
+- Files stay under 120 lines (not `components/ui/`, generated files and test data).
+- Delete unused code, files and images at once. Git keeps the history.
 
-## One source of truth
-- Brand values (name, tagline, descriptions, portal names, assistant name) come from `brand_manifest.js` at the repo root: web reads it through `src/constants/brand/brandManifest.js`, mobile through the generated `brand_manifest.dart` (run `bun run brand:generate` in `apps/web/client` after edits). Never type them into code.
-- Design tokens come only from [theme.json](../shared/brand/theme.json). After colour changes run `bun run theme:generate` in `apps/web/client`, then regenerate logos and icons (see [web DESIGN](./web/DESIGN.md)).
+## Comments
+- One short line above each step that needs it, in plain words: `// Fetch the tasks using the tasks API`.
+- One line above a component: what it shows on the screen. Explain a prop only when its name does not.
+- Say what happens or why. Never repeat the code.
 
-## Security and scope
-- App work never changes the database: no schema, RLS or data edits. The one exception is a migration the owner asked for, written append-only in `scripts/migrations/` and applied through the Supabase MCP connector as [DATABASE.md](./DATABASE.md#applying-migrations) describes.
-- Access is decided on the server, never in the UI: in Express, for every app ([web RULES](./web/RULES.md#server)). Apps never talk to Supabase themselves. Owners by `user_id` / `owner_user_id`; clients only through portal access ([DATABASE.md](./DATABASE.md#client-portal)); clients write activities only with `raised_by = 'client'`.
-- Auth redirect paths stay exactly as listed in [web ARCHITECTURE](./web/ARCHITECTURE.md#auth-redirect-paths). Use Supabase Auth sessions. Follow [SECURITY.md](./SECURITY.md).
-- Never commit `.env`, `env.json`, credentials or keys. Build only what [PRD.md](./PRD.md) covers, and check the impact before anything destructive.
+## Web client
+- The flow is always: page → `useQuery` / `useMutation` → function in `services/` → our API.
+- Every service function is one `axios` call with an entry from `constants/API.js`, then `return res.data`.
+- A page reads in order: state, queries, small functions, loading and error, then one `return`.
+- The component that changes data owns its `useMutation`: `XFormDialog` saves, `DeleteXDialog` deletes.
+- Server data lives only in TanStack Query. Use `useState` for the rest. No copies of the same state.
+- Write a custom hook only for a browser API, an animation, or logic that several screens use.
+- Names: `PascalCase.jsx` components, `useThing.js` hooks, `thingsService.js` services, `kebab-case` folders.
+- Colours only from the theme. Every page works on phone and desktop, in light and dark.
 
-## Done means verified
-- Run the checks in the app's `CLAUDE.md` and look at the changed screens before calling work done.
-- Update the app's `TASKS.md`, `MEMORY.md` and any doc the change affects. Never mark work done without verifying it.
+## Loading, error and empty: the same everywhere
+- **Loading:** `isPending` shows a skeleton in the shape of the page.
+- **Error:** `isError` shows `ErrorBanner` with "Try again". After `isLoadingError`, hide the content: never show "0" or "nothing here" for data that did not load.
+- **Empty:** loaded, but no rows: `EmptyState` says what to do next.
+- **Saving:** `isPending` disables the button or menu and shows a spinner.
+- **Saved:** a toast, then `invalidateQueries`, then close the dialog.
+- **Failed:** `onError: (error) => showToast("error", error.message)`. The message comes from the server.
+- Ask with `ConfirmationModal` before every delete. Ask before leaving a form with unsaved changes.
+
+## Server
+- `routes/x.js` lists the addresses. `controllers/xController.js` holds the functions, with plain SQL.
+- **The server decides every rule** and answers `{ error: "clear message" }`. A form only checks that required fields are filled.
+- Every query is limited to the signed-in user (`res.locals.userId`). A row of someone else is a 404.
+- Values go in as `$1`, never inside the SQL text.
+- New endpoint: controller, route, `constants/API.js`, service. Web and mobile both use it, so keep both working.
+
+## Database
+- Change it only when the owner asks, with a small new file in `scripts/migrations/` ([how](./DATABASE.md#change-the-database)).
+- Plain tables, few columns. Add a trigger, function or index only when something needs it now.
+
+## Mobile
+- The flow is: screen → `AppData` → service → our API. Requests only in `lib/services/`.
+- Flutter built-ins before packages. `setState` and `ValueNotifier` are enough.
+- Features do not import each other, except `client_activities`. Open a screen with `AppRoutes`.
+- Data classes never change: use `copyWith`. Check `context.mounted` after `await`.
+- `snake_case` files, `package:dayflow/` imports, and Material from `package:material_ui/`.
+- The loading, error, empty and toast rules above are the same here. A new API call also goes in `test/fake_server.dart`.
+
+## One source
+- Brand name and texts: `brand_manifest.js`. Then run `bun run brand:generate` in `apps/web/client`.
+- Colours and shapes: `shared/brand/theme.json`. Then run `bun run theme:generate` there.
+
+## Safety
+- Never commit `.env`, `env.json` or keys. Never put a secret in a `VITE_*` value.
+- Never change live data, or the [login addresses](./web/ARCHITECTURE.md#login-addresses), without asking.
+
+## Done means checked
+- Run the checks in the app's `CLAUDE.md` and look at the changed screens.
+- Update the docs the change affects. Keep them short, and only about how things are now.

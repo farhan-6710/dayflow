@@ -2,6 +2,7 @@ import { DEFAULT_USER_SETTINGS, USER_SETTINGS_MIRROR_KEY } from "@/constants/set
 
 // A copy of the settings in this browser, so the first page can follow them before they load
 
+// The settings last used in this browser
 export function readSavedSettings() {
   try {
     const saved = localStorage.getItem(USER_SETTINGS_MIRROR_KEY);
@@ -12,6 +13,7 @@ export function readSavedSettings() {
   }
 }
 
+// Remember the settings in this browser
 export function writeSavedSettings(settings) {
   try {
     localStorage.setItem(USER_SETTINGS_MIRROR_KEY, JSON.stringify(settings));

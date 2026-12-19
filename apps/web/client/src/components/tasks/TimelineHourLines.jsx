@@ -1,5 +1,6 @@
 import { TIMELINE_HOUR_HEIGHT_PX, TIMELINE_HOURS } from "@/constants/tasks/calendar";
 
+// The lines between the hours of the timeline
 export default function TimelineHourLines() {
   return (
     <div className="pointer-events-none absolute inset-0">

@@ -20,6 +20,7 @@ const tooltipStyle = {
   borderRadius: "var(--radius)",
 };
 
+// Pie chart: how many tasks are in each status
 export default function TaskStatusChart({ tasks }) {
   // Count the tasks per status. A status without tasks is left out
   const data = TASK_STATUS_OPTIONS.map((status) => ({

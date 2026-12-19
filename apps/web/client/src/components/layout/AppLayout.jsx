@@ -42,6 +42,7 @@ const sidebarConfig = {
   },
 };
 
+// The workspace frame: sidebar links, bell and assistant around every page
 export default function AppLayout() {
   useReminderAlerts();
 

@@ -7,6 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { showToast } from "@/utils/shared/showToast";
 import { BRAND_NAME } from "@/constants/brand/brandManifest";
 
+// Dark mode and the page transitions switch
 export default function ThemeCard() {
   const { isDark, setDarkMode } = useThemeMode();
 

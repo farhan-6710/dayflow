@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 
 // The bell in the header, with the number of unread notifications
 export default function NotificationsHeaderButton() {
-  // Count the unread notifications
+  // Fetch how many notifications are unread using the notifications API
   const unread = useQuery({
     queryKey: QUERY_KEYS.NOTIFICATIONS_COUNT,
     queryFn: fetchUnreadNotificationsCount,

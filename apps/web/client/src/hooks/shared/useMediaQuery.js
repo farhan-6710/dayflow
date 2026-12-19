@@ -1,5 +1,6 @@
 import { useCallback, useSyncExternalStore } from "react";
 
+// True while the screen matches a CSS media query
 export function useMediaQuery(query) {
   const subscribe = useCallback(
     (onChange) => {

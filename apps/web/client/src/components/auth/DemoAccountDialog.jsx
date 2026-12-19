@@ -20,6 +20,7 @@ const OPEN_DELAY_MS = 1000;
 export default function DemoAccountDialog() {
   const [open, setOpen] = useState(false);
 
+  // Open the dialog after a short wait
   useEffect(() => {
     const id = window.setTimeout(() => setOpen(true), OPEN_DELAY_MS);
     return () => window.clearTimeout(id);

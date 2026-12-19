@@ -13,16 +13,17 @@ import { fetchPortalActivities, fetchPortalProjects } from "@/services/client-po
 import { isActivityOpen } from "@/utils/client-activities/isActivityOpen";
 import { getProgress } from "@/utils/client-portal/getProgress";
 
+// Client portal home: numbers and activities of the shared projects
 export default function ClientDashboardPage() {
   const { displayName } = useUserDisplay();
 
-  // Get the projects shared with this client
+  // Fetch the projects shared with this client using the portal API
   const projects = useQuery({
     queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL,
     queryFn: fetchPortalProjects,
   });
 
-  // Get the activities, which show their own loading and error
+  // Fetch the activities using the portal API. The block shows its own loading and error
   const activities = useQuery({
     queryKey: QUERY_KEYS.ACTIVITIES_OF_PORTAL,
     queryFn: fetchPortalActivities,
@@ -50,38 +51,40 @@ export default function ClientDashboardPage() {
         {projects.isError && (
           <ErrorBanner message="Couldn't load your projects." onRetry={() => projects.refetch()} />
         )}
-        <StatsCards
-          isLoading={projects.isPending || activities.isPending}
-          cards={[
-            {
-              id: "projects",
-              label: "Active projects",
-              value: projectOptions.length,
-              description: "Shared with you",
-              icon: Folder,
-              href: CLIENT_PORTAL_PROJECTS_PATH,
-            },
-            {
-              id: "tasks",
-              label: "Tasks completed",
-              icon: CircleCheck,
-              ...getProgress(activities.data?.tasks ?? [], "tasks"),
-            },
-            {
-              id: "meetings",
-              label: "Meetings completed",
-              icon: CalendarDays,
-              ...getProgress(activities.data?.meetings ?? [], "meetings"),
-            },
-            {
-              id: "open",
-              label: "Still open",
-              value: openCount,
-              description: "Tasks and meetings",
-              icon: Hourglass,
-            },
-          ]}
-        />
+        {!projects.isLoadingError && !activities.isLoadingError && (
+          <StatsCards
+            isLoading={projects.isPending || activities.isPending}
+            cards={[
+              {
+                id: "projects",
+                label: "Active projects",
+                value: projectOptions.length,
+                description: "Shared with you",
+                icon: Folder,
+                href: CLIENT_PORTAL_PROJECTS_PATH,
+              },
+              {
+                id: "tasks",
+                label: "Tasks completed",
+                icon: CircleCheck,
+                ...getProgress(activities.data?.tasks ?? [], "tasks"),
+              },
+              {
+                id: "meetings",
+                label: "Meetings completed",
+                icon: CalendarDays,
+                ...getProgress(activities.data?.meetings ?? [], "meetings"),
+              },
+              {
+                id: "open",
+                label: "Still open",
+                value: openCount,
+                description: "Tasks and meetings",
+                icon: Hourglass,
+              },
+            ]}
+          />
+        )}
         <ClientActivitiesBlock activities={activities} projects={projectOptions} raisedBy="client" />
       </div>
     </>

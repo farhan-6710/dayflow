@@ -15,6 +15,7 @@ import { fetchTasks } from "@/services/tasks/tasksService";
 import { parseDateValue, serializeDateValue } from "@/utils/shared/dateValue";
 import { groupTasksByDate } from "@/utils/tasks/groupTasksByDate";
 
+// The tasks calendar, with the tasks of the selected day beside it
 export default function TasksCalendarPage() {
   // The selected day and the month, week or day on screen
   const calendar = useCalendarNavigation();
@@ -25,7 +26,7 @@ export default function TasksCalendarPage() {
   const [viewing, setViewing] = useState(null);
   const [deleting, setDeleting] = useState(null);
 
-  // Get the tasks
+  // Fetch the tasks using the tasks API
   const tasks = useQuery({
     queryKey: QUERY_KEYS.TASKS,
     queryFn: fetchTasks,
@@ -71,24 +72,26 @@ export default function TasksCalendarPage() {
           <ErrorBanner message="Couldn't load your tasks." onRetry={() => tasks.refetch()} />
         </div>
       )}
-      <div className="grid min-w-0 grid-cols-1 gap-4 xl:h-[calc(100dvh-15rem)] xl:min-h-[36rem] xl:grid-cols-[minmax(0,1.75fr)_minmax(20rem,1fr)]">
-        <TasksCalendar
-          isLoading={tasks.isPending}
-          calendar={calendar}
-          tasksByDate={tasksByDate}
-          onAddAt={addAt}
-          onOpenTask={openDetails}
-        />
-        <TasksDayPanel
-          date={calendar.selectedDate}
-          tasks={tasksByDate.get(selectedKey) ?? []}
-          isLoading={tasks.isPending}
-          onAdd={() => setAdding({ date: selectedKey })}
-          onOpen={openDetails}
-          onEdit={openEdit}
-          onDelete={askToDelete}
-        />
-      </div>
+      {!tasks.isLoadingError && (
+        <div className="grid min-w-0 grid-cols-1 gap-4 xl:h-[calc(100dvh-15rem)] xl:min-h-[36rem] xl:grid-cols-[minmax(0,1.75fr)_minmax(20rem,1fr)]">
+          <TasksCalendar
+            isLoading={tasks.isPending}
+            calendar={calendar}
+            tasksByDate={tasksByDate}
+            onAddAt={addAt}
+            onOpenTask={openDetails}
+          />
+          <TasksDayPanel
+            date={calendar.selectedDate}
+            tasks={tasksByDate.get(selectedKey) ?? []}
+            isLoading={tasks.isPending}
+            onAdd={() => setAdding({ date: selectedKey })}
+            onOpen={openDetails}
+            onEdit={openEdit}
+            onDelete={askToDelete}
+          />
+        </div>
+      )}
       <TaskDetailsSheet task={viewing} onClose={() => setViewing(null)} onEdit={openEdit} onDelete={askToDelete} />
       <AnimatePresence>
         {(adding || editing) && (

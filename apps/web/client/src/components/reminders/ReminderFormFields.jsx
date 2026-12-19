@@ -5,6 +5,7 @@ import TextField from "@/components/shared/TextField";
 import TimeSelect from "@/components/shared/TimeSelect";
 import { Switch } from "@/components/ui/switch";
 
+// The inputs of the reminder form. ReminderFormDialog saves them
 export default function ReminderFormFields({ form, onChange, disabled }) {
   return (
     <>

@@ -4,6 +4,7 @@ import PageHeader from "@/components/shared/PageHeader";
 import Phantom from "@/components/shared/Phantom";
 import TableSkeleton from "@/components/shared/TableSkeleton";
 
+// The client page's shape while it loads
 export default function ClientDetailSkeleton() {
   return (
     <Phantom>

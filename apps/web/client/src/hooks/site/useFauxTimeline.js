@@ -16,6 +16,7 @@ export function useFauxTimeline(holds) {
   const [step, setStep] = useState(0);
   const last = holds.length;
 
+  // Go to the next step after its wait, while it is on screen
   useEffect(() => {
     if (!inView || reduced || step >= last) return;
     const id = window.setTimeout(() => setStep(step + 1), holds[step]);

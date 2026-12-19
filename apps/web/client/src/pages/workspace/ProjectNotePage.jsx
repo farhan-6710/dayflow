@@ -21,6 +21,7 @@ import {
 import { fetchNoteById } from "@/services/notes/notesService";
 import { fetchProjectById } from "@/services/projects/projectsService";
 
+// One note with its editor and links. Also used for a new note
 export default function ProjectNotePage() {
   const { user } = useAuth();
 
@@ -28,20 +29,20 @@ export default function ProjectNotePage() {
   const { id: projectId = "", noteId = "new" } = useParams();
   const isNew = noteId === "new";
 
-  // Get the project
+  // Fetch the project using the projects API
   const projectQuery = useQuery({
     queryKey: QUERY_KEYS.PROJECT(projectId),
     queryFn: () => fetchProjectById(projectId),
   });
 
-  // Get the note
+  // Fetch the note using the notes API
   const noteQuery = useQuery({
     queryKey: QUERY_KEYS.NOTE(noteId),
     queryFn: () => fetchNoteById(noteId),
     enabled: !isNew,
   });
 
-  // Get the note's reference links
+  // Fetch the note's reference links using the note links API
   const links = useQuery({
     queryKey: QUERY_KEYS.LINKS_OF_NOTE(noteId),
     queryFn: () => fetchNoteLinks(noteId),

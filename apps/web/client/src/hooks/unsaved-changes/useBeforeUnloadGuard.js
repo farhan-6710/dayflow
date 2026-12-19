@@ -5,6 +5,7 @@ export function useBeforeUnloadGuard(
   dirtyRef,
   allowLeaveRef,
 ) {
+  // Let the browser ask before the tab closes
   useEffect(() => {
     function onBeforeUnload(event) {
       if (dirtyRef.current.length > 0 && !allowLeaveRef.current) {

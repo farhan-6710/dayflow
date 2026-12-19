@@ -7,6 +7,7 @@ const DOT_CLASS = {
   completed: "bg-primary",
 };
 
+// Pending, In progress or Completed, with a coloured dot
 export default function ActivityStatusBadge({ status }) {
   return (
     <span className="inline-flex h-6 w-fit items-center gap-1.5 rounded-full border border-border bg-card px-2.5 text-xs">

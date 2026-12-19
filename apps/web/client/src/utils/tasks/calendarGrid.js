@@ -8,6 +8,7 @@ export function buildMonthDays(month) {
   return eachDayOfInterval({ start, end: addDays(start, 41) });
 }
 
+// The seven days of the week around a date
 export function buildWeekDays(cursor) {
   return eachDayOfInterval({ start: startOfWeek(cursor), end: endOfWeek(cursor) });
 }

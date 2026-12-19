@@ -1,4 +1,4 @@
--- 006: images in notes.
+-- 004: images in notes.
 -- A public Storage bucket for images pasted, dropped or picked in the note editor.
 -- Files live under `<user id>/<random name>`. Anyone with a file's exact link can view it
 -- (links are unguessable); only the signed-in owner can upload to or delete from their own folder.

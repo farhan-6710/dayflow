@@ -17,12 +17,13 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
 import { fetchTodos } from "@/services/dashboard/todosService";
 
+// The todo list on the dashboard. Loads its own data
 export default function DashboardTodoList() {
   // The open dialogs, null when closed
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
 
-  // Get the todos
+  // Fetch the todos using the todos API
   const todos = useQuery({
     queryKey: QUERY_KEYS.TODOS,
     queryFn: fetchTodos,

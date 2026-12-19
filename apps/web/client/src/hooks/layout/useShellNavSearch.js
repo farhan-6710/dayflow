@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 
+// The typed text, the matching pages and the keyboard control of the header search
 export function useShellNavSearch(nav) {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");

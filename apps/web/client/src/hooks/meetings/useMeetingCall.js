@@ -19,6 +19,7 @@ export function useMeetingCall({ meetingId, iceServers, stream, media, isJoined,
     latest.current = { media, onRefused, onReplaced };
   }, [media, onRefused, onReplaced]);
 
+  // Join the meeting and connect to the other person, and leave when the screen closes
   useEffect(() => {
     if (!isJoined) return;
     let connection = null;

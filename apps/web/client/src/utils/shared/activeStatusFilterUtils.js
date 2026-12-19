@@ -1,3 +1,4 @@
+// Keep the active or inactive rows. "all" puts the active ones first
 export function filterByActiveStatus(
   items,
   filter,

@@ -11,6 +11,7 @@ export function useDesktopCloseGuard(
   allowLeaveRef,
   onCloseRequested,
 ) {
+  // Ask before the desktop window closes
   useEffect(() => {
     if (!isDesktopApp()) {
       return;

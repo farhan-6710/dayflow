@@ -2,6 +2,7 @@ import { Router } from "express";
 
 import { createNote, deleteNote, getNote, getNotes, reorderNotes, updateNote } from "../controllers/notesController";
 
+// Addresses for project notes, under /notes
 const router = Router();
 
 router.get("/", getNotes);

@@ -22,6 +22,7 @@ export function useReminderAlerts() {
   const queryClient = useQueryClient();
   const sentRef = useRef(new Set());
 
+  // Check every minute if a reminder is due
   useEffect(() => {
     if (!userId) {
       return;

@@ -9,6 +9,7 @@ import { useRegisterUnsavedChanges } from "@/hooks/unsaved-changes/useRegisterUn
 import { updatePassword } from "@/services/account/accountService";
 import { showToast } from "@/utils/shared/showToast";
 
+// Adds a password to an account that only used Google so far
 export default function SetPasswordForm() {
   const { refreshUser } = useAuth();
   const [password, setPassword] = useState("");

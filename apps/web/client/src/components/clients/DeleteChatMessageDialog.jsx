@@ -5,6 +5,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteClientMessage } from "@/services/clients/clientMessagesService";
 import { showToast } from "@/utils/shared/showToast";
 
+// Asks before a private note is deleted
 export default function DeleteChatMessageDialog({ message, onClose, onDeleted }) {
   const queryClient = useQueryClient();
 
@@ -17,7 +18,7 @@ export default function DeleteChatMessageDialog({ message, onClose, onDeleted })
       onClose();
       onDeleted();
     },
-    onError: () => showToast("error", "Couldn't delete that note. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
 
   return (

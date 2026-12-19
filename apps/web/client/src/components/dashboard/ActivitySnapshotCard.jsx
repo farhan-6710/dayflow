@@ -13,7 +13,7 @@ import { fetchOpenActivitiesCount } from "@/services/client-activities/activitie
 
 // Loads its own numbers, so a failure here never takes the whole dashboard down
 export default function ActivitySnapshotCard() {
-  // Count the open activities on this user's projects
+  // Fetch how many activities are open using the activities API
   const counts = useQuery({
     queryKey: QUERY_KEYS.ACTIVITIES_OPEN_COUNT,
     queryFn: fetchOpenActivitiesCount,

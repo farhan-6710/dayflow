@@ -1,3 +1,4 @@
+// True when one of the values contains the search text
 export function matchesListingSearch(
   query,
   fields,

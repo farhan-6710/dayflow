@@ -6,6 +6,7 @@ import ListingToolbar from "@/components/shared/ListingToolbar";
 import OptionDropdown from "@/components/shared/OptionDropdown";
 import { PROJECT_TYPE_FILTERS } from "@/constants/projects/directory";
 
+// Search and filters above the projects table
 export default function ProjectsTableToolbar({
   projects,
   isLoading,

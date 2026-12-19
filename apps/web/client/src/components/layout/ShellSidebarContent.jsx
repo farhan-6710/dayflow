@@ -9,6 +9,7 @@ import { BRAND_NAME } from "@/constants/brand/brandManifest";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
+// Logo, page links and quick action, shared by the sidebar and the mobile sheet
 export default function ShellSidebarContent({
   config,
   collapsed,

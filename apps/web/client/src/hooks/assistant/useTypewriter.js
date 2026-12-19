@@ -13,6 +13,7 @@ const CATCH_UP_FRAMES = 30;
 export function useTypewriter(target, live) {
   const [shown, setShown] = useState(() => (live ? 0 : target.length));
 
+  // Show a few more letters on every frame
   useEffect(() => {
     if (shown >= target.length) return;
     const frame = requestAnimationFrame(() => {

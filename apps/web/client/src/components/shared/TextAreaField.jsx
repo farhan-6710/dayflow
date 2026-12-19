@@ -1,6 +1,7 @@
 import { formFieldGroupClassName, formLabelClassName } from "@/constants/shared/formStyles";
 import { Textarea } from "@/components/ui/textarea";
 
+// A labelled multi-line input for forms
 export default function TextAreaField({ id, label, onChange, ...props }) {
   return (
     <div className={formFieldGroupClassName}>

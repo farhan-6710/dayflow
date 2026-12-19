@@ -18,6 +18,7 @@ import { matchesListingSearch } from "@/utils/shared/listingSearch";
 import { reorderItems } from "@/utils/shared/reorderItems";
 import { showToast } from "@/utils/shared/showToast";
 
+// The notes of a project, with search and drag to reorder
 export default function ProjectNotesTable({ project, notes }) {
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
@@ -26,7 +27,7 @@ export default function ProjectNotesTable({ project, notes }) {
   // Save the new order, then reload it
   const reorderMutation = useMutation({
     mutationFn: reorderNotes,
-    onError: () => showToast("error", "Couldn't save the new order. Check your connection and try again."),
+    onError: (error) => showToast("error", error.message),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.NOTES_OF_PROJECT(project.id) });
     },

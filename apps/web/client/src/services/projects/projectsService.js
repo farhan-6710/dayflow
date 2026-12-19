@@ -2,6 +2,7 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
+// Get all projects
 export async function fetchProjects() {
   const res = await axios({
     url: API_URL.GET_PROJECTS.url,
@@ -10,6 +11,7 @@ export async function fetchProjects() {
   return res.data;
 }
 
+// Get the projects of one client
 export async function fetchProjectsByClientId(clientId) {
   const res = await axios({
     url: API_URL.GET_PROJECTS.url,
@@ -19,6 +21,7 @@ export async function fetchProjectsByClientId(clientId) {
   return res.data;
 }
 
+// Get one project
 // Null when it does not exist
 export async function fetchProjectById(id) {
   const res = await axios({
@@ -28,6 +31,7 @@ export async function fetchProjectById(id) {
   return res.data;
 }
 
+// Add a project
 export async function createProject(payload) {
   const res = await axios({
     url: API_URL.CREATE_PROJECT.url,
@@ -37,6 +41,7 @@ export async function createProject(payload) {
   return res.data;
 }
 
+// Change a project
 export async function updateProject(id, payload) {
   const res = await axios({
     url: `${API_URL.UPDATE_PROJECT.url}/${id}`,
@@ -46,6 +51,7 @@ export async function updateProject(id, payload) {
   return res.data;
 }
 
+// Mark a project active or inactive
 export async function updateProjectStatus(id, payload) {
   const res = await axios({
     url: `${API_URL.UPDATE_PROJECT_STATUS.url}/${id}`,
@@ -55,6 +61,7 @@ export async function updateProjectStatus(id, payload) {
   return res.data;
 }
 
+// Save the order after dragging
 // ids: every id in the new order, first to last
 export async function reorderProjects(ids) {
   const res = await axios({
@@ -65,6 +72,7 @@ export async function reorderProjects(ids) {
   return res.data;
 }
 
+// Delete a project
 export async function deleteProject(id) {
   const res = await axios({
     url: `${API_URL.DELETE_PROJECT.url}/${id}`,

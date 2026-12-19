@@ -1,6 +1,7 @@
 import { useAuth } from "@/hooks/auth/useAuth";
 import { getAvatarUrl, getDisplayName, getInitials } from "@/utils/auth/authUserDisplay";
 
+// The name, initials and picture to show for the signed-in user
 export function useUserDisplay() {
   const { user, profile } = useAuth();
   const displayName = getDisplayName(user, profile?.display_name);

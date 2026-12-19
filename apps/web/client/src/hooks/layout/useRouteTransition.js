@@ -41,10 +41,12 @@ export function useRouteTransition() {
   const enabled = useUserSettings().settings.page_transitions && !reducedMotion;
 
   const stateRef = useRef({ pathname: location.pathname, isDirty, enabled, busy: false });
+  // Keep the newest values for the click listener below
   useEffect(() => {
     stateRef.current = { ...stateRef.current, pathname: location.pathname, isDirty, enabled };
   }, [location.pathname, isDirty, enabled]);
 
+  // Catch clicks on links, play the shutters first, then change the page
   useEffect(() => {
     let pushTimer;
 
@@ -76,6 +78,7 @@ export function useRouteTransition() {
     };
   }, [navigate]);
 
+  // The new page is there, so the transition is over
   useEffect(() => {
     stateRef.current = { ...stateRef.current, busy: false };
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the new route has rendered

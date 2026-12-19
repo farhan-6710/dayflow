@@ -8,6 +8,7 @@ export default function PageOutlet({ sidebarConfig }) {
   const { pathname } = useLocation();
   const mainRef = useRef(null);
 
+  // Start every page at the top
   useEffect(() => {
     mainRef.current?.scrollTo(0, 0);
   }, [pathname]);

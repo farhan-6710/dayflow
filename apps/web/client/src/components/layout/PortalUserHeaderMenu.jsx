@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { linkPortalUser } from "@/services/client-portal/clientPortalService";
 
+// The account menu behind the picture in the header
 export default function PortalUserHeaderMenu({
   accountPath,
   settingsPath,
@@ -33,7 +34,7 @@ export default function PortalUserHeaderMenu({
 
   const isInClientPortal = useLocation().pathname.startsWith(CLIENT_PORTAL_PREFIX);
 
-  // In the workspace, check if this user is also someone's client
+  // In the workspace, ask the portal API if this user is also someone's client
   const portalAccess = useQuery({
     queryKey: QUERY_KEYS.PORTAL_MENU_LINK,
     queryFn: linkPortalUser,

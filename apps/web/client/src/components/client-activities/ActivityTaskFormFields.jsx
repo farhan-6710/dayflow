@@ -4,6 +4,7 @@ import SelectField from "@/components/shared/SelectField";
 import TimeSelect from "@/components/shared/TimeSelect";
 import { ACTIVITY_PRIORITY_OPTIONS } from "@/constants/client-activities/activityOptions";
 
+// The inputs of the task form. ActivityTaskFormDialog saves them
 export default function ActivityTaskFormFields({ form, onChange, disabled, projects }) {
   return (
     <>

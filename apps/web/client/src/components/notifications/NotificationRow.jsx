@@ -7,6 +7,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { markNotificationRead } from "@/services/notifications/notificationsService";
 import { showToast } from "@/utils/shared/showToast";
 
+// One unread notification
 export default function NotificationRow({ notification }) {
   const queryClient = useQueryClient();
 
@@ -17,7 +18,7 @@ export default function NotificationRow({ notification }) {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.NOTIFICATIONS });
       showToast("success", "Marked as read.");
     },
-    onError: () => showToast("error", "Couldn't update that notification. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
 
   return (

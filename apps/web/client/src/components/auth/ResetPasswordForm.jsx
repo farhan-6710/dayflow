@@ -10,6 +10,7 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { updatePassword } from "@/services/account/accountService";
 import { showToast } from "@/utils/shared/showToast";
 
+// The form to choose a new password, opened from the link in the email
 export default function ResetPasswordForm({ homePath }) {
   const { clearPasswordRecovery } = useAuth();
   const navigate = useNavigate();

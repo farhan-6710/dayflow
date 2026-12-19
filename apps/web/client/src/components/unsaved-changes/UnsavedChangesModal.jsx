@@ -10,6 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
+// Asks to save, discard or keep editing when a form has unsaved changes
 export default function UnsavedChangesModal({
   open,
   title,

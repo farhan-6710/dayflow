@@ -14,12 +14,13 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchClients } from "@/services/clients/clientsService";
 import { newThisMonthLabel } from "@/utils/shared/newThisMonthLabel";
 
+// The list of clients
 export default function ClientsManagementPage() {
   // The open dialogs, null when closed
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
 
-  // Get the clients
+  // Fetch the clients using the clients API
   const clients = useQuery({
     queryKey: QUERY_KEYS.CLIENTS,
     queryFn: fetchClients,

@@ -7,6 +7,7 @@ import Reveal from "@/components/shared/Reveal";
 import ThemeToggle from "@/components/shared/ThemeToggle";
 import { Button } from "@/components/ui/button";
 
+// The top bar: breadcrumbs, search, theme and account menu
 export default function ShellHeader({
   sidebarConfig,
   signOutRedirect,

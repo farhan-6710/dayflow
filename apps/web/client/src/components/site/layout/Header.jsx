@@ -19,6 +19,7 @@ const transition = { duration: 0.45, ease: HEADER_EASE };
 const BAR = { maxWidth: 1240, marginTop: 0, paddingTop: 14, paddingBottom: 14, borderRadius: 0 };
 const PILL = { maxWidth: 1100, marginTop: 12, paddingTop: 8, paddingBottom: 8, borderRadius: 20 };
 
+// The top bar of the public website
 export default function Header() {
   const scrolled = useScrolled();
   const [open, setOpen] = useState(false);

@@ -11,6 +11,7 @@ import { BreadcrumbTrailContext } from "@/hooks/layout/usePageBreadcrumbs";
 import { useSidebarCollapsed } from "@/hooks/layout/useSidebarCollapsed";
 import UnsavedChangesProvider from "@/providers/UnsavedChangesProvider";
 
+// The frame both portals share: sidebar, header and the page
 export default function AppShellLayout({
   sidebarConfig,
   signOutRedirect,

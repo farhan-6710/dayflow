@@ -9,6 +9,7 @@ function hourInRange(hour, startHour, endHour) {
   return startHour < endHour ? hour >= startHour && hour < endHour : hour >= startHour || hour < endHour;
 }
 
+// "Good Morning", "Good Afternoon" or "Good Evening", by the hour
 export function getGreeting(now = new Date()) {
   const hour = now.getHours();
   const range = GREETING_RANGES.find((item) => hourInRange(hour, item.startHour, item.endHour));

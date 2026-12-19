@@ -2,6 +2,7 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
+// Get all tasks
 export async function fetchTasks() {
   const res = await axios({
     url: API_URL.GET_TASKS.url,
@@ -10,6 +11,7 @@ export async function fetchTasks() {
   return res.data;
 }
 
+// Add a task
 export async function createTask(payload) {
   const res = await axios({
     url: API_URL.CREATE_TASK.url,
@@ -19,6 +21,7 @@ export async function createTask(payload) {
   return res.data;
 }
 
+// Change a task
 export async function updateTask(id, payload) {
   const res = await axios({
     url: `${API_URL.UPDATE_TASK.url}/${id}`,
@@ -28,6 +31,7 @@ export async function updateTask(id, payload) {
   return res.data;
 }
 
+// Save the order after dragging
 // ids: every id in the new order, first to last
 export async function reorderTasks(ids) {
   const res = await axios({
@@ -38,6 +42,7 @@ export async function reorderTasks(ids) {
   return res.data;
 }
 
+// Delete a task
 export async function deleteTask(id) {
   const res = await axios({
     url: `${API_URL.DELETE_TASK.url}/${id}`,

@@ -32,7 +32,7 @@ export default function ProjectDetailHeader({ project }) {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROJECTS });
       showToast("success", updated.is_active ? "Project marked active." : "Project marked inactive.");
     },
-    onError: () => showToast("error", "Couldn't update the project status. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
 
   // Deleting from the edit dialog closes it and asks first
@@ -74,6 +74,7 @@ export default function ProjectDetailHeader({ project }) {
             )}
             <RowActionsMenu
               label={`More actions for ${project.name}`}
+              isPending={statusMutation.isPending}
               actions={[
                 ...(project.is_active
                   ? [{ label: "Mark inactive", icon: CircleOff, onSelect: () => statusMutation.mutate() }]

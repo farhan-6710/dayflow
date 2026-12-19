@@ -31,6 +31,7 @@ const sidebarConfig = {
   },
 };
 
+// The client portal frame: sidebar links around every page
 export default function ClientAppLayout() {
   return (
     <AppShellLayout

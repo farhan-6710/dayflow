@@ -1,6 +1,7 @@
 import ShellSidebarContent from "@/components/layout/ShellSidebarContent";
 import { cn } from "@/lib/utils";
 
+// The sidebar on wide screens
 export default function ShellSidebar({ config, collapsed, onToggleSidebar }) {
   return (
     <aside

@@ -8,6 +8,7 @@ import PanelHeading from "@/components/shared/PanelHeading";
 import Phantom from "@/components/shared/Phantom";
 import TableSkeleton from "@/components/shared/TableSkeleton";
 
+// The project page's shape while it loads
 export default function ProjectDetailSkeleton() {
   return (
     <Phantom>

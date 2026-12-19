@@ -15,6 +15,7 @@ export default function AppOpener({ children }) {
   const [mountContent, setMountContent] = useState(false);
   const [animationFinished, setAnimationFinished] = useState(false);
 
+  // Open the shutters step by step, once on the first load
   useEffect(() => {
     if (!enabled) {
       return;

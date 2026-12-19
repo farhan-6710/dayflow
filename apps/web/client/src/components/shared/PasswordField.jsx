@@ -5,6 +5,7 @@ import { formFieldGroupClassName, formLabelClassName } from "@/constants/shared/
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
+// A password input with a button to show the text
 export default function PasswordField({ id, label, hint, value, onChange, ...inputProps }) {
   const [visible, setVisible] = useState(false);
   const Icon = visible ? EyeOff : Eye;

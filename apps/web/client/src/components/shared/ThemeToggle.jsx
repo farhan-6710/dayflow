@@ -11,6 +11,7 @@ function isInside(rect, x, y) {
   return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
 }
 
+// The light and dark button. The new theme opens as a circle from it
 export default function ThemeToggle() {
   const { isDark, setDarkMode } = useThemeMode();
   const buttonRef = useRef(null);

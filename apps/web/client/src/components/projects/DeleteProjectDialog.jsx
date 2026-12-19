@@ -19,7 +19,7 @@ export default function DeleteProjectDialog({ project, onClose, onDeleted }) {
       onClose();
       onDeleted?.();
     },
-    onError: () => showToast("error", "Couldn't delete the project. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
 
   return (

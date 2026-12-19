@@ -2,6 +2,7 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
+// Sign in with email and password
 export async function login(payload) {
   const res = await axios({
     url: API_URL.LOGIN.url,
@@ -11,6 +12,7 @@ export async function login(payload) {
   return res.data;
 }
 
+// Create an account
 export async function signup(payload) {
   const res = await axios({
     url: API_URL.SIGNUP.url,
@@ -20,6 +22,7 @@ export async function signup(payload) {
   return res.data;
 }
 
+// Get the address of Google's sign-in page
 export async function startGoogleLogin(payload) {
   const res = await axios({
     url: API_URL.START_GOOGLE_LOGIN.url,
@@ -29,6 +32,7 @@ export async function startGoogleLogin(payload) {
   return res.data;
 }
 
+// Trade the code from Google or an email link for a session
 export async function exchangeCode(payload) {
   const res = await axios({
     url: API_URL.EXCHANGE_CODE.url,
@@ -38,6 +42,7 @@ export async function exchangeCode(payload) {
   return res.data;
 }
 
+// Get a new login token before the old one runs out
 export async function refreshSession(payload) {
   const res = await axios({
     url: API_URL.REFRESH_SESSION.url,
@@ -47,6 +52,7 @@ export async function refreshSession(payload) {
   return res.data;
 }
 
+// Sign out on this device
 export async function logout() {
   const res = await axios({
     url: API_URL.LOGOUT.url,
@@ -55,6 +61,7 @@ export async function logout() {
   return res.data;
 }
 
+// Get the signed-in user
 export async function fetchUser() {
   const res = await axios({
     url: API_URL.GET_USER.url,

@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import ConfirmationModal from "@/components/shared/ConfirmationModal";
 import { showToast } from "@/utils/shared/showToast";
 
+// Asks before a link is deleted
 export default function DeleteReferenceLinkDialog({
   link,
   ownerLabel,
@@ -20,7 +21,7 @@ export default function DeleteReferenceLinkDialog({
       showToast("success", "Link deleted.");
       onClose();
     },
-    onError: () => showToast("error", "Couldn't delete the link. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
 
   return (

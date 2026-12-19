@@ -17,13 +17,14 @@ import { pluralize } from "@/utils/shared/pluralize";
 import { reorderItems } from "@/utils/shared/reorderItems";
 import { showToast } from "@/utils/shared/showToast";
 
+// The tasks of the selected day, beside the calendar
 export default function TasksDayPanel({ date, tasks, isLoading, onAdd, onOpen, onEdit, onDelete }) {
   const queryClient = useQueryClient();
 
   // Save the new order, then reload it
   const reorderMutation = useMutation({
     mutationFn: reorderTasks,
-    onError: () => showToast("error", "Couldn't save the new order. Check your connection and try again."),
+    onError: (error) => showToast("error", error.message),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TASKS });
     },

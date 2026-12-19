@@ -10,6 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+// A dropdown to choose one option
 export default function OptionDropdown({
   value,
   onChange,

@@ -7,6 +7,7 @@ import {
   updateProjectLink,
 } from "../controllers/projectLinksController";
 
+// Addresses for the links of a project, under /project-links
 const router = Router();
 
 router.get("/", getProjectLinks);

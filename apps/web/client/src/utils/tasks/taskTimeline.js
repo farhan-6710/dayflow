@@ -38,6 +38,7 @@ function timelineStart(task) {
   return start !== null && start >= TIMELINE_START_HOUR * 60 && start < TIMELINE_END_HOUR * 60 ? start : null;
 }
 
+// Tasks without a time, which the timeline shows on top
 export function untimedTasks(tasks) {
   return tasks.filter((task) => timelineStart(task) === null);
 }

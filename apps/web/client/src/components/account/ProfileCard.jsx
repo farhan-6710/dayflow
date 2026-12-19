@@ -13,6 +13,7 @@ import { updateProfile } from "@/services/account/profilesService";
 import { getInitials } from "@/utils/auth/authUserDisplay";
 import { showToast } from "@/utils/shared/showToast";
 
+// The form to change the name and picture
 export default function ProfileCard() {
   const { profile, refreshUser } = useAuth();
   const { displayName, avatarUrl } = useUserDisplay();
@@ -35,7 +36,7 @@ export default function ProfileCard() {
       await refreshUser();
     },
     onSuccess: () => showToast("success", "Profile saved."),
-    onError: () => showToast("error", "Couldn't save your profile. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
 
   useRegisterUnsavedChanges({

@@ -8,8 +8,6 @@ import { useUnsavedDialog } from "@/hooks/unsaved-changes/useUnsavedDialog";
 import { createClient, updateClient } from "@/services/clients/clientsService";
 import { showToast } from "@/utils/shared/showToast";
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 // client: null adds a new client
 export default function ClientFormDialog({ client, onClose, onDelete }) {
   const queryClient = useQueryClient();
@@ -27,14 +25,11 @@ export default function ClientFormDialog({ client, onClose, onDelete }) {
   };
   const [form, setForm] = useState(savedForm);
 
-  // Check the form. Update the client, or create a new one, then refresh the clients and close the dialog
+  // Update the client, or create a new one. The server checks the email and its message shows in the toast
   const saveMutation = useMutation({
     mutationFn: () => {
       if (!form.companyName.trim()) {
         throw new Error("Enter the company or brand name.");
-      }
-      if (form.email.trim() && !EMAIL_PATTERN.test(form.email.trim())) {
-        throw new Error("Enter a valid email address.");
       }
 
       const payload = {

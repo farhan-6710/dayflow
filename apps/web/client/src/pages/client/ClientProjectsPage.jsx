@@ -17,10 +17,11 @@ import { matchesListingSearch } from "@/utils/shared/listingSearch";
 
 const GRID_CLASS = "md:grid-cols-[minmax(0,1fr)_minmax(0,14rem)]";
 
+// The projects freelancers shared with this client
 export default function ClientProjectsPage() {
   const [search, setSearch] = useState("");
 
-  // Get the projects shared with this client
+  // Fetch the projects shared with this client using the portal API
   const projects = useQuery({
     queryKey: QUERY_KEYS.PROJECTS_OF_PORTAL,
     queryFn: fetchPortalProjects,

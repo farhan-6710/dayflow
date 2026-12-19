@@ -12,6 +12,7 @@ export default function RouteTransition() {
   const [openShutters, setOpenShutters] = useState(false);
   const [isFinished, setIsFinished] = useState(true);
 
+  // Close the shutters when a page change starts, open them when it is done
   useEffect(() => {
     if (isNavigating) {
       // The next page mounts behind the shutters; its entrances wait until they open.

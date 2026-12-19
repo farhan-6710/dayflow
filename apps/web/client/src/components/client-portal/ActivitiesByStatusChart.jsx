@@ -18,6 +18,7 @@ const countStatuses = (name, items) => ({
   completed: items.filter((item) => item.status === "completed").length,
 });
 
+// Chart: how many activities are in each status
 export default function ActivitiesByStatusChart({ activities }) {
   const rows = [
     countStatuses("Tasks", activities.tasks),

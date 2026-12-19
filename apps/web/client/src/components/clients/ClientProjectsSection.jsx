@@ -14,6 +14,7 @@ import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 import ProjectFormDialog from "@/components/projects/ProjectFormDialog";
 
+// The client's projects, with a button to add one
 export default function ClientProjectsSection({ client, projects }) {
   const [creating, setCreating] = useState(false);
 

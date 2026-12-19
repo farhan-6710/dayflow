@@ -7,6 +7,7 @@ import { shellNavIcons } from "@/constants/layout/shellNavIcons";
 import { useShellNavSearch } from "@/hooks/layout/useShellNavSearch";
 import { cn } from "@/lib/utils";
 
+// The search box in the header, to jump to a page
 export default function ShellNavSearch({ nav, placeholder }) {
   const search = useShellNavSearch(nav);
   const listId = useId();

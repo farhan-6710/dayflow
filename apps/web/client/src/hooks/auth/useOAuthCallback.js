@@ -27,6 +27,7 @@ export function useOAuthCallback() {
   const nextPath = safeNextPath(searchParams.get("next"), WORKSPACE_DASHBOARD_PATH);
   const oauthError = searchParams.get("error_description") ?? searchParams.get("error");
 
+  // Wait for the session, then close the popup or open the app
   useEffect(() => {
     let active = true;
 

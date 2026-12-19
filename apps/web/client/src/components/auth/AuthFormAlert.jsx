@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 
+// An error or info message inside a sign-in form
 export default function AuthFormAlert({ message, variant }) {
   return (
     <p

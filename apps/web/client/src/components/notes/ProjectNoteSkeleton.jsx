@@ -4,6 +4,7 @@ import TableSkeleton from "@/components/shared/TableSkeleton";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
+// The note page's shape while it loads
 export default function ProjectNoteSkeleton() {
   return (
     <Phantom>

@@ -1,5 +1,6 @@
 import { Switch } from "@/components/ui/switch";
 
+// A label, its description and a switch
 export default function PreferenceToggleRow({
   id,
   title,

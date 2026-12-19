@@ -1,19 +1,20 @@
 # DayFlow
 
-Freelancer workspace with a portal for their clients, on one Supabase project (logins, Postgres, images): a web app with a Tauri 2 desktop shell (`apps/web/client`), a Flutter app for Android and iOS (`apps/mobile`), and the Express API both use (`apps/web/server`). Each app has its own `CLAUDE.md` with its commands; it loads when you work in that folder.
+Freelancer workspace with a portal for their clients.
 
-Stack: Vite, React 19, JavaScript, Tailwind CSS 4, shadcn/ui, Tauri 2; Express; Flutter; Supabase; Bun.
+- `apps/web/client`: React 19 + Vite web app, also the Tauri desktop app
+- `apps/web/server`: Express API that every app uses
+- `apps/mobile`: Flutter app for Android and iOS
+- Supabase: logins, Postgres and note images. Only the server talks to it
+
+Plain JavaScript, Tailwind 4, shadcn/ui, Bun. Each app has its own `CLAUDE.md` with its commands.
 
 @docs/RULES.md
 
 ## Read when the task needs it
 
-- Scope and requirements: `docs/PRD.md`
-- Auth, secrets, data protection: `docs/SECURITY.md`
-- Schema, migrations, backups: `docs/DATABASE.md`
-- Web or mobile structure, design, tasks: `docs/web/`, `docs/mobile/`
-- Proposed renames, waiting for the owner: `docs/NAMING_PLAN.md`
-- Brand values: `brand_manifest.js` · Design tokens: `shared/brand/theme.json`
-- Status, decisions and ops: `docs/MEMORY.md`
-
-After each change, update the app's `TASKS.md` and any doc the change affects.
+- What we build: `docs/PRD.md` · What is left: `docs/TASKS.md`
+- How it works: `docs/web/ARCHITECTURE.md`, `docs/mobile/ARCHITECTURE.md`
+- How it looks: `docs/web/DESIGN.md`, `docs/mobile/DESIGN.md`
+- Hosting: `docs/DEPLOY.md`
+- Tables and migrations: `docs/DATABASE.md` · Login, access and secrets: `docs/SECURITY.md`

@@ -2,6 +2,7 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
+// Get the links of a project
 export async function fetchProjectLinks(projectId) {
   const res = await axios({
     url: API_URL.GET_PROJECT_LINKS.url,
@@ -11,6 +12,7 @@ export async function fetchProjectLinks(projectId) {
   return res.data;
 }
 
+// Add a link to a project
 export async function createProjectLink(payload) {
   const res = await axios({
     url: API_URL.CREATE_PROJECT_LINK.url,
@@ -20,6 +22,7 @@ export async function createProjectLink(payload) {
   return res.data;
 }
 
+// Change a link
 export async function updateProjectLink(id, payload) {
   const res = await axios({
     url: `${API_URL.UPDATE_PROJECT_LINK.url}/${id}`,
@@ -29,6 +32,7 @@ export async function updateProjectLink(id, payload) {
   return res.data;
 }
 
+// Delete a link
 export async function deleteProjectLink(id) {
   const res = await axios({
     url: `${API_URL.DELETE_PROJECT_LINK.url}/${id}`,

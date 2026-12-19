@@ -26,7 +26,7 @@ export default function ProjectsTableRow({ project, position, onEdit, onDelete }
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROJECTS });
       showToast("success", updated.is_active ? "Project marked active." : "Project marked inactive.");
     },
-    onError: () => showToast("error", "Couldn't update the project status. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
 
   // An inactive project can't be edited until it is active again
@@ -58,7 +58,7 @@ export default function ProjectsTableRow({ project, position, onEdit, onDelete }
         <span className="truncate">{project.name}</span>
       </div>
       <div className="col-start-3 row-start-1 md:hidden">
-        <RowActionsMenu label={`Actions for ${project.name}`} actions={actions} />
+        <RowActionsMenu label={`Actions for ${project.name}`} actions={actions} isPending={statusMutation.isPending} />
       </div>
       <p className="col-start-2 truncate text-sm text-muted-foreground md:col-start-auto">
         {project.project_for_label}
@@ -67,7 +67,7 @@ export default function ProjectsTableRow({ project, position, onEdit, onDelete }
         <StatusPill active={project.is_active}>{project.is_active ? "Active" : "Inactive"}</StatusPill>
       </div>
       <div className="hidden md:flex md:justify-end">
-        <RowActionsMenu label={`Actions for ${project.name}`} actions={actions} />
+        <RowActionsMenu label={`Actions for ${project.name}`} actions={actions} isPending={statusMutation.isPending} />
       </div>
     </DirectoryTableRow>
   );

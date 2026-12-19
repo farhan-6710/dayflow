@@ -13,6 +13,7 @@ const config = {
   resetDescription: `Enter a new password for your ${BRAND_NAME} account.`,
 };
 
+// Workspace sign-in page
 export default function AuthPage() {
   return <AuthScreen config={config} />;
 }

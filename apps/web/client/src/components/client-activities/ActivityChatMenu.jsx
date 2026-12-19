@@ -44,6 +44,7 @@ export default function ActivityChatMenu({ message, isMine, raisedBy, onEdit, on
           variant="ghost"
           size="icon-sm"
           aria-label="Message actions"
+          disabled={reactMutation.isPending}
           className="relative text-muted-foreground after:absolute after:-inset-1"
         >
           <MoreVertical aria-hidden="true" />

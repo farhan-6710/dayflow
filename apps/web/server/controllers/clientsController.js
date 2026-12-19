@@ -4,8 +4,28 @@ import { isFilled } from "../isFilled";
 const COLUMNS = `id, owner_user_id, company_name, client_name, mobile_number, email, secondary_contact_name,
   secondary_contact_number, website_url, is_active, portal_enabled, auth_user_id, created_at, updated_at`;
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 // Emails are stored in lower case, and an empty one as null
 const cleanEmail = (email) => (isFilled(email) ? email.trim().toLowerCase() : null);
+
+// Why this client can't be saved, or null when it can. The form shows this text in a toast
+async function findProblem({ company_name, email }, userId) {
+  if (!isFilled(company_name)) return "Company name is required.";
+  if (!cleanEmail(email)) return null;
+  if (!EMAIL_PATTERN.test(cleanEmail(email))) return "Enter a valid email address.";
+  if (await isOwnEmail(email, userId)) return "This is your own email. You can't add yourself as a client.";
+  return null;
+}
+
+// Check if an email is the one the freelancer signs in with
+async function isOwnEmail(email, userId) {
+  const { rows } = await pool.query("SELECT 1 FROM auth.users WHERE id = $1 AND lower(email) = $2", [
+    userId,
+    cleanEmail(email),
+  ]);
+  return rows.length > 0;
+}
 
 // Get all clients
 export async function getClients(_req, res) {
@@ -29,7 +49,8 @@ export async function getClient(req, res) {
 export async function createClient(req, res) {
   const { company_name, client_name, mobile_number, email, secondary_contact_name, secondary_contact_number, website_url } =
     req.body;
-  if (!isFilled(company_name)) return res.status(400).json({ error: "Company name is required." });
+  const problem = await findProblem(req.body, res.locals.userId);
+  if (problem) return res.status(400).json({ error: problem });
 
   const { rows } = await pool.query(
     `INSERT INTO df_clients (owner_user_id, company_name, client_name, mobile_number, email,
@@ -45,7 +66,8 @@ export async function createClient(req, res) {
 export async function updateClient(req, res) {
   const { company_name, client_name, mobile_number, email, secondary_contact_name, secondary_contact_number, website_url, is_active } =
     req.body;
-  if (!isFilled(company_name)) return res.status(400).json({ error: "Company name is required." });
+  const problem = await findProblem(req.body, res.locals.userId);
+  if (problem) return res.status(400).json({ error: problem });
 
   const { rows } = await pool.query(
     `UPDATE df_clients
@@ -61,12 +83,16 @@ export async function updateClient(req, res) {
 
 // Give portal access. Only while the client still has the email the freelancer confirmed
 export async function givePortalAccess(req, res) {
+  if (await isOwnEmail(req.body.email, res.locals.userId)) {
+    return res.status(400).json({ error: "This is your own email. You can't give yourself portal access." });
+  }
+
   const { rows } = await pool.query(
     `UPDATE df_clients SET portal_enabled = true
      WHERE id = $1 AND owner_user_id = $2 AND email = $3 RETURNING ${COLUMNS}`,
     [req.params.id, res.locals.userId, req.body.email],
   );
-  if (!rows.length) return res.status(404).json({ error: "No client with this email." });
+  if (!rows.length) return res.status(404).json({ error: "The client's email has changed. Check it and try again." });
   res.json(rows[0]);
 }
 

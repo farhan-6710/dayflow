@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+// One choice of the date filter
 export default function DateFilterButton({ label, active, onClick }) {
   return (
     <Button

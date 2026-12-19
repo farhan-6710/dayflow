@@ -4,6 +4,7 @@ import DayflowImage from "@/components/shared/DayflowImage";
 import { Button } from "@/components/ui/button";
 import { BRAND_NAME } from "@/constants/brand/brandManifest";
 
+// Shown when a page crashes or the address does not exist
 export default function RouteErrorPage() {
   const error = useRouteError();
   console.error(error);

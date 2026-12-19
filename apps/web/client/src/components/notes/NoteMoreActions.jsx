@@ -30,7 +30,7 @@ export default function NoteMoreActions({ note, project }) {
       showToast("success", "Note duplicated.");
       navigate(buildProjectNotePath(project.id, copy.id));
     },
-    onError: () => showToast("error", "Couldn't duplicate the note. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
 
   // Unsaved changes are not copied, so ask about them first
@@ -45,6 +45,7 @@ export default function NoteMoreActions({ note, project }) {
     <>
       <RowActionsMenu
         label="More note actions"
+        isPending={duplicateMutation.isPending}
         actions={[
           ...(project.is_active ? [{ label: "Duplicate", icon: Copy, onSelect: duplicate }] : []),
           { label: "Delete", icon: Trash2, destructive: true, onSelect: () => setDeleteOpen(true) },

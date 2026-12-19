@@ -4,6 +4,7 @@ import { TASK_PRIORITY_LABELS, TASK_STATUS_LABELS } from "@/constants/tasks/task
 import { cn } from "@/lib/utils";
 import { formatTaskTimeRange } from "@/utils/tasks/taskTimeline";
 
+// One task on the week or day timeline
 export default function TaskBlock({ positioned, compact, onOpen }) {
   const { task, topPx, heightPx, leftPercent, widthPercent } = positioned;
   const range = formatTaskTimeRange(task.due_time);

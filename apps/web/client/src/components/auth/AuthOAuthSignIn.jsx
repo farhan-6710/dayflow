@@ -8,6 +8,7 @@ import { signInWithGoogle } from "@/utils/auth/signInWithGoogle";
 import { isDesktopApp } from "@/utils/shared/platform";
 import { showToast } from "@/utils/shared/showToast";
 
+// The "Continue with Google" button
 export default function AuthOAuthSignIn({ disabled = false, redirectPath, onError, onBeforeSignIn }) {
   const [loading, setLoading] = useState(false);
 

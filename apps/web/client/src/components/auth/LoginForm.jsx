@@ -13,6 +13,7 @@ import { saveSession } from "@/lib/session";
 import { login } from "@/services/auth/authService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 
+// The sign-in form with email and password
 export default function LoginForm({ authPath, homePath, showDemoLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

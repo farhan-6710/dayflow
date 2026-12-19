@@ -25,6 +25,7 @@ const getPeriodText = (filter) => {
   return filter.mode === "period" ? label.toLowerCase() : label;
 };
 
+// The number cards on the dashboard, for the chosen period
 export default function DashboardStats({ isLoading, tasks, projects, filter }) {
   // The numbers only count what was created in the chosen period
   const periodTasks = tasks.filter((task) => isInDateFilter(task.created_at, filter));

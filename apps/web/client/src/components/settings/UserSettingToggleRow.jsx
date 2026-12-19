@@ -11,7 +11,7 @@ import { showToast } from "@/utils/shared/showToast";
 // One on/off setting, saved to the account
 export default function UserSettingToggleRow({ settingKey }) {
   const queryClient = useQueryClient();
-  const { settings } = useUserSettings();
+  const { settings, isLoaded } = useUserSettings();
   const { label, description, onDetail, offDetail } = USER_SETTING_COPY[settingKey];
 
   // Show the new value everywhere at once
@@ -28,11 +28,9 @@ export default function UserSettingToggleRow({ settingKey }) {
       writeSavedSettings(saved);
       showToast("success", `${label} turned ${value ? "on" : "off"}`, { description: value ? onDetail : offDetail });
     },
-    onError: (_error, value) => {
+    onError: (error, value) => {
       changeShown(!value);
-      showToast("error", `Couldn't update ${label.toLowerCase()}`, {
-        description: "Your change wasn't saved. Check your connection and try again.",
-      });
+      showToast("error", error.message);
     },
   });
 
@@ -42,7 +40,7 @@ export default function UserSettingToggleRow({ settingKey }) {
       title={label}
       description={description}
       checked={settings[settingKey]}
-      disabled={saveMutation.isPending}
+      disabled={!isLoaded || saveMutation.isPending}
       onCheckedChange={(value) => saveMutation.mutate(value)}
     />
   );

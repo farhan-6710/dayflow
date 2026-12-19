@@ -10,6 +10,7 @@ import Reveal from "@/components/shared/Reveal";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
+// The freelancer's private notes about a client. The client never sees them
 export default function ClientChat({ client, messages }) {
   const listRef = useRef(null);
 

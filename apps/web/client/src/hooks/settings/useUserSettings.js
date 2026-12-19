@@ -9,6 +9,7 @@ import { readSavedSettings, writeSavedSettings } from "@/utils/settings/savedSet
 export function useUserSettings() {
   const { user } = useAuth();
 
+  // Fetch the settings using the settings API
   const query = useQuery({
     queryKey: QUERY_KEYS.USER_SETTINGS,
     queryFn: async () => {
@@ -21,5 +22,10 @@ export function useUserSettings() {
     staleTime: Infinity, // only this app changes them, so one load is enough
   });
 
-  return { settings: query.data ?? readSavedSettings(), isError: query.isError, refetch: query.refetch };
+  return {
+    settings: query.data ?? readSavedSettings(),
+    isLoaded: Boolean(query.data),
+    isError: query.isError,
+    refetch: query.refetch,
+  };
 }

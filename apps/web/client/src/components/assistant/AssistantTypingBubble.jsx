@@ -1,6 +1,7 @@
 import AssistantAvatar from "@/components/assistant/AssistantAvatar";
 import { ASSISTANT_NAME } from "@/constants/assistant/assistantSuggestions";
 
+// The moving dots while Flowy thinks
 export default function AssistantTypingBubble() {
   return (
     <div className="flex animate-message-in items-end gap-2" role="status" aria-label={`${ASSISTANT_NAME} is thinking`}>

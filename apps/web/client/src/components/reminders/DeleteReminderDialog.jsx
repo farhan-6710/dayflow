@@ -5,6 +5,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteReminder } from "@/services/reminders/remindersService";
 import { showToast } from "@/utils/shared/showToast";
 
+// Asks before a reminder is deleted
 export default function DeleteReminderDialog({ reminder, onClose }) {
   const queryClient = useQueryClient();
 
@@ -16,7 +17,7 @@ export default function DeleteReminderDialog({ reminder, onClose }) {
       showToast("success", "Reminder deleted.");
       onClose();
     },
-    onError: () => showToast("error", "Couldn't delete the reminder. Please try again."),
+    onError: (error) => showToast("error", error.message),
   });
 
   return (

@@ -1,4 +1,4 @@
-import { MoreVertical } from "lucide-react";
+import { Loader2, MoreVertical } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -9,14 +9,15 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { stopDirectoryRowNav } from "@/utils/shared/directoryTableRow";
 
+// isPending: an action is being saved, so the menu shows a spinner
 /** Kebab menu for a list row. Clicks stay here (menu portals still bubble through React) so the row doesn't open. */
-export default function RowActionsMenu({ label, actions }) {
+export default function RowActionsMenu({ label, actions, isPending = false }) {
   return (
     <div onClick={stopDirectoryRowNav} onKeyDown={(event) => event.stopPropagation()}>
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon-lg" className="text-muted-foreground" aria-label={label}>
-            <MoreVertical aria-hidden="true" />
+          <Button variant="ghost" size="icon-lg" className="text-muted-foreground" aria-label={label} disabled={isPending}>
+            {isPending ? <Loader2 className="animate-spin" aria-hidden="true" /> : <MoreVertical aria-hidden="true" />}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">

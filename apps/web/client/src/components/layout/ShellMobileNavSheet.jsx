@@ -1,6 +1,7 @@
 import ShellSidebarContent from "@/components/layout/ShellSidebarContent";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 
+// The sidebar as a slide-in sheet, on small screens
 export default function ShellMobileNavSheet({ config, open, onOpenChange, description }) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>

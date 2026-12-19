@@ -9,6 +9,7 @@ import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 import { getWeeklyInsights } from "@/utils/dashboard/weeklyInsights";
 
+// This week compared with last week
 export default function WeeklyInsightsCard({ isLoading, tasks }) {
   const insights = getWeeklyInsights(tasks);
 

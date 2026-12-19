@@ -15,7 +15,7 @@ export default function ClientProtectedRoute() {
   const { loading, user, isPasswordRecovery } = useAuth();
   const location = useLocation();
 
-  // Check that this user is someone's client, and connect them the first time
+  // Ask the portal API if this user is someone's client. The first time, it also connects them
   const portalAccess = useQuery({
     queryKey: QUERY_KEYS.PORTAL_ACCESS,
     queryFn: linkPortalUser,

@@ -4,6 +4,7 @@ import Reveal from "@/components/shared/Reveal";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
+// One panel of unread notifications, or its empty message
 export default function NotificationList({ title, notifications, emptyLabel }) {
   return (
     <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>

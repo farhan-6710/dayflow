@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 
+// Filled by UnsavedChangesProvider. Forms tell it when they have unsaved changes
 export const UnsavedChangesContext = createContext(null);
 
 export function useUnsavedChangesContext() {

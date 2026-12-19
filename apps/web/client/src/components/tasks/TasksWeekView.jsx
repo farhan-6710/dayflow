@@ -26,6 +26,7 @@ export default function TasksWeekView({ cursor, selectedDate, tasksByDate, onSel
   const tasksFor = (day) => tasksByDate.get(serializeDateValue(day)) ?? [];
   const hasUntimed = days.some((day) => untimedTasks(tasksFor(day)).length > 0);
 
+  // Start at the working hours instead of midnight
   useEffect(() => {
     scrollerRef.current?.scrollTo({ top: (TIMELINE_SCROLL_HOUR - TIMELINE_START_HOUR) * TIMELINE_HOUR_HEIGHT_PX });
   }, []);
