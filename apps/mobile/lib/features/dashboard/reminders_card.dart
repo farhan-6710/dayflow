@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:dayflow/features/dashboard/home_queries.dart';
 import 'package:dayflow/features/reminders/reminder_form.dart';
 import 'package:dayflow/features/reminders/reminder_icon.dart';
+import 'package:dayflow/features/reminders/reminder_menu.dart';
 import 'package:dayflow/features/reminders/reminder_schedule.dart';
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
@@ -12,6 +13,7 @@ import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/form_sheet.dart';
 import 'package:dayflow/widgets/section_card.dart';
 import 'package:dayflow/widgets/section_empty.dart';
+import 'package:dayflow/widgets/soft_chip.dart';
 
 /// The next few reminders, and when each one alerts.
 class RemindersCard extends StatelessWidget {
@@ -48,29 +50,33 @@ class RemindersCard extends StatelessWidget {
         if (alerts.isEmpty) const SectionEmpty('Nothing will alert you.'),
         for (final (reminder, _) in alerts.take(_maxRows))
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpace.lg,
-              vertical: AppSpace.sm,
+            padding: const EdgeInsets.fromLTRB(
+              AppSpace.lg,
+              AppSpace.sm,
+              0,
+              AppSpace.sm,
             ),
             child: Row(
               spacing: AppSpace.md,
               children: [
                 const ReminderIcon(),
                 Expanded(
-                  child: Text(
-                    reminder.title,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.body.copyWith(
-                      color: palette.foreground,
-                    ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: AppSpace.xs,
+                    children: [
+                      Text(
+                        reminder.title,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.body.copyWith(
+                          color: palette.foreground,
+                        ),
+                      ),
+                      SoftChip(nextReminderTime(reminder, now)),
+                    ],
                   ),
                 ),
-                Text(
-                  nextReminderTime(reminder, now),
-                  style: AppTextStyles.bodySmall.copyWith(
-                    color: palette.mutedForeground,
-                  ),
-                ),
+                ReminderMenu(reminder: reminder),
               ],
             ),
           ),

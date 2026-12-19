@@ -34,8 +34,8 @@ class DayArc extends StatelessWidget {
             center: center,
             radius: radius,
             passed: passed,
-            track: palette.foreground.withValues(alpha: 0.16),
-            accent: palette.chartAccent,
+            track: palette.foreground.withValues(alpha: 0.2),
+            accent: palette.accent,
           ),
           child: Stack(
             children: [
@@ -44,11 +44,11 @@ class DayArc extends StatelessWidget {
                 top: spot.dy - _iconSize / 2,
                 child: CircleAvatar(
                   radius: _iconSize / 2,
-                  backgroundColor: palette.chartAccent,
+                  backgroundColor: palette.accent,
                   child: Icon(
                     isDay ? Icons.light_mode_rounded : Icons.nightlight_round,
                     size: 13,
-                    color: Colors.white,
+                    color: palette.onAccent,
                   ),
                 ),
               ),

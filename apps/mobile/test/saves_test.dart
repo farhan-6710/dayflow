@@ -50,4 +50,22 @@ void main() {
     );
     expect(server.requests.where((name) => name.startsWith('PUT')), isEmpty);
   });
+
+  testWidgets('tasks and reminders can be changed on Home', (tester) async {
+    useSize(tester, const Size(390, 1600));
+    final server = FakeServer();
+    await enterApp(tester, server: server);
+    await rowAction(tester, 'Dinner Time', 'Edit');
+    expect(find.text('Edit reminder'), findsOneWidget);
+    Navigator.of(tester.element(find.text('Edit reminder'))).pop();
+    await tester.pumpAndSettle();
+
+    await rowAction(tester, 'Dinner Time', 'Delete');
+    await rowAction(tester, 'Reply to client emails', 'Delete');
+    final deletes = server.requests.where((name) => name.startsWith('DELETE'));
+    expect(deletes, [
+      startsWith('DELETE /reminders/'),
+      startsWith('DELETE /tasks/'),
+    ]);
+  });
 }

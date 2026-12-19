@@ -1,37 +1,52 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/theme/app_colors.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/theme/app_theme.dart';
+import 'package:dayflow/widgets/banner_art.dart';
 import 'package:dayflow/widgets/page_scaffold.dart';
+import 'package:dayflow/widgets/page_top_bar.dart';
 
-/// The charcoal top of a page, one piece with the bar above it. It is dark in
-/// both themes, so everything inside uses the dark one.
+/// The top of a page, one piece with the bar above it: the colour of a card
+/// with waves in it, and a thin border with round corners at the bottom.
 class PageBanner extends StatelessWidget {
-  const PageBanner({super.key, required this.child});
+  const PageBanner({super.key, this.isBelowBar = true, required this.child});
 
+  /// False on Sign in, which has no bar.
+  final bool isBelowBar;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final side = PageScaffold.sideOf(context);
+    final palette = context.palette;
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.banner,
-        borderRadius: BorderRadius.vertical(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: palette.card,
+        border: Border(bottom: BorderSide(color: palette.border)),
+        borderRadius: const BorderRadius.vertical(
           bottom: Radius.circular(AppRadius.banner),
         ),
       ),
-      padding: EdgeInsets.fromLTRB(side, AppSpace.sm, side, AppSpace.lg),
-      child: SafeArea(
-        top: false,
-        bottom: false,
-        child: Theme(
-          data: AppTheme.dark,
-          child: Material(type: MaterialType.transparency, child: child),
-        ),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: BannerArt(
+              from:
+                  BannerArt.statusBarOf(context) +
+                  (isBelowBar ? PageTopBar.height : 0),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(side, AppSpace.sm, side, AppSpace.lg),
+            child: SafeArea(
+              top: false,
+              bottom: false,
+              child: Material(type: MaterialType.transparency, child: child),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -71,7 +86,7 @@ class BannerTitle extends StatelessWidget {
               Text(
                 summary,
                 style: AppTextStyles.label.copyWith(
-                  color: palette.foreground.withValues(alpha: 0.75),
+                  color: palette.foreground.withValues(alpha: 0.85),
                 ),
               ),
             ],

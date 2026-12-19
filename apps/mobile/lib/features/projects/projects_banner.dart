@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/models/project.dart';
-import 'package:dayflow/theme/app_colors.dart';
+import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/page_banner.dart';
 
 /// The banner of Projects: how many are active, and for how many clients,
@@ -66,12 +66,12 @@ class _Colours extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: project.color,
                     shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.banner, width: 3),
+                    border: Border.all(color: context.palette.card, width: 3),
                   ),
                   child: Text(
                     project.name.characters.first.toUpperCase(),
                     textScaler: TextScaler.noScaling,
-                    style: const TextStyle(color: Colors.white, fontSize: 15),
+                    style: const TextStyle(color: Colors.white, fontSize: 16),
                   ),
                 ),
               ),

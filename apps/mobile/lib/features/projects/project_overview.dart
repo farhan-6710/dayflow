@@ -33,11 +33,13 @@ class ProjectOverview extends StatelessWidget {
           children: [
             DetailRow(
               icon: Icons.toggle_on_rounded,
+              color: project.color,
               label: 'Status',
               value: project.isActive ? 'Active' : 'Inactive',
             ),
             DetailRow(
               icon: Icons.people_outline_rounded,
+              color: project.color,
               label: 'Project for',
               value: project.clientName,
             ),
@@ -49,11 +51,13 @@ class ProjectOverview extends StatelessWidget {
                   children: [
                     DetailRow(
                       icon: Icons.checklist_rounded,
+                      color: project.color,
                       label: 'Client tasks',
                       value: _count(activities.data!.whereType<ActivityTask>()),
                     ),
                     DetailRow(
                       icon: Icons.videocam_rounded,
+                      color: project.color,
                       label: 'Meetings',
                       value: _count(
                         activities.data!.whereType<ActivityMeeting>(),
@@ -64,11 +68,13 @@ class ProjectOverview extends StatelessWidget {
               ),
             DetailRow(
               icon: Icons.today_rounded,
+              color: project.color,
               label: 'Created',
               value: DateFormatters.mediumDate(project.createdAt),
             ),
             DetailRow(
               icon: Icons.schedule_rounded,
+              color: project.color,
               label: 'Last updated',
               value: DateFormatters.mediumDate(project.updatedAt),
             ),

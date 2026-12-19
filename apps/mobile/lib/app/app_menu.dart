@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/app/app_tab.dart';
@@ -33,58 +32,54 @@ class AppMenu extends StatelessWidget {
       onSelect(tab);
     }
 
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      // Light icons on the dark header
-      value: SystemUiOverlayStyle.light,
-      child: Drawer(
-        width: _width,
-        backgroundColor: palette.card,
-        clipBehavior: Clip.antiAlias,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.horizontal(left: Radius.circular(24)),
-        ),
-        child: CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(
-              child: MenuHeader(onOpenProfile: () => open(AppTab.profile)),
-            ),
-            // Fills the sheet, so Sign out sits at the bottom
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: SafeArea(
-                top: false,
-                left: false,
-                minimum: const EdgeInsets.all(AppSpace.md),
-                child: Column(
-                  children: [
-                    MenuPages(current: current, onOpen: open),
-                    const Divider(height: AppSpace.xxl),
-                    const _DarkModeRow(),
-                    MenuRow(
-                      icon: AppIcons.settings,
-                      label: 'Settings',
-                      onTap: () {
-                        navigator.pop();
-                        navigator.push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => const SettingsScreen(),
-                          ),
-                        );
-                      },
-                    ),
-                    const Spacer(),
-                    const SizedBox(height: AppSpace.sm),
-                    const MenuRow(
-                      icon: AppIcons.signOut,
-                      label: 'Sign out',
-                      onTap: logout,
-                    ),
-                  ],
-                ),
+    return Drawer(
+      width: _width,
+      backgroundColor: palette.card,
+      // Square corners, and a thin line where the sheet meets the page
+      shape: Border(left: BorderSide(color: palette.border)),
+      child: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: MenuHeader(onOpenProfile: () => open(AppTab.profile)),
+          ),
+          // Fills the sheet, so Sign out sits at the bottom
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: SafeArea(
+              top: false,
+              left: false,
+              minimum: const EdgeInsets.all(AppSpace.md),
+              child: Column(
+                children: [
+                  MenuPages(current: current, onOpen: open),
+                  const Divider(height: AppSpace.xxl),
+                  const _DarkModeRow(),
+                  MenuRow(
+                    icon: AppIcons.settings,
+                    label: 'Settings',
+                    note: 'Appearance, email and password',
+                    onTap: () {
+                      navigator.pop();
+                      navigator.push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const SettingsScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                  const Spacer(),
+                  const Divider(height: AppSpace.xxl),
+                  const MenuRow(
+                    icon: AppIcons.signOut,
+                    label: 'Sign out',
+                    note: 'Only on this phone',
+                    onTap: logout,
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -96,7 +91,6 @@ class _DarkModeRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final themeMode = AppDataScope.of(context).themeMode;
     void toggle() =>
@@ -104,13 +98,9 @@ class _DarkModeRow extends StatelessWidget {
     return MenuRow(
       icon: AppIcons.darkMode,
       label: 'Dark mode',
+      note: 'Use the dark theme',
       onTap: toggle,
-      trailing: Switch(
-        value: isDark,
-        onChanged: (_) => toggle(),
-        activeThumbColor: palette.primaryForeground,
-        activeTrackColor: palette.primary,
-      ),
+      trailing: Switch(value: isDark, onChanged: (_) => toggle()),
     );
   }
 }

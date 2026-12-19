@@ -101,8 +101,6 @@ class _ProjectFormState extends State<ProjectForm> {
           value: _isActive,
           onChanged: (isActive) => setState(() => _isActive = isActive),
           contentPadding: EdgeInsets.zero,
-          activeThumbColor: palette.primaryForeground,
-          activeTrackColor: palette.primary,
           title: Text(
             'Active',
             style: AppTextStyles.body.copyWith(color: palette.foreground),

@@ -91,6 +91,7 @@ class _MessageComposerState extends State<MessageComposer> {
           onPressed: _busy ? null : _send,
           icon: Icon(
             widget.isEditing ? Icons.check_rounded : Icons.send_rounded,
+            color: palette.primaryForeground,
           ),
         ),
       ],

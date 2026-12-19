@@ -69,7 +69,7 @@ class SignInActions extends StatelessWidget {
           style: FilledButton.styleFrom(
             minimumSize: size,
             backgroundColor: palette.success,
-            foregroundColor: palette.successForeground,
+            foregroundColor: Colors.white,
           ),
           iconAlignment: IconAlignment.end,
           icon: const Icon(Icons.arrow_forward_rounded, size: 20),
@@ -87,7 +87,6 @@ class SignInActions extends StatelessWidget {
             ),
             TextButton(
               onPressed: isBusy ? null : onCreateAccount,
-              style: TextButton.styleFrom(foregroundColor: palette.foreground),
               child: Text(
                 'Create an account',
                 style: AppTextStyles.label.copyWith(

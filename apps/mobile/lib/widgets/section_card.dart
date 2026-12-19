@@ -94,8 +94,6 @@ class SectionCard extends StatelessWidget {
               style: TextButton.styleFrom(
                 minimumSize: const Size.fromHeight(AppSizes.tapTarget),
                 shape: const RoundedRectangleBorder(),
-                foregroundColor: palette.foreground,
-                textStyle: AppTextStyles.label,
               ),
               child: Text(footer),
             ),

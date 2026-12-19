@@ -26,8 +26,6 @@ class PreferenceToggle extends StatelessWidget {
       onChanged: onChanged,
       contentPadding: EdgeInsets.zero,
       visualDensity: const VisualDensity(vertical: -3),
-      activeThumbColor: palette.primaryForeground,
-      activeTrackColor: palette.primary,
       title: Text(
         label,
         style: AppTextStyles.body.copyWith(color: palette.foreground),

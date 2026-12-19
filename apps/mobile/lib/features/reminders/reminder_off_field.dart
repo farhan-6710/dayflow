@@ -68,8 +68,6 @@ class _ReminderOffFieldState extends State<ReminderOffField> {
           value: widget.isOff,
           onChanged: (value) => widget.onChanged(value, value ? date : null),
           contentPadding: EdgeInsets.zero,
-          activeThumbColor: palette.primaryForeground,
-          activeTrackColor: palette.primary,
           title: Text(
             'Turn off for now',
             style: AppTextStyles.body.copyWith(color: palette.foreground),

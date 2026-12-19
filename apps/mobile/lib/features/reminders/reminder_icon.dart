@@ -5,7 +5,7 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/app_icon.dart';
 
-/// The bell in a warm tile, before a reminder.
+/// The bell in a thin border, before a reminder.
 class ReminderIcon extends StatelessWidget {
   const ReminderIcon({super.key});
 
@@ -17,10 +17,10 @@ class ReminderIcon extends StatelessWidget {
       height: 36,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: palette.tileWarm,
+        border: Border.all(color: palette.border),
         borderRadius: BorderRadius.circular(AppRadius.control),
       ),
-      child: AppIcon(AppIcons.reminders, size: 20, color: palette.foreground),
+      child: AppIcon(AppIcons.reminders, size: 20, color: palette.accentText),
     );
   }
 }

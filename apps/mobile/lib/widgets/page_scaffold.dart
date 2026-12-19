@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/page_top_bar.dart';
 
 /// One page: a fixed top bar, an optional banner, then the content. On the
-/// banner the bar is charcoal too. Once the banner has scrolled away, the bar
+/// banner the bar has its colour too. Once the banner has scrolled away, the bar
 /// takes the colour of the page and gets a line under it.
 class PageScaffold extends StatefulWidget {
   const PageScaffold({
@@ -44,12 +45,12 @@ class _PageScaffoldState extends State<PageScaffold> {
   final _bannerKey = GlobalKey();
   bool _isScrolled = false;
 
-  /// Whether the content has passed under the bar: the whole banner but its
-  /// round corners, or the first pixel on a page without one.
+  /// Whether the content has passed under the bar: the whole banner, or the
+  /// first pixel on a page without one.
   bool _onScroll(ScrollNotification notification) {
     if (notification.depth != 0) return false;
     final banner = _bannerKey.currentContext?.size?.height;
-    final limit = banner == null ? 0 : banner - AppRadius.banner;
+    final limit = banner ?? 0;
     final isScrolled = notification.metrics.pixels > limit;
     if (isScrolled != _isScrolled) setState(() => _isScrolled = isScrolled);
     return false;
@@ -97,7 +98,11 @@ class _PageScaffoldState extends State<PageScaffold> {
             onNotification: _onScroll,
             child: onRefresh == null
                 ? list
-                : RefreshIndicator(onRefresh: onRefresh, child: list),
+                : RefreshIndicator(
+                    color: context.palette.accent,
+                    onRefresh: onRefresh,
+                    child: list,
+                  ),
           ),
         ),
       ],

@@ -7,8 +7,7 @@ import 'package:dayflow/features/dashboard/home_queries.dart';
 import 'package:dayflow/features/reminders/reminder_schedule.dart';
 import 'package:dayflow/features/tasks/task_queries.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/widgets/soft_chip.dart';
 
 /// The main pages, each with one line on what is going on there.
 class MenuPages extends StatelessWidget {
@@ -37,7 +36,7 @@ class MenuPages extends StatelessWidget {
                   isSelected: tab == current,
                   onTap: () => onOpen(tab),
                   trailing: tab == AppTab.tasks && overdue > 0
-                      ? _Badge('$overdue overdue')
+                      ? SoftChip('$overdue overdue')
                       : null,
                 ),
           ],
@@ -70,28 +69,5 @@ class MenuPages extends StatelessWidget {
       case AppTab.profile:
         return null;
     }
-  }
-}
-
-/// A small coral label for what needs attention.
-class _Badge extends StatelessWidget {
-  const _Badge(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.palette;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm, vertical: 2),
-      decoration: BoxDecoration(
-        color: palette.chartAccent.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-      ),
-      child: Text(
-        text,
-        style: AppTextStyles.caption.copyWith(color: palette.foreground),
-      ),
-    );
   }
 }

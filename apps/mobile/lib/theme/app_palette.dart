@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Every DayFlow colour token, attached to the theme as an extension.
+/// Every DayFlow colour token, attached to the theme as an extension. Both
+/// themes fill in the same names, so a widget never asks which one is on.
 /// Widgets read them through `context.palette`; the values are in `app_colors.dart`.
 class AppPalette extends ThemeExtension<AppPalette> {
   const AppPalette({
@@ -10,57 +11,59 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.primary,
     required this.primaryForeground,
     required this.secondary,
-    required this.muted,
     required this.mutedForeground,
     required this.border,
     required this.accent,
-    required this.destructive,
-    required this.chartAccent,
-    required this.chartPrevious,
+    required this.onAccent,
+    required this.accentText,
+    required this.accentSoft,
     required this.success,
-    required this.successForeground,
     required this.successText,
-    required this.insightUp,
-    required this.insightUpBg,
-    required this.insightUpBorder,
-    required this.insightDown,
-    required this.insightDownBg,
-    required this.insightDownBorder,
-    required this.tileWarm,
+    required this.destructive,
   });
 
+  /// The page.
   final Color background;
+
+  /// Text and icons.
   final Color foreground;
+
+  /// Cards, sheets, menus, dialogs and the bottom bar.
   final Color card;
+
+  /// Main buttons and chosen weekdays.
   final Color primary;
   final Color primaryForeground;
+
+  /// Quiet fills.
   final Color secondary;
-  final Color muted;
+
+  /// Small and secondary text.
   final Color mutedForeground;
   final Color border;
-  final Color accent;
-  final Color destructive;
-  final Color chartAccent;
-  final Color chartPrevious;
-  final Color success;
-  final Color successForeground;
-  final Color successText;
-  final Color insightUp;
-  final Color insightUpBg;
-  final Color insightUpBorder;
-  final Color insightDown;
-  final Color insightDownBg;
-  final Color insightDownBorder;
 
-  /// Peach icon tile for reminders. Not in theme.json: the reference needs it.
-  final Color tileWarm;
+  /// The brand coral: the open page, the `+`. The same in both themes.
+  final Color accent;
+
+  /// Text and icons on `accent`. White is too faint there.
+  final Color onAccent;
+
+  /// Coral that reads as small text.
+  final Color accentText;
+
+  /// A coral tint. Only behind a chip.
+  final Color accentSoft;
+  final Color success;
+
+  /// Green that reads as small text and dots.
+  final Color successText;
+  final Color destructive;
 
   // Required by ThemeExtension. Nothing overrides single tokens, so it returns itself.
   @override
   AppPalette copyWith() => this;
 
   // Blends every token, so a theme switch animates smoothly.
-
   @override
   AppPalette lerp(AppPalette? other, double t) {
     if (other == null) return this;
@@ -72,23 +75,15 @@ class AppPalette extends ThemeExtension<AppPalette> {
       primary: mix(primary, other.primary),
       primaryForeground: mix(primaryForeground, other.primaryForeground),
       secondary: mix(secondary, other.secondary),
-      muted: mix(muted, other.muted),
       mutedForeground: mix(mutedForeground, other.mutedForeground),
       border: mix(border, other.border),
       accent: mix(accent, other.accent),
-      destructive: mix(destructive, other.destructive),
-      chartAccent: mix(chartAccent, other.chartAccent),
-      chartPrevious: mix(chartPrevious, other.chartPrevious),
+      onAccent: mix(onAccent, other.onAccent),
+      accentText: mix(accentText, other.accentText),
+      accentSoft: mix(accentSoft, other.accentSoft),
       success: mix(success, other.success),
-      successForeground: mix(successForeground, other.successForeground),
       successText: mix(successText, other.successText),
-      insightUp: mix(insightUp, other.insightUp),
-      insightUpBg: mix(insightUpBg, other.insightUpBg),
-      insightUpBorder: mix(insightUpBorder, other.insightUpBorder),
-      insightDown: mix(insightDown, other.insightDown),
-      insightDownBg: mix(insightDownBg, other.insightDownBg),
-      insightDownBorder: mix(insightDownBorder, other.insightDownBorder),
-      tileWarm: mix(tileWarm, other.tileWarm),
+      destructive: mix(destructive, other.destructive),
     );
   }
 }

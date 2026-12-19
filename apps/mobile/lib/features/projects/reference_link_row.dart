@@ -48,7 +48,7 @@ class ReferenceLinkRow extends StatelessWidget {
         child: Row(
           spacing: AppSpace.md,
           children: [
-            Icon(Icons.link_rounded, color: palette.mutedForeground),
+            Icon(Icons.link_rounded, color: palette.accentText),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

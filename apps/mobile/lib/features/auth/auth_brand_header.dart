@@ -12,6 +12,7 @@ class AuthBrandHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PageBanner(
+      isBelowBar: false,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: AppSpace.md,

@@ -63,8 +63,8 @@ class ActivityRow extends StatelessWidget {
                   label: activity.status.label,
                   color: switch (activity.status) {
                     ActivityStatus.pending => palette.mutedForeground,
-                    ActivityStatus.inProgress => palette.chartAccent,
-                    ActivityStatus.completed => palette.success,
+                    ActivityStatus.inProgress => palette.accent,
+                    ActivityStatus.completed => palette.successText,
                   },
                 ),
                 Text(

@@ -1,9 +1,7 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/theme/app_colors.dart';
 import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/theme/app_theme.dart';
+import 'package:dayflow/widgets/banner_art.dart';
 import 'package:dayflow/widgets/top_bar_content.dart';
 
 /// The bar on top: the brand and the menu on the main pages, or a back arrow
@@ -20,10 +18,13 @@ class PageTopBar extends StatelessWidget {
 
   static const _change = Duration(milliseconds: 200);
 
+  /// Below the status bar, with the line.
+  static const double height = TopBarContent.height + 1;
+
   final String? title;
   final List<Widget> actions;
 
-  /// Charcoal with light text, as one piece with the banner under it.
+  /// Shows the waves, as one piece with the banner under it.
   final bool isOnBanner;
 
   /// A thin line at the bottom, while content is scrolled under the bar.
@@ -31,42 +32,30 @@ class PageTopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Our own two themes: the fade can't mix in the one from `Theme.of`
-    final isDark =
-        isOnBanner || Theme.of(context).brightness == Brightness.dark;
-    final theme = isDark ? AppTheme.dark : AppTheme.light;
     final palette = context.palette;
-    final icons = isDark
-        ? SystemUiOverlayStyle.light
-        : SystemUiOverlayStyle.dark;
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: icons.copyWith(statusBarColor: Colors.transparent),
-      child: AnimatedContainer(
-        duration: _change,
-        decoration: BoxDecoration(
-          color: isOnBanner ? AppColors.banner : palette.background,
-          border: Border(
-            bottom: BorderSide(
-              color: hasLine
-                  ? palette.border
-                  : isOnBanner
-                  ? AppColors.banner
-                  : palette.background,
-            ),
-          ),
+    final color = isOnBanner ? palette.card : palette.background;
+    return AnimatedContainer(
+      duration: _change,
+      decoration: BoxDecoration(
+        color: color,
+        border: Border(
+          bottom: BorderSide(color: hasLine ? palette.border : color),
         ),
-        child: SafeArea(
-          bottom: false,
-          child: AnimatedTheme(
-            data: theme,
-            duration: _change,
+      ),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          // One more pixel, so no gap shows above the banner
+          Positioned.fill(bottom: -2, child: BannerArt(isVisible: isOnBanner)),
+          SafeArea(
+            bottom: false,
             child: TopBarContent(
               title: title,
               actions: actions,
-              showTitle: !isOnBanner,
+              isOnBanner: isOnBanner,
             ),
           ),
-        ),
+        ],
       ),
     );
   }

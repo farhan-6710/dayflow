@@ -94,6 +94,13 @@ void main() {
     await tester.tap(find.byTooltip('Open menu').hitTestable());
     await tester.pumpAndSettle();
     expect(find.text('1 left today'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(Drawer),
+        matching: find.text('1 of 2 done'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('1 overdue'), findsOneWidget);
     expect(find.text('13 active'), findsOneWidget);
 

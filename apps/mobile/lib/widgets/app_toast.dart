@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 
@@ -19,13 +20,15 @@ void showToastIn(
     ..showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: palette.primary,
+        backgroundColor: palette.card,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.control),
+          side: BorderSide(color: palette.border),
+        ),
         duration: const Duration(seconds: 2),
         content: Text(
           message,
-          style: AppTextStyles.bodySmall.copyWith(
-            color: palette.primaryForeground,
-          ),
+          style: AppTextStyles.bodySmall.copyWith(color: palette.foreground),
         ),
       ),
     );

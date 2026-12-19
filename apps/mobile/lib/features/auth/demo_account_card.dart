@@ -31,7 +31,7 @@ class DemoAccountCard extends StatelessWidget {
                 child: Text(
                   'Just looking around?',
                   style: AppTextStyles.cardTitle.copyWith(
-                    color: palette.success,
+                    color: palette.successText,
                   ),
                 ),
               ),
@@ -75,7 +75,7 @@ class _Credential extends StatelessWidget {
         Expanded(
           child: Text(
             value,
-            style: AppTextStyles.label.copyWith(color: palette.chartAccent),
+            style: AppTextStyles.label.copyWith(color: palette.accentText),
           ),
         ),
       ],

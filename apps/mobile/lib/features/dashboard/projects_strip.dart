@@ -36,10 +36,6 @@ class ProjectsStrip extends StatelessWidget {
           title: 'Recent projects',
           trailing: TextButton(
             onPressed: onOpenAll,
-            style: TextButton.styleFrom(
-              foregroundColor: context.palette.foreground,
-              textStyle: AppTextStyles.label,
-            ),
             child: const Text('See all', semanticsLabel: 'See all projects'),
           ),
         ),
@@ -72,6 +68,7 @@ class _ProjectTile extends StatelessWidget {
     return SizedBox(
       width: 152,
       child: AppCard(
+        tint: project.color,
         child: InkWell(
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(

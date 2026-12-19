@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
 
@@ -41,15 +40,13 @@ class AppRowMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
     final extra = this.extra;
     return PopupMenuButton<VoidCallback>(
       tooltip: 'Actions for $itemName',
-      icon: Icon(Icons.more_vert_rounded, size: 22, color: palette.foreground),
-      color: palette.card,
-      surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.control),
+      icon: Icon(
+        Icons.more_vert_rounded,
+        size: 22,
+        color: context.palette.foreground,
       ),
       constraints: const BoxConstraints(minWidth: 140),
       padding: EdgeInsets.zero,

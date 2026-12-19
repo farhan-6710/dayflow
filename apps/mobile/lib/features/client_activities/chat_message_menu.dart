@@ -47,7 +47,6 @@ class ChatMessageMenu extends StatelessWidget {
     return PopupMenuButton<VoidCallback>(
       tooltip: 'Message actions',
       icon: Icon(Icons.more_vert_rounded, color: palette.mutedForeground),
-      color: palette.card,
       // Wide enough for every reaction side by side.
       constraints: BoxConstraints.tightFor(
         width: AppSizes.tapTarget * ActivityMessage.reactionChoices.length,
@@ -67,7 +66,7 @@ class ChatMessageMenu extends StatelessWidget {
                       : 'React $emoji',
                   style: IconButton.styleFrom(
                     backgroundColor: emoji == message.myReaction
-                        ? palette.accent
+                        ? palette.secondary
                         : null,
                   ),
                   onPressed: () =>

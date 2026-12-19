@@ -4,11 +4,13 @@ import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/dashboard/todo_form.dart';
 import 'package:dayflow/models/todo.dart';
 import 'package:dayflow/services/todo_service.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_row_menu.dart';
 import 'package:dayflow/widgets/form_sheet.dart';
 import 'package:dayflow/widgets/save_with_toast.dart';
+import 'package:dayflow/widgets/soft_chip.dart';
 
 /// One todo: checkbox, title and details, the row menu and the drag handle.
 class TodoRow extends StatelessWidget {
@@ -41,12 +43,7 @@ class TodoRow extends StatelessWidget {
     final dragIndex = this.dragIndex;
     return Row(
       children: [
-        Checkbox(
-          value: todo.isDone,
-          activeColor: palette.primary,
-          checkColor: palette.primaryForeground,
-          onChanged: (_) => _tick(context),
-        ),
+        Checkbox(value: todo.isDone, onChanged: (_) => _tick(context)),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -72,6 +69,12 @@ class TodoRow extends StatelessWidget {
             ],
           ),
         ),
+        // Its place, because the list is in the order you drag it
+        if (dragIndex != null)
+          Padding(
+            padding: const EdgeInsets.only(left: AppSpace.sm),
+            child: SoftChip('${dragIndex + 1}'),
+          ),
         AppRowMenu(
           itemName: todo.title,
           onEdit: () => showFormSheet(

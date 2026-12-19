@@ -2,12 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/theme/app_palette.dart';
 
-/// Values from shared/brand/theme.json. This is the only file with theme hex values.
+/// The values of both themes. They come from shared/brand/theme.json, but for
+/// `onAccent`, `accentText` and `accentSoft`, which only the app has. This is the
+/// only file with theme hex values.
 abstract final class AppColors {
-  /// The banner on Home and the top of the menu: the same charcoal in both
-  /// themes.
-  static const banner = Color(0xFF2E2E2E);
-
   static const light = AppPalette(
     background: Color(0xFFE9E4D8),
     foreground: Color(0xFF1E1E1E),
@@ -15,23 +13,15 @@ abstract final class AppColors {
     primary: Color(0xFF2E2E2E),
     primaryForeground: Color(0xFFE6E4D7),
     secondary: Color(0xFFD8D2C4),
-    muted: Color(0xFFCFC8B8),
     mutedForeground: Color(0xFF5E5A52),
     border: Color(0xFFD2CBBB),
-    accent: Color(0xFFE6E4D7),
-    destructive: Color(0xFFDC2626),
-    chartAccent: Color(0xFFF26A4B),
-    chartPrevious: Color(0xFF5E5A52),
+    accent: Color(0xFFF26A4B),
+    onAccent: Color(0xFF1E1E1E),
+    accentText: Color(0xFFA83F0E),
+    accentSoft: Color(0xFFF8DFD0),
     success: Color(0xFF21763C),
-    successForeground: Color(0xFFF6FCF6),
     successText: Color(0xFF0B5D2A),
-    insightUp: Color(0xFF2E513B),
-    insightUpBg: Color(0xFFDFECE1),
-    insightUpBorder: Color(0xFFBDD0C0),
-    insightDown: Color(0xFF77473A),
-    insightDownBg: Color(0xFFF9E9E2),
-    insightDownBorder: Color(0xFFE6CABE),
-    tileWarm: Color(0xFFF8DFD0),
+    destructive: Color(0xFFDC2626),
   );
 
   static const dark = AppPalette(
@@ -40,23 +30,15 @@ abstract final class AppColors {
     card: Color(0xFF1C1C1C),
     primary: Color(0xFFD1CFC0),
     primaryForeground: Color(0xFF363636),
-    secondary: Color(0xFF222222),
-    muted: Color(0xFF2A2A2A),
+    secondary: Color(0xFF2A2A2A),
     mutedForeground: Color(0xFF8E8A83),
     border: Color(0xFF2C2C2C),
-    accent: Color(0xFF363636),
-    destructive: Color(0xFFEF4444),
-    chartAccent: Color(0xFFF26A4B),
-    chartPrevious: Color(0xFF8E8A83),
+    accent: Color(0xFFF26A4B),
+    onAccent: Color(0xFF1E1E1E),
+    accentText: Color(0xFFF26A4B),
+    accentSoft: Color(0xFF3A2A23),
     success: Color(0xFF3A714B),
-    successForeground: Color(0xFFF0F7F2),
     successText: Color(0xFF88C999),
-    insightUp: Color(0xFFA3C9AE),
-    insightUpBg: Color(0xFF1C2720),
-    insightUpBorder: Color(0xFF314236),
-    insightDown: Color(0xFFE2BAAC),
-    insightDownBg: Color(0xFF2F231F),
-    insightDownBorder: Color(0xFF513D36),
-    tileWarm: Color(0xFF3A2A23),
+    destructive: Color(0xFFEF4444),
   );
 }

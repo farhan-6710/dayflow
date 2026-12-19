@@ -6,7 +6,7 @@ import 'package:dayflow/widgets/page_top_bar.dart';
 
 import 'helpers.dart';
 
-/// The fixed bar: charcoal on the banner, then the page's colour and a line.
+/// The fixed bar: no line on the banner, a line once it has scrolled away.
 void main() {
   setUpAll(loadFonts);
 
@@ -19,22 +19,32 @@ void main() {
         as BoxDecoration;
   }
 
+  Color lineOf(WidgetTester tester) =>
+      (barOf(tester).border! as Border).bottom.color;
+
   testWidgets('the bar follows the banner and the page', (tester) async {
     useSize(tester, const Size(390, 700));
     await enterApp(tester);
-    expect(barOf(tester).color, AppColors.banner);
+    expect(lineOf(tester), AppColors.light.card);
 
     await tester.drag(find.text('To-do list'), const Offset(0, -400));
     await tester.pumpAndSettle();
-    expect(barOf(tester).color, AppColors.light.background);
-    expect(
-      (barOf(tester).border! as Border).bottom.color,
-      AppColors.light.border,
-    );
+    expect(lineOf(tester), AppColors.light.border);
 
     await tester.drag(find.text('To-do list'), const Offset(0, 600));
     await tester.pumpAndSettle();
-    expect(barOf(tester).color, AppColors.banner);
+    expect(lineOf(tester), AppColors.light.card);
+  });
+
+  testWidgets('the scrolled bar is dark in the dark theme', (tester) async {
+    useSize(tester, const Size(390, 844));
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    await enterApp(tester);
+    expect(barOf(tester).color, AppColors.dark.card);
+    await tester.drag(find.text('To-do list'), const Offset(0, -400));
+    await tester.pumpAndSettle();
+    expect(lineOf(tester), AppColors.dark.border);
   });
 
   testWidgets('a page shows its title in the bar once the banner is gone', (

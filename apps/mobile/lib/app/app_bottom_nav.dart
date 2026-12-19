@@ -6,7 +6,8 @@ import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_icon.dart';
 
-/// The rounded bottom bar. The selected tab gets a dark tile.
+/// The rounded bottom bar. The selected tab stands out in the text colour, the
+/// others are muted.
 class AppBottomNav extends StatelessWidget {
   const AppBottomNav({
     super.key,
@@ -23,8 +24,8 @@ class AppBottomNav extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: palette.card,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         border: Border(top: BorderSide(color: palette.border)),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         boxShadow: AppShadows.card,
       ),
       child: SafeArea(
@@ -69,7 +70,7 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final color = selected ? palette.primaryForeground : palette.foreground;
+    final color = selected ? palette.background : palette.mutedForeground;
     return Semantics(
       button: true,
       selected: selected,
@@ -83,10 +84,11 @@ class _NavItem extends StatelessWidget {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOut,
-            width: AppSizes.navItem,
+            // Wide enough for "Reminders"
+            width: AppSizes.navItem + AppSpace.sm,
             height: AppSizes.navItem,
             decoration: BoxDecoration(
-              color: selected ? palette.primary : Colors.transparent,
+              color: selected ? palette.foreground : Colors.transparent,
               borderRadius: BorderRadius.circular(AppRadius.tile),
             ),
             child: Column(

@@ -35,7 +35,7 @@ class AppIconButton extends StatelessWidget {
   }
 }
 
-/// The dark rounded `+` in the top bars.
+/// The coral `+` of a card: its main action.
 class AppAddButton extends StatelessWidget {
   const AppAddButton({super.key, required this.label, required this.onPressed});
 
@@ -44,7 +44,6 @@ class AppAddButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
     return Semantics(
       // Its own button for screen readers, not a part of the card around it
       container: true,
@@ -60,12 +59,12 @@ class AppAddButton extends StatelessWidget {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: palette.primary,
+                color: context.palette.accent,
                 borderRadius: BorderRadius.circular(11),
               ),
               child: Icon(
                 Icons.add_rounded,
-                color: palette.primaryForeground,
+                color: context.palette.onAccent,
                 size: 24,
               ),
             ),

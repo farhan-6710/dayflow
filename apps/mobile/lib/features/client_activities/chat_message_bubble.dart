@@ -32,7 +32,7 @@ class ChatMessageBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     final isMine = message.isMine;
-    final ink = isMine ? palette.primaryForeground : palette.foreground;
+    final ink = isMine ? palette.onAccent : palette.foreground;
     final sent = message.sentAt;
     final when =
         '${message.isEdited ? 'Edited · ' : ''}'
@@ -56,7 +56,7 @@ class ChatMessageBubble extends StatelessWidget {
                     vertical: AppSpace.sm,
                   ),
                   decoration: BoxDecoration(
-                    color: isMine ? palette.primary : palette.secondary,
+                    color: isMine ? palette.accent : palette.secondary,
                     borderRadius: BorderRadius.circular(AppRadius.control),
                   ),
                   child: Column(

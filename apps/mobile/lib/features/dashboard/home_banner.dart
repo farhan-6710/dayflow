@@ -11,7 +11,7 @@ import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
 import 'package:dayflow/widgets/page_banner.dart';
 
-/// The charcoal banner on top of Home: the time, the date, where the day
+/// The banner on top of Home: the time, the date, where the day
 /// stands, and what comes next.
 class HomeBanner extends StatefulWidget {
   const HomeBanner({super.key});
@@ -87,7 +87,7 @@ class _Clock extends StatelessWidget {
         Text(
           DateFormatters.longDay(now),
           style: AppTextStyles.label.copyWith(
-            color: palette.foreground.withValues(alpha: 0.75),
+            color: palette.foreground.withValues(alpha: 0.85),
           ),
         ),
       ],

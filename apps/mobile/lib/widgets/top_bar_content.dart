@@ -14,12 +14,16 @@ class TopBarContent extends StatelessWidget {
     super.key,
     required this.title,
     required this.actions,
-    required this.showTitle,
+    required this.isOnBanner,
   });
+
+  static const double height = 56;
 
   final String? title;
   final List<Widget> actions;
-  final bool showTitle;
+
+  /// The banner shows the title then.
+  final bool isOnBanner;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +31,7 @@ class TopBarContent extends StatelessWidget {
     final side = PageScaffold.sideOf(context);
     // The buttons carry 8 of space themselves
     return Container(
-      height: 56,
+      height: height,
       padding: EdgeInsets.only(
         left: title == null ? side : side - AppSpace.sm,
         right: side - AppSpace.sm,
@@ -44,7 +48,7 @@ class TopBarContent extends StatelessWidget {
             child: title == null
                 ? const BrandTitle()
                 : Text(
-                    showTitle ? title : '',
+                    isOnBanner ? '' : title,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.pageTitle.copyWith(
                       color: context.palette.foreground,

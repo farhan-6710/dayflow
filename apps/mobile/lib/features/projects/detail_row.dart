@@ -9,11 +9,15 @@ class DetailRow extends StatelessWidget {
   const DetailRow({
     super.key,
     required this.icon,
+    required this.color,
     required this.label,
     required this.value,
   });
 
   final IconData icon;
+
+  /// Of the icon: the project's.
+  final Color color;
   final String label;
   final String value;
 
@@ -24,7 +28,7 @@ class DetailRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppSpace.md,
       children: [
-        Icon(icon, size: 20, color: palette.mutedForeground),
+        Icon(icon, size: 20, color: color),
         Text(
           label,
           style: AppTextStyles.label.copyWith(color: palette.mutedForeground),

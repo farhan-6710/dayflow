@@ -31,7 +31,7 @@ class CalendarDayCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     final numberColor = selected
-        ? palette.primaryForeground
+        ? palette.onAccent
         : inMonth
         ? palette.foreground
         : palette.mutedForeground;
@@ -43,22 +43,16 @@ class CalendarDayCell extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: inMonth ? onTap : null,
-        child: Container(
+        child: SizedBox(
           height: 46,
-          margin: const EdgeInsets.symmetric(horizontal: 3),
-          decoration: BoxDecoration(
-            color: selected ? palette.insightUpBg : Colors.transparent,
-            borderRadius: BorderRadius.circular(AppRadius.control),
-          ),
           child: Column(
             children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
+              Container(
                 width: 40,
                 height: 32,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: selected ? palette.primary : Colors.transparent,
+                  color: selected ? palette.accent : Colors.transparent,
                   borderRadius: BorderRadius.circular(AppRadius.control),
                 ),
                 child: Text(

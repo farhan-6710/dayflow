@@ -18,14 +18,14 @@ MarkdownStyleSheet noteMarkdownStyle(AppPalette palette) {
   );
   return MarkdownStyleSheet(
     p: body,
-    h1: heading.copyWith(fontSize: 19),
+    h1: heading.copyWith(fontSize: 20),
     h2: heading,
-    h3: heading.copyWith(fontSize: 14.5),
+    h3: heading.copyWith(fontSize: 15.5),
     em: body.copyWith(fontStyle: FontStyle.italic),
     // Ovo has one weight, so bold is shown with the heading face instead.
     strong: body.copyWith(fontFamily: heading.fontFamily),
     a: body.copyWith(
-      color: palette.chartAccent,
+      color: palette.accentText,
       decoration: TextDecoration.underline,
     ),
     listBullet: body,
