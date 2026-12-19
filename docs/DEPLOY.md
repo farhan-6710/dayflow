@@ -32,7 +32,7 @@ One Web Service:
 | Value | |
 |-------|---|
 | `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `GEMINI_API_KEY` | The same as in `apps/web/server/.env` |
-| `CLIENT_ORIGIN` | `https://dayflow-web-version.vercel.app,tauri://localhost` (the website and the desktop app) |
+| `CLIENT_ORIGIN` | `https://dayflow-web-version.vercel.app,tauri://localhost,http://tauri.localhost` (the website, and the desktop app on macOS and Windows) |
 | `BUN_VERSION` | The version used locally (`bun --version`) |
 | `TURN_…` | Optional, see `.env.example` |
 
@@ -48,6 +48,16 @@ Root Directory is `apps/web`. `vercel.json` there holds the rest.
 | `VITE_APP_ORIGIN` | `https://dayflow-web-version.vercel.app` |
 
 Vite puts them in during the build, so deploy again after changing one.
+
+## Desktop app
+
+Set the new version in `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`. Then, from `apps/web/client`, on the system you build for:
+
+```bash
+VITE_API_URL=https://dayflow-api-eo4x.onrender.com bun run tauri:build
+```
+
+Without `VITE_API_URL` the app looks for the server on the user's own computer. When the server's address changes, also change it in the `csp` in `tauri.conf.json`.
 
 ## UptimeRobot
 

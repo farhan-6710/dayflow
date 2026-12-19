@@ -8,7 +8,6 @@ How to do the first three: [Deploy](./DEPLOY.md).
 - [ ] Render: create the server
 - [ ] Vercel: set `VITE_API_URL` and `VITE_APP_ORIGIN`. Remove the old `VITE_SUPABASE_…` values
 - [ ] UptimeRobot: ping the server
-- [ ] Desktop: put the server's address in the CSP in `src-tauri/tauri.conf.json`, as `https://` and `wss://`
 - [ ] Build a new desktop release
 - [ ] When all of it works: drop `df_activity_calls`
 - [ ] Supabase → Auth → Passwords: turn on leaked-password protection
