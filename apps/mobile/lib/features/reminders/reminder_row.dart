@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/reminders/reminder_form.dart';
+import 'package:dayflow/features/reminders/reminder_icon.dart';
 import 'package:dayflow/features/reminders/reminder_schedule.dart';
 import 'package:dayflow/features/reminders/weekday_chips.dart';
 import 'package:dayflow/models/reminder.dart';
@@ -9,14 +10,13 @@ import 'package:dayflow/services/reminder_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/widgets/app_card.dart';
 import 'package:dayflow/widgets/app_row_menu.dart';
 import 'package:dayflow/widgets/form_sheet.dart';
 import 'package:dayflow/widgets/save_with_toast.dart';
 
-/// One reminder: icon tile, title, description, next time and repeat days.
-class ReminderCard extends StatelessWidget {
-  const ReminderCard({super.key, required this.reminder});
+/// One reminder in the list: icon, title, description, next time and repeat days.
+class ReminderRow extends StatelessWidget {
+  const ReminderRow({super.key, required this.reminder});
 
   final Reminder reminder;
 
@@ -32,7 +32,7 @@ class ReminderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     final isActive = reminder.isActiveOn(DateTime.now());
-    return AppCard(
+    return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppSpace.lg,
         AppSpace.lg,
@@ -45,19 +45,7 @@ class ReminderCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: palette.tileWarm,
-                  borderRadius: BorderRadius.circular(AppRadius.control),
-                ),
-                child: Icon(
-                  Icons.notifications_none_rounded,
-                  size: 20,
-                  color: palette.foreground,
-                ),
-              ),
+              const ReminderIcon(),
               const SizedBox(width: AppSpace.md),
               Expanded(
                 child: Column(
@@ -96,21 +84,11 @@ class ReminderCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpace.md),
-          Row(
-            spacing: AppSpace.sm,
-            children: [
-              Icon(
-                Icons.event_note_outlined,
-                size: 17,
-                color: palette.foreground,
-              ),
-              Text(
-                nextReminderLabel(reminder, DateTime.now()),
-                style: AppTextStyles.label.copyWith(color: palette.foreground),
-              ),
-            ],
+          Text(
+            nextReminderLabel(reminder, DateTime.now()),
+            style: AppTextStyles.label.copyWith(color: palette.foreground),
           ),
-          const SizedBox(height: AppSpace.md),
+          const SizedBox(height: AppSpace.sm),
           WeekdayChips(days: reminder.days),
         ],
       ),

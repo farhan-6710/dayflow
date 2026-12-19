@@ -38,7 +38,7 @@ void main() {
 
   testWidgets('leaving a changed note asks first', (tester) async {
     await openProject(tester, 'Notes');
-    await tester.tap(find.byTooltip('New note'));
+    await tester.tap(find.bySemanticsLabel('New note'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, 'Draft');
     await tester.pump();
@@ -56,7 +56,7 @@ void main() {
     await openProject(tester, 'Activities');
     expect(find.text('Add the gift card page'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('New task'));
+    await tester.tap(find.bySemanticsLabel('New task').hitTestable());
     await tester.pumpAndSettle();
     await fillSheetAndSave(tester, ['Send the invoice']);
     expect(find.text('Task added'), findsOneWidget);
@@ -90,7 +90,7 @@ void main() {
     final before = tester.getTopLeft(find.text('Meetings'));
     await tester.tap(find.text('Chat'));
     await tester.pumpAndSettle();
-    expect(find.byTooltip('New task'), findsNothing);
+    expect(find.bySemanticsLabel('New task').hitTestable(), findsNothing);
     expect(tester.getTopLeft(find.text('Meetings')), before);
   });
 }

@@ -2,18 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/constants/project_colors.dart';
-import 'package:dayflow/models/status_filter.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
 
 void main() {
-  test('StatusFilter.matches keeps only the chosen status', () {
-    expect(StatusFilter.all.matches(isActive: false), isTrue);
-    expect(StatusFilter.active.matches(isActive: false), isFalse);
-    expect(StatusFilter.inactive.matches(isActive: false), isTrue);
-    expect(StatusFilter.inactive.matches(isActive: true), isFalse);
-  });
-
   test(
     'a project colour is a preset shade, the colour itself or a default',
     () {

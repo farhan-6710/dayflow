@@ -20,14 +20,14 @@ void main() {
   ) async {
     await openRow(tester, 'Projects', 'Eat Rite site upkeep');
     expect(find.text('Details'), findsOneWidget);
-    expect(find.textContaining('For Eat Rite'), findsOneWidget);
+    expect(find.text('Active, for Eat Rite'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Actions for Eat Rite site upkeep').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Mark inactive'));
     await tester.pumpAndSettle();
     expect(find.text('Marked inactive'), findsOneWidget);
-    expect(find.text('Inactive').hitTestable(), findsWidgets);
+    expect(find.text('Inactive, for Eat Rite'), findsOneWidget);
   });
 
   testWidgets('reference links check the address, then save', (tester) async {
@@ -36,7 +36,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Upkeep brief'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('New link'));
+    await tester.tap(find.bySemanticsLabel('New link'));
     await tester.pumpAndSettle();
     await fillSheetAndSave(tester, ['javascript:alert(1)']);
     expect(find.text('Enter a link starting with https://'), findsOneWidget);

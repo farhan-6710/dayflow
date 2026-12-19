@@ -46,6 +46,8 @@ class AppAddButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     return Semantics(
+      // Its own button for screen readers, not a part of the card around it
+      container: true,
       button: true,
       label: label,
       child: InkResponse(

@@ -1,0 +1,66 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/widgets/app_icon_button.dart';
+import 'package:dayflow/widgets/brand_title.dart';
+import 'package:dayflow/widgets/page_scaffold.dart';
+
+/// What the top bar holds: the brand or a back arrow and the title, the page's
+/// actions, and the menu on the main pages.
+class TopBarContent extends StatelessWidget {
+  const TopBarContent({
+    super.key,
+    required this.title,
+    required this.actions,
+    required this.showTitle,
+  });
+
+  final String? title;
+  final List<Widget> actions;
+  final bool showTitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final title = this.title;
+    final side = PageScaffold.sideOf(context);
+    // The buttons carry 8 of space themselves
+    return Container(
+      height: 56,
+      padding: EdgeInsets.only(
+        left: title == null ? side : side - AppSpace.sm,
+        right: side - AppSpace.sm,
+      ),
+      child: Row(
+        children: [
+          if (title != null)
+            AppIconButton(
+              icon: Icons.arrow_back_rounded,
+              label: 'Back',
+              onPressed: () => Navigator.of(context).maybePop(),
+            ),
+          Expanded(
+            child: title == null
+                ? const BrandTitle()
+                : Text(
+                    showTitle ? title : '',
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.pageTitle.copyWith(
+                      color: context.palette.foreground,
+                    ),
+                  ),
+          ),
+          ...actions,
+          if (title == null)
+            AppIconButton(
+              icon: Icons.notes_rounded,
+              size: 26,
+              label: 'Open menu',
+              onPressed: () => Scaffold.of(context).openEndDrawer(),
+            ),
+        ],
+      ),
+    );
+  }
+}

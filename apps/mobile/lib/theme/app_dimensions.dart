@@ -12,6 +12,7 @@ abstract final class AppSpace {
 }
 
 abstract final class AppRadius {
+  static const double banner = 24;
   static const double tile = 18;
   static const double card = 16;
   static const double control = 12;

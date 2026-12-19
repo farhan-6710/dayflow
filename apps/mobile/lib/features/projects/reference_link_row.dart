@@ -44,7 +44,7 @@ class ReferenceLinkRow extends StatelessWidget {
     return InkWell(
       onTap: () => _open(context),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppSpace.xs),
+        padding: const EdgeInsets.only(left: AppSpace.lg, right: AppSpace.xs),
         child: Row(
           spacing: AppSpace.md,
           children: [

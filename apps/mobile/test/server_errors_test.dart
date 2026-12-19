@@ -24,8 +24,8 @@ void main() {
     await openTab(tester, 'Projects');
     expect(find.text('The server said no.').hitTestable(), findsOneWidget);
     // Nothing that looks like an empty list
-    expect(find.text('No projects'), findsNothing);
-    expect(find.text('All Projects').hitTestable(), findsNothing);
+    expect(find.text('No projects here.'), findsNothing);
+    expect(find.text('Your projects').hitTestable(), findsNothing);
 
     server.failing = null;
     await tester.tap(find.text('Try again').hitTestable());
@@ -42,7 +42,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Notes').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('New note'));
+    await tester.tap(find.bySemanticsLabel('New note'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, 'Draft');
     await tester.tap(find.text('Save'));

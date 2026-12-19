@@ -4,13 +4,12 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/features/dashboard/day_arc.dart';
 import 'package:dayflow/features/dashboard/up_next.dart';
-import 'package:dayflow/theme/app_colors.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
-import 'package:dayflow/widgets/page_scaffold.dart';
+import 'package:dayflow/widgets/page_banner.dart';
 
 /// The charcoal banner on top of Home: the time, the date, where the day
 /// stands, and what comes next.
@@ -39,12 +38,46 @@ class _HomeBannerState extends State<HomeBanner> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
     final now = DateTime.now();
-    final side = PageScaffold.sideOf(context);
     final isLandscape =
         MediaQuery.orientationOf(context) == Orientation.landscape;
-    final time = Column(
+    return PageBanner(
+      // Landscape is low, so everything shares one row there
+      child: isLandscape
+          ? Row(
+              spacing: AppSpace.xxl,
+              children: [
+                _Clock(now: now),
+                Expanded(child: UpNext(now: now)),
+                DayArc(now: now),
+              ],
+            )
+          : Column(
+              spacing: AppSpace.lg,
+              children: [
+                Row(
+                  children: [
+                    Expanded(child: _Clock(now: now)),
+                    DayArc(now: now),
+                  ],
+                ),
+                UpNext(now: now),
+              ],
+            ),
+    );
+  }
+}
+
+/// The time, and the date under it.
+class _Clock extends StatelessWidget {
+  const _Clock({required this.now});
+
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
@@ -58,39 +91,6 @@ class _HomeBannerState extends State<HomeBanner> {
           ),
         ),
       ],
-    );
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.banner,
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
-      ),
-      padding: EdgeInsets.fromLTRB(side, AppSpace.sm, side, AppSpace.lg),
-      child: SafeArea(
-        top: false,
-        bottom: false,
-        // Landscape is low, so everything shares one row there
-        child: isLandscape
-            ? Row(
-                spacing: AppSpace.xxl,
-                children: [
-                  time,
-                  Expanded(child: UpNext(now: now)),
-                  DayArc(now: now),
-                ],
-              )
-            : Column(
-                spacing: AppSpace.lg,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(child: time),
-                      DayArc(now: now),
-                    ],
-                  ),
-                  UpNext(now: now),
-                ],
-              ),
-      ),
     );
   }
 }

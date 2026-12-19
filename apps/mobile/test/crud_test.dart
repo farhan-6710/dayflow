@@ -26,15 +26,15 @@ void main() {
     await rowAction(tester, 'Testing site', 'Delete');
     expect(find.text('Project deleted'), findsOneWidget);
     expect(find.text('Testing site').hitTestable(), findsNothing);
-    // The All Projects pill.
-    expect(find.text('14').hitTestable(), findsOneWidget);
+    // The All tab.
+    expect(find.text('All (14)').hitTestable(), findsOneWidget);
   });
 
   testWidgets('the Inactive filter shows only inactive projects', (
     tester,
   ) async {
     await start(tester, 'Projects');
-    await tester.tap(find.text('Inactive').hitTestable());
+    await tester.tap(find.text('Inactive (2)').hitTestable());
     await tester.pumpAndSettle();
     expect(find.text('Mantoor intranet pilot').hitTestable(), findsOneWidget);
     expect(find.text('Testing site').hitTestable(), findsNothing);

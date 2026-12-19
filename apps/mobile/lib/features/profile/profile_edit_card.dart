@@ -3,11 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/services/profile_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/widgets/app_card.dart';
-import 'package:dayflow/widgets/app_section_header.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
 import 'package:dayflow/widgets/busy_label.dart';
 import 'package:dayflow/widgets/save_with_toast.dart';
+import 'package:dayflow/widgets/section_card.dart';
 import 'package:dayflow/widgets/sheet_form.dart';
 
 /// Changes the display name shown across the app.
@@ -47,27 +46,30 @@ class _ProfileEditCardState extends State<ProfileEditCard> {
 
   @override
   Widget build(BuildContext context) {
-    return AppCard(
-      padding: const EdgeInsets.all(AppSpace.lg),
-      child: Form(
-        key: _formKey,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: AppSpace.md,
-          children: [
-            const AppSectionHeader(title: 'Profile'),
-            AppTextField(
-              label: 'Display name',
-              controller: _name,
-              validator: requiredField('Display name'),
-            ),
-            FilledButton(
-              onPressed: _isSaving ? null : _save,
-              child: BusyLabel('Save profile', isBusy: _isSaving),
-            ),
-          ],
+    return SectionCard(
+      title: 'Your name',
+      summary: 'Clients see it when you join a meeting',
+      bodyPadding: SectionCard.formPadding,
+      children: [
+        Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: AppSpace.md,
+            children: [
+              AppTextField(
+                label: 'Display name',
+                controller: _name,
+                validator: requiredField('Display name'),
+              ),
+              FilledButton(
+                onPressed: _isSaving ? null : _save,
+                child: BusyLabel('Save profile', isBusy: _isSaving),
+              ),
+            ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }

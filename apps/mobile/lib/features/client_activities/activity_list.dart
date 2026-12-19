@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/features/client_activities/activity_row.dart';
 import 'package:dayflow/models/client_activity.dart';
-import 'package:dayflow/widgets/app_empty_state.dart';
+import 'package:dayflow/widgets/section_empty.dart';
 
 /// The tasks or the meetings of a project, earliest first.
 class ActivityList extends StatelessWidget {
@@ -22,11 +22,9 @@ class ActivityList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (activities.isEmpty) {
-      return AppEmptyState(
-        icon: Icons.inbox_outlined,
-        title: 'Nothing here yet',
-        message: canEdit
-            ? 'Add one with the + button.'
+      return SectionEmpty(
+        canEdit
+            ? 'Nothing here yet. Add one with the + button.'
             : 'Nothing has been added here.',
       );
     }

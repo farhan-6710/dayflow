@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/features/projects/project_detail_screen.dart';
+import 'package:dayflow/features/projects/project_icon.dart';
 import 'package:dayflow/features/projects/project_menu.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
@@ -25,26 +26,14 @@ class ProjectListItem extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
-          AppSpace.md,
+          AppSpace.lg,
           AppSpace.sm,
           AppSpace.xs,
           AppSpace.sm,
         ),
         child: Row(
           children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: project.color,
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.folder_outlined,
-                color: Colors.white,
-                size: 20,
-              ),
-            ),
+            ProjectIcon(project: project),
             const SizedBox(width: AppSpace.md),
             Expanded(
               child: Column(

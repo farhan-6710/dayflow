@@ -1,14 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/features/dashboard/home_card.dart';
 import 'package:dayflow/features/dashboard/todo_form.dart';
 import 'package:dayflow/features/dashboard/todo_row.dart';
 import 'package:dayflow/models/todo.dart';
 import 'package:dayflow/services/todo_service.dart';
 import 'package:dayflow/utils/move_item.dart';
+import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/form_sheet.dart';
 import 'package:dayflow/widgets/save_with_toast.dart';
+import 'package:dayflow/widgets/section_card.dart';
+import 'package:dayflow/widgets/section_empty.dart';
 
 /// The to-do list: the open ones, in the order they were dragged into. The
 /// done ones show on request.
@@ -44,14 +46,16 @@ class _TodosCardState extends State<TodosCard> {
   Widget build(BuildContext context) {
     final open = _open;
     final done = _done;
-    return HomeCard(
+    return SectionCard(
       title: 'To-do list',
       summary: open.isEmpty
           ? 'Quick things without a date'
           : '${open.length} to do, no date needed',
-      addLabel: 'New todo',
-      onAdd: () =>
-          showFormSheet(context, title: 'New todo', form: const TodoForm()),
+      trailing: AppAddButton(
+        label: 'New todo',
+        onPressed: () =>
+            showFormSheet(context, title: 'New todo', form: const TodoForm()),
+      ),
       footer: done.isEmpty
           ? null
           : _showDone
@@ -59,7 +63,7 @@ class _TodosCardState extends State<TodosCard> {
           : 'Show ${done.length} done',
       onFooter: () => setState(() => _showDone = !_showDone),
       children: [
-        if (open.isEmpty) const HomeCardEmpty('Nothing on your list.'),
+        if (open.isEmpty) const SectionEmpty('Nothing on your list.'),
         // The page scrolls, so the list sizes to its rows
         ReorderableListView(
           shrinkWrap: true,

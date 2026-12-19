@@ -4,28 +4,36 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_card.dart';
-import 'package:dayflow/widgets/app_icon_button.dart';
 
-/// A card on Home: a heading with a line that sums it up, `+` on the right,
-/// its rows, and a text button at the bottom.
-class HomeCard extends StatelessWidget {
-  const HomeCard({
+/// The card every page is built from: a heading with a line that sums it up,
+/// an optional button on the right, its content, and an optional text button at
+/// the bottom.
+class SectionCard extends StatelessWidget {
+  const SectionCard({
     super.key,
     required this.title,
     required this.summary,
-    required this.addLabel,
-    required this.onAdd,
+    this.trailing,
+    this.bodyPadding = EdgeInsets.zero,
     required this.children,
     this.footer,
     this.onFooter,
   });
 
+  /// For content without its own padding, such as form fields.
+  static const formPadding = EdgeInsets.fromLTRB(
+    AppSpace.lg,
+    AppSpace.xs,
+    AppSpace.lg,
+    AppSpace.sm,
+  );
+
   final String title;
   final String summary;
 
-  /// What `+` adds, for screen readers.
-  final String addLabel;
-  final VoidCallback onAdd;
+  /// Usually an `AppAddButton`.
+  final Widget? trailing;
+  final EdgeInsets bodyPadding;
   final List<Widget> children;
 
   /// Null shows no button.
@@ -68,11 +76,17 @@ class HomeCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                AppAddButton(label: addLabel, onPressed: onAdd),
+                ?trailing,
               ],
             ),
           ),
-          ...children,
+          Padding(
+            padding: bodyPadding,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: children,
+            ),
+          ),
           if (footer != null) ...[
             const Divider(),
             TextButton(
@@ -91,22 +105,4 @@ class HomeCard extends StatelessWidget {
       ),
     );
   }
-}
-
-/// A quiet line in a [HomeCard] that has no rows to show.
-class HomeCardEmpty extends StatelessWidget {
-  const HomeCardEmpty(this.text, {super.key});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.all(AppSpace.lg),
-    child: Text(
-      text,
-      style: AppTextStyles.label.copyWith(
-        color: context.palette.mutedForeground,
-      ),
-    ),
-  );
 }

@@ -1,52 +1,72 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/features/tasks/task_form.dart';
 import 'package:dayflow/features/tasks/task_list_item.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/date_formatters.dart';
-import 'package:dayflow/widgets/app_empty_state.dart';
+import 'package:dayflow/widgets/app_icon_button.dart';
+import 'package:dayflow/widgets/app_search_field.dart';
+import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/section_card.dart';
+import 'package:dayflow/widgets/section_empty.dart';
 
-/// The selected day with its number of tasks, then the task cards.
+/// The card of the selected day: how much is done, and its tasks.
 class DayTaskList extends StatelessWidget {
-  const DayTaskList({super.key, required this.day, required this.tasks});
+  const DayTaskList({
+    super.key,
+    required this.day,
+    required this.tasks,
+    required this.onSearch,
+  });
 
   final DateTime day;
   final List<Task> tasks;
 
+  /// Null hides the search field.
+  final ValueChanged<String>? onSearch;
+
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
-    return Column(
-      spacing: AppSpace.md,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                DateFormatters.fullDay(day),
-                style: AppTextStyles.sectionTitle.copyWith(
-                  color: palette.foreground,
-                ),
-              ),
-            ),
-            Text(
-              '${tasks.length} ${tasks.length == 1 ? 'task' : 'tasks'}',
-              style: AppTextStyles.bodySmall.copyWith(
-                color: palette.mutedForeground,
-              ),
-            ),
-          ],
+    final onSearch = this.onSearch;
+    final done = tasks.where((task) => task.status == TaskStatus.done).length;
+    final isToday = DateFormatters.sameDay(day, DateTime.now());
+    return SectionCard(
+      title: isToday ? 'Today' : DateFormatters.longDay(day),
+      summary: tasks.isEmpty ? 'No tasks' : '$done of ${tasks.length} done',
+      trailing: AppAddButton(
+        label: 'Add task',
+        onPressed: () => showFormSheet(
+          context,
+          title: 'New task',
+          form: TaskForm(day: day),
         ),
-        if (tasks.isEmpty)
-          const AppEmptyState(
-            icon: Icons.event_available_outlined,
-            title: 'No tasks',
-            message: 'Nothing is planned for this day.',
+      ),
+      children: [
+        if (onSearch != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpace.lg,
+              0,
+              AppSpace.lg,
+              AppSpace.md,
+            ),
+            child: AppSearchField(
+              hint: "Search this day's tasks...",
+              onChanged: onSearch,
+            ),
           ),
-        for (final task in tasks)
+        const Divider(),
+        if (tasks.isEmpty)
+          SectionEmpty(
+            onSearch == null
+                ? 'Nothing is planned for this day.'
+                : 'Nothing matches on this day.',
+          ),
+        for (final (index, task) in tasks.indexed) ...[
+          if (index > 0) const Divider(),
           TaskListItem(key: ValueKey(task.id), task: task),
+        ],
       ],
     );
   }

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/features/projects/project_detail_screen.dart';
+import 'package:dayflow/features/projects/project_icon.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
@@ -82,15 +83,7 @@ class _ProjectTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CircleAvatar(
-                  radius: 16,
-                  backgroundColor: project.color,
-                  child: const Icon(
-                    Icons.folder_outlined,
-                    size: 17,
-                    color: Colors.white,
-                  ),
-                ),
+                ProjectIcon(project: project, size: 34),
                 const SizedBox(height: AppSpace.sm),
                 Text(
                   project.name,

@@ -24,6 +24,14 @@ abstract final class AppTextStyles {
     fontSize: 36,
     height: 1.15,
   );
+
+  /// The large title on a page's banner.
+  static const bannerTitle = TextStyle(
+    fontFamily: _youngSerif,
+    fontFeatures: _lining,
+    fontSize: 26,
+    height: 1.2,
+  );
   static const greeting = TextStyle(
     fontFamily: _youngSerif,
     fontFeatures: _lining,

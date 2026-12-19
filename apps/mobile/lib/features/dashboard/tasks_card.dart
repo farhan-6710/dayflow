@@ -1,14 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/features/dashboard/home_card.dart';
 import 'package:dayflow/features/dashboard/home_queries.dart';
 import 'package:dayflow/features/dashboard/home_task_row.dart';
 import 'package:dayflow/features/tasks/task_form.dart';
 import 'package:dayflow/features/tasks/task_queries.dart';
 import 'package:dayflow/models/task.dart';
-import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/utils/date_formatters.dart';
+import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/section_card.dart';
+import 'package:dayflow/widgets/section_empty.dart';
 import 'package:dayflow/widgets/underline_tabs.dart';
 
 /// The open tasks: today's, the overdue and the upcoming ones, as tabs.
@@ -37,7 +38,6 @@ class _TasksCardState extends State<TasksCard> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
     final now = DateTime.now();
     final all = tasksOn(widget.tasks, now);
     final today = all.where((task) => task.status.isOpen).toList();
@@ -51,30 +51,25 @@ class _TasksCardState extends State<TasksCard> {
       'Nothing is overdue.',
       'Nothing planned after today.',
     ][_tab];
-    return HomeCard(
+    return SectionCard(
       title: 'Tasks',
       summary: all.isEmpty
           ? 'No tasks today'
           : '$done of ${all.length} done today',
-      addLabel: 'New task',
-      onAdd: () => showFormSheet(
-        context,
-        title: 'New task',
-        form: TaskForm(day: DateFormatters.dayOf(now)),
+      trailing: AppAddButton(
+        label: 'New task',
+        onPressed: () => showFormSheet(
+          context,
+          title: 'New task',
+          form: TaskForm(day: DateFormatters.dayOf(now)),
+        ),
       ),
       footer: hasMore ? 'Show all ${tasks.length}' : 'Open calendar',
       onFooter: hasMore
           ? () => setState(() => _showAll = true)
           : widget.onOpenCalendar,
       children: [
-        if (all.isNotEmpty)
-          LinearProgressIndicator(
-            value: done / all.length,
-            minHeight: 3,
-            color: palette.chartAccent,
-            backgroundColor: palette.secondary,
-            semanticsLabel: 'Tasks done today',
-          ),
+        const Divider(),
         UnderlineTabs(
           labels: [
             'Today (${today.length})',
@@ -87,7 +82,7 @@ class _TasksCardState extends State<TasksCard> {
             _showAll = false;
           }),
         ),
-        if (tasks.isEmpty) HomeCardEmpty(empty),
+        if (tasks.isEmpty) SectionEmpty(empty),
         for (final task in hasMore ? tasks.take(_maxRows) : tasks)
           HomeTaskRow(
             key: ValueKey(task.id),

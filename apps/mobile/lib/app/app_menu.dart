@@ -5,6 +5,7 @@ import 'package:dayflow/app/app_tab.dart';
 import 'package:dayflow/app/menu_header.dart';
 import 'package:dayflow/app/menu_pages.dart';
 import 'package:dayflow/app/menu_row.dart';
+import 'package:dayflow/constants/app_icons.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/settings/settings_screen.dart';
 import 'package:dayflow/services/auth_service.dart';
@@ -60,7 +61,7 @@ class AppMenu extends StatelessWidget {
                     const Divider(height: AppSpace.xxl),
                     const _DarkModeRow(),
                     MenuRow(
-                      icon: Icons.settings_outlined,
+                      icon: AppIcons.settings,
                       label: 'Settings',
                       onTap: () {
                         navigator.pop();
@@ -74,7 +75,7 @@ class AppMenu extends StatelessWidget {
                     const Spacer(),
                     const SizedBox(height: AppSpace.sm),
                     const MenuRow(
-                      icon: Icons.logout_rounded,
+                      icon: AppIcons.signOut,
                       label: 'Sign out',
                       onTap: logout,
                     ),
@@ -101,7 +102,7 @@ class _DarkModeRow extends StatelessWidget {
     void toggle() =>
         themeMode.value = isDark ? ThemeMode.light : ThemeMode.dark;
     return MenuRow(
-      icon: Icons.dark_mode_outlined,
+      icon: AppIcons.darkMode,
       label: 'Dark mode',
       onTap: toggle,
       trailing: Switch(

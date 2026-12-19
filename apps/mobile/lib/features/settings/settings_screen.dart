@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/features/settings/appearance_card.dart';
 import 'package:dayflow/features/settings/email_card.dart';
 import 'package:dayflow/features/settings/password_card.dart';
-import 'package:dayflow/features/settings/appearance_card.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/widgets/page_banner.dart';
 import 'package:dayflow/widgets/page_scaffold.dart';
+import 'package:dayflow/widgets/two_columns.dart';
 
 /// Appearance, email and password. The name is on Profile.
 class SettingsScreen extends StatelessWidget {
@@ -14,12 +16,20 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return const PageScaffold(
       title: 'Settings',
+      banner: PageBanner(
+        child: BannerTitle(
+          title: 'Settings',
+          summary: 'How the app looks, and how you sign in',
+        ),
+      ),
       children: [
-        AppearanceCard(),
-        SizedBox(height: AppSpace.lg),
-        EmailCard(),
-        SizedBox(height: AppSpace.lg),
-        PasswordCard(),
+        TwoColumns(
+          left: Column(
+            spacing: AppSpace.lg,
+            children: [AppearanceCard(), EmailCard()],
+          ),
+          right: PasswordCard(),
+        ),
       ],
     );
   }

@@ -1,14 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/features/dashboard/home_card.dart';
 import 'package:dayflow/features/dashboard/home_queries.dart';
 import 'package:dayflow/features/reminders/reminder_form.dart';
+import 'package:dayflow/features/reminders/reminder_icon.dart';
 import 'package:dayflow/features/reminders/reminder_schedule.dart';
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/section_card.dart';
+import 'package:dayflow/widgets/section_empty.dart';
 
 /// The next few reminders, and when each one alerts.
 class RemindersCard extends StatelessWidget {
@@ -28,19 +31,21 @@ class RemindersCard extends StatelessWidget {
     final palette = context.palette;
     final now = DateTime.now();
     final alerts = nextAlerts(reminders, now);
-    return HomeCard(
+    return SectionCard(
       title: 'Reminders',
       summary: alerts.isEmpty ? 'No alerts set' : 'Your next alerts',
-      addLabel: 'New reminder',
-      onAdd: () => showFormSheet(
-        context,
-        title: 'New reminder',
-        form: const ReminderForm(),
+      trailing: AppAddButton(
+        label: 'New reminder',
+        onPressed: () => showFormSheet(
+          context,
+          title: 'New reminder',
+          form: const ReminderForm(),
+        ),
       ),
       footer: 'All reminders',
       onFooter: onOpenAll,
       children: [
-        if (alerts.isEmpty) const HomeCardEmpty('Nothing will alert you.'),
+        if (alerts.isEmpty) const SectionEmpty('Nothing will alert you.'),
         for (final (reminder, _) in alerts.take(_maxRows))
           Padding(
             padding: const EdgeInsets.symmetric(
@@ -50,19 +55,7 @@ class RemindersCard extends StatelessWidget {
             child: Row(
               spacing: AppSpace.md,
               children: [
-                Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: palette.tileWarm,
-                    borderRadius: BorderRadius.circular(AppRadius.control),
-                  ),
-                  child: Icon(
-                    Icons.notifications_none_rounded,
-                    size: 18,
-                    color: palette.foreground,
-                  ),
-                ),
+                const ReminderIcon(),
                 Expanded(
                   child: Text(
                     reminder.title,

@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/features/settings/settings_card.dart';
 import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
 import 'package:dayflow/widgets/busy_label.dart';
 import 'package:dayflow/widgets/save_with_toast.dart';
+import 'package:dayflow/widgets/section_card.dart';
 import 'package:dayflow/widgets/sheet_form.dart';
 
 /// Sets a new sign-in password, typed twice.
@@ -47,34 +47,42 @@ class _PasswordCardState extends State<PasswordCard> {
 
   @override
   Widget build(BuildContext context) {
-    return SettingsCard(
+    return SectionCard(
       title: 'Password',
-      description: 'Change the password you sign in with.',
+      summary: 'Change the password you sign in with',
+      bodyPadding: SectionCard.formPadding,
       children: [
-        Form(
-          key: _formKey,
-          child: Column(
-            spacing: AppSpace.lg,
-            children: [
-              AppTextField(
-                label: 'New password',
-                controller: _password,
-                obscure: true,
-                validator: requiredField('New password'),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: AppSpace.md,
+          children: [
+            Form(
+              key: _formKey,
+              child: Column(
+                spacing: AppSpace.lg,
+                children: [
+                  AppTextField(
+                    label: 'New password',
+                    controller: _password,
+                    obscure: true,
+                    validator: requiredField('New password'),
+                  ),
+                  AppTextField(
+                    label: 'Confirm password',
+                    controller: _confirm,
+                    obscure: true,
+                    validator: (value) => value == _password.text
+                        ? null
+                        : "Passwords don't match",
+                  ),
+                ],
               ),
-              AppTextField(
-                label: 'Confirm password',
-                controller: _confirm,
-                obscure: true,
-                validator: (value) =>
-                    value == _password.text ? null : "Passwords don't match",
-              ),
-            ],
-          ),
-        ),
-        OutlinedButton(
-          onPressed: _isSaving ? null : _save,
-          child: BusyLabel('Change password', isBusy: _isSaving),
+            ),
+            OutlinedButton(
+              onPressed: _isSaving ? null : _save,
+              child: BusyLabel('Change password', isBusy: _isSaving),
+            ),
+          ],
         ),
       ],
     );

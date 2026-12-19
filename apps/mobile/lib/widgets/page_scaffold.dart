@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/widgets/app_icon_button.dart';
-import 'package:dayflow/widgets/brand_title.dart';
+import 'package:dayflow/widgets/page_top_bar.dart';
 
-/// One page: a top bar, then one scrolling column of content.
-class PageScaffold extends StatelessWidget {
+/// One page: a fixed top bar, an optional banner, then the content. On the
+/// banner the bar is charcoal too. Once the banner has scrolled away, the bar
+/// takes the colour of the page and gets a line under it.
+class PageScaffold extends StatefulWidget {
   const PageScaffold({
     super.key,
     this.title,
     this.actions = const [],
     this.onRefresh,
+    this.banner,
     required this.children,
   });
 
@@ -24,6 +24,9 @@ class PageScaffold extends StatelessWidget {
 
   /// Pull down to reload.
   final RefreshCallback? onRefresh;
+
+  /// A `PageBanner` at the top of the content.
+  final Widget? banner;
   final List<Widget> children;
 
   /// The space beside the content. On a tablet it grows, so the content stays
@@ -34,81 +37,72 @@ class PageScaffold extends StatelessWidget {
   }
 
   @override
+  State<PageScaffold> createState() => _PageScaffoldState();
+}
+
+class _PageScaffoldState extends State<PageScaffold> {
+  final _bannerKey = GlobalKey();
+  bool _isScrolled = false;
+
+  /// Whether the content has passed under the bar: the whole banner but its
+  /// round corners, or the first pixel on a page without one.
+  bool _onScroll(ScrollNotification notification) {
+    if (notification.depth != 0) return false;
+    final banner = _bannerKey.currentContext?.size?.height;
+    final limit = banner == null ? 0 : banner - AppRadius.banner;
+    final isScrolled = notification.metrics.pixels > limit;
+    if (isScrolled != _isScrolled) setState(() => _isScrolled = isScrolled);
+    return false;
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final onRefresh = this.onRefresh;
-    final side = sideOf(context);
+    final banner = widget.banner;
+    final onRefresh = widget.onRefresh;
+    final side = PageScaffold.sideOf(context);
     final list = ListView(
       // Pull to refresh needs a list that scrolls even when it is short
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: EdgeInsets.fromLTRB(side, AppSpace.sm, side, AppSpace.xxl),
-      children: children,
+      padding: EdgeInsets.zero,
+      children: [
+        if (banner != null) KeyedSubtree(key: _bannerKey, child: banner),
+        SafeArea(
+          top: false,
+          bottom: widget.title != null,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              side,
+              banner == null ? AppSpace.sm : AppSpace.lg,
+              side,
+              AppSpace.xxl,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: widget.children,
+            ),
+          ),
+        ),
+      ],
     );
-    final page = SafeArea(
-      bottom: false,
-      child: Column(
-        children: [
-          PageTopBar(title: title, actions: actions),
-          Expanded(
+    final page = Column(
+      children: [
+        PageTopBar(
+          title: widget.title,
+          actions: widget.actions,
+          isOnBanner: banner != null && !_isScrolled,
+          hasLine: _isScrolled,
+        ),
+        Expanded(
+          child: NotificationListener<ScrollNotification>(
+            onNotification: _onScroll,
             child: onRefresh == null
                 ? list
                 : RefreshIndicator(onRefresh: onRefresh, child: list),
           ),
-        ],
-      ),
+        ),
+      ],
     );
     // The main pages sit in the Scaffold of the app shell
-    return title == null ? page : Scaffold(body: page);
-  }
-}
-
-/// The bar on top: the brand and the menu on the main pages, or a back arrow
-/// and the [title] on a page opened on top.
-class PageTopBar extends StatelessWidget {
-  const PageTopBar({super.key, this.title, this.actions = const []});
-
-  final String? title;
-  final List<Widget> actions;
-
-  @override
-  Widget build(BuildContext context) {
-    final title = this.title;
-    final side = PageScaffold.sideOf(context);
-    // The buttons carry 8 of space themselves
-    return Container(
-      height: 56,
-      padding: EdgeInsets.only(
-        left: title == null ? side : side - AppSpace.sm,
-        right: side - AppSpace.sm,
-      ),
-      child: Row(
-        children: [
-          if (title != null)
-            AppIconButton(
-              icon: Icons.arrow_back_rounded,
-              label: 'Back',
-              onPressed: () => Navigator.of(context).maybePop(),
-            ),
-          Expanded(
-            child: title == null
-                ? const BrandTitle()
-                : Text(
-                    title,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.pageTitle.copyWith(
-                      color: context.palette.foreground,
-                    ),
-                  ),
-          ),
-          ...actions,
-          if (title == null)
-            AppIconButton(
-              icon: Icons.notes_rounded,
-              size: 26,
-              label: 'Open menu',
-              onPressed: () => Scaffold.of(context).openEndDrawer(),
-            ),
-        ],
-      ),
-    );
+    return widget.title == null ? page : Scaffold(body: page);
   }
 }

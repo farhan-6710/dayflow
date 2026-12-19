@@ -4,6 +4,7 @@ import 'package:dayflow/app/app_tab.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/widgets/app_icon.dart';
 
 /// The rounded bottom bar. The selected tab gets a dark tile.
 class AppBottomNav extends StatelessWidget {
@@ -91,7 +92,7 @@ class _NavItem extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(tab.icon, size: 22, color: color),
+                AppIcon(tab.icon, size: 24, color: color),
                 const SizedBox(height: 3),
                 Text(
                   tab.label,

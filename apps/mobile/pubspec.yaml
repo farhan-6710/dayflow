@@ -17,6 +17,8 @@ dependencies:
   flutter_local_notifications: ^23.0.4
   # Renders a note's Markdown in its Preview tab.
   flutter_markdown_plus: ^1.0.12
+  # Our own icons (images/icons).
+  flutter_svg: ^2.6.0
   # The phone's time zone, so alerts fire at local time.
   flutter_timezone: ^5.1.1
   # Every request to the Express API.
@@ -41,6 +43,7 @@ flutter:
   uses-material-design: true
   assets:
     - images/brand/
+    - images/icons/
     - images/illustrations/
   fonts:
     - family: Ovo

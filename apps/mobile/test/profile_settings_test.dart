@@ -78,7 +78,7 @@ void main() {
     await openSettings(tester);
     await tester.tap(find.text('Dark mode'));
     await tester.pumpAndSettle();
-    final context = tester.element(find.text('Appearance'));
+    final context = tester.element(find.text('Appearance').last);
     expect(Theme.of(context).brightness, Brightness.dark);
   });
 
