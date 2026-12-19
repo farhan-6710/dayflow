@@ -5,10 +5,11 @@ import UserAvatar from "@/components/shared/UserAvatar";
 import { cn } from "@/lib/utils";
 import { getInitials } from "@/utils/auth/authUserDisplay";
 
-// One person in a meeting. With the camera off their initials show, and the sound goes on
+// One person in a meeting: their camera, or the screen they share. Without both their initials show, and the sound goes on
 // isMe: without sound, or you would hear yourself
 export default function MeetingVideo({ stream, name, media, isMe = false, className }) {
   const videoRef = useRef(null);
+  const hasPicture = media.camera || media.screen;
 
   // A stream can't be given to a video as an attribute
   useEffect(() => {
@@ -22,10 +23,10 @@ export default function MeetingVideo({ stream, name, media, isMe = false, classN
         autoPlay
         playsInline
         muted={isMe}
-        aria-label={isMe ? "Your camera" : `${name}'s camera`}
-        className={cn("size-full", isMe ? "object-cover" : "object-contain", !media.camera && "invisible")}
+        aria-label={isMe ? "Your camera" : `${name}'s ${media.screen ? "screen" : "camera"}`}
+        className={cn("size-full", isMe ? "object-cover" : "object-contain", !hasPicture && "invisible")}
       />
-      {!media.camera && (
+      {!hasPicture && (
         <div className="absolute inset-0 grid place-items-center">
           <UserAvatar initials={getInitials(name)} className={isMe ? "size-10 text-sm" : "size-24 text-3xl"} />
         </div>

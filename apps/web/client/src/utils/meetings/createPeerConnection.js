@@ -3,8 +3,7 @@ const MAX_VIDEO_BITRATE = 2_500_000;
 
 // Keep the picture sharp. Browsers shrink it by default when they are unsure about the connection,
 // now a slow one gets fewer frames instead
-function keepVideoSharp(connection) {
-  const sender = connection.getSenders().find((item) => item.track?.kind === "video");
+function keepVideoSharp(sender) {
   const settings = sender?.getParameters();
   if (!settings?.encodings?.length) return;
   const encodings = settings.encodings.map((encoding) => ({ ...encoding, maxBitrate: MAX_VIDEO_BITRATE }));
@@ -12,10 +11,12 @@ function keepVideoSharp(connection) {
 }
 
 // The direct connection to the other person's browser (WebRTC).
-// onSignal: sends a message to the other browser. onStream: their picture and sound. onState: "connected", "failed", …
-export function createPeerConnection({ iceServers, stream, onSignal, onStream, onState }) {
+// video: the picture to send first, the camera or the shared screen. onSignal: sends a message to the other browser.
+// onStream: their picture and sound. onState: "connected", "failed", …
+export function createPeerConnection({ iceServers, audio, video, onSignal, onStream, onState }) {
   const connection = new RTCPeerConnection({ iceServers });
   const remoteStream = new MediaStream();
+  let tracks = { audio, video };
 
   connection.onicecandidate = ({ candidate }) => candidate && onSignal({ candidate });
   connection.ontrack = ({ track }) => {
@@ -24,10 +25,18 @@ export function createPeerConnection({ iceServers, stream, onSignal, onStream, o
   };
   connection.onconnectionstatechange = () => {
     onState(connection.connectionState);
-    if (connection.connectionState === "connected") keepVideoSharp(connection);
+    if (connection.connectionState === "connected") keepVideoSharp(videoSender());
     // Looks for a new way to each other, such as after a change of network. Only the caller has the handler below
     if (connection.connectionState === "failed" && connection.onnegotiationneeded) connection.restartIce();
   };
+
+  const videoSender = () => connection.getTransceivers().find(({ receiver }) => receiver.track.kind === "video")?.sender;
+
+  // Switch between the camera and the shared screen. The call goes on without connecting again
+  function sendVideo(track) {
+    tracks = { ...tracks, video: track };
+    videoSender()?.replaceTrack(track).catch((error) => console.error("Meeting video:", error));
+  }
 
   // The person who was there first calls. Both lines always open, so sound works without a camera
   function call() {
@@ -36,8 +45,7 @@ export function createPeerConnection({ iceServers, stream, onSignal, onStream, o
       onSignal({ description: connection.localDescription });
     };
     ["audio", "video"].forEach((kind) => {
-      const track = stream.getTracks().find((item) => item.kind === kind);
-      connection.addTransceiver(track ?? kind, { direction: "sendrecv" });
+      connection.addTransceiver(tracks[kind] ?? kind, { direction: "sendrecv" });
     });
   }
 
@@ -48,11 +56,14 @@ export function createPeerConnection({ iceServers, stream, onSignal, onStream, o
     await connection.setRemoteDescription(description);
     if (description.type !== "offer") return;
 
-    const sent = connection.getSenders().map((sender) => sender.track);
-    stream.getTracks().filter((track) => !sent.includes(track)).forEach((track) => connection.addTrack(track, stream));
+    const lines = connection.getTransceivers();
+    await Promise.all(lines.map(({ sender, receiver }) => sender.replaceTrack(tracks[receiver.track.kind])));
+    lines.forEach((line) => {
+      line.direction = "sendrecv";
+    });
     await connection.setLocalDescription();
     onSignal({ description: connection.localDescription });
   }
 
-  return { call, receive, close: () => connection.close() };
+  return { call, receive, sendVideo, close: () => connection.close() };
 }

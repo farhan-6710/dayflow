@@ -5,36 +5,40 @@ import { createPeerConnection } from "@/utils/meetings/createPeerConnection";
 
 const ANSWER_MS = 10_000;
 
+// What the other person is told: which of the three are on
+const describeMedia = ({ media, screenTrack }) => ({ ...media, screen: screenTrack !== null });
+
 // The video call while `isJoined`. The server introduces the two people, then their browsers talk directly
+// screenTrack: the shared screen, sent in place of the camera, or null
 // onRefused: the server said no, with its message. onReplaced: the same person joined in another tab
-export function useMeetingCall({ meetingId, iceServers, stream, media, isJoined, onRefused, onReplaced }) {
+export function useMeetingCall({ meetingId, iceServers, stream, media, screenTrack, isJoined, onRefused, onReplaced }) {
   const [peer, setPeer] = useState(null); // the other person: { name, media }, null when alone
   const [remoteStream, setRemoteStream] = useState(null);
   const [isConnected, setIsConnected] = useState(false); // to the other person
   const [isOnline, setIsOnline] = useState(false); // to the server
 
   // Keep the newest values for the listeners below, which start only once
-  const latest = useRef({ media, onRefused, onReplaced });
+  const latest = useRef({});
   useLayoutEffect(() => {
-    latest.current = { media, onRefused, onReplaced };
-  }, [media, onRefused, onReplaced]);
+    latest.current = { media, screenTrack, onRefused, onReplaced };
+  }, [media, screenTrack, onRefused, onReplaced]);
+  const connectionRef = useRef(null);
 
   // Join the meeting and connect to the other person, and leave when the screen closes
   useEffect(() => {
     if (!isJoined) return;
-    let connection = null;
-
     const closeConnection = () => {
-      connection?.close();
-      connection = null;
+      connectionRef.current?.close();
+      connectionRef.current = null;
       setRemoteStream(null);
       setIsConnected(false);
     };
     const openConnection = () => {
       closeConnection();
-      connection = createPeerConnection({
+      connectionRef.current = createPeerConnection({
         iceServers,
-        stream,
+        audio: stream.getAudioTracks()[0] ?? null,
+        video: latest.current.screenTrack ?? stream.getVideoTracks()[0] ?? null,
         onSignal: (signal) => socket.emit("meeting:signal", signal),
         onStream: setRemoteStream,
         onState: (state) => setIsConnected(state === "connected"),
@@ -45,7 +49,7 @@ export function useMeetingCall({ meetingId, iceServers, stream, media, isJoined,
     const join = () => {
       closeConnection();
       setIsOnline(true);
-      const request = { meeting_id: meetingId, media: latest.current.media };
+      const request = { meeting_id: meetingId, media: describeMedia(latest.current) };
       socket.timeout(ANSWER_MS).emit("meeting:join", request, (timedOut, answer) => {
         if (timedOut) return socket.connected && latest.current.onRefused("Couldn't reach the server. Please try again.");
         if (answer.error) return latest.current.onRefused(answer.error);
@@ -55,11 +59,11 @@ export function useMeetingCall({ meetingId, iceServers, stream, media, isJoined,
     const onPeerJoined = (person) => {
       setPeer(person);
       openConnection();
-      connection.call();
+      connectionRef.current.call();
     };
     const onSignal = (signal) => {
-      if (!connection && signal.description) openConnection();
-      connection?.receive(signal).catch((error) => console.error("Meeting connection:", error));
+      if (!connectionRef.current && signal.description) openConnection();
+      connectionRef.current?.receive(signal).catch((error) => console.error("Meeting connection:", error));
     };
     const onPeerLeft = () => {
       closeConnection();
@@ -86,10 +90,15 @@ export function useMeetingCall({ meetingId, iceServers, stream, media, isJoined,
     };
   }, [isJoined, meetingId, iceServers, stream]);
 
-  // Tell the other person when the microphone or camera is switched
+  // Send the shared screen in place of the camera, and the camera again after it
   useEffect(() => {
-    if (isJoined && socket.connected) socket.emit("meeting:media", media);
-  }, [isJoined, media]);
+    connectionRef.current?.sendVideo(screenTrack ?? stream?.getVideoTracks()[0] ?? null);
+  }, [screenTrack, stream]);
+
+  // Tell the other person when the microphone, camera or shared screen is switched
+  useEffect(() => {
+    if (isJoined && socket.connected) socket.emit("meeting:media", describeMedia({ media, screenTrack }));
+  }, [isJoined, media, screenTrack]);
 
   return { peer, remoteStream, isConnected, isOnline };
 }

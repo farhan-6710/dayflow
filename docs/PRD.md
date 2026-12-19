@@ -9,7 +9,7 @@
 ## Workspace
 - Dashboard with numbers, todo list and time tracker. Tasks calendar by month, week and day
 - Projects with notes and links. Clients with private notes
-- Client activities: tasks, video meetings and a live chat for each project
+- Client activities: tasks, video meetings with screen sharing, and a live chat for each project
 - Reminders, notifications, analytics, account, settings and the Flowy assistant
 
 ## Client portal

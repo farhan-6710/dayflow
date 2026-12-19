@@ -80,6 +80,9 @@ A message is saved with a normal request. Then the server sends it through Socke
 
 The link is `/meet/<meeting id>`. The server only introduces the two browsers to each other, then video goes directly between them (WebRTC). Strict networks need a TURN server (`TURN_…` values). Who is in a meeting is kept in memory, so run only **one** server instance.
 
+- **Screen sharing** uses the browser's own picker (`useScreenShare`). The screen is sent in place of the camera, so the call does not connect again. Its sound is not shared. Phones can watch, not share.
+- **Typing and background sounds** are taken out on the speaker's computer by the GTCRN filter (`cleanMicrophone`). If it can't start, the browser's own filter is still on.
+
 ## Assistant
 
 The browser sends the chat to `POST /assistant`, and the server asks Gemini. When Gemini needs data, it names a tool. The browser runs it with the normal services (`utils/assistant/`) and sends the result back. Tool names must match in `server/assistant/tools.js` and `assistantTools.js`.

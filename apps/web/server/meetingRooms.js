@@ -2,8 +2,8 @@ import { findMeeting } from "./controllers/activityMeetingsController";
 
 const roomOf = (meetingId) => `meeting:${meetingId}`;
 
-// Whether someone's microphone and camera are on. Anything else in the message is dropped
-const cleanMedia = (media) => ({ mic: media?.mic === true, camera: media?.camera === true });
+// Whether someone's microphone, camera and shared screen are on. Anything else in the message is dropped
+const cleanMedia = (media) => ({ mic: media?.mic === true, camera: media?.camera === true, screen: media?.screen === true });
 
 // Lets the two people of a meeting find each other. Video and sound go straight from browser to browser (WebRTC);
 // the server only passes on the messages that set up that connection
@@ -51,7 +51,7 @@ export function handleMeeting(socket) {
   // Connection details of one browser, meant for the other
   socket.on("meeting:signal", (signal) => passOn("meeting:signal", signal));
 
-  // Microphone or camera switched on or off
+  // Microphone, camera or shared screen switched on or off
   socket.on("meeting:media", (media) => {
     if (!socket.data.person) return;
     socket.data.person = { ...socket.data.person, media: cleanMedia(media) };
