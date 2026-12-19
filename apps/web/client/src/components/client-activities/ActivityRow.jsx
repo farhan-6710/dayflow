@@ -1,10 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Circle, CircleCheck, Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 
 import ActivityRowStatus from "@/components/client-activities/ActivityRowStatus";
 import RowActionsMenu from "@/components/shared/RowActionsMenu";
+import { Checkbox } from "@/components/ui/checkbox";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { cn } from "@/lib/utils";
 import { updateActivityStatus } from "@/services/client-activities/activitiesService";
 import { isActivityOpen } from "@/utils/client-activities/isActivityOpen";
 import { showToast } from "@/utils/shared/showToast";
@@ -19,7 +19,6 @@ export default function ActivityRow({ row, canEdit, keepMenuSpace, clientLabel, 
 
   const { kind } = row.source;
   const isOpen = isActivityOpen(row.status);
-  const StatusIcon = isOpen ? Circle : CircleCheck;
   const details = row.raisedBy === "client" ? [...row.meta, `Raised by ${clientLabel}`] : row.meta;
 
   // Complete or reopen the activity, then refresh the activities
@@ -32,58 +31,33 @@ export default function ActivityRow({ row, canEdit, keepMenuSpace, clientLabel, 
     onError: (error) => showToast("error", error.message),
   });
 
-  // Without edit rights the row only shows the activity
-  if (!canEdit) {
-    return (
-      <li className="flex items-start gap-3 border-b border-border px-2 py-2.5 transition-colors last:border-b-0 hover:bg-accent">
-        <StatusIcon className="mt-1 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-        <div className={CONTENT_CLASS}>
-          <div className="w-full min-w-0 @md:flex-1">
-            <p className="break-words">{row.title}</p>
-            <p className="text-sm text-muted-foreground">{details.join(" · ")}</p>
-          </div>
-          <ActivityRowStatus row={row} />
-        </div>
-        {keepMenuSpace && <span className="size-10 shrink-0" aria-hidden="true" />}
-      </li>
-    );
-  }
-
-  // Clicking the icon or the text completes or reopens the activity
+  // Only the checkbox completes or reopens the activity. Its clickable area is larger than the box
   return (
-    <li className="flex items-start gap-3 border-b border-border px-2 py-2.5 transition-colors last:border-b-0 hover:bg-accent">
-      <button
-        type="button"
-        disabled={statusMutation.isPending}
+    <li className="flex items-start gap-3 border-b border-border px-2 py-2.5 last:border-b-0">
+      <Checkbox
+        checked={!isOpen}
+        disabled={!canEdit || statusMutation.isPending}
+        onCheckedChange={() => statusMutation.mutate()}
         aria-label={isOpen ? `Mark "${row.title}" completed` : `Reopen "${row.title}"`}
-        aria-pressed={!isOpen}
-        onClick={() => statusMutation.mutate()}
-        className="mt-1 flex rounded-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
-      >
-        <StatusIcon
-          className={cn("size-4 shrink-0", isOpen ? "text-muted-foreground" : "text-primary")}
-          aria-hidden="true"
-        />
-      </button>
+        className="relative mt-1 border-muted-foreground after:absolute after:-inset-2.5"
+      />
       <div className={CONTENT_CLASS}>
-        <button
-          type="button"
-          disabled={statusMutation.isPending}
-          onClick={() => statusMutation.mutate()}
-          className="w-full min-w-0 rounded-sm text-left outline-none @md:flex-1 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
-        >
+        <div className="w-full min-w-0 @md:flex-1">
           <p className="break-words">{row.title}</p>
           <p className="text-sm text-muted-foreground">{details.join(" · ")}</p>
-        </button>
+        </div>
         <ActivityRowStatus row={row} />
       </div>
-      <RowActionsMenu
-        label={`Actions for ${row.title}`}
-        actions={[
-          { label: "Edit", icon: Pencil, onSelect: () => onEdit(row) },
-          { label: "Delete", icon: Trash2, destructive: true, onSelect: () => onDelete(row) },
-        ]}
-      />
+      {canEdit && (
+        <RowActionsMenu
+          label={`Actions for ${row.title}`}
+          actions={[
+            { label: "Edit", icon: Pencil, onSelect: () => onEdit(row) },
+            { label: "Delete", icon: Trash2, destructive: true, onSelect: () => onDelete(row) },
+          ]}
+        />
+      )}
+      {!canEdit && keepMenuSpace && <span className="size-10 shrink-0" aria-hidden="true" />}
     </li>
   );
 }
