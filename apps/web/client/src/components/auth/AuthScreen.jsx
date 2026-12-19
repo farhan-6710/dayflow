@@ -60,7 +60,7 @@ export default function AuthScreen({ config }) {
 
   return (
     <AuthShellLayout config={config}>
-      {config.showDemoLogin && isLogin && <DemoAccountDialog />}
+      {isLogin && <DemoAccountDialog description={config.demoDescription} />}
       {isInboxCheck && <CheckInbox email={inboxEmail} onChangeEmail={() => setInboxEmail(null)} />}
       {!isInboxCheck && (
         <header className="mb-6">
@@ -72,9 +72,7 @@ export default function AuthScreen({ config }) {
       {isReset && <ResetPasswordForm homePath={config.homePath} />}
       {isForgot && <ForgotPasswordForm authPath={config.authPath} />}
       {isSignup && !isInboxCheck && <SignupForm homePath={config.homePath} onConfirmationSent={setInboxEmail} />}
-      {isLogin && (
-        <LoginForm authPath={config.authPath} homePath={config.homePath} showDemoLogin={config.showDemoLogin} />
-      )}
+      {isLogin && <LoginForm authPath={config.authPath} homePath={config.homePath} />}
 
       {(isLogin || isSignup) && (
         <p className="mt-6 text-center text-sm text-muted-foreground">
