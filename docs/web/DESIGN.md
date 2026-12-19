@@ -1,6 +1,6 @@
 # Design (web)
 
-Warm paper, charcoal, one coral accent, serif type. Calm and easy to read.
+Warm paper, charcoal, one coral accent, serif type. Calm and easy to read. The same look as the [mobile app](../mobile/DESIGN.md), in a desktop layout: when they differ, mobile is right.
 
 ## Colours
 
@@ -10,11 +10,16 @@ From [theme.json](../../shared/brand/theme.json), used as classes such as `bg-ca
 |-------|-----|
 | `background`, `foreground` | Page and text |
 | `card`, `popover` | Panels and menus |
-| `primary` | Main buttons and focus |
+| `primary` | Charcoal: Save and other buttons, the open page in the sidebar, focus |
+| `brand`, `brand-foreground` | Coral: the one main action of a page, the chosen day, a switch that is on, own messages, the avatar |
+| `brand-text` | Small coral text and lines: links, the box to tick, an icon that needs you |
+| `brand-soft` | Only behind a small label (`SoftChip`) |
 | `muted`, `muted-foreground` | Quiet fills and small text |
-| `chart-1` | The coral accent, also "in progress" |
+| `chart-1` | Coral in charts and on the website |
 | `success` / `destructive` | Done or active / errors and deletes |
 | `project-*` | The colour of a project, through `resolveProjectColor` |
+
+About 60% paper, 30% cards and charcoal, 10% coral. A colour always means something: coral needs you or is the main action, green is done or active, a project's own colour belongs to that project. Nothing is coloured for decoration.
 
 Keep small red text in the normal text colour with a red icon: red on paper is hard to read.
 
@@ -23,7 +28,12 @@ Keep small red text in the normal text colour with a red icon: red on paper is h
 - Rounded corners, soft shadows, 4px steps.
 
 ## Pages
-- `PageHeader`, then the content. One main button, at the top right.
+- `PageHeader`, then the content: the title on a card with faint waves (`BannerArt`). One main button (`variant="brand"`), at the top right. Other buttons are `default` or `outline`.
+- **Icons on cards** sit in an `IconTile`, with a tone: neutral, `brand` or `success`. A project is a folder in a circle of its colour (`ProjectChip`).
+- **Drawings** (`components/shared/Art.jsx`, SVGs in `public/images/dayflow/art/`) are faint and take their colour from the theme:
+  - `CardArt` shows what a panel is about, at the right of its heading. Leave it out when filters fill that corner.
+  - `StatArt` is the shape behind a number, in the colour of its icon: a rising line for a total, rings for done or active, bars for open work, dots for a group.
+  - `PanelWaves` runs along the bottom of tables and the calendar.
 - **List:** `SummaryStats`, then `DirectoryTable` with search and filters, 20 rows a page. Row actions in `RowActionsMenu`.
 - **Detail:** header, `UnderlineTabs`, main column and a side column.
 - **Form:** a dialog. Delete stands apart on the left.

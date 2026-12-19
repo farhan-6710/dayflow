@@ -3,6 +3,7 @@ import { Folder, Plus } from "lucide-react";
 import { Link } from "react-router";
 import { AnimatePresence } from "framer-motion";
 
+import { CardArt } from "@/components/shared/Art";
 import EmptyState from "@/components/shared/EmptyState";
 import PanelHeading from "@/components/shared/PanelHeading";
 import ProjectChip from "@/components/shared/ProjectChip";
@@ -20,12 +21,13 @@ export default function ClientProjectsSection({ client, projects }) {
 
   return (
     <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+      <CardArt name="projects" besideButton />
       <PanelHeading
         icon={Folder}
         title="Projects"
         action={
           client.is_active && (
-            <Button variant="outline" className="h-10" onClick={() => setCreating(true)}>
+            <Button variant="brand" className="h-10" onClick={() => setCreating(true)}>
               <Plus aria-hidden="true" />
               New Project
             </Button>
@@ -48,7 +50,7 @@ export default function ClientProjectsSection({ client, projects }) {
                 to={buildProjectPath(project.id)}
                 className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
-                <ProjectChip name={project.name} color={project.color_hex} />
+                <ProjectChip color={project.color_hex} />
                 <span className="min-w-0 flex-1 truncate">{project.name}</span>
                 <StatusPill active={project.is_active}>{project.is_active ? "Active" : "Inactive"}</StatusPill>
               </Link>

@@ -13,6 +13,7 @@ export default function NoteDetailsPanel({ note }) {
   return (
     <DetailsPanel
       icon={Info}
+      art="notes"
       title="Note Details"
       rows={[
         {

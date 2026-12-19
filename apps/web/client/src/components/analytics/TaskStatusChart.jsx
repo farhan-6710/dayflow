@@ -1,5 +1,6 @@
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
+import { CardArt } from "@/components/shared/Art";
 import EmptyState from "@/components/shared/EmptyState";
 import Reveal from "@/components/shared/Reveal";
 import { panelClassName } from "@/constants/shared/layoutStyles";
@@ -9,7 +10,7 @@ import { cn } from "@/lib/utils";
 const STATUS_COLORS = {
   todo: "var(--chart-4)",
   in_progress: "var(--chart-1)",
-  done: "var(--primary)",
+  done: "var(--success)",
   missed: "var(--destructive)",
 };
 
@@ -31,6 +32,7 @@ export default function TaskStatusChart({ tasks }) {
 
   return (
     <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+      <CardArt name="chart" />
       <h2 className="text-xl">Tasks by status</h2>
       {data.length === 0 ? (
         <EmptyState bare className="py-6" image="icon-empty-tasks" title="No tasks yet" description="Add tasks in the Tasks Calendar to see this." />

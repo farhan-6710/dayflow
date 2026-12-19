@@ -32,7 +32,7 @@ export default function AssistantInlineText({ text, onNavigate }) {
               <Link
                 to={href}
                 onClick={onNavigate}
-                className="animate-stream-word font-medium text-chart-1 underline underline-offset-4 hover:text-foreground"
+                className="animate-stream-word font-medium text-brand-text underline underline-offset-4 hover:text-foreground"
               >
                 {label}
               </Link>

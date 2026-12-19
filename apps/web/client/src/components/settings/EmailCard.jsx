@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
+import { Mail } from "lucide-react";
 
 import SettingsCard from "@/components/settings/SettingsCard";
 import ConfirmationModal from "@/components/shared/ConfirmationModal";
@@ -53,7 +54,7 @@ export default function EmailCard({ settingsPath }) {
   };
 
   return (
-    <SettingsCard title="Email" description="The address you sign in with.">
+    <SettingsCard title="Email" description="The address you sign in with." icon={Mail} art="mail">
       <form onSubmit={onSubmit} className="space-y-4">
         <TextField
           id="settings-current-email"

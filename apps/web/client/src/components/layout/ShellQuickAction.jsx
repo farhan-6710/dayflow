@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { BannerArt } from "@/components/shared/Art";
 import DayflowImage from "@/components/shared/DayflowImage";
 import { Button } from "@/components/ui/button";
 
@@ -9,7 +10,8 @@ export default function ShellQuickAction({
   onNavigate,
 }) {
   return (
-    <section className="rounded-xl border border-sidebar-border bg-sidebar px-3 pt-3 pb-3 text-center text-sidebar-accent-foreground [@media(max-height:760px)]:hidden">
+    <section className="relative isolate overflow-hidden rounded-xl border border-sidebar-border bg-background px-3 pt-3 pb-3 text-center text-sidebar-accent-foreground [@media(max-height:760px)]:hidden">
+      <BannerArt />
       <p className="text-[11px] font-semibold tracking-[0.14em] text-sidebar-foreground/75 uppercase">
         {action.title}
       </p>
@@ -22,7 +24,7 @@ export default function ShellQuickAction({
           {action.description}
         </p>
       )}
-      <Button asChild variant="outline" size="sm" className="mt-3 h-9 w-full">
+      <Button asChild variant="outline" size="sm" className="mt-3 h-9 w-full bg-card">
         <Link to={action.buttonTo} onClick={onNavigate}>
           {action.buttonLabel}
         </Link>

@@ -28,7 +28,7 @@ export default function ClientDetailHeader({ client }) {
     <>
       <PageHeader
         leading={
-          <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-xl bg-primary text-2xl text-primary-foreground">
+          <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-full bg-primary text-2xl text-primary-foreground">
             {client.company_name.charAt(0).toUpperCase()}
           </span>
         }

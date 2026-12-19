@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 /** Coral, darkened in the light theme so it keeps 4.5:1 on the card. */
-const credentialClassName = "select-all font-medium text-[color-mix(in_oklab,var(--chart-1)_60%,var(--foreground))] dark:text-chart-1";
+const credentialClassName = "select-all font-medium text-brand-text";
 
 /** Waits this long on the sign-in screen before offering the demo, so the page is seen first. */
 const OPEN_DELAY_MS = 1000;

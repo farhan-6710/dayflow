@@ -73,7 +73,7 @@ export default function TasksCalendarPage() {
         </div>
       )}
       {!tasks.isLoadingError && (
-        <div className="grid min-w-0 grid-cols-1 gap-4 xl:h-[calc(100dvh-15rem)] xl:min-h-[36rem] xl:grid-cols-[minmax(0,1.75fr)_minmax(20rem,1fr)]">
+        <div className="grid min-w-0 grid-cols-1 gap-4 xl:h-[calc(100dvh-17rem)] xl:min-h-[36rem] xl:grid-cols-[minmax(0,1.75fr)_minmax(20rem,1fr)]">
           <TasksCalendar
             isLoading={tasks.isPending}
             calendar={calendar}

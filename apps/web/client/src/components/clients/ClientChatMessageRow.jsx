@@ -10,8 +10,8 @@ export default function ClientChatMessageRow({ message, onEdit, onDelete }) {
 
   return (
     <li className="flex justify-end">
-      <div className="max-w-[85%] min-w-0 rounded-xl bg-primary px-3 py-2 text-primary-foreground">
-        <p className="text-xs text-primary-foreground/80">
+      <div className="max-w-[85%] min-w-0 rounded-xl bg-brand px-3 py-2 text-brand-foreground">
+        <p className="text-xs text-brand-foreground/80">
           {displayName} · {format(new Date(message.created_at), "MMM d, h:mm a")}
           {message.updated_at !== message.created_at && " · edited"}
         </p>
@@ -20,7 +20,7 @@ export default function ClientChatMessageRow({ message, onEdit, onDelete }) {
           <Button
             variant="ghost"
             size="icon-sm"
-            className="size-8 text-primary-foreground/80 hover:bg-primary-foreground/15 hover:text-primary-foreground"
+            className="size-8 text-brand-foreground/80 hover:bg-brand-foreground/15 hover:text-brand-foreground"
             aria-label="Edit note"
             onClick={() => onEdit(message)}
           >
@@ -29,7 +29,7 @@ export default function ClientChatMessageRow({ message, onEdit, onDelete }) {
           <Button
             variant="ghost"
             size="icon-sm"
-            className="size-8 text-primary-foreground/80 hover:bg-primary-foreground/15 hover:text-primary-foreground"
+            className="size-8 text-brand-foreground/80 hover:bg-brand-foreground/15 hover:text-brand-foreground"
             aria-label="Delete note"
             onClick={() => onDelete(message)}
           >

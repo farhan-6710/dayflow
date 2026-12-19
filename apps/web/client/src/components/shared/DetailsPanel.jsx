@@ -1,15 +1,18 @@
+import { CardArt } from "@/components/shared/Art";
 import PanelHeading from "@/components/shared/PanelHeading";
 import Reveal from "@/components/shared/Reveal";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
 /** Label and value rows in a details card. */
+// art: the drawing behind the heading, see CardArt
 // layout: `list`: value beside its label, for a narrow rail. `split`: label at the left edge, value at the right, for a wide card.
-export default function DetailsPanel({ icon, title, rows, layout = "list" }) {
+export default function DetailsPanel({ icon, art, title, rows, layout = "list" }) {
   const isSplit = layout === "split";
 
   return (
     <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+      <CardArt name={art} />
       <PanelHeading icon={icon} title={title} />
       <dl className="mt-2 text-sm">
         {rows.map(({ icon: RowIcon, label, value }) => (

@@ -24,7 +24,7 @@ export default function DirectoryTableRow({ to, label, className, ref, style, ch
       onClick={() => navigate(to)}
       onKeyDown={onKeyDown}
       className={cn(
-        "relative cursor-pointer border-b border-border bg-card px-3 py-2.5 transition-colors outline-none last:border-b-0 hover:bg-accent focus-visible:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset md:py-1",
+        "relative cursor-pointer border-b border-border px-3 py-2.5 transition-colors outline-none last:border-b-0 hover:bg-accent focus-visible:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset md:py-1",
         className,
       )}
     >

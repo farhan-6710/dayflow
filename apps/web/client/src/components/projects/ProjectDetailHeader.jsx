@@ -44,7 +44,7 @@ export default function ProjectDetailHeader({ project }) {
   return (
     <>
       <PageHeader
-        leading={<ProjectChip name={project.name} color={project.color_hex} className="size-14 rounded-xl text-xl" />}
+        leading={<ProjectChip color={project.color_hex} className="size-14" />}
         heading={<span className="break-words">{project.name}</span>}
         description={
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">

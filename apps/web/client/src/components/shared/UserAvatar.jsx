@@ -14,7 +14,7 @@ export default function UserAvatar({ src, initials, alt = "", className }) {
       <span
         aria-hidden={alt === "" ? true : undefined}
         className={cn(
-          "flex shrink-0 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground",
+          "flex shrink-0 items-center justify-center rounded-full bg-brand text-xs text-brand-foreground",
           className,
         )}
       >

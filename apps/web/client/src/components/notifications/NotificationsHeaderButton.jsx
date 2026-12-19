@@ -30,7 +30,7 @@ export default function NotificationsHeaderButton() {
         {count > 0 && (
           <span
             aria-hidden="true"
-            className="absolute top-0.5 right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-primary px-1 text-[0.6875rem] leading-none text-primary-foreground tabular-nums"
+            className="absolute top-0.5 right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-brand px-1 text-[0.6875rem] leading-none text-brand-foreground tabular-nums"
           >
             {count > 9 ? "9+" : count}
           </span>

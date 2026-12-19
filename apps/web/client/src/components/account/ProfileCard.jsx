@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
+import { UserRound } from "lucide-react";
 
 import SettingsCard from "@/components/settings/SettingsCard";
 import SubmitButton from "@/components/shared/SubmitButton";
@@ -51,7 +52,7 @@ export default function ProfileCard() {
   };
 
   return (
-    <SettingsCard title="Profile" description={`How your name and picture appear across ${BRAND_NAME}.`}>
+    <SettingsCard title="Profile" description={`How your name and picture appear across ${BRAND_NAME}.`} icon={UserRound} art="people">
       <form onSubmit={onSubmit} className="space-y-4">
         <div className="flex items-center gap-3">
           <UserAvatar

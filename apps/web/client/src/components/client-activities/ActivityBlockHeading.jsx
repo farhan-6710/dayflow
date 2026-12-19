@@ -7,6 +7,7 @@ import { ACTIVITY_LABELS } from "@/constants/client-activities/activityOptions";
 
 // The title with the New button, and under it the Tasks, Meetings and Chat tabs. The first row keeps its height
 // without the button (Chat has its own message box), so the tabs never move
+// isMainAction: the New button is what the page is for, as in the client portal
 // rows: null while loading, so the tabs never show a false zero
 export default function ActivityBlockHeading({
   title,
@@ -14,6 +15,7 @@ export default function ActivityBlockHeading({
   onKindChange,
   rows,
   canEdit,
+  isMainAction,
   onCreate,
 }) {
   return (
@@ -21,7 +23,7 @@ export default function ActivityBlockHeading({
       <div className="flex min-h-10 items-center justify-between gap-3">
         <PanelHeading icon={Activity} title={title} />
         {canEdit && kind !== "chat" && (
-          <Button className="h-10" onClick={onCreate}>
+          <Button variant={isMainAction ? "brand" : "default"} className="h-10" onClick={onCreate}>
             <Plus aria-hidden="true" />
             New {ACTIVITY_LABELS[kind].singular}
           </Button>

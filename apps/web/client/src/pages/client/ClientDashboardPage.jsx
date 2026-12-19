@@ -61,18 +61,23 @@ export default function ClientDashboardPage() {
                 value: projectOptions.length,
                 description: "Shared with you",
                 icon: Folder,
+                art: "line",
                 href: CLIENT_PORTAL_PROJECTS_PATH,
               },
               {
                 id: "tasks",
                 label: "Tasks completed",
                 icon: CircleCheck,
+                art: "rings",
+                tone: "success",
                 ...getProgress(activities.data?.tasks ?? [], "tasks"),
               },
               {
                 id: "meetings",
                 label: "Meetings completed",
                 icon: CalendarDays,
+                art: "rings",
+                tone: "success",
                 ...getProgress(activities.data?.meetings ?? [], "meetings"),
               },
               {
@@ -81,6 +86,8 @@ export default function ClientDashboardPage() {
                 value: openCount,
                 description: "Tasks and meetings",
                 icon: Hourglass,
+                art: "bars",
+                tone: "brand",
               },
             ]}
           />

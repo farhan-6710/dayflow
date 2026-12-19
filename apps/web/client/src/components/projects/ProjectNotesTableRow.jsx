@@ -22,7 +22,7 @@ export default function ProjectNotesTableRow({ projectId, note, onDelete }) {
       className={cn(
         "grid grid-cols-[2.5rem_minmax(0,1fr)_2.5rem] items-center gap-x-2 px-3",
         NOTES_GRID_CLASS,
-        isDragging && "z-10 opacity-70",
+        isDragging && "z-10 bg-card opacity-70",
       )}
     >
       <DragHandle label={`Reorder ${title}`} handleProps={handleProps} />

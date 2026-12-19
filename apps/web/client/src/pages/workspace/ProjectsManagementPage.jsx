@@ -43,7 +43,7 @@ export default function ProjectsManagementPage() {
         heading="Projects Management"
         description="Organize your client and personal projects, with their notes and links, in one place."
         actions={
-          <Button size="lg" onClick={() => setEditing("new")}>
+          <Button variant="brand" size="lg" onClick={() => setEditing("new")}>
             <Plus aria-hidden="true" />
             New Project
           </Button>
@@ -64,11 +64,12 @@ export default function ProjectsManagementPage() {
                 label: "Total Projects",
                 value: projectList.length,
                 icon: Folder,
+                art: "line",
                 trend: newThisMonthLabel(projectList),
               },
-              { id: "active", label: "Active Projects", value: activeCount, icon: CircleCheck },
-              { id: "inactive", label: "Inactive", value: projectList.length - activeCount, icon: CircleOff },
-              { id: "client", label: "Client Projects", value: clientCount, icon: Users },
+              { id: "active", label: "Active Projects", value: activeCount, icon: CircleCheck, art: "rings", tone: "success" },
+              { id: "inactive", label: "Inactive", value: projectList.length - activeCount, icon: CircleOff, art: "dots" },
+              { id: "client", label: "Client Projects", value: clientCount, icon: Users, art: "dots" },
             ]}
           />
           <ProjectsTable

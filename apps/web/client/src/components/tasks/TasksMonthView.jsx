@@ -40,8 +40,8 @@ export default function TasksMonthView({ month, selectedDate, tasksByDate, onSel
                 className={cn(
                   "inline-flex size-6 shrink-0 items-center justify-center rounded-full text-xs tabular-nums sm:size-8 sm:text-sm",
                   !isSameMonth(day, month) && "text-muted-foreground",
-                  selected && "bg-primary text-primary-foreground",
-                  today && !selected && "ring-1 ring-primary/50",
+                  selected && "bg-brand text-brand-foreground",
+                  today && !selected && "text-brand-text ring-1 ring-brand",
                 )}
               >
                 {format(day, "d")}

@@ -13,7 +13,7 @@ export default function DateFiltersBar({ filter, onChange }) {
     <Reveal
       role="group"
       aria-label={`Date filter: ${label}`}
-      className="flex w-fit max-w-full flex-wrap items-center gap-1.5 rounded-xl border border-border bg-card p-1.5"
+      className="flex w-fit max-w-full flex-wrap items-center gap-1.5 rounded-xl border border-border bg-background p-1.5"
     >
       <DateFilterButton label="All" active={filter.mode === "all"} onClick={() => onChange({ mode: "all" })} />
       {/* Clicking the active period again goes back to "All" */}

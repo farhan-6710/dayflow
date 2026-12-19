@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 0 180 72" fill="none">
+  <circle cx="118" cy="22" r="13" fill="#000" fill-opacity=".035"/>
+  <path d="M94 80C94 58 104 44 118 44C132 44 142 58 142 80Z" fill="#000" fill-opacity=".035"/>
+  <circle cx="84" cy="28" r="14" fill="#000" fill-opacity=".035" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" stroke-opacity=".13"/>
+  <path d="M56 86C56 62 68 50 84 50C100 50 112 62 112 86Z" fill="#000" fill-opacity=".035" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" stroke-opacity=".13"/>
+</svg>

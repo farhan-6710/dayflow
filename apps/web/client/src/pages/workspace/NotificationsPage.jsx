@@ -40,11 +40,13 @@ export default function NotificationsPage() {
         <div className="grid min-w-0 items-start gap-4 lg:grid-cols-2">
           <NotificationList
             title="Reminders"
+            art="reminders"
             notifications={unread.filter((item) => item.notification_type === "reminder")}
             emptyLabel="Alerts appear here when a reminder's time comes."
           />
           <NotificationList
             title="Tasks"
+            art="tasks"
             notifications={unread.filter((item) => item.notification_type === "task")}
             emptyLabel="No unread task alerts."
           />

@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/theme/app_palette.dart';
 
-/// The values of both themes. They come from shared/brand/theme.json, but for
-/// `onAccent`, `accentText` and `accentSoft`, which only the app has. This is the
-/// only file with theme hex values.
+/// The values of both themes, from shared/brand/theme.json. There the coral is
+/// called `brand` (`accent` here), `brand-foreground` (`onAccent`), `brand-text`
+/// and `brand-soft`. This is the only file with theme hex values.
 abstract final class AppColors {
   static const light = AppPalette(
     background: Color(0xFFE9E4D8),

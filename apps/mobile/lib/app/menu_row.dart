@@ -6,7 +6,7 @@ import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_icon.dart';
 
 /// One row of the menu: an icon tile, a label, and an optional line under it.
-/// The open page gets a soft background and a coral tile.
+/// The open page gets a soft background and a dark tile.
 class MenuRow extends StatelessWidget {
   const MenuRow({
     super.key,
@@ -52,14 +52,16 @@ class MenuRow extends StatelessWidget {
                   width: 36,
                   height: 36,
                   decoration: BoxDecoration(
-                    color: isSelected ? palette.accent : palette.background,
+                    color: isSelected ? palette.foreground : palette.background,
                     borderRadius: BorderRadius.circular(AppRadius.control),
                   ),
                   child: Center(
                     child: AppIcon(
                       icon,
                       size: 20,
-                      color: isSelected ? palette.onAccent : palette.foreground,
+                      color: isSelected
+                          ? palette.background
+                          : palette.foreground,
                     ),
                   ),
                 ),

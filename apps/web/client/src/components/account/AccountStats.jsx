@@ -1,7 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { CalendarClock, FolderKanban, Hourglass } from "lucide-react";
 
+import { StatArt } from "@/components/shared/Art";
 import ErrorBanner from "@/components/shared/ErrorBanner";
+import IconTile from "@/components/shared/IconTile";
 import Phantom from "@/components/shared/Phantom";
 import Reveal from "@/components/shared/Reveal";
 import { panelClassName } from "@/constants/shared/layoutStyles";
@@ -44,9 +46,9 @@ export default function AccountStats() {
   const pendingTasks = (tasks.data ?? []).filter((task) => task.status === "todo" || task.status === "in_progress");
 
   const items = [
-    { label: "Pending tasks", value: pendingTasks.length, hint: "Still open", icon: Hourglass },
-    { label: "Projects", value: projects.data?.length ?? 0, hint: "In your workspace", icon: FolderKanban },
-    { label: "Reminders", value: reminders.data?.length ?? 0, hint: "Recurring nudges", icon: CalendarClock },
+    { label: "Pending tasks", value: pendingTasks.length, hint: "Still open", icon: Hourglass, art: "bars", tone: "brand" },
+    { label: "Projects", value: projects.data?.length ?? 0, hint: "In your workspace", icon: FolderKanban, art: "line" },
+    { label: "Reminders", value: reminders.data?.length ?? 0, hint: "Recurring nudges", icon: CalendarClock, art: "dots" },
   ];
 
   return (
@@ -57,16 +59,12 @@ export default function AccountStats() {
       {!hasFailed && (
         <Phantom loading={tasks.isPending || projects.isPending || reminders.isPending}>
           <div className="grid min-w-0 gap-3 sm:grid-cols-3">
-            {items.map(({ label, value, hint, icon: Icon }) => (
+            {items.map(({ label, value, hint, icon, tone, art }) => (
               <Reveal key={label} className={cn(panelClassName, "p-4")}>
+                <StatArt name={art} tone={tone} />
                 <div className="flex items-start justify-between gap-2">
                   <p className="text-sm text-muted-foreground">{label}</p>
-                  <span
-                    data-shimmer-no-children
-                    className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/60"
-                  >
-                    <Icon className="size-4" aria-hidden="true" />
-                  </span>
+                  <IconTile icon={icon} tone={tone} className="size-9" />
                 </div>
                 <div className="mt-2 flex min-w-0 items-baseline gap-2">
                   <p className="min-w-10 shrink-0 text-2xl tabular-nums">{value}</p>

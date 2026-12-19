@@ -11,7 +11,7 @@ export default function AssistantWelcome({ name, onAsk }) {
           <AssistantMark className="size-11" active />
         </span>
         <h2 className="mt-6 text-3xl leading-tight">
-          Hello, <span className="text-chart-1">{name || "there"}!</span>
+          Hello, <span className="text-brand-text">{name || "there"}!</span>
         </h2>
         <p className="mt-2 max-w-[19rem] text-sm leading-relaxed text-muted-foreground">
           I'm {ASSISTANT_NAME}, your {BRAND_NAME} assistant. Ask me anything about your workspace, tasks, projects or how to get started!

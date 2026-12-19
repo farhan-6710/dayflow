@@ -52,8 +52,8 @@ export default function TasksWeekView({ cursor, selectedDate, tasksByDate, onSel
                   <span
                     className={cn(
                       "inline-flex size-7 items-center justify-center rounded-full text-sm tabular-nums sm:size-8",
-                      selected && "bg-primary text-primary-foreground",
-                      isToday(day) && !selected && "ring-1 ring-primary/50",
+                      selected && "bg-brand text-brand-foreground",
+                      isToday(day) && !selected && "ring-1 ring-brand",
                     )}
                   >
                     {format(day, "d")}

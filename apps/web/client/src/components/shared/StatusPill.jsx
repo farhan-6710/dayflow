@@ -11,7 +11,7 @@ export default function StatusPill({ active, children }) {
     >
       <span
         aria-hidden="true"
-        className={cn("size-1.5 rounded-full", active ? "bg-success" : "bg-muted-foreground/60")}
+        className={cn("size-1.5 rounded-full", active ? "bg-success-text" : "bg-muted-foreground/60")}
       />
       {children}
     </span>

@@ -9,7 +9,7 @@ export default function ClientDetailSkeleton() {
   return (
     <Phantom>
       <PageHeader
-        leading={<div className="size-14 rounded-xl" />}
+        leading={<div className="size-14 rounded-full" />}
         heading="A company name"
         description="Active, the contact, and when it changed"
         actions={<div className="h-10 w-40 rounded-lg" />}

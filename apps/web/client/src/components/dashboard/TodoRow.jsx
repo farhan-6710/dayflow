@@ -3,6 +3,7 @@ import { Pencil, Trash2 } from "lucide-react";
 
 import DragHandle from "@/components/shared/DragHandle";
 import RowActionsMenu from "@/components/shared/RowActionsMenu";
+import SoftChip from "@/components/shared/SoftChip";
 import { Checkbox } from "@/components/ui/checkbox";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useSortableRow } from "@/hooks/shared/useSortableRow";
@@ -11,7 +12,8 @@ import { updateTodoStatus } from "@/services/dashboard/todosService";
 import { showToast } from "@/utils/shared/showToast";
 
 // One todo, with its checkbox and menu
-export default function TodoRow({ todo, onEdit, onDelete }) {
+// position: its place in the order the todos were dragged into. Left out for a completed one
+export default function TodoRow({ todo, position, onEdit, onDelete }) {
   const queryClient = useQueryClient();
   const { setNodeRef, style, handleProps, isDragging } = useSortableRow(todo.id);
 
@@ -58,6 +60,7 @@ export default function TodoRow({ todo, onEdit, onDelete }) {
           )}
         </span>
       </label>
+      {position && <SoftChip>{position}</SoftChip>}
       <RowActionsMenu
         label={`Actions for ${todo.title}`}
         actions={[

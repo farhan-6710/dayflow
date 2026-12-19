@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110" preserveAspectRatio="xMaxYMax slice" fill="none">
+  <circle cx="76" cy="22" r="2.00" fill="#000" fill-opacity=".1"/>
+  <circle cx="76" cy="44" r="2.55" fill="#000" fill-opacity=".1"/>
+  <circle cx="76" cy="66" r="3.10" fill="#000" fill-opacity=".1"/>
+  <circle cx="76" cy="88" r="3.65" fill="#000" fill-opacity=".1"/>
+  <circle cx="98" cy="22" r="2.55" fill="#000" fill-opacity=".1"/>
+  <circle cx="98" cy="44" r="3.10" fill="#000" fill-opacity=".1"/>
+  <circle cx="98" cy="66" r="3.65" fill="#000" fill-opacity=".1"/>
+  <circle cx="98" cy="88" r="4.20" fill="#000" fill-opacity=".1"/>
+  <circle cx="120" cy="22" r="3.10" fill="#000" fill-opacity=".1"/>
+  <circle cx="120" cy="44" r="3.65" fill="#000" fill-opacity=".1"/>
+  <circle cx="120" cy="66" r="4.20" fill="#000" fill-opacity=".1"/>
+  <circle cx="120" cy="88" r="4.75" fill="#000" fill-opacity=".1"/>
+  <circle cx="142" cy="22" r="3.65" fill="#000" fill-opacity=".1"/>
+  <circle cx="142" cy="44" r="4.20" fill="#000" fill-opacity=".1"/>
+  <circle cx="142" cy="66" r="4.75" fill="#000" fill-opacity=".1"/>
+  <circle cx="142" cy="88" r="5.30" fill="#000" fill-opacity=".1"/>
+  <circle cx="164" cy="22" r="4.20" fill="#000" fill-opacity=".1"/>
+  <circle cx="164" cy="44" r="4.75" fill="#000" fill-opacity=".1"/>
+  <circle cx="164" cy="66" r="5.30" fill="#000" fill-opacity=".1"/>
+  <circle cx="164" cy="88" r="5.85" fill="#000" fill-opacity=".1"/>
+  <circle cx="186" cy="22" r="4.75" fill="#000" fill-opacity=".1"/>
+  <circle cx="186" cy="44" r="5.30" fill="#000" fill-opacity=".1"/>
+  <circle cx="186" cy="66" r="5.85" fill="#000" fill-opacity=".1"/>
+  <circle cx="186" cy="88" r="6.40" fill="#000" fill-opacity=".1"/>
+</svg>

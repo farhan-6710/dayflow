@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:dayflow/theme/app_colors.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/theme/popup_themes.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 
 /// The light and dark Material themes, built from the same palette tokens.
@@ -69,14 +70,14 @@ abstract final class AppTheme {
         ),
       ),
       switchTheme: SwitchThemeData(
-        thumbColor: _whenOn(Colors.white),
-        trackColor: _whenOn(p.accent),
+        thumbColor: whenOn(Colors.white),
+        trackColor: whenOn(p.accent),
       ),
       // A box to tick is coral, and green once it is done
       checkboxTheme: CheckboxThemeData(
         side: BorderSide(color: p.accentText, width: 1.6),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
-        fillColor: _whenOn(p.success),
+        fillColor: whenOn(p.success),
         checkColor: const WidgetStatePropertyAll(Colors.white),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(color: p.accent),
@@ -85,20 +86,9 @@ abstract final class AppTheme {
         selectionColor: p.accent.withValues(alpha: 0.3),
         selectionHandleColor: p.accent,
       ),
-      // A border, because a shadow does not show in the dark
-      popupMenuTheme: PopupMenuThemeData(
-        color: p.card,
-        surfaceTintColor: Colors.transparent,
-        shape: controlShape.copyWith(side: BorderSide(color: p.border)),
-      ),
-      dialogTheme: DialogThemeData(
-        backgroundColor: p.card,
-        surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          side: BorderSide(color: p.border),
-        ),
-      ),
+      popupMenuTheme: popupMenuThemeOf(p),
+      dialogTheme: dialogThemeOf(p),
+      datePickerTheme: datePickerThemeOf(p),
       bottomSheetTheme: BottomSheetThemeData(
         dragHandleColor: p.mutedForeground.withValues(alpha: 0.5),
       ),
@@ -109,10 +99,4 @@ abstract final class AppTheme {
       splashFactory: InkSparkle.splashFactory,
     );
   }
-
-  /// [color] for a switch or box that is on. Off keeps Material's quiet look.
-  static WidgetStateProperty<Color?> _whenOn(Color color) =>
-      WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected) ? color : null,
-      );
 }

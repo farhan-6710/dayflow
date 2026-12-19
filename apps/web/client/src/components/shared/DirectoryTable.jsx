@@ -1,3 +1,4 @@
+import { CardArt, PanelWaves } from "@/components/shared/Art";
 import DirectoryTableColumnLabel from "@/components/shared/DirectoryTableColumnLabel";
 import EmptyState from "@/components/shared/EmptyState";
 import Phantom from "@/components/shared/Phantom";
@@ -8,11 +9,13 @@ import { LIST_LOADING_ROWS } from "@/hooks/shared/usePagination";
 import { cn } from "@/lib/utils";
 
 /** List screen: grid table from `md` up. Below that the column header hides and rows stack as cards. */
+// art: the drawing behind the top, see CardArt. Left out when filters fill that corner
 // gridClass: `md:grid-cols-[...]` class, shared by the header and the rows.
 // action: sits opposite the title, for the list's main action.
 // headerAside: search and filters, on their own row under the title.
 // footer: pagination, under the rows.
 export default function DirectoryTable({
+  art,
   title,
   gridClass,
   columns,
@@ -31,6 +34,8 @@ export default function DirectoryTable({
   return (
     <Phantom loading={isLoading}>
       <Reveal as="section" className={cn(panelClassName, "grid min-w-0 gap-4 overflow-hidden p-4 sm:p-5")}>
+        {art && <CardArt name={art} besideButton={Boolean(action)} />}
+        <PanelWaves />
         {(title || action) && (
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">

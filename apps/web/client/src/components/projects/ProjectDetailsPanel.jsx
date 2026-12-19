@@ -9,6 +9,7 @@ export default function ProjectDetailsPanel({ project }) {
   return (
     <DetailsPanel
       icon={Info}
+      art="projects"
       title="Project Details"
       layout="split"
       rows={[

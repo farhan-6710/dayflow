@@ -79,7 +79,7 @@ export default function AuthScreen({ config }) {
           {isSignup ? "Already have an account?" : "New here?"}{" "}
           <Link
             to={buildAuthUrl(config.authPath, isSignup ? AUTH_FORM_TYPES.login : AUTH_FORM_TYPES.signup)}
-            className="text-foreground underline underline-offset-4"
+            className="text-brand-text underline underline-offset-4"
           >
             {isSignup ? "Sign in" : "Create an account"}
           </Link>

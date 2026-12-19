@@ -6,6 +6,7 @@ import ActivityChat from "@/components/client-activities/ActivityChat";
 import ActivityFormDialog from "@/components/client-activities/ActivityFormDialog";
 import ActivityLists from "@/components/client-activities/ActivityLists";
 import DeleteActivityDialog from "@/components/client-activities/DeleteActivityDialog";
+import { CardArt } from "@/components/shared/Art";
 import Phantom from "@/components/shared/Phantom";
 import Reveal from "@/components/shared/Reveal";
 import { panelClassName } from "@/constants/shared/layoutStyles";
@@ -42,12 +43,14 @@ export default function ClientActivitiesBlock({
   return (
     <Phantom loading={activities.isPending}>
       <Reveal as="section" className={cn(panelClassName, "@container min-w-0 p-4 sm:p-5")}>
+        <CardArt name="chat" besideButton />
         <ActivityBlockHeading
           title={raisedBy === "client" ? "Activities" : "Client Activities"}
           kind={kind}
           onKindChange={setKind}
           rows={activities.data ? rows : null}
           canEdit={canEdit}
+          isMainAction={raisedBy === "client"}
           onCreate={() => setEditing("new")}
         />
         {kind === "chat" ? (

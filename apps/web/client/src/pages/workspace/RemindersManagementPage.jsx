@@ -38,7 +38,7 @@ export default function RemindersManagementPage() {
         heading="Daily Reminders"
         description="Repeating nudges by weekday and time. Dated work belongs in the Tasks Calendar."
         actions={
-          <Button size="lg" onClick={() => setEditing("new")}>
+          <Button variant="brand" size="lg" onClick={() => setEditing("new")}>
             <Plus aria-hidden="true" />
             New reminder
           </Button>

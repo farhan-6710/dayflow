@@ -1,5 +1,6 @@
 import { CalendarRange } from "lucide-react";
 
+import { CardArt } from "@/components/shared/Art";
 import PanelHeading from "@/components/shared/PanelHeading";
 import PanelLink from "@/components/shared/PanelLink";
 import Phantom from "@/components/shared/Phantom";
@@ -23,6 +24,7 @@ export default function WeeklyInsightsCard({ isLoading, tasks }) {
   return (
     <Phantom loading={isLoading}>
       <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+        <CardArt name="tasks" />
         <PanelHeading
           icon={CalendarRange}
           title="Weekly insights"

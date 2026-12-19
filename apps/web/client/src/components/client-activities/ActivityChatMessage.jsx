@@ -22,12 +22,12 @@ export default function ActivityChatMessage({ message, raisedBy, canEdit, onEdit
         <div
           className={cn(
             "rounded-xl px-3.5 py-2",
-            isMine ? "rounded-br-sm bg-primary text-primary-foreground" : "rounded-bl-sm border border-border bg-background",
+            isMine ? "rounded-br-sm bg-brand text-brand-foreground" : "rounded-bl-sm border border-border bg-background",
           )}
         >
           <span className="sr-only">{isMine ? "You:" : "Them:"}</span>
           <p className="text-sm wrap-anywhere whitespace-pre-wrap">{message.body}</p>
-          <p className={cn("mt-0.5 text-right text-xs", isMine ? "text-primary-foreground/80" : "text-muted-foreground")}>
+          <p className={cn("mt-0.5 text-right text-xs", isMine ? "text-brand-foreground/80" : "text-muted-foreground")}>
             {message.edited_at && "Edited · "}
             {format(new Date(message.created_at), "h:mm a")}
           </p>

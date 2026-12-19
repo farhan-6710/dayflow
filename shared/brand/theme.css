@@ -9,6 +9,10 @@
   --popover-foreground: #1e1e1e;
   --primary: #2e2e2e;
   --primary-foreground: #e6e4d7;
+  --brand: #f26a4b;
+  --brand-foreground: #1e1e1e;
+  --brand-text: #a83f0e;
+  --brand-soft: #f8dfd0;
   --secondary: #d8d2c4;
   --secondary-foreground: #2e2e2e;
   --muted: #cfc8b8;
@@ -76,6 +80,10 @@
   --popover-foreground: #e8e3da;
   --primary: #d1cfc0;
   --primary-foreground: #363636;
+  --brand: #f26a4b;
+  --brand-foreground: #1e1e1e;
+  --brand-text: #f26a4b;
+  --brand-soft: #3a2a23;
   --secondary: #222222;
   --secondary-foreground: #d1cfc0;
   --muted: #2a2a2a;
@@ -136,6 +144,10 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-text: var(--brand-text);
+  --color-brand-soft: var(--brand-soft);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);

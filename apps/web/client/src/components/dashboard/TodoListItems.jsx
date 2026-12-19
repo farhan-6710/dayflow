@@ -51,8 +51,8 @@ export default function TodoListItems({ todos, onEdit, onDelete }) {
     <>
       <SortableList ids={openTodos.map((todo) => todo.id)} onReorder={reorder}>
         <ul className="mt-2">
-          {openTodos.map((todo) => (
-            <TodoRow key={todo.id} todo={todo} onEdit={onEdit} onDelete={onDelete} />
+          {openTodos.map((todo, index) => (
+            <TodoRow key={todo.id} todo={todo} position={index + 1} onEdit={onEdit} onDelete={onDelete} />
           ))}
         </ul>
       </SortableList>

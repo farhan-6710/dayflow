@@ -1,7 +1,7 @@
 /**
  * Stored per project in `color_hex`: the one place hex values belong (see DESIGN.md).
- * The stored hex is only a key. It renders as the nearest theme token (`--project-*` in theme.json),
- * so shades follow light and dark mode and older saved colours match too, with no database change.
+ * A preset is only a key: it shows as its softer theme shade (`--project-*` in theme.json), which follows
+ * light and dark mode. Any other colour shows as stored. The same as on mobile (`project_colors.dart`).
  */
 export const PROJECT_COLOR_PRESETS = [
   "#ff7e21",
@@ -25,48 +25,8 @@ const PRESET_TOKENS = {
   "#f59e0b": "var(--project-amber)",
 };
 
-const NEUTRAL_TOKEN = "var(--project-slate)";
-/** Below this HSL saturation a colour reads as grey, so it takes the neutral shade. */
-const NEUTRAL_SATURATION = 0.28;
-/** How much a lightness gap counts against a hue gap (in degrees) when matching presets. */
-const LIGHTNESS_WEIGHT = 120;
-const HEX_PATTERN = /^#([0-9a-f]{6})$/;
-
-function hexToHsl(hex) {
-  const match = HEX_PATTERN.exec(hex);
-  if (!match) return null;
-  const value = Number.parseInt(match[1], 16);
-  const [r, g, b] = [(value >> 16) & 255, (value >> 8) & 255, value & 255].map((channel) => channel / 255);
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  const lightness = (max + min) / 2;
-  const delta = max - min;
-  if (delta === 0) return { hue: 0, saturation: 0, lightness };
-  const saturation = delta / (1 - Math.abs(2 * lightness - 1));
-  let sector = (r - g) / delta + 4;
-  if (max === g) sector = (b - r) / delta + 2;
-  if (max === r) sector = ((g - b) / delta) % 6;
-  return { hue: (sector * 60 + 360) % 360, saturation, lightness };
-}
-
-function colorDistance(a, b) {
-  const hueGap = Math.min(Math.abs(a.hue - b.hue), 360 - Math.abs(a.hue - b.hue));
-  return hueGap + Math.abs(a.lightness - b.lightness) * LIGHTNESS_WEIGHT;
-}
-
-function nearestToken(color) {
-  if (color.saturation < NEUTRAL_SATURATION) return NEUTRAL_TOKEN;
-  const ranked = PROJECT_COLOR_PRESETS.map((preset) => ({
-    token: PRESET_TOKENS[preset],
-    distance: colorDistance(color, hexToHsl(preset)),
-  })).sort((a, b) => a.distance - b.distance);
-  return ranked[0].token;
-}
-
-/** The theme colour for a stored `color_hex`. A value that is not a 6-digit hex renders as stored. */
+/** The colour to show for a stored `color_hex`. */
 export function resolveProjectColor(colorHex) {
   const stored = colorHex?.trim().toLowerCase() || DEFAULT_PROJECT_COLOR;
-  if (stored in PRESET_TOKENS) return PRESET_TOKENS[stored];
-  const hsl = hexToHsl(stored);
-  return hsl ? nearestToken(hsl) : stored;
+  return PRESET_TOKENS[stored] ?? stored;
 }

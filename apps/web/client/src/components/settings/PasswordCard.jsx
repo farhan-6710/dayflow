@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { KeyRound } from "lucide-react";
 
 import SetPasswordForm from "@/components/settings/SetPasswordForm";
 import SettingsCard from "@/components/settings/SettingsCard";
@@ -40,6 +41,8 @@ export default function PasswordCard({ authPath }) {
       <SettingsCard
         title="Set a password"
         description="Add a password so you can also sign in with your email, alongside Google."
+        icon={KeyRound}
+        art="key"
       >
         <SetPasswordForm />
       </SettingsCard>
@@ -50,6 +53,8 @@ export default function PasswordCard({ authPath }) {
     <SettingsCard
       title="Password"
       description={`We'll email ${email} a secure link to choose a new password. Your current one keeps working until you finish.`}
+      icon={KeyRound}
+      art="key"
     >
       <form onSubmit={sendResetLink}>
         <SubmitButton variant="outline" loading={resetMutation.isPending} disabled={!email}>

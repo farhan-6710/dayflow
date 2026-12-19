@@ -60,12 +60,14 @@ export default function AnalyticsPage() {
           <StatsCards
             isLoading={isLoading}
             cards={[
-              { id: "total", label: "Total tasks", value: totalTasks, icon: ListChecks, description: "Personal tasks" },
+              { id: "total", label: "Total tasks", value: totalTasks, icon: ListChecks, art: "line", description: "Personal tasks" },
               {
                 id: "completed",
                 label: "Completed",
                 value: `${completedTasks}/${totalTasks}`,
                 icon: CircleCheck,
+                art: "rings",
+                tone: "success",
                 description: "Tasks marked done",
               },
               {
@@ -73,6 +75,7 @@ export default function AnalyticsPage() {
                 label: "Completion rate",
                 value: `${completionRate}%`,
                 icon: ChartPie,
+                art: "rings",
                 description: "Share of tasks done",
               },
               {
@@ -80,6 +83,7 @@ export default function AnalyticsPage() {
                 label: "Total notes",
                 value: notes.data?.length ?? 0,
                 icon: NotebookPen,
+                art: "bars",
                 description: "Across all projects",
               },
             ]}

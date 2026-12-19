@@ -39,7 +39,7 @@ export default function ActivityRow({ row, canEdit, keepMenuSpace, clientLabel, 
         disabled={!canEdit || statusMutation.isPending}
         onCheckedChange={() => statusMutation.mutate()}
         aria-label={isOpen ? `Mark "${row.title}" completed` : `Reopen "${row.title}"`}
-        className="relative mt-1 border-muted-foreground after:absolute after:-inset-2.5"
+        className="relative mt-1 after:absolute after:-inset-2.5"
       />
       <div className={CONTENT_CLASS}>
         <div className="w-full min-w-0 @md:flex-1">

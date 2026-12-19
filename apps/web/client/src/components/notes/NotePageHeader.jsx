@@ -12,7 +12,7 @@ import { buildProjectNotePath } from "@/constants/routes/workspaceRoutes";
 export default function NotePageHeader({ heading, project, note }) {
   return (
     <PageHeader
-      leading={<ProjectChip name={project.name} color={project.color_hex} className="size-14 rounded-xl text-xl" />}
+      leading={<ProjectChip color={project.color_hex} className="size-14" />}
       heading={heading}
       description={
         <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">

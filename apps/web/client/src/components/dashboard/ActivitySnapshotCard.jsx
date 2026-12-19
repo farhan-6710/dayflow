@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Activity } from "lucide-react";
 
+import { CardArt } from "@/components/shared/Art";
 import PanelHeading from "@/components/shared/PanelHeading";
 import PanelLink from "@/components/shared/PanelLink";
 import Phantom from "@/components/shared/Phantom";
@@ -27,6 +28,7 @@ export default function ActivitySnapshotCard() {
   return (
     <Phantom loading={counts.isPending}>
       <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+        <CardArt name="people" />
         <PanelHeading
           icon={Activity}
           title="Activity snapshot"

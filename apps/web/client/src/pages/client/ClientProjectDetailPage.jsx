@@ -41,7 +41,7 @@ export default function ClientProjectDetailPage() {
     return (
       <Phantom>
         <PageHeader
-          leading={<div className="size-14 rounded-xl" />}
+          leading={<div className="size-14 rounded-full" />}
           heading="A project name"
           description="Shared by a freelancer"
         />
@@ -78,7 +78,7 @@ export default function ClientProjectDetailPage() {
   return (
     <>
       <PageHeader
-        leading={<ProjectChip name={project.name} color={project.color_hex} className="size-14 rounded-xl text-xl" />}
+        leading={<ProjectChip color={project.color_hex} className="size-14" />}
         heading={<span className="break-words">{project.name}</span>}
         description={`Shared by ${project.provider_name}`}
       />

@@ -23,6 +23,7 @@ export default function ThemeCard() {
       title="Appearance"
       description="The theme follows your device until you choose, in this browser. Motion is saved to your account."
       icon={Palette}
+      art="theme"
     >
       <div className="divide-y divide-border">
         <div className="flex min-h-10 items-center justify-between gap-4 pb-3">

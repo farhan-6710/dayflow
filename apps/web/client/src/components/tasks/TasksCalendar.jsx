@@ -1,3 +1,4 @@
+import { PanelWaves } from "@/components/shared/Art";
 import Phantom from "@/components/shared/Phantom";
 import Reveal from "@/components/shared/Reveal";
 import TaskStatusLegend from "@/components/tasks/TaskStatusLegend";
@@ -20,6 +21,7 @@ export default function TasksCalendar({ isLoading, calendar, tasksByDate, onAddA
           "flex h-[min(40rem,82dvh)] min-w-0 flex-col overflow-hidden p-3 sm:p-5 xl:h-full xl:min-h-0",
         )}
       >
+        <PanelWaves />
         <TasksCalendarToolbar
           title={calendar.title}
           view={calendar.view}

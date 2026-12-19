@@ -1,3 +1,3 @@
-/** The standard raised surface for page sections. */
+/** The standard raised surface for page sections. `isolate` keeps a drawing (see Art) between it and its content. */
 export const panelClassName =
-  "rounded-xl border border-border bg-card text-card-foreground";
+  "relative isolate rounded-xl border border-border bg-card text-card-foreground";

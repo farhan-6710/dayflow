@@ -8,9 +8,17 @@ export const TASK_STATUS_LABELS = {
 /** Tokens per DESIGN.md: to do muted, in progress coral, done green, missed destructive. */
 export const TASK_STATUS_DOT_CLASS = {
   todo: "bg-muted-foreground/60",
-  in_progress: "bg-chart-1",
-  done: "bg-success",
+  in_progress: "bg-brand",
+  done: "bg-success-text",
   missed: "bg-destructive",
+};
+
+/** The light tint behind a status, in the colour of its dot. */
+export const TASK_STATUS_CHIP_CLASS = {
+  todo: "bg-muted-foreground/15",
+  in_progress: "bg-brand/15",
+  done: "bg-success/15",
+  missed: "bg-destructive/15",
 };
 
 export const TASK_PRIORITY_LABELS = {

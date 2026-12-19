@@ -1,8 +1,11 @@
 import { format, isToday, isTomorrow } from "date-fns";
-import { CalendarClock, Pencil, Trash2 } from "lucide-react";
+import { Bell, Pencil, Trash2 } from "lucide-react";
 
+import { CardArt } from "@/components/shared/Art";
+import IconTile from "@/components/shared/IconTile";
 import Reveal from "@/components/shared/Reveal";
 import RowActionsMenu from "@/components/shared/RowActionsMenu";
+import SoftChip from "@/components/shared/SoftChip";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 import { dayKeyForDate, isReminderActive, nextOccurrenceDate, REMINDER_DAYS } from "@/utils/reminders/reminderSchedule";
@@ -33,8 +36,10 @@ export default function ReminderCard({ reminder, onEdit, onDelete }) {
   return (
     <Reveal className="h-full min-w-0">
       <article className={cn(panelClassName, "relative flex h-full min-w-0 flex-col gap-3 p-4 transition-colors hover:bg-accent sm:p-5")}>
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0">
+        {active && <CardArt name="clock" />}
+        <div className="flex items-start gap-3">
+          <IconTile icon={Bell} tone={active ? "brand" : "neutral"} className={cn(!active && "text-muted-foreground")} />
+          <div className="min-w-0 flex-1">
             <h2 className={cn("text-lg leading-snug break-words", !active && "text-muted-foreground")}>
               <button
                 type="button"
@@ -61,9 +66,8 @@ export default function ReminderCard({ reminder, onEdit, onDelete }) {
         </div>
 
         <div className="mt-auto grid gap-3">
-          <p data-shimmer-no-children className="flex items-center gap-2 text-sm tabular-nums">
-            <CalendarClock className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-            {scheduleLabel(reminder, active)}
+          <p data-shimmer-no-children className="text-sm text-muted-foreground tabular-nums">
+            {active ? <SoftChip>{scheduleLabel(reminder, active)}</SoftChip> : scheduleLabel(reminder, active)}
           </p>
           <p className="sr-only">Repeats on {days.map((day) => day.label).join(", ")}</p>
           <div className="flex flex-wrap gap-1" aria-hidden="true">

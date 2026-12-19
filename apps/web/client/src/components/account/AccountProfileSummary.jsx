@@ -1,6 +1,7 @@
 import { Mail, CalendarDays } from "lucide-react";
 import { format } from "date-fns";
 
+import { CardArt } from "@/components/shared/Art";
 import Reveal from "@/components/shared/Reveal";
 import UserAvatar from "@/components/shared/UserAvatar";
 import { panelClassName } from "@/constants/shared/layoutStyles";
@@ -14,6 +15,7 @@ export default function AccountProfileSummary({ roleLabel, memberSince }) {
 
   return (
     <Reveal as="section" className={cn(panelClassName, "p-5")}>
+      <CardArt name="people" />
       <div className="flex items-center gap-3">
         <UserAvatar src={avatarUrl} initials={initials} alt="" className="size-14 text-base" />
         <div className="min-w-0">

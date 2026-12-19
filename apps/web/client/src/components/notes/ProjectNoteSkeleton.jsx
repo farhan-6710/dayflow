@@ -9,7 +9,7 @@ export default function ProjectNoteSkeleton() {
   return (
     <Phantom>
       <PageHeader
-        leading={<div className="size-14 rounded-xl" />}
+        leading={<div className="size-14 rounded-full" />}
         heading="A note title"
         description="Active, the client it's for, and when it changed"
       />

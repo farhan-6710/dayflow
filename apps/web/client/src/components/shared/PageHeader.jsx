@@ -1,10 +1,14 @@
+import { BannerArt } from "@/components/shared/Art";
 import Reveal from "@/components/shared/Reveal";
+import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
+/** The banner on top of every page: its title on a card with faint waves, as on mobile. */
 // leading: sits left of the heading and description, such as a project chip. Then everything is centred on one line.
 export default function PageHeader({ leading, heading, description, actions }) {
   return (
-    <header className="mb-6 min-w-0">
+    <header className={cn(panelClassName, "mb-4 min-w-0 p-5 sm:px-6")}>
+      <BannerArt />
       <div className={cn("flex min-w-0 flex-col gap-4 sm:flex-row sm:justify-between", leading ? "sm:items-center" : "sm:items-start")}>
         <div className="flex min-w-0 items-center gap-4">
           {leading && (

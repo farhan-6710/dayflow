@@ -61,6 +61,7 @@ export default function ClientAnalyticsPage() {
                 label: "All activities",
                 value: statuses.length,
                 icon: Layers,
+                art: "line",
                 description: "Tasks and meetings",
               },
               {
@@ -68,6 +69,8 @@ export default function ClientAnalyticsPage() {
                 label: "Open",
                 value: statuses.length - completedCount,
                 icon: Hourglass,
+                art: "bars",
+                tone: "brand",
                 description: "Pending or in progress",
               },
               {
@@ -75,6 +78,8 @@ export default function ClientAnalyticsPage() {
                 label: "Completed",
                 value: completedCount,
                 icon: CircleCheck,
+                art: "rings",
+                tone: "success",
                 description: "Finished so far",
               },
               {
@@ -82,6 +87,7 @@ export default function ClientAnalyticsPage() {
                 label: "Completion rate",
                 value: `${completionRate}%`,
                 icon: ChartPie,
+                art: "rings",
                 description: "Share of activities done",
               },
             ]}

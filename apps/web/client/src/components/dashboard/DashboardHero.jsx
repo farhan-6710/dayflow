@@ -1,10 +1,13 @@
 import { format } from "date-fns";
 
+import { BannerArt } from "@/components/shared/Art";
 import DateFilters from "@/components/shared/DateFilters";
 import ResponsiveGreeting from "@/components/shared/ResponsiveGreeting";
 import Reveal from "@/components/shared/Reveal";
 import { DEMO_ACCOUNT } from "@/constants/auth/demoAccount";
+import { panelClassName } from "@/constants/shared/layoutStyles";
 import { useUserDisplay } from "@/hooks/auth/useUserDisplay";
+import { cn } from "@/lib/utils";
 
 // The greeting with today's date, and the date filters beside it
 export default function DashboardHero({ filter, onFilterChange }) {
@@ -12,11 +15,17 @@ export default function DashboardHero({ filter, onFilterChange }) {
   const name = email === DEMO_ACCOUNT.email ? "Demo User" : displayName;
 
   return (
-    <div className="mb-6 flex min-w-0 flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+    <div
+      className={cn(
+        panelClassName,
+        "mb-4 flex min-w-0 flex-col gap-4 p-5 sm:px-6 xl:flex-row xl:items-center xl:justify-between",
+      )}
+    >
+      <BannerArt />
       <div className="min-w-0">
         <Reveal kind="hero">
           <h1 className="text-3xl leading-tight text-balance sm:text-4xl">
-            <ResponsiveGreeting name={<span className="text-chart-1">{name}</span>} />
+            <ResponsiveGreeting name={<span className="text-brand-text">{name}</span>} />
           </h1>
         </Reveal>
         <Reveal kind="hero" className="text-muted-foreground">

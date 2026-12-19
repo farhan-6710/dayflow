@@ -48,13 +48,13 @@ export default function ProjectsTableRow({ project, position, onEdit, onDelete }
       className={cn(
         "grid grid-cols-[2.5rem_1fr_2.5rem] items-center gap-x-2 gap-y-1 px-3 md:gap-x-4",
         PROJECTS_GRID_CLASS,
-        isDragging && "z-10 opacity-70",
+        isDragging && "z-10 bg-card opacity-70",
       )}
     >
       <DragHandle label={`Reorder ${project.name}`} handleProps={handleProps} />
       <div className="flex min-w-0 items-center gap-3">
         <span className="w-6 shrink-0 text-right text-sm tabular-nums">{position}.</span>
-        <ProjectChip name={project.name} color={project.color_hex} />
+        <ProjectChip color={project.color_hex} />
         <span className="truncate">{project.name}</span>
       </div>
       <div className="col-start-3 row-start-1 md:hidden">

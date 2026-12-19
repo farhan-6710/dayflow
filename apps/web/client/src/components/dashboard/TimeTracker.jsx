@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, Timer } from "lucide-react";
 
+import { CardArt } from "@/components/shared/Art";
 import PanelHeading from "@/components/shared/PanelHeading";
 import Reveal from "@/components/shared/Reveal";
 import { Button } from "@/components/ui/button";
@@ -46,6 +47,7 @@ export default function TimeTracker() {
 
   return (
     <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+      <CardArt name="clock" />
       <PanelHeading icon={Timer} title="Time tracker" />
       <p
         className="mt-3 font-mono text-4xl tabular-nums"

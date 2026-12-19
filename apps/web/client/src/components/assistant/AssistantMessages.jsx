@@ -35,7 +35,7 @@ export default function AssistantMessages({ messages, status, streamingId, error
       {messages.map((message) =>
         message.role === "user" ? (
           <div key={message.id} className="flex animate-message-in justify-end">
-            <p className={`${ASSISTANT_BUBBLE_CLASS} rounded-br-md bg-primary whitespace-pre-wrap text-primary-foreground`}>{message.text}</p>
+            <p className={`${ASSISTANT_BUBBLE_CLASS} rounded-br-md bg-brand whitespace-pre-wrap text-brand-foreground`}>{message.text}</p>
           </div>
         ) : (
           <AssistantReply key={message.id} message={message} live={message.id === streamingId} onNavigate={onNavigate} />

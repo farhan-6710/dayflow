@@ -43,7 +43,7 @@ export default function ClientsManagementPage() {
         heading="Clients Management"
         description="Manage your client relationships and contact details in one place."
         actions={
-          <Button size="lg" onClick={() => setEditing("new")}>
+          <Button variant="brand" size="lg" onClick={() => setEditing("new")}>
             <Plus aria-hidden="true" />
             New Client
           </Button>
@@ -64,11 +64,12 @@ export default function ClientsManagementPage() {
                 label: "Total Clients",
                 value: clientList.length,
                 icon: Users,
+                art: "line",
                 trend: newThisMonthLabel(clientList),
               },
-              { id: "active", label: "Active Clients", value: activeCount, icon: CircleCheck },
-              { id: "inactive", label: "Inactive", value: clientList.length - activeCount, icon: CircleOff },
-              { id: "portal", label: "Portal Access", value: portalCount, icon: KeyRound },
+              { id: "active", label: "Active Clients", value: activeCount, icon: CircleCheck, art: "rings", tone: "success" },
+              { id: "inactive", label: "Inactive", value: clientList.length - activeCount, icon: CircleOff, art: "dots" },
+              { id: "portal", label: "Portal Access", value: portalCount, icon: KeyRound, art: "dots" },
             ]}
           />
           <ClientsTable

@@ -45,6 +45,7 @@ export default function ClientProjectsPage() {
       )}
       {!projects.isLoadingError && (
         <DirectoryTable
+          art="projects"
           gridClass={GRID_CLASS}
           columns={[{ label: "Project" }, { label: "Freelancer" }]}
           isLoading={projects.isPending}
@@ -66,7 +67,7 @@ export default function ClientProjectsPage() {
             >
               <div className="flex min-w-0 items-center gap-3">
                 <span className="w-6 shrink-0 text-right text-sm tabular-nums">{pagination.rangeStart + index}.</span>
-                <ProjectChip name={project.name} color={project.color_hex} />
+                <ProjectChip color={project.color_hex} />
                 <span className="truncate">{project.name}</span>
               </div>
               {/* On phones the name sits under the project's name, past the number and the chip */}

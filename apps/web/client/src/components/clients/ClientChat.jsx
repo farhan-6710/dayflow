@@ -5,6 +5,7 @@ import { AnimatePresence } from "framer-motion";
 import ClientChatComposer from "@/components/clients/ClientChatComposer";
 import ClientChatMessageRow from "@/components/clients/ClientChatMessageRow";
 import DeleteChatMessageDialog from "@/components/clients/DeleteChatMessageDialog";
+import { CardArt } from "@/components/shared/Art";
 import PanelHeading from "@/components/shared/PanelHeading";
 import Reveal from "@/components/shared/Reveal";
 import { panelClassName } from "@/constants/shared/layoutStyles";
@@ -25,6 +26,7 @@ export default function ClientChat({ client, messages }) {
 
   return (
     <Reveal as="section" className={cn(panelClassName, "flex min-w-0 flex-col p-5")}>
+      <CardArt name="notes" />
       <PanelHeading icon={NotebookPen} title="Private notes" />
       {messages.length > 0 ? (
         <ul ref={listRef} className="mt-3 flex max-h-96 flex-col gap-2 overflow-y-auto pr-1">
