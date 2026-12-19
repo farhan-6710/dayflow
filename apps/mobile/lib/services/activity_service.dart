@@ -1,62 +1,38 @@
 import 'package:dayflow/models/client_activity.dart';
-import 'package:dayflow/services/activity_mapping.dart';
 import 'package:dayflow/services/api_client.dart';
-import 'package:dayflow/services/list_service.dart';
 
-/// How many client tasks and meetings are open, over all projects.
-typedef OpenActivities = ({int tasks, int meetings});
+/// Tasks and meetings have their own addresses.
+String _path(ClientActivity activity) => switch (activity) {
+  ActivityTask() => '/activities/tasks',
+  ActivityMeeting() => '/activities/meetings',
+};
 
-/// The client tasks and meetings (`/activities`), for both portals.
-class ActivityService implements ListService<ClientActivity> {
-  const ActivityService(this._api);
-
-  final ApiClient _api;
-
-  Future<List<ClientActivity>> fetchForProject(String id) =>
-      _fetch('/activities', {'project_id': id});
-
-  Future<List<ClientActivity>> fetchForClient(String id) =>
-      _fetch('/activities', {'client_id': id});
-
-  /// Everything on the projects shared with the signed-in client.
-  Future<List<ClientActivity>> fetchForPortal() => _fetch('/portal/activities');
-
-  Future<List<ClientActivity>> _fetch(
-    String path, [
-    Map<String, String>? query,
-  ]) async => ActivityMapping.fromAnswer(
-    await _api.send('GET', path, query: query) as Json,
-  );
-
-  Future<OpenActivities> fetchOpenCount() async {
-    final row = await _api.row('GET', '/activities/open-count');
-    return (tasks: row['tasks'] as int, meetings: row['meetings'] as int);
-  }
-
-  @override
-  Future<ClientActivity> create(ClientActivity item) => _save('POST', '', item);
-
-  @override
-  Future<ClientActivity> update(ClientActivity item) =>
-      _save('PUT', '/${item.id}', item);
-
-  Future<ClientActivity> _save(
-    String method,
-    String id,
-    ClientActivity activity,
-  ) async {
-    final body = ActivityMapping.toRow(activity);
-    return switch (activity) {
-      ActivityTask() => ActivityMapping.taskFromRow(
-        await _api.row(method, '/activities/tasks$id', body: body),
-      ),
-      ActivityMeeting() => ActivityMapping.meetingFromRow(
-        await _api.row(method, '/activities/meetings$id', body: body),
-      ),
-    };
-  }
-
-  @override
-  Future<void> delete(ClientActivity item) =>
-      _api.row('DELETE', '/activities/${item.kind.name}s/${item.id}');
+/// Get the tasks and meetings of a project.
+Future<List<ClientActivity>> getActivities(String projectId) async {
+  final query = {'project_id': projectId};
+  final answer = await api.get('/activities', query: query);
+  return [
+    for (final row in answer['tasks'] as List<dynamic>)
+      ActivityTask.fromJson(row as Json),
+    for (final row in answer['meetings'] as List<dynamic>)
+      ActivityMeeting.fromJson(row as Json),
+  ];
 }
+
+/// Add a task or meeting.
+Future<void> createActivity(ClientActivity activity) =>
+    api.post(_path(activity), activity.toJson());
+
+/// Change a task or meeting.
+Future<void> updateActivity(ClientActivity activity) =>
+    api.put('${_path(activity)}/${activity.id}', activity.toJson());
+
+/// Complete or reopen a task or meeting.
+Future<void> updateActivityStatus(
+  ClientActivity activity,
+  ActivityStatus status,
+) => api.patch('${_path(activity)}/${activity.id}', {'status': status.value});
+
+/// Delete a task or meeting.
+Future<void> deleteActivity(ClientActivity activity) =>
+    api.delete('${_path(activity)}/${activity.id}');

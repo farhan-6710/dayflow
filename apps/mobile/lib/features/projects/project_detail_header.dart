@@ -1,31 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/features/projects/project_menu.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/date_formatters.dart';
-import 'package:dayflow/widgets/app_row_menu.dart';
-import 'package:dayflow/widgets/app_status_chip.dart';
-import 'package:dayflow/widgets/project_actions.dart';
+import 'package:dayflow/widgets/status_chip.dart';
 
-/// Colour circle, name, status, client and last update, with the actions menu
-/// (Edit, Mark active or inactive, Delete).
+/// The top of a project's page: colour, name, status, client and last update,
+/// with the actions menu.
 class ProjectDetailHeader extends StatelessWidget {
-  const ProjectDetailHeader({
-    super.key,
-    required this.project,
-    required this.clientName,
-  });
+  const ProjectDetailHeader({super.key, required this.project});
 
   final Project project;
-  final String clientName;
-
-  Future<void> _delete(BuildContext context) async {
-    final navigator = Navigator.of(context);
-    // The project is gone, so leave its page.
-    if (await ProjectActions.delete(context, project)) navigator.pop();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,14 +22,14 @@ class ProjectDetailHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppSpace.md,
       children: [
-        Container(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(
-            color: project.color,
-            shape: BoxShape.circle,
+        CircleAvatar(
+          radius: 20,
+          backgroundColor: project.color,
+          child: const Icon(
+            Icons.folder_outlined,
+            size: 20,
+            color: Colors.white,
           ),
-          child: const Icon(Icons.folder_outlined, color: Colors.white),
         ),
         Expanded(
           child: Column(
@@ -54,9 +42,14 @@ class ProjectDetailHeader extends StatelessWidget {
                   color: palette.foreground,
                 ),
               ),
-              AppStatusChip(isActive: project.isActive),
+              StatusChip(
+                label: project.isActive ? 'Active' : 'Inactive',
+                color: project.isActive
+                    ? palette.success
+                    : palette.mutedForeground,
+              ),
               Text(
-                'For $clientName · Updated '
+                'For ${project.clientName} · Updated '
                 '${DateFormatters.mediumDate(project.updatedAt)}',
                 style: AppTextStyles.label.copyWith(
                   color: palette.mutedForeground,
@@ -65,20 +58,9 @@ class ProjectDetailHeader extends StatelessWidget {
             ],
           ),
         ),
-        AppRowMenu(
-          itemName: project.name,
-          deleteMessage: "Its notes, links, activities and chat go too. This can't be undone.",
-          onEdit: () => ProjectActions.edit(context, project),
-          onDelete: () => _delete(context),
-          extra: [
-            (
-              label: project.isActive ? 'Mark inactive' : 'Mark active',
-              icon: project.isActive
-                  ? Icons.do_not_disturb_on_outlined
-                  : Icons.check_circle_outline_rounded,
-              onSelected: () => ProjectActions.toggleActive(context, project),
-            ),
-          ],
+        ProjectMenu(
+          project: project,
+          onDeleted: () => Navigator.of(context).pop(),
         ),
       ],
     );

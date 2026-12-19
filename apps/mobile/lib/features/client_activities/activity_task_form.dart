@@ -1,0 +1,106 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'package:dayflow/models/client_activity.dart';
+import 'package:dayflow/services/activity_service.dart';
+import 'package:dayflow/utils/date_formatters.dart';
+import 'package:dayflow/widgets/app_dropdown_field.dart';
+import 'package:dayflow/widgets/app_text_field.dart';
+import 'package:dayflow/widgets/picker_fields.dart';
+import 'package:dayflow/widgets/sheet_form.dart';
+
+/// Adds a client task to a project, or edits [task].
+class ActivityTaskForm extends StatefulWidget {
+  const ActivityTaskForm({
+    super.key,
+    required this.projectId,
+    this.task,
+    required this.onSaved,
+  });
+
+  final String projectId;
+  final ActivityTask? task;
+
+  /// Loads the activities again.
+  final Future<void> Function() onSaved;
+
+  @override
+  State<ActivityTaskForm> createState() => _ActivityTaskFormState();
+}
+
+class _ActivityTaskFormState extends State<ActivityTaskForm> {
+  late final _title = TextEditingController(text: widget.task?.title);
+  late final _description = TextEditingController(
+    text: widget.task?.description,
+  );
+  late DateTime _date =
+      widget.task?.date ?? DateFormatters.dayOf(DateTime.now());
+  late final _dateText = TextEditingController(
+    text: DateFormatters.fullDay(_date),
+  );
+  late final _time = TextEditingController(
+    text: widget.task?.time ?? '10:00 AM',
+  );
+  late ActivityStatus _status = widget.task?.status ?? ActivityStatus.pending;
+  late ActivityPriority _priority =
+      widget.task?.priority ?? ActivityPriority.medium;
+
+  @override
+  void dispose() {
+    _title.dispose();
+    _description.dispose();
+    _dateText.dispose();
+    _time.dispose();
+    super.dispose();
+  }
+
+  Future<String> _save() async {
+    final isNew = widget.task == null;
+    final task = ActivityTask(
+      id: widget.task?.id ?? '',
+      projectId: widget.projectId,
+      title: _title.text.trim(),
+      description: _description.text.trim(),
+      status: _status,
+      date: _date,
+      time: _time.text,
+      priority: _priority,
+    );
+    await (isNew ? createActivity(task) : updateActivity(task));
+    await widget.onSaved();
+    return isNew ? 'Task added' : 'Task updated';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SheetForm(
+      onSave: _save,
+      fields: [
+        AppTextField(
+          label: 'Title',
+          controller: _title,
+          validator: requiredField('Title'),
+        ),
+        AppTextField(label: 'Description (optional)', controller: _description),
+        AppDropdownField<ActivityStatus>(
+          label: 'Status',
+          value: _status,
+          options: [for (final s in ActivityStatus.values) (s, s.label)],
+          onChanged: (status) => setState(() => _status = status),
+        ),
+        DateField(
+          label: 'Due date',
+          date: _date,
+          controller: _dateText,
+          onChanged: (date) => _date = date,
+        ),
+        TimeField(label: 'Due time', controller: _time),
+        AppDropdownField<ActivityPriority>(
+          label: 'Priority',
+          value: _priority,
+          options: [for (final p in ActivityPriority.values) (p, p.label)],
+          onChanged: (priority) => setState(() => _priority = priority),
+        ),
+      ],
+    );
+  }
+}

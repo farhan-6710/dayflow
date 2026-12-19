@@ -1,7 +1,7 @@
 import 'package:dayflow/models/client_activity.dart';
 
 /// Dummy client tasks and meetings, dated around today. A few are
-/// raised by the client, as the client portal would save them.
+/// raised by the client, in their portal on web.
 abstract final class DummyActivities {
   static List<ClientActivity> build(DateTime now) {
     final today = DateTime(now.year, now.month, now.day);
@@ -21,15 +21,19 @@ abstract final class DummyActivities {
         id: 'a2',
         projectId: 'p2',
         title: 'Fix the menu PDF link',
+        description: '',
         date: inDays(-3),
         time: '11:00 AM',
         status: ActivityStatus.completed,
-        raisedBy: RaisedBy.client,
+        isFromClient: true,
+        priority: ActivityPriority.medium,
       ),
       ActivityTask(
         id: 'a3',
         projectId: 'p3',
         title: 'Swap the booking widget',
+        description: '',
+        status: ActivityStatus.pending,
         date: inDays(7),
         time: '2:00 PM',
         priority: ActivityPriority.medium,
@@ -38,15 +42,19 @@ abstract final class DummyActivities {
         id: 'a4',
         projectId: 'p5',
         title: 'Upload new project photos',
+        description: '',
+        status: ActivityStatus.pending,
         date: inDays(2),
         time: '10:00 AM',
-        raisedBy: RaisedBy.client,
+        isFromClient: true,
         priority: ActivityPriority.low,
       ),
       ActivityMeeting(
         id: 'a5',
         projectId: 'p2',
         title: 'Holiday menu review',
+        description: '',
+        status: ActivityStatus.pending,
         date: inDays(1),
         time: '3:00 PM',
         endDate: inDays(1),
@@ -57,6 +65,7 @@ abstract final class DummyActivities {
         id: 'a6',
         projectId: 'p3',
         title: 'Kick-off for the new site',
+        description: '',
         date: inDays(-12),
         time: '10:00 AM',
         endDate: inDays(-12),

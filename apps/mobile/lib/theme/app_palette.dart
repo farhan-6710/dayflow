@@ -26,9 +26,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.insightDown,
     required this.insightDownBg,
     required this.insightDownBorder,
-    required this.tileNeutral,
     required this.tileWarm,
-    required this.tileAmber,
   });
 
   final Color background;
@@ -54,14 +52,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
   final Color insightDownBg;
   final Color insightDownBorder;
 
-  /// Icon tile behind neutral metrics, such as Pending.
-  final Color tileNeutral;
-
-  /// Peach icon tile for Overdue and reminders. Not in theme.json: the reference needs it.
+  /// Peach icon tile for reminders. Not in theme.json: the reference needs it.
   final Color tileWarm;
-
-  /// Icon tile behind the Completed metric. Not in theme.json: the reference needs it.
-  final Color tileAmber;
 
   // Required by ThemeExtension. Nothing overrides single tokens, so it returns itself.
   @override
@@ -96,9 +88,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
       insightDown: mix(insightDown, other.insightDown),
       insightDownBg: mix(insightDownBg, other.insightDownBg),
       insightDownBorder: mix(insightDownBorder, other.insightDownBorder),
-      tileNeutral: mix(tileNeutral, other.tileNeutral),
       tileWarm: mix(tileWarm, other.tileWarm),
-      tileAmber: mix(tileAmber, other.tileAmber),
     );
   }
 }

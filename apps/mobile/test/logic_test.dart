@@ -1,11 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:dayflow/features/dashboard/completion_data.dart';
-import 'package:dayflow/features/dashboard/dashboard_stats.dart';
 import 'package:dayflow/features/reminders/reminder_schedule.dart';
 import 'package:dayflow/features/tasks/task_queries.dart';
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/models/task.dart';
+import 'package:dayflow/utils/move_item.dart';
 
 Task _task(
   String id,
@@ -27,42 +26,17 @@ void main() {
     _task('g', DateTime(2026, 12, 10), TaskStatus.missed),
   ];
 
-  test('metrics count pending, overdue and completed tasks', () {
-    final values = dashboardMetrics(tasks, const [], now).map((m) => m.value);
-    expect(values, ['1', '1', '0', '4']);
-  });
-
-  test('weekly insights use Monday-to-Sunday weeks', () {
-    expect(weeklyInsights(tasks, now), [
-      ('Completed this week', '1'),
-      ('Completed last week', '1'),
-      ('Due this week', '3'),
-      ('Busiest day', 'Wednesday'),
-    ]);
-  });
-
-  test('completion data compares a month with the month before', () {
-    final data = CompletionData.fromTasks(tasks, DateTime(2026, 12), now);
-    expect(data.completed, hasLength(31));
-    expect(data.completedTotal, 2);
-    expect(data.previousTotal, 2);
-    expect(data.changePercent, 0);
-    expect(data.maxValue, 4);
-    expect(data.dayLabels.first, 'Dec 1');
-  });
-
-  test('the month in progress compares only the days so far', () {
-    final early = DateTime(2026, 12, 3, 13);
-    final data = CompletionData.fromTasks(tasks, DateTime(2026, 12), early);
-    expect(data.completedTotal, 1); // Only Dec 3; Dec 9 is later.
-    expect(data.previousTotal, 1); // Only Nov 3; Nov 4 is later.
+  test('moving an item gives a new list', () {
+    const items = ['a', 'b', 'c', 'd'];
+    expect(moveItem(items, 0, 2), ['b', 'c', 'a', 'd']);
+    expect(moveItem(items, 3, 0), ['d', 'a', 'b', 'c']);
   });
 
   test('a day lists its tasks in time order and can be searched', () {
     final day = tasksOn(tasks, DateTime(2026, 12, 9));
     expect(day.map((task) => task.id), ['b', 'a']);
     expect(
-      tasksOn(tasks, DateTime(2026, 12, 9), query: 'task a'),
+      tasksOn(tasks, DateTime(2026, 12, 9), search: 'task a'),
       hasLength(1),
     );
     expect(statusesByDay(tasks)[DateTime(2026, 12, 9)], [

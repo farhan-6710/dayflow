@@ -1,96 +1,95 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/features/client_activities/activity_actions.dart';
-import 'package:dayflow/features/client_activities/activity_chat_tab.dart';
+import 'package:dayflow/data/query.dart';
+import 'package:dayflow/features/client_activities/activity_chat.dart';
+import 'package:dayflow/features/client_activities/activity_meeting_form.dart';
 import 'package:dayflow/features/client_activities/activity_list.dart';
+import 'package:dayflow/features/client_activities/activity_task_form.dart';
 import 'package:dayflow/models/client_activity.dart';
+import 'package:dayflow/models/project.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_card.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/app_section_header.dart';
+import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/load_view.dart';
 import 'package:dayflow/widgets/underline_tabs.dart';
 
-/// Tasks, meetings and the chat with a client, as tabs. Shared by the
-/// workspace pages and the client portal (as on web).
+/// The Activities tab of a client project: tasks, meetings and the chat.
 class ActivitiesBlock extends StatefulWidget {
   const ActivitiesBlock({
     super.key,
+    required this.project,
     required this.activities,
-    required this.projects,
-    this.canEdit = true,
-    this.raisedBy = RaisedBy.workspace,
   });
 
-  /// Every task and meeting in scope; the tabs split them.
-  final List<ClientActivity> activities;
-
-  /// The projects new activities can go on, and whose chats open here.
-  final List<ActivityProject> projects;
-
-  /// False for an inactive client or project: everything is read-only.
-  final bool canEdit;
-
-  /// The client portal passes `client`: new items are client-raised, and
-  /// only those stay editable.
-  final RaisedBy raisedBy;
+  final Project project;
+  final Query<List<ClientActivity>> activities;
 
   @override
   State<ActivitiesBlock> createState() => _ActivitiesBlockState();
 }
 
 class _ActivitiesBlockState extends State<ActivitiesBlock> {
-  /// The tabs: every [ActivityKind], then the chat.
-  int _tab = 0;
+  static const _tabs = ['Tasks', 'Meetings', 'Chat'];
+  String _tab = 'Tasks';
+  void _add() {
+    final projectId = widget.project.id;
+    showFormSheet(
+      context,
+      title: _tab == 'Tasks' ? 'New task' : 'New meeting',
+      form: _tab == 'Tasks'
+          ? ActivityTaskForm(
+              projectId: projectId,
+              onSaved: widget.activities.load,
+            )
+          : ActivityMeetingForm(
+              projectId: projectId,
+              onSaved: widget.activities.load,
+            ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    // Null on the chat tab.
-    final kind = ActivityKind.values.elementAtOrNull(_tab);
-    final canAdd = widget.canEdit && widget.projects.isNotEmpty;
+    // An inactive project keeps its history but takes no new work
+    final canEdit = widget.project.isActive;
     return AppCard(
       padding: const EdgeInsets.all(AppSpace.lg),
       child: Column(
         spacing: AppSpace.sm,
         children: [
-          // Keeps its height without the button, so the tabs never move.
+          // Keeps its height without the button, so the tabs never move
           SizedBox(
             height: AppSizes.tapTarget,
             child: AppSectionHeader(
-              title: widget.raisedBy == RaisedBy.client
-                  ? 'Activities'
-                  : 'Client Activities',
-              trailing: canAdd && kind != null
+              title: 'Client Activities',
+              trailing: canEdit && _tab != 'Chat'
                   ? AppIconButton(
                       icon: Icons.add_rounded,
-                      label: 'New ${kind.singular.toLowerCase()}',
-                      onPressed: () => ActivityActions.add(
-                        context,
-                        kind: kind,
-                        projects: widget.projects,
-                        raisedBy: widget.raisedBy,
-                      ),
+                      label: _tab == 'Tasks' ? 'New task' : 'New meeting',
+                      onPressed: _add,
                     )
                   : null,
             ),
           ),
           UnderlineTabs(
-            labels: [for (final k in ActivityKind.values) k.label, 'Chat'],
-            selected: _tab,
-            onSelect: (index) => setState(() => _tab = index),
+            labels: _tabs,
+            selected: _tabs.indexOf(_tab),
+            onSelect: (index) => setState(() => _tab = _tabs[index]),
           ),
-          if (kind == null)
-            ActivityChatTab(
-              projects: widget.projects,
-              side: widget.raisedBy,
-              canEdit: widget.canEdit,
-            )
+          if (_tab == 'Chat')
+            ActivityChat(projectId: widget.project.id, canEdit: canEdit)
           else
-            ActivityList(
-              kind: kind,
-              activities: widget.activities,
-              projects: widget.projects,
-              canEdit: widget.canEdit,
-              side: widget.raisedBy,
+            LoadView(
+              queries: [widget.activities],
+              builder: (context) => ActivityList(
+                activities: _tab == 'Tasks'
+                    ? widget.activities.data!.whereType<ActivityTask>()
+                    : widget.activities.data!.whereType<ActivityMeeting>(),
+                canEdit: canEdit,
+                onChanged: widget.activities.load,
+              ),
             ),
         ],
       ),

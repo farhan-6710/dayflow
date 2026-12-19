@@ -1,25 +1,27 @@
-import 'package:dayflow/models/has_id.dart';
-
-/// A dashboard todo: one `todos` row. [done] is `status = 'completed'`,
-/// [details] is `description`.
-class Todo implements HasId {
+/// A todo on Home.
+class Todo {
   const Todo({
     required this.id,
     required this.title,
     required this.details,
-    this.done = false,
+    this.isDone = false,
   });
 
-  @override
+  factory Todo.fromJson(Map<String, dynamic> json) => Todo(
+    id: json['id'] as String,
+    title: json['title'] as String,
+    details: json['description'] as String? ?? '',
+    isDone: json['status'] == 'completed',
+  );
+
   final String id;
   final String title;
   final String details;
-  final bool done;
+  final bool isDone;
 
-  Todo copyWith({String? title, String? details, bool? done}) => Todo(
-    id: id,
-    title: title ?? this.title,
-    details: details ?? this.details,
-    done: done ?? this.done,
-  );
+  /// The text only. The tick has its own request.
+  Map<String, dynamic> toJson() => {
+    'title': title,
+    'description': details.isEmpty ? null : details,
+  };
 }

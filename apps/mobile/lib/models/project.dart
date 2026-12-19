@@ -1,24 +1,39 @@
 import 'dart:ui' show Color;
 
 import 'package:dayflow/constants/project_colors.dart';
-import 'package:dayflow/models/has_id.dart';
 
-/// A project. [clientId] null means a personal project, like `project_for`.
-class Project implements HasId {
+/// A project, personal or for a client.
+class Project {
   const Project({
     required this.id,
     required this.name,
     required this.clientId,
+    required this.clientName,
     required this.colorHex,
     required this.createdAt,
     required this.updatedAt,
-    this.isActive = true,
+    required this.isActive,
   });
 
-  @override
+  factory Project.fromJson(Map<String, dynamic> json) => Project(
+    id: json['id'] as String,
+    name: json['name'] as String,
+    clientId: json['project_for'] as String?,
+    clientName: json['project_for_label'] as String,
+    colorHex: json['color_hex'] as String,
+    createdAt: DateTime.parse(json['created_at'] as String).toLocal(),
+    updatedAt: DateTime.parse(json['updated_at'] as String).toLocal(),
+    isActive: json['is_active'] as bool,
+  );
+
   final String id;
   final String name;
+
+  /// Null for a personal project.
   final String? clientId;
+
+  /// The client's company, or "Myself" for a personal project.
+  final String clientName;
 
   /// The stored colour, a key to the shade that shows ([color]).
   final String colorHex;
@@ -27,19 +42,4 @@ class Project implements HasId {
   final bool isActive;
 
   Color get color => ProjectColors.of(colorHex);
-
-  /// The same project with these changes.
-  Project copyWith({
-    String? name,
-    String? Function()? clientId,
-    bool? isActive,
-  }) => Project(
-    id: id,
-    name: name ?? this.name,
-    clientId: clientId == null ? this.clientId : clientId(),
-    colorHex: colorHex,
-    createdAt: createdAt,
-    updatedAt: updatedAt,
-    isActive: isActive ?? this.isActive,
-  );
 }

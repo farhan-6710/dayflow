@@ -1,35 +1,18 @@
-import 'package:dayflow/models/has_id.dart';
-
-/// A workspace client. Optional details are empty strings when unknown.
-class Client implements HasId {
+/// A client a project can be for.
+class Client {
   const Client({
     required this.id,
     required this.company,
-    required this.contact,
-    required this.email,
-    this.mobile = '',
-    this.secondaryContact = '',
-    this.secondaryNumber = '',
-    this.website = '',
-    this.isActive = true,
-    this.hasPortalAccess = false,
-    this.hasSignedIn = false,
+    required this.isActive,
   });
 
-  @override
+  factory Client.fromJson(Map<String, dynamic> json) => Client(
+    id: json['id'] as String,
+    company: json['company_name'] as String,
+    isActive: json['is_active'] as bool,
+  );
+
   final String id;
   final String company;
-  final String contact;
-  final String email;
-  final String mobile;
-  final String secondaryContact;
-  final String secondaryNumber;
-  final String website;
   final bool isActive;
-
-  /// Whether the freelancer lets the client into the client portal.
-  final bool hasPortalAccess;
-
-  /// Whether the client has signed in to the client portal yet.
-  final bool hasSignedIn;
 }

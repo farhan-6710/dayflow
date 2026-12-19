@@ -6,7 +6,6 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:dayflow/services/api_client.dart';
-import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/services/session_store.dart';
 
 /// The login token: sent, renewed in time, kept on the phone and dropped.
@@ -29,13 +28,12 @@ void main() {
   ApiClient apiWith(
     List<String> log,
     http.Response Function(http.Request request) respond,
-  ) => ApiClient(
-    client: MockClient((request) async {
+  ) => ApiClient()
+    ..client = MockClient((request) async {
       final token = request.headers['Authorization'];
       log.add('${request.method} ${request.url.path} $token');
       return respond(request);
-    }),
-  );
+    });
 
   http.Response json(Object body, [int status = 200]) =>
       http.Response(jsonEncode(body), status);
@@ -49,7 +47,7 @@ void main() {
       ),
     );
     await api.session.save(Session.fromJson(answer('old', expiresIn: 30)));
-    await Future.wait([api.rows('/tasks'), api.rows('/todos')]);
+    await Future.wait([api.getList('/tasks'), api.getList('/todos')]);
     expect(log, [
       'POST /auth/refresh null',
       'GET /tasks Bearer new',
@@ -60,7 +58,7 @@ void main() {
   test('a refused renewal signs out', () async {
     final api = apiWith([], (_) => json({'error': 'Sign in.'}, 401));
     await api.session.save(Session.fromJson(answer('old', expiresIn: 30)));
-    await expectLater(api.rows('/tasks'), throwsA(isA<ApiException>()));
+    await expectLater(api.getList('/tasks'), throwsA(isA<ApiException>()));
     expect(api.session.value, isNull);
   });
 
@@ -68,7 +66,7 @@ void main() {
     final api = apiWith([], (_) => throw http.ClientException('offline'));
     await api.session.save(Session.fromJson(answer('old', expiresIn: 30)));
     await expectLater(
-      api.rows('/tasks'),
+      api.getList('/tasks'),
       throwsA(
         isA<ApiException>().having(
           (e) => e.message,
@@ -80,33 +78,24 @@ void main() {
     expect(api.session.value, isNotNull);
   });
 
+  test('a late refusal of an old login keeps the new one', () async {
+    late final ApiClient api;
+    api = ApiClient()
+      ..client = MockClient((_) async {
+        // Someone signs in again before the answer arrives
+        await api.session.save(Session.fromJson(answer('new')));
+        return json({'error': 'Your session has ended.'}, 401);
+      });
+    await api.session.save(Session.fromJson(answer('old')));
+    await expectLater(api.getList('/tasks'), throwsA(isA<ApiException>()));
+    expect(api.session.value?.accessToken, 'new');
+  });
+
   test('the sign-in is still there after a restart', () async {
     await ApiClient().session.save(Session.fromJson(answer('kept')));
-    final restarted = AuthService(ApiClient(), links: const Stream.empty());
-    expect((await restarted.changes.first)?.email, 'me@test.dev');
-  });
-
-  test('a link back from Google signs in with its code', () async {
-    final log = <String>[];
-    final api = apiWith(log, (_) => json(answer('google')));
-    await api.session.saveCodeVerifier('secret');
-    AuthService(
-      api,
-      links: Stream.value(Uri.parse('dayflow://auth/callback?code=abc')),
-    );
-    await pumpEventQueue();
-    expect(log, ['POST /auth/exchange null']);
-    expect(api.session.value?.accessToken, 'google');
-  });
-
-  test('a refused link says why', () async {
-    final auth = AuthService(
-      apiWith([], (_) => json(const {})),
-      links: Stream.value(
-        Uri.parse('dayflow://auth/callback?error_description=Link+expired'),
-      ),
-    );
-    await pumpEventQueue();
-    expect(auth.linkProblem.value, 'Link expired');
+    final restarted = ApiClient();
+    await restarted.session.load();
+    expect(restarted.session.value?.accessToken, 'kept');
+    expect(restarted.session.value?.userId, 'u1');
   });
 }

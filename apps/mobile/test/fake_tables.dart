@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-import 'package:dayflow/services/session_store.dart';
+import 'package:dayflow/services/api_client.dart';
 
 import 'sample_rows.dart';
 
@@ -27,7 +27,8 @@ class FakeTables {
     if (rows != null && method == 'GET') {
       return jsonAnswer([
         for (final row in rows)
-          if (filters.entries.every((f) => row[f.key] == f.value)) row,
+          if (filters.entries.every((f) => row[f.key] == f.value))
+            _withClientName(row),
       ]);
     }
     if (rows != null && method == 'POST') {
@@ -37,26 +38,38 @@ class FakeTables {
         'created_at': now,
         'updated_at': now,
         'is_active': true,
-        'portal_enabled': false,
         ...body,
       };
       rows.add(row);
-      return jsonAnswer(row, 201);
+      return jsonAnswer(_withClientName(row), 201);
     }
     final cut = path.lastIndexOf('/');
     final id = path.substring(cut + 1);
     final table = _tables[path.substring(0, cut)];
     if (table == null) return jsonAnswer({'error': 'No such path: $path'}, 404);
-    if (id == 'order') return jsonAnswer({'success': true});
+    if (id == 'order') return _reorder(table, body['ids'] as List<dynamic>);
     final row = table.where((row) => row['id'] == id).firstOrNull;
     if (row == null) return jsonAnswer({'error': 'Not found.'}, 404);
     if (method == 'DELETE') {
       table.remove(row);
-    } else {
-      row.addAll(body);
-      row['updated_at'] = DateTime.now().toUtc().toIso8601String();
+      return jsonAnswer({'success': true});
     }
-    return jsonAnswer(row);
+    row.addAll(body);
+    return jsonAnswer(_withClientName(row));
+  }
+
+  http.Response _reorder(List<Json> table, List<dynamic> ids) {
+    table.sort((a, b) => ids.indexOf(a['id']) - ids.indexOf(b['id']));
+    return jsonAnswer({'success': true});
+  }
+
+  /// A project comes with its client's name.
+  Json _withClientName(Json row) {
+    if (!row.containsKey('project_for')) return row;
+    final client = _tables['/clients']!
+        .where((client) => client['id'] == row['project_for'])
+        .firstOrNull;
+    return {...row, 'project_for_label': client?['company_name'] ?? 'Myself'};
   }
 
   /// Edit, react to or delete a chat message.
@@ -74,28 +87,11 @@ class FakeTables {
     return jsonAnswer(row);
   }
 
-  Iterable<Json> get sharedProjects => _tables['/projects']!.where(
-    (project) => project['project_for'] == 'c2' && project['is_active'] == true,
-  );
-
-  Set<Object?> scope(Uri url) {
-    final projectId = url.queryParameters['project_id'];
-    if (projectId != null) return {projectId};
-    final clientId = url.queryParameters['client_id'];
-    return {
-      for (final project in _tables['/projects']!)
-        if (project['project_for'] == clientId) project['id'],
-    };
-  }
-
-  Json activities(Set<Object?> projectIds) => {
+  Json activities(String? projectId) => {
     for (final kind in ['tasks', 'meetings'])
       kind: [
         for (final row in _tables['/activities/$kind']!)
-          if (projectIds.contains(row['project_id'])) row,
+          if (row['project_id'] == projectId) row,
       ],
   };
-
-  int openCount(String path) =>
-      _tables[path]!.where((row) => row['status'] != 'completed').length;
 }

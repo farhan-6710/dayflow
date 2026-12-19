@@ -1,32 +1,17 @@
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/services/api_client.dart';
-import 'package:dayflow/services/list_service.dart';
-import 'package:dayflow/services/reminder_mapping.dart';
 
-/// The daily reminders (`/reminders`).
-class ReminderService implements ListService<Reminder> {
-  const ReminderService(this._api);
+/// Get all reminders.
+Future<List<Reminder>> getReminders() async =>
+    (await api.getList('/reminders')).map(Reminder.fromJson).toList();
 
-  final ApiClient _api;
+/// Add a reminder.
+Future<void> createReminder(Reminder reminder) =>
+    api.post('/reminders', reminder.toJson());
 
-  Future<List<Reminder>> fetchAll() async =>
-      (await _api.rows('/reminders')).map(ReminderMapping.fromRow).toList();
+/// Change a reminder.
+Future<void> updateReminder(Reminder reminder) =>
+    api.put('/reminders/${reminder.id}', reminder.toJson());
 
-  @override
-  Future<Reminder> create(Reminder item) async => ReminderMapping.fromRow(
-    await _api.row('POST', '/reminders', body: ReminderMapping.toRow(item)),
-  );
-
-  @override
-  Future<Reminder> update(Reminder item) async => ReminderMapping.fromRow(
-    await _api.row(
-      'PUT',
-      '/reminders/${item.id}',
-      body: ReminderMapping.toRow(item),
-    ),
-  );
-
-  @override
-  Future<void> delete(Reminder item) =>
-      _api.row('DELETE', '/reminders/${item.id}');
-}
+/// Delete a reminder.
+Future<void> deleteReminder(String id) => api.delete('/reminders/$id');

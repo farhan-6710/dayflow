@@ -1,0 +1,79 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/features/dashboard/home_card.dart';
+import 'package:dayflow/features/dashboard/todo_form.dart';
+import 'package:dayflow/features/dashboard/todo_row.dart';
+import 'package:dayflow/models/todo.dart';
+import 'package:dayflow/services/todo_service.dart';
+import 'package:dayflow/utils/move_item.dart';
+import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/save_with_toast.dart';
+
+/// The to-do list: the open ones, in the order they were dragged into. The
+/// done ones show on request.
+class TodosCard extends StatefulWidget {
+  const TodosCard({super.key, required this.todos});
+
+  final List<Todo> todos;
+
+  @override
+  State<TodosCard> createState() => _TodosCardState();
+}
+
+class _TodosCardState extends State<TodosCard> {
+  bool _showDone = false;
+
+  List<Todo> get _open => widget.todos.where((todo) => !todo.isDone).toList();
+  List<Todo> get _done => widget.todos.where((todo) => todo.isDone).toList();
+
+  /// Shows the new order at once, saves it, then loads the saved one.
+  Future<void> _reorder(int from, int to) async {
+    final query = AppDataScope.of(context).todos;
+    final all = [...moveItem(_open, from, to), ..._done];
+    query.setData(all);
+    await saveWithToast(
+      context,
+      () => reorderTodos([for (final todo in all) todo.id]),
+      done: 'Order saved',
+    );
+    await query.load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final open = _open;
+    final done = _done;
+    return HomeCard(
+      title: 'To-do list',
+      summary: open.isEmpty
+          ? 'Quick things without a date'
+          : '${open.length} to do, no date needed',
+      addLabel: 'New todo',
+      onAdd: () =>
+          showFormSheet(context, title: 'New todo', form: const TodoForm()),
+      footer: done.isEmpty
+          ? null
+          : _showDone
+          ? 'Hide done'
+          : 'Show ${done.length} done',
+      onFooter: () => setState(() => _showDone = !_showDone),
+      children: [
+        if (open.isEmpty) const HomeCardEmpty('Nothing on your list.'),
+        // The page scrolls, so the list sizes to its rows
+        ReorderableListView(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          buildDefaultDragHandles: false,
+          onReorderItem: _reorder,
+          children: [
+            for (final (index, todo) in open.indexed)
+              TodoRow(key: ValueKey(todo.id), todo: todo, dragIndex: index),
+          ],
+        ),
+        if (_showDone)
+          for (final todo in done) TodoRow(key: ValueKey(todo.id), todo: todo),
+      ],
+    );
+  }
+}

@@ -1,118 +1,97 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/app/app_destination.dart';
-import 'package:dayflow/app/app_home.dart';
-import 'package:dayflow/app/app_router.dart';
-import 'package:dayflow/app/portal_destination.dart';
+import 'package:dayflow/app/app_shell.dart';
 import 'package:dayflow/app/system_bars.dart';
 import 'package:dayflow/constants/brand_manifest.dart';
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/models/auth_account.dart';
-import 'package:dayflow/models/portal.dart';
-import 'package:dayflow/services/app_services.dart';
+import 'package:dayflow/features/auth/sign_in_screen.dart';
+import 'package:dayflow/services/api_client.dart';
+import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/theme/app_theme.dart';
+import 'package:dayflow/widgets/app_toast.dart';
 
-/// The root widget: owns [AppData], follows the sign-in, keeps the open portal.
+/// The root widget: shows Sign in or the app, and loads or clears [data] when
+/// someone signs in or out.
 class DayFlowApp extends StatefulWidget {
-  const DayFlowApp({super.key, this.services});
+  const DayFlowApp({super.key, required this.data});
 
-  /// Fakes in tests; the real services otherwise.
-  final AppServices? services;
+  final AppData data;
 
   @override
   State<DayFlowApp> createState() => _DayFlowAppState();
 }
 
 class _DayFlowAppState extends State<DayFlowApp> {
-  late final _data = AppData(services: widget.services);
+  final _navigator = GlobalKey<NavigatorState>();
 
-  final _workspaceTab = ValueNotifier(AppDestination.home);
-  final _portalTab = ValueNotifier(PortalDestination.home);
-
-  /// Whose data is loaded, or null.
-  String? _accountId;
-
-  /// Null shows the sign-in screen.
-  Portal? _portal;
-  late final StreamSubscription<AuthAccount?> _session;
+  /// Who is signed in. Null shows the sign-in screen.
+  String? _userId = api.session.value?.userId;
   late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
     super.initState();
-    _session = _data.auth.changes.listen(_onSession);
-    // Back in front: fetch again, which also picks up changes made on web.
+    _userId == null ? widget.data.clear() : widget.data.start();
+    api.session.addListener(_onSession);
+    authLinkMessage.addListener(_showLinkMessage);
+    // The app may have been opened by the link itself
+    WidgetsBinding.instance.addPostFrameCallback((_) => _showLinkMessage());
+    // Back in front: load again, which also picks up changes made on web
     _lifecycle = AppLifecycleListener(
       onResume: () {
-        if (_portal != null) _data.loadAll();
-        if (_portal == Portal.client) _data.portal.load();
+        if (_userId != null) widget.data.loadAll();
       },
     );
   }
 
   @override
   void dispose() {
-    _session.cancel();
+    api.session.removeListener(_onSession);
+    authLinkMessage.removeListener(_showLinkMessage);
     _lifecycle.dispose();
-    _data.dispose();
-    _workspaceTab.dispose();
-    _portalTab.dispose();
+    widget.data.dispose();
     super.dispose();
   }
 
-  /// Signed in, now or before: open the workspace and load. Signed out: clear
-  /// everything. A renewed login of the same person can only bring a new email.
-  void _onSession(AuthAccount? account) {
-    if (account != null && account.id == _accountId) {
-      return _data.account.showEmail(account.email);
+  void _onSession() {
+    final session = api.session.value;
+    // The same person with a renewed login. Only the email can be new
+    if (session != null && session.userId == _userId) {
+      return widget.data.showLogin(session);
     }
-    _accountId = account?.id;
-    _data.clearAll();
-    if (account == null) return _openPortal(null);
-    _data.account.showAccount(account);
-    _data.loadAll();
-    _openPortal(Portal.workspace);
+    setState(() => _userId = session?.userId);
+    widget.data.clear();
+    if (session != null) return widget.data.start();
+    // Signed out, or the login ended: close the pages on top of Sign in
+    _navigator.currentState?.popUntil((route) => route.isFirst);
   }
 
-  /// Shows a portal, or the sign-in screen for null. A portal opens on Home.
-  void _openPortal(Portal? portal) {
-    if (portal == Portal.client) _data.portal.load();
-    setState(() {
-      _portal = portal;
-      _workspaceTab.value = AppDestination.home;
-      _portalTab.value = PortalDestination.home;
-    });
+  /// Says how a Google sign-in or email link went.
+  void _showLinkMessage() {
+    final message = authLinkMessage.value;
+    final context = _navigator.currentContext;
+    if (message == null || context == null) return;
+    showAppToast(context, message);
+    authLinkMessage.value = null;
   }
 
   @override
   Widget build(BuildContext context) {
-    final router = AppRouter(
-      portal: _portal ?? Portal.workspace,
-      workspaceTab: _workspaceTab,
-      portalTab: _portalTab,
-    );
-    // Above MaterialApp, so sheets, dialogs and pushed pages reach the data.
+    // Above MaterialApp, so sheets, dialogs and pushed pages reach the data
     return AppDataScope(
-      data: _data,
+      data: widget.data,
       child: ValueListenableBuilder(
-        valueListenable: _data.account.settings,
-        builder: (context, settings, _) => MaterialApp(
+        valueListenable: widget.data.themeMode,
+        builder: (context, themeMode, _) => MaterialApp(
+          navigatorKey: _navigator,
           title: BrandManifest.name,
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
-          themeMode: settings.themeMode,
-          onGenerateRoute: router.build,
+          themeMode: themeMode,
           builder: (context, child) =>
               SystemBars(child: child ?? const SizedBox.shrink()),
-          home: AppHome(
-            portal: _portal,
-            workspaceTab: _workspaceTab,
-            portalTab: _portalTab,
-            onOpenPortal: _openPortal,
-          ),
+          home: _userId == null ? const SignInScreen() : const AppShell(),
         ),
       ),
     );

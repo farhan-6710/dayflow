@@ -1,13 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/features/tasks/task_day_header.dart';
 import 'package:dayflow/features/tasks/task_list_item.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/app_empty_state.dart';
 
-/// The selected day's heading and its task cards, or an empty state.
+/// The selected day with its number of tasks, then the task cards.
 class DayTaskList extends StatelessWidget {
   const DayTaskList({super.key, required this.day, required this.tasks});
 
@@ -16,10 +17,28 @@ class DayTaskList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Column(
+      spacing: AppSpace.md,
       children: [
-        TaskDayHeader(title: DateFormatters.fullDay(day), count: tasks.length),
-        const SizedBox(height: AppSpace.md),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                DateFormatters.fullDay(day),
+                style: AppTextStyles.sectionTitle.copyWith(
+                  color: palette.foreground,
+                ),
+              ),
+            ),
+            Text(
+              '${tasks.length} ${tasks.length == 1 ? 'task' : 'tasks'}',
+              style: AppTextStyles.bodySmall.copyWith(
+                color: palette.mutedForeground,
+              ),
+            ),
+          ],
+        ),
         if (tasks.isEmpty)
           const AppEmptyState(
             icon: Icons.event_available_outlined,
@@ -27,11 +46,7 @@ class DayTaskList extends StatelessWidget {
             message: 'Nothing is planned for this day.',
           ),
         for (final task in tasks)
-          Padding(
-            key: ValueKey(task.id),
-            padding: const EdgeInsets.only(bottom: AppSpace.md),
-            child: TaskListItem(task: task),
-          ),
+          TaskListItem(key: ValueKey(task.id), task: task),
       ],
     );
   }

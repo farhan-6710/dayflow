@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/sheet_form.dart';
 
 /// The password of the sign-in form, with a show/hide toggle.
 class PasswordField extends StatefulWidget {

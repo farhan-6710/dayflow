@@ -26,7 +26,7 @@ class AppDropdownField<T> extends StatelessWidget {
     final onChanged = this.onChanged;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: AppSpace.sm,
+      spacing: 6,
       children: [
         Text(
           label,

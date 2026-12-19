@@ -5,6 +5,7 @@ import 'package:dayflow/models/activity_message.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
+import 'package:dayflow/widgets/app_row_menu.dart';
 import 'package:dayflow/widgets/app_toast.dart';
 
 /// The three dots of a chat message: react, copy, and change or delete an
@@ -13,18 +14,12 @@ class ChatMessageMenu extends StatelessWidget {
   const ChatMessageMenu({
     super.key,
     required this.message,
-    required this.isMine,
-    required this.reaction,
     required this.onReact,
     required this.onEdit,
     required this.onDelete,
   });
 
   final ActivityMessage message;
-  final bool isMine;
-
-  /// The user's own reaction, or null.
-  final String? reaction;
   final ValueChanged<String> onReact;
   final VoidCallback onEdit;
 
@@ -67,9 +62,13 @@ class ChatMessageMenu extends StatelessWidget {
             children: [
               for (final emoji in ActivityMessage.reactionChoices)
                 IconButton(
-                  tooltip: emoji == reaction ? 'Remove $emoji' : 'React $emoji',
+                  tooltip: emoji == message.myReaction
+                      ? 'Remove $emoji'
+                      : 'React $emoji',
                   style: IconButton.styleFrom(
-                    backgroundColor: emoji == reaction ? palette.accent : null,
+                    backgroundColor: emoji == message.myReaction
+                        ? palette.accent
+                        : null,
                   ),
                   onPressed: () =>
                       Navigator.of(menuContext)
@@ -79,10 +78,10 @@ class ChatMessageMenu extends StatelessWidget {
             ],
           ),
         ),
-        _item('Copy', Icons.copy_rounded, () => _copy(context)),
-        if (isMine) ...[
-          _item('Edit', Icons.edit_outlined, onEdit),
-          _item(
+        menuRow('Copy', Icons.copy_rounded, () => _copy(context)),
+        if (message.isMine) ...[
+          menuRow('Edit', Icons.edit_outlined, onEdit),
+          menuRow(
             'Delete',
             Icons.delete_outline_rounded,
             () => _confirmDelete(context),
@@ -91,17 +90,4 @@ class ChatMessageMenu extends StatelessWidget {
       ],
     );
   }
-
-  static PopupMenuItem<VoidCallback> _item(
-    String label,
-    IconData icon,
-    VoidCallback action,
-  ) => PopupMenuItem(
-    value: action,
-    child: ListTile(
-      leading: Icon(icon),
-      title: Text(label),
-      contentPadding: EdgeInsets.zero,
-    ),
-  );
 }

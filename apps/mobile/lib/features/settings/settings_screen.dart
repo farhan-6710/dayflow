@@ -2,20 +2,20 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/features/settings/email_card.dart';
 import 'package:dayflow/features/settings/password_card.dart';
-import 'package:dayflow/features/settings/preference_cards.dart';
+import 'package:dayflow/features/settings/appearance_card.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/widgets/detail_scaffold.dart';
+import 'package:dayflow/widgets/page_scaffold.dart';
 
-/// Preferences, appearance, email and password. The profile is on Account.
+/// Appearance, email and password. The name is on Profile.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const DetailScaffold(
+    return const PageScaffold(
       title: 'Settings',
       children: [
-        PreferenceCards(),
+        AppearanceCard(),
         SizedBox(height: AppSpace.lg),
         EmailCard(),
         SizedBox(height: AppSpace.lg),

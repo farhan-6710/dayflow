@@ -3,9 +3,10 @@ import 'package:timezone/timezone.dart' as tz;
 
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/services/local_zone.dart';
+import 'package:dayflow/services/reminder_channel.dart';
 
 /// Hands reminder alerts to the phone's operating system, which fires them
-/// on time even when the app is closed. See docs/mobile/REMINDERS.md.
+/// on time even when the app is closed. See docs/mobile/ARCHITECTURE.md.
 class ReminderAlerts {
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _ready = false;
@@ -15,22 +16,12 @@ class ReminderAlerts {
   /// waits to be shown) would move it to its next day and skip this one.
   String? _scheduledFor;
 
-  /// Android fixes a channel's sound when it is first made, so the custom
-  /// sound needs a new channel; the old default-sound one is deleted.
-  static const _oldChannelId = 'reminders';
+  /// The change running now. The next one waits for it: the app loads the
+  /// reminders twice when it opens, and two at once could leave double alerts.
+  Future<void> _running = Future.value();
 
-  /// The DayFlow chime, `notification_sound.wav`: Android `res/raw`, iOS `Runner`.
-  static const _details = NotificationDetails(
-    android: AndroidNotificationDetails(
-      'reminders_sound',
-      'Reminders',
-      channelDescription: 'Alerts for your daily reminders',
-      importance: Importance.high,
-      priority: Priority.high,
-      sound: RawResourceAndroidNotificationSound('notification_sound'),
-    ),
-    iOS: DarwinNotificationDetails(sound: 'notification_sound.wav'),
-  );
+  Future<void> _afterRunning(Future<void> Function() change) =>
+      _running = _running.catchError((_) {}).then((_) => change());
 
   AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
       .resolvePlatformSpecificImplementation<
@@ -48,7 +39,7 @@ class ReminderAlerts {
         iOS: DarwinInitializationSettings(),
       ),
     );
-    await _android?.deleteNotificationChannel(channelId: _oldChannelId);
+    await _android?.deleteNotificationChannel(channelId: oldReminderChannel);
     _ready = true;
   }
 
@@ -74,7 +65,10 @@ class ReminderAlerts {
   /// Replaces every scheduled alert with the ones [reminders] need now.
   /// Alerts already showing stay in the tray.
   /// Asks for notification permission first; the phone remembers a "no".
-  Future<void> scheduleAll(List<Reminder> reminders) async {
+  Future<void> scheduleAll(List<Reminder> reminders) =>
+      _afterRunning(() => _schedule(reminders));
+
+  Future<void> _schedule(List<Reminder> reminders) async {
     await _start();
     await _android?.requestNotificationsPermission();
     final zone = await LocalZone.apply();
@@ -97,7 +91,7 @@ class ReminderAlerts {
         await _plugin.zonedSchedule(
           id: id++,
           scheduledDate: tz.TZDateTime.from(first, tz.local),
-          notificationDetails: _details,
+          notificationDetails: reminderChannel,
           androidScheduleMode: mode,
           title: reminder.title,
           body: reminder.description.isEmpty
@@ -111,9 +105,9 @@ class ReminderAlerts {
   }
 
   /// Cancels every scheduled alert, on sign-out.
-  Future<void> cancelAll() async {
+  Future<void> cancelAll() => _afterRunning(() async {
     await _start();
     await _plugin.cancelAllPendingNotifications();
     _scheduledFor = null;
-  }
+  });
 }

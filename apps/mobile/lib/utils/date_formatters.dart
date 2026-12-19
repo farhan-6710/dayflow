@@ -32,10 +32,6 @@ abstract final class DateFormatters {
   static String monthYear(DateTime date) =>
       '${_months[date.month - 1]} ${date.year}';
 
-  /// Nov 2026
-  static String shortMonthYear(DateTime date) =>
-      '${_shortMonth(date)} ${date.year}';
-
   /// Nov 5
   static String monthDay(DateTime date) => '${_shortMonth(date)} ${date.day}';
 
@@ -45,6 +41,10 @@ abstract final class DateFormatters {
   /// Thu, Nov 5
   static String weekdayMonthDay(DateTime date) =>
       '${weekdays[date.weekday % 7]}, ${monthDay(date)}';
+
+  /// Thursday, November 5
+  static String longDay(DateTime date) =>
+      '${weekdayNames[date.weekday - 1]}, ${_months[date.month - 1]} ${date.day}';
 
   /// Thu, 5 Nov 2026
   static String fullDay(DateTime date) =>

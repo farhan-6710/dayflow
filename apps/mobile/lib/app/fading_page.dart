@@ -11,19 +11,18 @@ class FadingPage extends StatelessWidget {
   final bool active;
   final Widget child;
 
-  static const _fade = Duration(milliseconds: 160);
-
   @override
   Widget build(BuildContext context) {
-    final settings = AppDataScope.of(context).account.settings;
-    return ValueListenableBuilder(
-      valueListenable: settings,
-      builder: (context, value, _) {
-        final still =
-            MediaQuery.disableAnimationsOf(context) || !value.pageTransitions;
+    final pageTransitions = AppDataScope.of(context).pageTransitions;
+    return ListenableBuilder(
+      listenable: pageTransitions,
+      builder: (context, _) {
+        final isOff = !(pageTransitions.data ?? true);
         return AnimatedOpacity(
           opacity: active ? 1 : 0,
-          duration: still ? Duration.zero : _fade,
+          duration: isOff || MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 160),
           child: IgnorePointer(
             ignoring: !active,
             child: ExcludeSemantics(

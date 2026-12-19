@@ -1,65 +1,67 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/app/app_tab.dart';
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/features/dashboard/dashboard_header.dart';
-import 'package:dayflow/features/dashboard/dashboard_stats.dart';
-import 'package:dayflow/features/dashboard/notification_bell.dart';
-import 'package:dayflow/features/dashboard/stat_list_card.dart';
-import 'package:dayflow/features/dashboard/task_completion_card.dart';
-import 'package:dayflow/features/dashboard/time_tracker_card.dart';
-import 'package:dayflow/features/dashboard/todo_list_card.dart';
+import 'package:dayflow/features/dashboard/home_banner.dart';
+import 'package:dayflow/features/dashboard/home_cards.dart';
+import 'package:dayflow/theme/app_colors.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/widgets/metric_grid.dart';
-import 'package:dayflow/widgets/alerts_hint.dart';
+import 'package:dayflow/theme/app_theme.dart';
 import 'package:dayflow/widgets/page_scaffold.dart';
 
-/// Home: greeting, metrics, the completion chart and the summary cards.
-/// Everything is counted from the tasks, projects and client activities, so
-/// it follows every edit.
+/// Home: a banner with the day at a glance, then a card for each thing to act
+/// on. The brand bar stays on top while the rest scrolls.
 class DashboardScreen extends StatelessWidget {
-  const DashboardScreen({super.key});
+  const DashboardScreen({super.key, required this.onOpenTab});
+
+  final ValueChanged<AppTab> onOpenTab;
 
   @override
   Widget build(BuildContext context) {
-    final data = AppDataScope.of(context);
-    final now = DateTime.now();
-    return ListenableBuilder(
-      listenable: Listenable.merge([
-        data.tasks,
-        data.projects,
-        data.openActivities,
-        data.account.profile,
-      ]),
-      builder: (context, _) {
-        final tasks = data.tasks.value;
-        return PageScaffold(
-          actions: [const NotificationBell()],
-          children: [
-            DashboardHeader(name: data.account.profile.value.name, now: now),
-            const SizedBox(height: AppSpace.md),
-            const AlertsHint(),
-            MetricGrid(
-              items: dashboardMetrics(tasks, data.projects.value, now),
+    final side = PageScaffold.sideOf(context);
+    return Column(
+      children: [
+        // The banner is dark in both themes, so its text uses the dark one
+        AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemUiOverlayStyle.light.copyWith(
+            statusBarColor: Colors.transparent,
+          ),
+          child: ColoredBox(
+            color: AppColors.banner,
+            child: Theme(
+              data: AppTheme.dark,
+              child: const SafeArea(bottom: false, child: PageTopBar()),
             ),
-            const SizedBox(height: AppSpace.lg),
-            TaskCompletionCard(tasks: tasks),
-            const SizedBox(height: AppSpace.lg),
-            const TodoListCard(),
-            const SizedBox(height: AppSpace.lg),
-            StatListCard(
-              title: 'Weekly insights',
-              rows: weeklyInsights(tasks, now),
+          ),
+        ),
+        Expanded(
+          child: RefreshIndicator(
+            onRefresh: AppDataScope.of(context).loadAll,
+            child: ListView(
+              // Pull to refresh needs a list that scrolls even when it is short
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: EdgeInsets.zero,
+              children: [
+                Theme(data: AppTheme.dark, child: const HomeBanner()),
+                SafeArea(
+                  top: false,
+                  bottom: false,
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      side,
+                      AppSpace.lg,
+                      side,
+                      AppSpace.xxl,
+                    ),
+                    child: HomeCards(onOpenTab: onOpenTab),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: AppSpace.lg),
-            StatListCard(
-              title: 'Activity snapshot',
-              rows: activitySnapshot(data.openActivities.value),
-            ),
-            const SizedBox(height: AppSpace.lg),
-            const TimeTrackerCard(),
-          ],
-        );
-      },
+          ),
+        ),
+      ],
     );
   }
 }

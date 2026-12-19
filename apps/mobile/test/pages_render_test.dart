@@ -30,10 +30,10 @@ void main() {
       tester.platformDispatcher.textScaleFactorTestValue = textScale;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await enterApp(tester);
-      await openTab(tester, 'More');
-      await scrollTo(tester, find.text('Dark'));
-      await tester.tap(find.text('Dark').hitTestable());
+      await open(tester, 'Profile', 'Settings');
+      await tester.tap(find.text('Dark mode'));
       await tester.pumpAndSettle();
+      await back(tester);
 
       await open(tester, 'Projects', 'Eat Rite site upkeep');
       for (final section in ['Notes', 'References', 'Activities', 'Chat']) {
@@ -46,21 +46,8 @@ void main() {
       }
       await back(tester);
 
-      await open(tester, 'Clients', 'Eat Rite');
-      for (final section in ['Projects', 'Activities', 'Private notes']) {
-        // Tabs scroll sideways on a narrow phone.
-        await tester.ensureVisible(find.text(section).last);
-        await tester.pumpAndSettle();
-        await tester.tap(find.text(section).last);
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-      }
+      await open(tester, 'Profile', 'Settings');
       await back(tester);
-
-      for (final row in ['Analytics', 'Notifications', 'Account', 'Settings']) {
-        await open(tester, 'More', row);
-        await back(tester);
-      }
     });
   }
 }

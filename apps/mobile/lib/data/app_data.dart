@@ -1,120 +1,108 @@
-import 'dart:ui';
+import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/data/account_state.dart';
-import 'package:dayflow/data/notification_data.dart';
-import 'package:dayflow/data/ordered_list.dart';
-import 'package:dayflow/data/portal_data.dart';
-import 'package:dayflow/data/reminder_data.dart';
-import 'package:dayflow/data/server_list.dart';
-import 'package:dayflow/models/has_id.dart';
-import 'package:dayflow/services/activity_service.dart';
-import 'package:dayflow/services/app_services.dart';
-import 'package:dayflow/services/auth_service.dart';
+import 'package:dayflow/data/query.dart';
+import 'package:dayflow/models/profile.dart';
+import 'package:dayflow/models/reminder.dart';
+import 'package:dayflow/services/api_client.dart';
+import 'package:dayflow/services/chat_service.dart';
+import 'package:dayflow/services/profile_service.dart';
+import 'package:dayflow/services/project_service.dart';
+import 'package:dayflow/services/reminder_alerts.dart';
+import 'package:dayflow/services/reminder_service.dart';
+import 'package:dayflow/services/session_store.dart';
+import 'package:dayflow/services/task_service.dart';
+import 'package:dayflow/services/todo_service.dart';
 
-export 'package:dayflow/data/app_data_relations.dart';
-export 'package:dayflow/data/app_data_scope.dart';
-
-/// Everything the app shows, from the Express API. Lists of one page (links,
-/// activities, private notes) load when that page opens; the rest on sign-in.
+/// The data that several screens show. What only one page shows, such as a
+/// project's notes, is a [Query] in that page.
 class AppData {
-  AppData({ThemeMode? themeMode, AppServices? services})
-    : this._(themeMode ?? _deviceTheme(), services ?? AppServices());
+  /// Tests pass fakes for the phone's alerts and the live chat.
+  AppData({ReminderAlerts? alerts, this.openChat = connectToChat})
+    : alerts = alerts ?? ReminderAlerts();
 
-  static ThemeMode _deviceTheme() =>
-      PlatformDispatcher.instance.platformBrightness == Brightness.dark
-      ? ThemeMode.dark
-      : ThemeMode.light;
+  final ReminderAlerts alerts;
+  final ChatConnector openChat;
 
-  AppData._(ThemeMode themeMode, this.services)
-    : account = AccountState(services.profile, themeMode: themeMode);
+  /// Follows the phone until the user chooses. It stays on this phone.
+  final themeMode = ValueNotifier(ThemeMode.system);
 
-  final AppServices services;
-  final AccountState account;
+  final profile = Query(getProfile);
+  final pageTransitions = Query(getPageTransitions);
+  final tasks = Query(getTasks);
+  final todos = Query(getTodos);
+  final projects = Query(getProjects);
 
-  late final reminders = ReminderData(services.reminders, services.alerts);
-  late final tasks = ServerList(
-    services.tasks,
-    name: 'tasks',
-    fetchAll: services.tasks.fetchAll,
-  );
-  late final todos = OrderedList(
-    services.todos,
-    name: 'todos',
-    fetchAll: services.todos.fetchAll,
-    reorder: services.todos.reorder,
-  );
-  late final projects = ServerList(
-    services.projects,
-    name: 'projects',
-    fetchAll: services.projects.fetchAll,
-    newFirst: true,
-  );
-  late final clients = ServerList(
-    services.clients,
-    name: 'clients',
-    fetchAll: services.clients.fetchAll,
-  );
-  late final notes = OrderedList(
-    services.notes,
-    name: 'notes',
-    fetchAll: services.notes.fetchAll,
-    reorder: services.notes.reorder,
-  );
-  late final links = ServerList(services.links, name: 'links', newFirst: true);
-  late final activities = ServerList(services.activities, name: 'activities');
-  late final clientNotes = ServerList(services.clientNotes, name: 'notes');
-  late final notifications = NotificationData(services.notifications);
-  late final portal = PortalData(services.portal, services.activities);
+  /// Every load also schedules the phone's alerts again.
+  late final reminders = Query(getReminders, onLoaded: _scheduleAlerts);
 
-  /// Open client tasks and meetings over all projects, for Home.
-  final openActivities = ValueNotifier<OpenActivities?>(null);
-
-  late final _lists = <ServerList<HasId>>[
-    ...[reminders, tasks, todos, projects, clients],
-    ...[notes, links, activities, clientNotes],
+  late final List<Query<Object?>> _queries = [
+    ...[profile, pageTransitions, tasks, todos],
+    ...[projects, reminders],
   ];
 
-  /// Sign in, sign up and sign out.
-  AuthService get auth => services.auth;
+  Timer? _reminderTimer;
 
-  /// After sign-in and each return to the app.
-  void loadAll() {
-    account.load();
-    for (final list in _lists) {
-      if (list.fetchAll != null) list.load();
-    }
-    reminders.keepFresh();
-    notifications.load();
-    countOpenActivities();
+  /// On sign-in: shows who it is, loads everything, and keeps the reminders
+  /// fresh. A reminder added on web then gets its alert while the app is open.
+  void start() {
+    showLogin(api.session.value!);
+    loadAll();
+    _reminderTimer = Timer.periodic(const Duration(minutes: 1), (_) {
+      final state = WidgetsBinding.instance.lifecycleState;
+      if (state == null || state == AppLifecycleState.resumed) reminders.load();
+    });
   }
 
-  Future<void> countOpenActivities() async {
+  Future<void> loadAll() =>
+      Future.wait([for (final query in _queries) query.load()]);
+
+  /// The name and email of the login, until the saved profile has loaded.
+  void showLogin(Session session) {
+    final login = Profile.fromLogin(session.user);
+    profile.setData(login.copyWith(name: profile.data?.name));
+  }
+
+  /// On sign-out: forgets everything and stops every alert.
+  void clear() {
+    _reminderTimer?.cancel();
+    for (final query in _queries) {
+      query.clear();
+    }
+    alerts.cancelAll().catchError(
+      (Object e) => debugPrint('Stopping reminder alerts failed: $e'),
+    );
+  }
+
+  /// A failure is only logged: the next load schedules again.
+  Future<void> _scheduleAlerts(List<Reminder> reminders) async {
     try {
-      openActivities.value = await services.activities.fetchOpenCount();
+      await alerts.scheduleAll(reminders);
     } catch (e) {
-      debugPrint('Counting open activities failed: $e');
+      debugPrint('Scheduling reminder alerts failed: $e');
     }
-  }
-
-  /// On sign-out: forget everything, and stop every reminder alert.
-  void clearAll() {
-    for (final list in _lists) {
-      list.clear();
-    }
-    notifications.clear();
-    portal.clear();
-    openActivities.value = null;
   }
 
   void dispose() {
-    account.dispose();
-    for (final list in _lists) {
-      list.dispose();
+    _reminderTimer?.cancel();
+    themeMode.dispose();
+    for (final query in _queries) {
+      query.dispose();
     }
-    notifications.dispose();
-    portal.dispose();
-    openActivities.dispose();
   }
+}
+
+/// Makes the [AppData] reachable from any widget: `AppDataScope.of(context)`.
+class AppDataScope extends InheritedWidget {
+  const AppDataScope({super.key, required this.data, required super.child});
+
+  final AppData data;
+
+  static AppData of(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<AppDataScope>()!.data;
+
+  // The AppData object never changes. Its queries tell their own listeners
+  @override
+  bool updateShouldNotify(AppDataScope oldWidget) => data != oldWidget.data;
 }

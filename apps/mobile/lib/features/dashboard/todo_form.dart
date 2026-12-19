@@ -1,23 +1,24 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/models/todo.dart';
+import 'package:dayflow/services/todo_service.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/sheet_form.dart';
 
-/// New or edit todo: title and details. Saves a [Todo].
+/// Adds a todo, or edits [todo].
 class TodoForm extends StatefulWidget {
-  const TodoForm({super.key, this.initial});
+  const TodoForm({super.key, this.todo});
 
-  /// The todo being edited, or null for a new one.
-  final Todo? initial;
+  final Todo? todo;
 
   @override
   State<TodoForm> createState() => _TodoFormState();
 }
 
 class _TodoFormState extends State<TodoForm> {
-  late final _title = TextEditingController(text: widget.initial?.title);
-  late final _details = TextEditingController(text: widget.initial?.details);
+  late final _title = TextEditingController(text: widget.todo?.title);
+  late final _details = TextEditingController(text: widget.todo?.details);
 
   @override
   void dispose() {
@@ -26,20 +27,23 @@ class _TodoFormState extends State<TodoForm> {
     super.dispose();
   }
 
-  Todo _build() {
-    final initial = widget.initial;
-    final title = _title.text.trim();
-    final details = _details.text.trim();
-    if (initial != null) {
-      return initial.copyWith(title: title, details: details);
-    }
-    return Todo(id: '', title: title, details: details);
+  Future<String> _save() async {
+    final todos = AppDataScope.of(context).todos;
+    final isNew = widget.todo == null;
+    final todo = Todo(
+      id: widget.todo?.id ?? '',
+      title: _title.text.trim(),
+      details: _details.text.trim(),
+    );
+    await (isNew ? createTodo(todo) : updateTodo(todo));
+    await todos.load();
+    return isNew ? 'Todo added' : 'Todo updated';
   }
 
   @override
   Widget build(BuildContext context) {
-    return SheetForm<Todo>(
-      onSave: _build,
+    return SheetForm(
+      onSave: _save,
       fields: [
         AppTextField(
           label: 'Title',

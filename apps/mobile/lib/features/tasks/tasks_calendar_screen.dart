@@ -4,18 +4,19 @@ import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/tasks/calendar_header.dart';
 import 'package:dayflow/features/tasks/day_task_list.dart';
 import 'package:dayflow/features/tasks/month_calendar_grid.dart';
-import 'package:dayflow/features/tasks/task_actions.dart';
+import 'package:dayflow/features/tasks/task_form.dart';
 import 'package:dayflow/features/tasks/task_queries.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/app_card.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/app_search_field.dart';
-import 'package:dayflow/widgets/app_empty_state.dart';
+import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/load_view.dart';
 import 'package:dayflow/widgets/page_scaffold.dart';
+import 'package:dayflow/widgets/two_columns.dart';
 
-/// A month grid, then the selected day's tasks. Opens on
-/// today; pull down to reload.
+/// Tasks: a month grid, then the tasks of the selected day. Opens on today.
 class TasksCalendarScreen extends StatefulWidget {
   const TasksCalendarScreen({super.key});
 
@@ -26,79 +27,78 @@ class TasksCalendarScreen extends StatefulWidget {
 class _TasksCalendarScreenState extends State<TasksCalendarScreen> {
   DateTime _selected = DateFormatters.dayOf(DateTime.now());
   late DateTime _month = DateTime(_selected.year, _selected.month);
-  bool _searching = false;
-  String _query = '';
+  bool _isSearching = false;
+  String _search = '';
 
   void _changeMonth(int by) =>
       setState(() => _month = DateTime(_month.year, _month.month + by));
 
+  /// Hiding the field also clears what was typed in it.
+  void _toggleSearch() => setState(() {
+    _isSearching = !_isSearching;
+    _search = '';
+  });
+
   @override
   Widget build(BuildContext context) {
-    final data = AppDataScope.of(context).tasks;
-    return ListenableBuilder(
-      listenable: data.changes,
-      builder: (context, _) => PageScaffold(
-        title: 'Tasks Calendar',
-        onRefresh: data.load,
-        actions: [
-          AppIconButton(
-            icon: Icons.search_rounded,
-            label: 'Search tasks',
-            // Hiding the field also clears what was typed in it.
-            onPressed: () => setState(() {
-              _searching = !_searching;
-              _query = '';
-            }),
+    final tasks = AppDataScope.of(context).tasks;
+    return PageScaffold(
+      onRefresh: tasks.load,
+      actions: [
+        AppIconButton(
+          icon: Icons.search_rounded,
+          label: 'Search tasks',
+          onPressed: _toggleSearch,
+        ),
+        AppAddButton(
+          label: 'Add task',
+          onPressed: () => showFormSheet(
+            context,
+            title: 'New task',
+            form: TaskForm(day: _selected),
           ),
-          AppAddButton(
-            label: 'Add task',
-            onPressed: () => TaskActions.add(context, _selected),
-          ),
-        ],
-        children: [
-          if (data.error.value case final error?)
-            AppEmptyState(
-              icon: Icons.cloud_off_outlined,
-              title: 'Tasks did not load',
-              message: error,
+        ),
+      ],
+      children: [
+        LoadView(
+          queries: [tasks],
+          builder: (context) => TwoColumns(
+            left: AppCard(
+              padding: const EdgeInsets.all(AppSpace.md),
+              child: Column(
+                spacing: AppSpace.sm,
+                children: [
+                  CalendarHeader(
+                    title: DateFormatters.monthYear(_month),
+                    onPrevious: () => _changeMonth(-1),
+                    onNext: () => _changeMonth(1),
+                  ),
+                  MonthCalendarGrid(
+                    month: _month,
+                    selected: _selected,
+                    statuses: statusesByDay(tasks.data!),
+                    onSelect: (date) => setState(() => _selected = date),
+                  ),
+                ],
+              ),
             ),
-          AppCard(
-            padding: const EdgeInsets.all(AppSpace.md),
-            child: Column(
+            right: Column(
+              spacing: AppSpace.md,
               children: [
-                CalendarHeader(
-                  title: DateFormatters.monthYear(_month),
-                  onPrevious: () => _changeMonth(-1),
-                  onNext: () => _changeMonth(1),
-                ),
-                const SizedBox(height: AppSpace.md),
-                MonthCalendarGrid(
-                  month: _month,
-                  selected: _selected,
-                  statuses: statusesByDay(data.value),
-                  onSelect: (date) => setState(() => _selected = date),
+                if (_isSearching)
+                  AppSearchField(
+                    hint: "Search this day's tasks...",
+                    onChanged: (text) => setState(() => _search = text),
+                  ),
+                DayTaskList(
+                  day: _selected,
+                  tasks: tasksOn(tasks.data!, _selected, search: _search),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: AppSpace.xl),
-          if (_searching)
-            Padding(
-              padding: const EdgeInsets.only(bottom: AppSpace.md),
-              child: AppSearchField(
-                hint: "Search this day's tasks...",
-                onChanged: (value) => setState(() => _query = value),
-              ),
-            ),
-          if (data.loading.value && data.value.isEmpty)
-            const Center(child: CircularProgressIndicator())
-          else
-            DayTaskList(
-              day: _selected,
-              tasks: tasksOn(data.value, _selected, query: _query),
-            ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart' show TimeOfDay;
 
-import 'package:dayflow/models/has_id.dart';
+import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
 
 /// A task's state, with the same four values and labels as the web app.
@@ -10,21 +10,21 @@ enum TaskStatus {
   done('Completed', 'done'),
   missed('Missed', 'missed');
 
-  const TaskStatus(this.label, this.dbValue);
+  const TaskStatus(this.label, this.value);
 
   final String label;
 
-  /// The value in `tasks.status`.
-  final String dbValue;
+  /// What the API uses.
+  final String value;
 
   /// Still waiting to be finished.
   bool get isOpen => this == todo || this == inProgress;
 }
 
-/// A calendar task: one `tasks` row. Times are display text ("2:00 PM"),
+/// A calendar task. Times are display text ("2:00 PM"),
 /// as the database stores them. The app doesn't show [description] and
 /// [priority], but sends them back unchanged on every save.
-class Task implements HasId {
+class Task {
   const Task({
     required this.id,
     required this.title,
@@ -35,10 +35,25 @@ class Task implements HasId {
     this.priority = 'medium',
   });
 
+  factory Task.fromJson(Map<String, dynamic> json) {
+    final date = json['due_date'] as String?;
+    return Task(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      date: date == null ? null : DateTime.parse(date),
+      start: json['due_time'] as String?,
+      status: TaskStatus.values.firstWhere(
+        (status) => status.value == json['status'],
+        orElse: () => TaskStatus.todo,
+      ),
+      description: json['description'] as String?,
+      priority: json['priority'] as String,
+    );
+  }
+
   /// How long a task lasts on the calendar, as on web.
   static const minutes = 60;
 
-  @override
   final String id;
   final String title;
 
@@ -58,5 +73,27 @@ class Task implements HasId {
     if (time == null) return null;
     final total = (time.hour * 60 + time.minute + minutes) % (24 * 60);
     return TimeText.format(TimeOfDay(hour: total ~/ 60, minute: total % 60));
+  }
+
+  Task withStatus(TaskStatus status) => Task(
+    id: id,
+    title: title,
+    date: date,
+    start: start,
+    status: status,
+    description: description,
+    priority: priority,
+  );
+
+  Map<String, dynamic> toJson() {
+    final date = this.date;
+    return {
+      'title': title,
+      'description': description,
+      'priority': priority,
+      'status': status.value,
+      'due_date': date == null ? null : DateFormatters.isoDate(date),
+      'due_time': start,
+    };
   }
 }

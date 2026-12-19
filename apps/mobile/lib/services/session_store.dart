@@ -31,6 +31,8 @@ class Session {
   final DateTime expiresAt;
   final Json user;
 
+  String get userId => user['id'] as String;
+
   /// About to run out, so it needs a new token first.
   bool get isOld =>
       expiresAt.isBefore(DateTime.now().add(const Duration(minutes: 1)));
@@ -55,7 +57,10 @@ class SessionStore extends ValueNotifier<Session?> {
   /// The saved sign-in, at app start. One that can't be read counts as none.
   Future<void> load() async {
     final saved = (await _phone).getString(_sessionKey);
-    if (saved == null) return;
+    if (saved == null) {
+      value = null;
+      return;
+    }
     try {
       value = Session.fromJson(jsonDecode(saved) as Json);
     } catch (e) {

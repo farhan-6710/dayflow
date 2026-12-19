@@ -5,7 +5,7 @@ import 'package:dayflow/features/client_activities/chat_message_bubble.dart';
 
 import 'helpers.dart';
 
-/// The chat with a client, and the private notes about one.
+/// The chat with a client.
 void main() {
   setUpAll(loadFonts);
 
@@ -65,34 +65,5 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
     await tester.pumpAndSettle();
     expect(find.text('Sent it'), findsNothing);
-  });
-
-  testWidgets('private notes about a client are added and edited', (
-    tester,
-  ) async {
-    useSize(tester, const Size(390, 844));
-    await enterApp(tester);
-    await openTab(tester, 'Clients');
-    await tester.tap(find.text('Eat Rite').hitTestable());
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Private notes'));
-    await tester.tap(find.text('Private notes'));
-    await tester.pumpAndSettle();
-
-    await scrollTo(tester, find.byTooltip('Send'));
-    await tester.enterText(find.byType(TextField).last, 'Invoice sent today');
-    await tester.tap(find.byTooltip('Send'));
-    await tester.pumpAndSettle();
-    expect(find.text('Note saved'), findsOneWidget);
-    expect(find.text('Invoice sent today'), findsOneWidget);
-
-    await tester.tap(find.byTooltip('Actions for this note').last);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Edit'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).last, 'Invoice paid');
-    await tester.tap(find.byTooltip('Save'));
-    await tester.pumpAndSettle();
-    expect(find.text('Invoice paid'), findsOneWidget);
   });
 }

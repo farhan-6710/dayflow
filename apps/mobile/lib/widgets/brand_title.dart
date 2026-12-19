@@ -6,7 +6,7 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 
-/// The logo mark beside the brand name, as in the drawer and on sign in.
+/// The logo mark beside the brand name, on the main pages and on sign in.
 class BrandTitle extends StatelessWidget {
   const BrandTitle({super.key});
 
@@ -28,7 +28,7 @@ class BrandTitle extends StatelessWidget {
             BrandManifest.name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.pageTitle.copyWith(
+            style: AppTextStyles.brand.copyWith(
               color: context.palette.foreground,
             ),
           ),

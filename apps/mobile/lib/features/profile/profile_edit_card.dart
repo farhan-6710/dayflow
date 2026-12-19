@@ -1,0 +1,73 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/services/profile_service.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/widgets/app_card.dart';
+import 'package:dayflow/widgets/app_section_header.dart';
+import 'package:dayflow/widgets/app_text_field.dart';
+import 'package:dayflow/widgets/busy_label.dart';
+import 'package:dayflow/widgets/save_with_toast.dart';
+import 'package:dayflow/widgets/sheet_form.dart';
+
+/// Changes the display name shown across the app.
+class ProfileEditCard extends StatefulWidget {
+  const ProfileEditCard({super.key, required this.name});
+
+  /// The saved name.
+  final String name;
+
+  @override
+  State<ProfileEditCard> createState() => _ProfileEditCardState();
+}
+
+class _ProfileEditCardState extends State<ProfileEditCard> {
+  final _formKey = GlobalKey<FormState>();
+  late final _name = TextEditingController(text: widget.name);
+  bool _isSaving = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (!_formKey.currentState!.validate()) return;
+    final profile = AppDataScope.of(context).profile;
+    setState(() => _isSaving = true);
+    final saved = await saveWithToast(
+      context,
+      () => updateName(_name.text.trim()),
+      done: 'Profile updated',
+    );
+    if (saved) await profile.load();
+    if (mounted) setState(() => _isSaving = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AppCard(
+      padding: const EdgeInsets.all(AppSpace.lg),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: AppSpace.md,
+          children: [
+            const AppSectionHeader(title: 'Profile'),
+            AppTextField(
+              label: 'Display name',
+              controller: _name,
+              validator: requiredField('Display name'),
+            ),
+            FilledButton(
+              onPressed: _isSaving ? null : _save,
+              child: BusyLabel('Save profile', isBusy: _isSaving),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

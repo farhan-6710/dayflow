@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Font sizes measured from the reference. Colours come from the theme.
+/// A compact scale: titles 14.5 to 20, text 12 to 14.5. Colours come from the theme.
 /// Ovo and Young Serif have one weight, so nothing here sets a bold weight.
 abstract final class AppTextStyles {
   static const _ovo = 'Ovo';
@@ -9,41 +9,49 @@ abstract final class AppTextStyles {
   /// Young Serif's default numbers dip below the line. The reference uses level ones.
   static const _lining = [FontFeature.liningFigures()];
 
-  static const greeting = TextStyle(
-    fontFamily: _youngSerif,
-    fontFeatures: _lining,
-    fontSize: 28,
-    height: 1.2,
-  );
-  static const pageTitle = TextStyle(
+  /// The name beside the logo.
+  static const brand = TextStyle(
     fontFamily: _youngSerif,
     fontFeatures: _lining,
     fontSize: 22,
     height: 1.2,
   );
+
+  /// The time on Home.
+  static const clock = TextStyle(
+    fontFamily: _youngSerif,
+    fontFeatures: _lining,
+    fontSize: 36,
+    height: 1.15,
+  );
+  static const greeting = TextStyle(
+    fontFamily: _youngSerif,
+    fontFeatures: _lining,
+    fontSize: 20,
+    height: 1.2,
+  );
+  static const pageTitle = TextStyle(
+    fontFamily: _youngSerif,
+    fontFeatures: _lining,
+    fontSize: 18,
+    height: 1.2,
+  );
   static const sectionTitle = TextStyle(
     fontFamily: _youngSerif,
     fontFeatures: _lining,
-    fontSize: 19,
+    fontSize: 16,
     height: 1.25,
   );
   static const cardTitle = TextStyle(
     fontFamily: _youngSerif,
     fontFeatures: _lining,
-    fontSize: 15,
+    fontSize: 14.5,
     height: 1.25,
   );
-  static const metricValue = TextStyle(
-    fontFamily: _youngSerif,
-    fontFeatures: _lining,
-    fontSize: 23,
-    height: 1.15,
-  );
-
   static const body = TextStyle(
     fontFamily: _ovo,
     letterSpacing: 0,
-    fontSize: 15,
+    fontSize: 14.5,
     height: 1.3,
   );
 
@@ -51,7 +59,7 @@ abstract final class AppTextStyles {
   static const label = TextStyle(
     fontFamily: _ovo,
     letterSpacing: 0,
-    fontSize: 14,
+    fontSize: 13.5,
     height: 1.3,
   );
   static const bodySmall = TextStyle(
@@ -69,7 +77,7 @@ abstract final class AppTextStyles {
   static const navLabel = TextStyle(
     fontFamily: _ovo,
     letterSpacing: 0,
-    fontSize: 11.5,
+    fontSize: 11,
     height: 1.2,
   );
 }

@@ -13,9 +13,13 @@ String nextReminderLabel(Reminder reminder, DateTime now) {
         : ' until ${DateFormatters.monthDay(until)}';
     return 'Off$when, ${reminder.time}';
   }
-  final alerts = [...reminder.firstAlerts(now)]..sort();
-  if (alerts.isEmpty) return 'No repeat days chosen';
-  final next = alerts.first;
+  if (reminder.firstAlerts(now).isEmpty) return 'No repeat days chosen';
+  return 'Next: ${nextReminderTime(reminder, now)}';
+}
+
+/// "Today, 6:00 PM", for a reminder that alerts again.
+String nextReminderTime(Reminder reminder, DateTime now) {
+  final next = ([...reminder.firstAlerts(now)]..sort()).first;
   final offset = DateUtils.dateOnly(next)
       .difference(DateUtils.dateOnly(now))
       .inDays;
@@ -25,5 +29,5 @@ String nextReminderLabel(Reminder reminder, DateTime now) {
     // `weekdayNames` starts on Monday, and `weekday` is 1 for Monday.
     _ => DateFormatters.weekdayNames[next.weekday - 1],
   };
-  return 'Next: $day, ${reminder.time}';
+  return '$day, ${reminder.time}';
 }

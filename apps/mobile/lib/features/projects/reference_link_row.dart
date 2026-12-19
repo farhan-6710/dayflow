@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/projects/link_form.dart';
 import 'package:dayflow/models/reference_link.dart';
+import 'package:dayflow/services/link_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
@@ -14,9 +14,16 @@ import 'package:dayflow/widgets/save_with_toast.dart';
 
 /// One link: tap opens it outside the app; the menu edits or deletes it.
 class ReferenceLinkRow extends StatelessWidget {
-  const ReferenceLinkRow({super.key, required this.link});
+  const ReferenceLinkRow({
+    super.key,
+    required this.link,
+    required this.onChanged,
+  });
 
   final ReferenceLink link;
+
+  /// Loads the project's links again.
+  final Future<void> Function() onChanged;
 
   Future<void> _open(BuildContext context) async {
     final opened = await SafeLink.open(link.url);
@@ -25,28 +32,11 @@ class ReferenceLinkRow extends StatelessWidget {
     }
   }
 
-  Future<void> _edit(BuildContext context) async {
-    final store = AppDataScope.of(context).links;
-    final edited = await showFormSheet<ReferenceLink>(
-      context,
-      title: 'Edit link',
-      form: LinkForm(projectId: link.projectId, initial: link),
-    );
-    if (edited == null || !context.mounted) return;
-    await saveWithToast(
-      context,
-      () => store.save(edited),
-      done: 'Link updated',
-      failed: 'Could not save the link',
-    );
-  }
-
-  Future<bool> _delete(BuildContext context) => saveWithToast(
-    context,
-    () => AppDataScope.of(context).links.delete(link),
-    done: 'Link deleted',
-    failed: 'Could not delete the link',
-  );
+  Future<void> _delete(BuildContext context) =>
+      saveWithToast(context, () async {
+        await deleteLink(link.id);
+        await onChanged();
+      }, done: 'Link deleted');
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +73,15 @@ class ReferenceLinkRow extends StatelessWidget {
             ),
             AppRowMenu(
               itemName: link.displayName,
-              onEdit: () => _edit(context),
+              onEdit: () => showFormSheet(
+                context,
+                title: 'Edit link',
+                form: LinkForm(
+                  projectId: link.projectId,
+                  link: link,
+                  onSaved: onChanged,
+                ),
+              ),
               onDelete: () => _delete(context),
             ),
           ],

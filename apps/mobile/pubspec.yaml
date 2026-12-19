@@ -13,7 +13,7 @@ dependencies:
   app_links: ^7.2.2
   flutter:
     sdk: flutter
-  # Schedules reminder alerts on the phone (see docs/mobile/REMINDERS.md).
+  # Schedules reminder alerts on the phone (see docs/mobile/ARCHITECTURE.md).
   flutter_local_notifications: ^23.0.4
   # Renders a note's Markdown in its Preview tab.
   flutter_markdown_plus: ^1.0.12

@@ -1,96 +1,117 @@
-import 'package:dayflow/models/has_id.dart';
+import 'package:dayflow/models/activity_options.dart';
+import 'package:dayflow/utils/date_formatters.dart';
 
-// The kinds live in a part file: a sealed class's subtypes must share
-// its library, and the part keeps each file short.
-part 'activity_kinds.dart';
+export 'package:dayflow/models/activity_options.dart';
 
-/// Where an activity stands, with the web's labels.
-enum ActivityStatus {
-  pending('Pending', 'pending'),
-  inProgress('In progress', 'in_progress'),
-  completed('Completed', 'completed');
-
-  const ActivityStatus(this.label, this.dbValue);
-
-  final String label;
-
-  /// The value the API uses.
-  final String dbValue;
-
-  bool get isOpen => this != completed;
-}
-
-/// The two kinds of activity with a list, as tabs: plural and singular labels.
-enum ActivityKind {
-  task('Tasks', 'Task'),
-  meeting('Meetings', 'Meeting');
-
-  const ActivityKind(this.label, this.singular);
-
-  final String label;
-  final String singular;
-}
-
-/// A project an activity can go on.
-typedef ActivityProject = ({String id, String name});
-
-/// Who raised an activity, like `raised_by`.
-enum RaisedBy { workspace, client }
-
-enum ActivityPriority {
-  low('Low'),
-  medium('Medium'),
-  high('High');
-
-  const ActivityPriority(this.label);
-
-  final String label;
-}
-
-enum MeetingVenue {
-  clientLocation('Client location', 'client_location'),
-  inOffice('In office', 'in_office'),
-  online('Online', 'online');
-
-  const MeetingVenue(this.label, this.dbValue);
-
-  final String label;
-
-  /// The value the API uses.
-  final String dbValue;
-}
-
-/// A client activity on a project: a task or a meeting. Times are display
-/// text, as stored.
-sealed class ClientActivity implements HasId {
+/// What a client task and a meeting share. Times are text, such as "10:00 AM".
+sealed class ClientActivity {
   const ClientActivity({
     required this.id,
     required this.projectId,
     required this.title,
+    required this.description,
+    required this.status,
     required this.date,
     required this.time,
-    this.description = '',
-    this.status = ActivityStatus.pending,
-    this.raisedBy = RaisedBy.workspace,
+    this.isFromClient = false,
   });
 
-  @override
+  ClientActivity._fromJson(Map<String, dynamic> json, String prefix)
+    : id = json['id'] as String,
+      projectId = json['project_id'] as String,
+      title = json['title'] as String,
+      description = json['description'] as String? ?? '',
+      status = ActivityStatus.from(json['status'] as String),
+      date = DateTime.parse(json['${prefix}_date'] as String),
+      time = json['${prefix}_time'] as String,
+      isFromClient = json['raised_by'] == 'client';
+
   final String id;
   final String projectId;
   final String title;
   final String description;
   final ActivityStatus status;
-  final RaisedBy raisedBy;
 
-  /// When it is due (task) or starts (meeting).
+  /// When a task is due, or a meeting starts.
   final DateTime date;
   final String time;
 
-  ActivityKind get kind => switch (this) {
-    ActivityTask() => ActivityKind.task,
-    ActivityMeeting() => ActivityKind.meeting,
-  };
+  /// Added by the client, on web.
+  final bool isFromClient;
 
-  /// The same activity in another status.
-  ClientActivity withStatus(ActivityStatus status);
+  bool get isOpen => status != ActivityStatus.completed;
+
+  Map<String, dynamic> toJson() => {
+    'project_id': projectId,
+    'raised_by': isFromClient ? 'client' : 'workspace',
+    'title': title,
+    'description': description.isEmpty ? null : description,
+    'status': status.value,
+  };
+}
+
+/// A task for a client, due at [date] and [time].
+class ActivityTask extends ClientActivity {
+  const ActivityTask({
+    required super.id,
+    required super.projectId,
+    required super.title,
+    required super.description,
+    required super.status,
+    required super.date,
+    required super.time,
+    super.isFromClient,
+    required this.priority,
+  });
+
+  ActivityTask.fromJson(Map<String, dynamic> json)
+    : priority = ActivityPriority.values.byName(json['priority'] as String),
+      super._fromJson(json, 'eta');
+
+  final ActivityPriority priority;
+
+  @override
+  Map<String, dynamic> toJson() => {
+    ...super.toJson(),
+    'eta_date': DateFormatters.isoDate(date),
+    'eta_time': time,
+    'priority': priority.name,
+  };
+}
+
+/// A meeting from [date] and [time] to [endDate] and [endTime].
+class ActivityMeeting extends ClientActivity {
+  const ActivityMeeting({
+    required super.id,
+    required super.projectId,
+    required super.title,
+    required super.description,
+    required super.status,
+    required super.date,
+    required super.time,
+    super.isFromClient,
+    required this.endDate,
+    required this.endTime,
+    required this.venue,
+  });
+
+  ActivityMeeting.fromJson(Map<String, dynamic> json)
+    : endDate = DateTime.parse(json['to_date'] as String),
+      endTime = json['to_time'] as String,
+      venue = MeetingVenue.from(json['venue'] as String),
+      super._fromJson(json, 'from');
+
+  final DateTime endDate;
+  final String endTime;
+  final MeetingVenue venue;
+
+  @override
+  Map<String, dynamic> toJson() => {
+    ...super.toJson(),
+    'from_date': DateFormatters.isoDate(date),
+    'from_time': time,
+    'to_date': DateFormatters.isoDate(endDate),
+    'to_time': endTime,
+    'venue': venue.value,
+  };
 }

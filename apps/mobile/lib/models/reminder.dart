@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/models/has_id.dart';
+import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
 
-/// A daily reminder card: one row of the API's `/reminders`.
-class Reminder implements HasId {
+/// A daily reminder.
+class Reminder {
   const Reminder({
     required this.id,
     required this.title,
@@ -15,7 +15,22 @@ class Reminder implements HasId {
     this.disabledUntil,
   });
 
-  @override
+  factory Reminder.fromJson(Map<String, dynamic> json) {
+    final days = json['days_of_week'] as List<dynamic>? ?? const [];
+    final until = json['disabled_until'] as String?;
+    return Reminder(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      description: json['description'] as String? ?? '',
+      time: json['reminder_time'] as String,
+      days: [for (final key in _dayKeys) days.contains(key)],
+      isDisabled: json['is_disabled'] as bool? ?? false,
+      disabledUntil: until == null ? null : DateTime.parse(until),
+    );
+  }
+
+  static const _dayKeys = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+
   final String id;
   final String title;
   final String description;
@@ -66,4 +81,19 @@ class Reminder implements HasId {
   /// scheduled again (ReminderAlerts).
   String get alertPlan =>
       [id, title, description, time, days, isDisabled, disabledUntil].join('|');
+
+  Map<String, dynamic> toJson() {
+    final until = disabledUntil;
+    return {
+      'title': title,
+      'description': description.isEmpty ? null : description,
+      'reminder_time': time,
+      'days_of_week': [
+        for (final (index, isOn) in days.indexed)
+          if (isOn) _dayKeys[index],
+      ],
+      'is_disabled': isDisabled,
+      'disabled_until': until == null ? null : DateFormatters.isoDate(until),
+    };
+  }
 }

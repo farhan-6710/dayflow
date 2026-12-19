@@ -39,10 +39,18 @@ abstract final class AppTheme {
         outline: p.border,
       ),
       filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(shape: controlShape),
+        style: FilledButton.styleFrom(
+          shape: controlShape,
+          textStyle: AppTextStyles.body,
+        ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(shape: controlShape),
+        style: OutlinedButton.styleFrom(
+          shape: controlShape,
+          textStyle: AppTextStyles.body,
+          foregroundColor: p.foreground,
+          side: BorderSide(color: p.border),
+        ),
       ),
       inputDecorationTheme: InputDecorationThemeData(
         filled: true,

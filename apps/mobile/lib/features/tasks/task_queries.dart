@@ -7,13 +7,13 @@ int byStart(Task a, Task b) =>
     TimeText.minutesOf(a.start ?? '') - TimeText.minutesOf(b.start ?? '');
 
 /// One day's tasks in start-time order, optionally narrowed by a title search.
-List<Task> tasksOn(List<Task> tasks, DateTime day, {String query = ''}) {
-  final search = query.trim().toLowerCase();
+List<Task> tasksOn(List<Task> tasks, DateTime day, {String search = ''}) {
+  final text = search.trim().toLowerCase();
   return tasks.where((task) {
     final date = task.date;
     return date != null &&
         DateFormatters.sameDay(date, day) &&
-        task.title.toLowerCase().contains(search);
+        task.title.toLowerCase().contains(text);
   }).toList()..sort(byStart);
 }
 

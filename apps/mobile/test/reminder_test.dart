@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:dayflow/features/reminders/reminder_schedule.dart';
 import 'package:dayflow/models/reminder.dart';
-import 'package:dayflow/services/reminder_mapping.dart';
 
 /// Which alerts the phone schedules, and the row web reads back.
 void main() {
@@ -82,10 +81,10 @@ void main() {
       'is_disabled': true,
       'disabled_until': '2026-12-20',
     };
-    final parsed = ReminderMapping.fromRow(row);
+    final parsed = Reminder.fromJson(row);
     expect(parsed.days, monAndFri);
     expect(parsed.description, '');
-    expect(ReminderMapping.toRow(parsed), {
+    expect(parsed.toJson(), {
       'title': 'Stand-up',
       'description': null,
       'reminder_time': '9:30 AM',

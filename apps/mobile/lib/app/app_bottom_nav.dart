@@ -1,22 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/app/nav_destination.dart';
+import 'package:dayflow/app/app_tab.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 
-/// The rounded bottom bar of either portal. The selected tab gets a dark tile.
-class AppBottomNav<T extends NavDestination> extends StatelessWidget {
+/// The rounded bottom bar. The selected tab gets a dark tile.
+class AppBottomNav extends StatelessWidget {
   const AppBottomNav({
     super.key,
-    required this.tabs,
     required this.current,
     required this.onSelect,
   });
 
-  final List<T> tabs;
-  final T current;
-  final ValueChanged<T> onSelect;
+  final AppTab current;
+  final ValueChanged<AppTab> onSelect;
 
   @override
   Widget build(BuildContext context) {
@@ -40,10 +38,10 @@ class AppBottomNav<T extends NavDestination> extends StatelessWidget {
           ),
           child: Row(
             children: [
-              for (final tab in tabs)
+              for (final tab in AppTab.values)
                 Expanded(
                   child: _NavItem(
-                    destination: tab,
+                    tab: tab,
                     selected: tab == current,
                     onTap: () => onSelect(tab),
                   ),
@@ -58,12 +56,12 @@ class AppBottomNav<T extends NavDestination> extends StatelessWidget {
 
 class _NavItem extends StatelessWidget {
   const _NavItem({
-    required this.destination,
+    required this.tab,
     required this.selected,
     required this.onTap,
   });
 
-  final NavDestination destination;
+  final AppTab tab;
   final bool selected;
   final VoidCallback onTap;
 
@@ -71,12 +69,10 @@ class _NavItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     final color = selected ? palette.primaryForeground : palette.foreground;
-    // The selected More tab swaps its lines for three dots, as in the reference.
-    final icon = selected ? destination.selectedIcon : destination.icon;
     return Semantics(
       button: true,
       selected: selected,
-      label: destination.tabLabel,
+      label: tab.label,
       excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -95,10 +91,10 @@ class _NavItem extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(icon, size: 24, color: color),
+                Icon(tab.icon, size: 22, color: color),
                 const SizedBox(height: 3),
                 Text(
-                  destination.tabLabel,
+                  tab.label,
                   maxLines: 1,
                   style: AppTextStyles.navLabel.copyWith(color: color),
                 ),

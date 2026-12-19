@@ -4,6 +4,10 @@ import 'package:dayflow/theme/app_palette.dart';
 
 /// Values from shared/brand/theme.json. This is the only file with theme hex values.
 abstract final class AppColors {
+  /// The banner on Home and the top of the menu: the same charcoal in both
+  /// themes.
+  static const banner = Color(0xFF2E2E2E);
+
   static const light = AppPalette(
     background: Color(0xFFE9E4D8),
     foreground: Color(0xFF1E1E1E),
@@ -27,9 +31,7 @@ abstract final class AppColors {
     insightDown: Color(0xFF77473A),
     insightDownBg: Color(0xFFF9E9E2),
     insightDownBorder: Color(0xFFE6CABE),
-    tileNeutral: Color(0xFFE6E4D7),
     tileWarm: Color(0xFFF8DFD0),
-    tileAmber: Color(0xFFF7ECD2),
   );
 
   static const dark = AppPalette(
@@ -55,8 +57,6 @@ abstract final class AppColors {
     insightDown: Color(0xFFE2BAAC),
     insightDownBg: Color(0xFF2F231F),
     insightDownBorder: Color(0xFF513D36),
-    tileNeutral: Color(0xFF2A2A2A),
     tileWarm: Color(0xFF3A2A23),
-    tileAmber: Color(0xFF2E2919),
   );
 }

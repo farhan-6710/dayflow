@@ -1,32 +1,16 @@
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/services/api_client.dart';
-import 'package:dayflow/services/list_service.dart';
-import 'package:dayflow/services/work_item_mapping.dart';
 
-/// The calendar tasks (`/tasks`).
-class TaskService implements ListService<Task> {
-  const TaskService(this._api);
+/// Get all tasks.
+Future<List<Task>> getTasks() async =>
+    (await api.getList('/tasks')).map(Task.fromJson).toList();
 
-  final ApiClient _api;
+/// Add a task.
+Future<void> createTask(Task task) => api.post('/tasks', task.toJson());
 
-  Future<List<Task>> fetchAll() async =>
-      (await _api.rows('/tasks')).map(WorkItemMapping.taskFromRow).toList();
+/// Change a task.
+Future<void> updateTask(Task task) =>
+    api.put('/tasks/${task.id}', task.toJson());
 
-  /// The server puts a new task at the top of its day.
-  @override
-  Future<Task> create(Task item) async => WorkItemMapping.taskFromRow(
-    await _api.row('POST', '/tasks', body: WorkItemMapping.taskToRow(item)),
-  );
-
-  @override
-  Future<Task> update(Task item) async => WorkItemMapping.taskFromRow(
-    await _api.row(
-      'PUT',
-      '/tasks/${item.id}',
-      body: WorkItemMapping.taskToRow(item),
-    ),
-  );
-
-  @override
-  Future<void> delete(Task item) => _api.row('DELETE', '/tasks/${item.id}');
-}
+/// Delete a task.
+Future<void> deleteTask(String id) => api.delete('/tasks/$id');

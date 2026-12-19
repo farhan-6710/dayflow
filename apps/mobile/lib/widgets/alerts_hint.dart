@@ -6,10 +6,9 @@ import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_card.dart';
 
-/// Says why reminder alerts may not show (on Home and Daily Reminders), and checks again when the app
-/// comes back: notifications off (no alert at all; only Settings can turn
-/// them back on), or exact alarms off (Android may then delay alerts by up to an hour;
-/// the button opens that setting). Hidden when both are fine.
+/// Says why reminder alerts may not show on Home and Reminders: notifications
+/// are off, or Android may delay them. Hidden when both are fine. It checks
+/// again when the app comes back.
 class AlertsHint extends StatefulWidget {
   const AlertsHint({super.key});
 
@@ -36,9 +35,9 @@ class _AlertsHintState extends State<AlertsHint> {
   }
 
   Future<void> _check() async {
-    final reminders = AppDataScope.of(context).reminders;
-    final canNotify = await reminders.canNotify();
-    final onTime = await reminders.canAlertOnTime();
+    final alerts = AppDataScope.of(context).alerts;
+    final canNotify = await alerts.canNotify();
+    final onTime = await alerts.canAlertOnTime();
     if (!mounted) return;
     setState(() {
       _canNotify = canNotify;
@@ -69,7 +68,7 @@ class _AlertsHintState extends State<AlertsHint> {
             ),
             if (_canNotify)
               OutlinedButton(
-                onPressed: AppDataScope.of(context).reminders.askToAlertOnTime,
+                onPressed: AppDataScope.of(context).alerts.askToAlertOnTime,
                 child: const Text('Allow on-time alerts'),
               ),
           ],

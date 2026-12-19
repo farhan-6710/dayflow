@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 import 'package:dayflow/constants/demo_account.dart';
-import 'package:dayflow/services/session_store.dart';
+import 'package:dayflow/services/api_client.dart';
 
 import 'fake_tables.dart';
 
@@ -28,19 +28,22 @@ class FakeServer {
 
   String password = DemoAccount.password;
 
-  /// Whether the demo account is the client Eat Rite in the portal.
-  bool isClient = true;
+  /// The server refuses every login from now on.
+  bool hasEndedSession = false;
 
   /// Requests starting with this "METHOD /path" fail.
   String? failing;
 
-  /// Each request as "METHOD /path".
+  /// Each request as "METHOD /path", with its body.
   final requests = <String>[];
+
+  /// A task that was there before the app opened.
+  void addTask(Json task) => _tables.answer('POST', '/tasks', const {}, task);
 
   Future<http.Response> _answer(http.Request request) async {
     final path = request.url.path;
     final name = '${request.method} $path';
-    requests.add(name);
+    requests.add('$name ${request.body}'.trim());
     final body = request.body.isEmpty
         ? const <String, dynamic>{}
         : jsonDecode(request.body) as Json;
@@ -48,7 +51,7 @@ class FakeServer {
       return jsonAnswer({'error': 'The server said no.'}, 500);
     }
     if (path.startsWith('/auth/')) return _auth(name, body);
-    if (request.headers['Authorization'] != 'Bearer token') {
+    if (hasEndedSession || request.headers['Authorization'] != 'Bearer token') {
       return jsonAnswer({'error': 'Sign in to continue.'}, 401);
     }
     return switch (name) {
@@ -56,23 +59,9 @@ class FakeServer {
       'PUT /profile' => jsonAnswer(profile..addAll(body)),
       'GET /profile/settings' => jsonAnswer(settings),
       'PUT /profile/settings' => jsonAnswer(settings..addAll(body)),
-      'POST /portal/link' => jsonAnswer({'is_client': isClient}),
-      'GET /portal/projects' => jsonAnswer([
-        for (final project in _tables.sharedProjects)
-          {...project, 'provider_name': 'Farhan'},
-      ]),
-      'GET /portal/activities' => jsonAnswer(
-        _tables.activities({
-          for (final project in _tables.sharedProjects) project['id'],
-        }),
-      ),
       'GET /activities' => jsonAnswer(
-        _tables.activities(_tables.scope(request.url)),
+        _tables.activities(request.url.queryParameters['project_id']),
       ),
-      'GET /activities/open-count' => jsonAnswer({
-        'tasks': _tables.openCount('/activities/tasks'),
-        'meetings': _tables.openCount('/activities/meetings'),
-      }),
       _ when path.startsWith('/activities/messages/') => _tables.message(
         request.method,
         path.split('/')[3],

@@ -18,9 +18,9 @@ MarkdownStyleSheet noteMarkdownStyle(AppPalette palette) {
   );
   return MarkdownStyleSheet(
     p: body,
-    h1: heading.copyWith(fontSize: 22),
+    h1: heading.copyWith(fontSize: 19),
     h2: heading,
-    h3: heading.copyWith(fontSize: 17),
+    h3: heading.copyWith(fontSize: 14.5),
     em: body.copyWith(fontStyle: FontStyle.italic),
     // Ovo has one weight, so bold is shown with the heading face instead.
     strong: body.copyWith(fontFamily: heading.fontFamily),

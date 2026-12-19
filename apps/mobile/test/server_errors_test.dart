@@ -1,10 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'fake_services.dart';
 import 'helpers.dart';
 
-/// What the app does when the server says no, and what its saves send.
+/// What the app does when the server says no.
 void main() {
   setUpAll(loadFonts);
 
@@ -20,10 +19,18 @@ void main() {
 
   testWidgets('a list that did not load says so', (tester) async {
     useSize(tester, const Size(390, 844));
-    final server = FakeServer()..failing = 'GET /clients';
+    final server = FakeServer()..failing = 'GET /projects';
     await enterApp(tester, server: server);
-    await openTab(tester, 'Clients');
-    expect(find.textContaining('Could not load your clients'), findsOneWidget);
+    await openTab(tester, 'Projects');
+    expect(find.text('The server said no.').hitTestable(), findsOneWidget);
+    // Nothing that looks like an empty list
+    expect(find.text('No projects'), findsNothing);
+    expect(find.text('All Projects').hitTestable(), findsNothing);
+
+    server.failing = null;
+    await tester.tap(find.text('Try again').hitTestable());
+    await tester.pumpAndSettle();
+    expect(find.text('Testing site').hitTestable(), findsOneWidget);
   });
 
   testWidgets('a note that could not be saved keeps its text', (tester) async {
@@ -44,29 +51,48 @@ void main() {
     expect(find.text('Draft'), findsOneWidget);
   });
 
-  testWidgets('a new name keeps the picture set on web', (tester) async {
-    useSize(tester, const Size(390, 844));
-    final server = FakeServer();
-    await enterApp(tester, server: server);
-    await openTab(tester, 'More');
-    await tester.tap(find.text('Account').hitTestable());
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextFormField), 'Farah Khan');
-    await tester.tap(find.text('Save profile'));
-    await tester.pumpAndSettle();
-    expect(server.profile['display_name'], 'Farah Khan');
-    expect(server.profile['avatar_url'], 'https://example.com/me.png');
-  });
-
   testWidgets('signing out leaves nothing of the account', (tester) async {
     useSize(tester, const Size(390, 844));
     final server = FakeServer();
     await enterApp(tester, server: server);
-    await tester.tap(find.byTooltip('Open menu').first);
+    await signOut(tester);
+    expect(server.requests, contains('POST /auth/logout'));
+    expect(find.text('Continue with demo account'), findsOneWidget);
+  });
+
+  testWidgets('a form that could not be saved stays open', (tester) async {
+    useSize(tester, const Size(390, 844));
+    final server = FakeServer()..failing = 'POST /tasks';
+    await enterApp(tester, server: server);
+    await openTab(tester, 'Tasks');
+    await tester.tap(find.bySemanticsLabel('Add task').hitTestable());
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Sign out'));
+    await fillSheetAndSave(tester, ['Call the printer']);
+    expect(find.text('The server said no.').hitTestable(), findsOneWidget);
+    expect(find.text('Call the printer'), findsOneWidget);
+
+    server.failing = null;
+    await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
-    expect(server.requests.last, 'POST /auth/logout');
+    expect(find.text('Task added'), findsOneWidget);
+    expect(find.byType(BottomSheet), findsNothing);
+  });
+
+  testWidgets('a session that ended goes back to sign in', (tester) async {
+    useSize(tester, const Size(390, 844));
+    final server = FakeServer();
+    await enterApp(tester, server: server);
+    await openTab(tester, 'Projects');
+    await tester.tap(find.text('Eat Rite site upkeep').hitTestable());
+    await tester.pumpAndSettle();
+
+    server.hasEndedSession = true;
+    await tester.tap(find.byTooltip('Actions for Eat Rite site upkeep').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mark inactive'));
+    await tester.pumpAndSettle();
+    // The project page is gone, and not only covered
+    expect(find.text('Details'), findsNothing);
     expect(find.text('Continue with demo account'), findsOneWidget);
   });
 }

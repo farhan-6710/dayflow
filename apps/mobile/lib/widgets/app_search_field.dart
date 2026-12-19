@@ -8,24 +8,19 @@ class AppSearchField extends StatelessWidget {
   const AppSearchField({
     super.key,
     required this.hint,
-    this.onChanged,
-    this.focusNode,
+    required this.onChanged,
   });
 
   final String hint;
-  final ValueChanged<String>? onChanged;
-
-  /// Lets a screen move the cursor here, for example from a search icon.
-  final FocusNode? focusNode;
+  final ValueChanged<String> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
     return SizedBox(
-      height: 44,
+      height: 42,
       child: TextField(
         onChanged: onChanged,
-        focusNode: focusNode,
         style: AppTextStyles.bodySmall.copyWith(color: palette.foreground),
         decoration: InputDecoration(
           hintText: hint,

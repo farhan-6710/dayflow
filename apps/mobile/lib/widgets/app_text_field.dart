@@ -35,7 +35,7 @@ class AppTextField extends StatelessWidget {
     final palette = context.palette;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: AppSpace.sm,
+      spacing: 6,
       children: [
         Text(
           label,
@@ -57,7 +57,7 @@ class AppTextField extends StatelessWidget {
             suffixIcon: suffix,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: AppSpace.md,
-              vertical: 14,
+              vertical: 12,
             ),
           ),
         ),

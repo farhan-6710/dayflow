@@ -1,79 +1,102 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/features/dashboard/todo_actions.dart';
+import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/features/dashboard/todo_form.dart';
 import 'package:dayflow/models/todo.dart';
+import 'package:dayflow/services/todo_service.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_row_menu.dart';
+import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/save_with_toast.dart';
 
-/// One todo: drag handle, checkbox, title and details, and the row menu.
-/// Rows after the first draw a line above themselves.
+/// One todo: checkbox, title and details, the row menu and the drag handle.
 class TodoRow extends StatelessWidget {
-  const TodoRow({super.key, required this.todo, required this.index});
+  const TodoRow({super.key, required this.todo, this.dragIndex});
 
   final Todo todo;
 
-  /// Its place in the list, which the drag handle reports.
-  final int index;
+  /// Its place in the list, for the drag handle. Null shows no handle.
+  final int? dragIndex;
+
+  Future<void> _tick(BuildContext context) async {
+    final todos = AppDataScope.of(context).todos;
+    await saveWithToast(context, () async {
+      await updateTodoStatus(todo.id, isDone: !todo.isDone);
+      await todos.load();
+    }, done: todo.isDone ? 'Marked as not done' : 'Marked as done');
+  }
+
+  Future<void> _delete(BuildContext context) async {
+    final todos = AppDataScope.of(context).todos;
+    await saveWithToast(context, () async {
+      await deleteTodo(todo.id);
+      await todos.load();
+    }, done: 'Todo deleted');
+  }
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        border: index > 0
-            ? Border(top: BorderSide(color: palette.border))
-            : null,
-      ),
-      child: Row(
-        children: [
+    final dragIndex = this.dragIndex;
+    return Row(
+      children: [
+        Checkbox(
+          value: todo.isDone,
+          activeColor: palette.primary,
+          checkColor: palette.primaryForeground,
+          onChanged: (_) => _tick(context),
+        ),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                todo.title,
+                style: AppTextStyles.body.copyWith(
+                  color: todo.isDone
+                      ? palette.mutedForeground
+                      : palette.foreground,
+                  decoration: todo.isDone ? TextDecoration.lineThrough : null,
+                ),
+              ),
+              if (todo.details.isNotEmpty)
+                Text(
+                  todo.details,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.caption.copyWith(
+                    color: palette.mutedForeground,
+                  ),
+                ),
+            ],
+          ),
+        ),
+        AppRowMenu(
+          itemName: todo.title,
+          onEdit: () => showFormSheet(
+            context,
+            title: 'Edit todo',
+            form: TodoForm(todo: todo),
+          ),
+          onDelete: () => _delete(context),
+        ),
+        if (dragIndex != null)
           ReorderableDragStartListener(
-            index: index,
+            index: dragIndex,
             child: Semantics(
               label: 'Drag to reorder ${todo.title}',
-              child: Icon(
-                Icons.drag_indicator_rounded,
-                size: 20,
-                color: palette.mutedForeground,
+              child: SizedBox.square(
+                dimension: 40,
+                child: Icon(
+                  Icons.drag_indicator_rounded,
+                  size: 18,
+                  color: palette.mutedForeground,
+                ),
               ),
             ),
           ),
-          Checkbox(
-            value: todo.done,
-            activeColor: palette.primary,
-            checkColor: palette.primaryForeground,
-            onChanged: (_) => TodoActions.toggle(context, todo),
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  todo.title,
-                  style: AppTextStyles.body.copyWith(
-                    color: todo.done
-                        ? palette.mutedForeground
-                        : palette.foreground,
-                    decoration: todo.done ? TextDecoration.lineThrough : null,
-                  ),
-                ),
-                if (todo.details.isNotEmpty)
-                  Text(
-                    todo.details,
-                    style: AppTextStyles.caption.copyWith(
-                      color: palette.mutedForeground,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          AppRowMenu(
-            itemName: todo.title,
-            onEdit: () => TodoActions.edit(context, todo),
-            onDelete: () => TodoActions.delete(context, todo),
-          ),
-        ],
-      ),
+      ],
     );
   }
 }

@@ -1,35 +1,36 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/reminders/reminder_off_field.dart';
 import 'package:dayflow/features/reminders/repeat_days_field.dart';
 import 'package:dayflow/models/reminder.dart';
-import 'package:dayflow/utils/time_text.dart';
+import 'package:dayflow/services/reminder_service.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/picker_fields.dart';
+import 'package:dayflow/widgets/sheet_form.dart';
 
-/// New or edit reminder: title, description, time, repeat days, and
+/// Adds a reminder, or edits [reminder]: title, description, time, repeat days, and
 /// "Turn off for now" with an optional end date, as on web.
 class ReminderForm extends StatefulWidget {
-  const ReminderForm({super.key, this.initial});
+  const ReminderForm({super.key, this.reminder});
 
-  /// The reminder being edited, or null for a new one.
-  final Reminder? initial;
+  final Reminder? reminder;
 
   @override
   State<ReminderForm> createState() => _ReminderFormState();
 }
 
 class _ReminderFormState extends State<ReminderForm> {
-  late final _title = TextEditingController(text: widget.initial?.title);
+  late final _title = TextEditingController(text: widget.reminder?.title);
   late final _description = TextEditingController(
-    text: widget.initial?.description,
+    text: widget.reminder?.description,
   );
   late final _time = TextEditingController(
-    text: widget.initial?.time ?? '9:00 AM',
+    text: widget.reminder?.time ?? '9:00 AM',
   );
-  late List<bool> _days = widget.initial?.days ?? List.filled(7, true);
-  late bool _isOff = widget.initial?.isDisabled ?? false;
-  late DateTime? _offUntil = widget.initial?.disabledUntil;
+  late List<bool> _days = widget.reminder?.days ?? List.filled(7, true);
+  late bool _isOff = widget.reminder?.isDisabled ?? false;
+  late DateTime? _offUntil = widget.reminder?.disabledUntil;
 
   @override
   void dispose() {
@@ -39,28 +40,27 @@ class _ReminderFormState extends State<ReminderForm> {
     super.dispose();
   }
 
-  Future<void> _pickTime() async {
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: TimeText.parse(_time.text) ?? TimeOfDay.now(),
+  Future<String> _save() async {
+    final reminders = AppDataScope.of(context).reminders;
+    final isNew = widget.reminder == null;
+    final reminder = Reminder(
+      id: widget.reminder?.id ?? '',
+      title: _title.text.trim(),
+      description: _description.text.trim(),
+      time: _time.text,
+      days: _days,
+      isDisabled: _isOff,
+      disabledUntil: _isOff ? _offUntil : null,
     );
-    if (picked != null) _time.text = TimeText.format(picked);
+    await (isNew ? createReminder(reminder) : updateReminder(reminder));
+    await reminders.load();
+    return isNew ? 'Reminder added' : 'Reminder updated';
   }
-
-  Reminder _build() => Reminder(
-    id: widget.initial?.id ?? '',
-    title: _title.text.trim(),
-    description: _description.text.trim(),
-    time: _time.text,
-    days: _days,
-    isDisabled: _isOff,
-    disabledUntil: _isOff ? _offUntil : null,
-  );
 
   @override
   Widget build(BuildContext context) {
-    return SheetForm<Reminder>(
-      onSave: _build,
+    return SheetForm(
+      onSave: _save,
       fields: [
         AppTextField(
           label: 'Title',
@@ -68,13 +68,7 @@ class _ReminderFormState extends State<ReminderForm> {
           validator: requiredField('Title'),
         ),
         AppTextField(label: 'Description (optional)', controller: _description),
-        AppTextField(
-          label: 'Time',
-          controller: _time,
-          readOnly: true,
-          onTap: _pickTime,
-          suffix: const Icon(Icons.schedule_rounded),
-        ),
+        TimeField(label: 'Time', controller: _time),
         RepeatDaysField(
           days: _days,
           onChanged: (days) => setState(() => _days = days),

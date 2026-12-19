@@ -48,10 +48,11 @@ For every change, in every app. When two options work, take the simpler one.
 - Plain tables, few columns. Add a trigger, function or index only when something needs it now.
 
 ## Mobile
-- The flow is: screen → `AppData` → service → our API. Requests only in `lib/services/`.
-- Flutter built-ins before packages. `setState` and `ValueNotifier` are enough.
-- Features do not import each other, except `client_activities`. Open a screen with `AppRoutes`.
-- Data classes never change: use `copyWith`. Check `context.mounted` after `await`.
+- The flow is: screen → `Query` → function in `lib/services/` → our API. Every service function is one request to `api`.
+- Several screens show it: a `Query` in `AppData`. One page shows it: a `Query` in that page. Show it with `LoadView`.
+- After a save, call `load()` on the query. Forms save themselves in a `SheetForm`, everything else with `saveWithToast`.
+- Flutter built-ins before packages. `setState` and `Query` are enough. Open a screen with `Navigator.push`.
+- Data classes never change. They read and write their own JSON. Check `context.mounted` after `await`.
 - `snake_case` files, `package:dayflow/` imports, and Material from `package:material_ui/`.
 - The loading, error, empty and toast rules above are the same here. A new API call also goes in `test/fake_server.dart`.
 

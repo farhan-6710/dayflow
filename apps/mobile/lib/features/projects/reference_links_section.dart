@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/projects/link_form.dart';
 import 'package:dayflow/features/projects/reference_link_row.dart';
 import 'package:dayflow/models/reference_link.dart';
@@ -10,9 +10,9 @@ import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/app_section_header.dart';
 import 'package:dayflow/widgets/form_sheet.dart';
-import 'package:dayflow/widgets/save_with_toast.dart';
+import 'package:dayflow/widgets/load_view.dart';
 
-/// Docs, tickets and articles kept with a project: add, open, edit, delete.
+/// The References tab of a project: docs, tickets and articles kept with a project: add, open, edit, delete.
 class ReferenceLinksSection extends StatelessWidget {
   const ReferenceLinksSection({
     super.key,
@@ -21,23 +21,7 @@ class ReferenceLinksSection extends StatelessWidget {
   });
 
   final String projectId;
-  final List<ReferenceLink> links;
-
-  Future<void> _add(BuildContext context) async {
-    final store = AppDataScope.of(context).links;
-    final link = await showFormSheet<ReferenceLink>(
-      context,
-      title: 'New link',
-      form: LinkForm(projectId: projectId),
-    );
-    if (link == null || !context.mounted) return;
-    await saveWithToast(
-      context,
-      () => store.create(link),
-      done: 'Link added',
-      failed: 'Could not save the link',
-    );
-  }
+  final Query<List<ReferenceLink>> links;
 
   @override
   Widget build(BuildContext context) {
@@ -50,19 +34,35 @@ class ReferenceLinksSection extends StatelessWidget {
             trailing: AppIconButton(
               icon: Icons.add_rounded,
               label: 'New link',
-              onPressed: () => _add(context),
+              onPressed: () => showFormSheet(
+                context,
+                title: 'New link',
+                form: LinkForm(projectId: projectId, onSaved: links.load),
+              ),
             ),
           ),
-          if (links.isEmpty)
-            const AppEmptyState(
-              icon: Icons.link_off_rounded,
-              title: 'No links yet',
-              message: 'Keep docs, tickets and articles with this project.',
-            ),
-          for (final (index, link) in links.indexed) ...[
-            if (index > 0) const Divider(),
-            ReferenceLinkRow(key: ValueKey(link.id), link: link),
-          ],
+          LoadView(
+            queries: [links],
+            builder: (context) => links.data!.isEmpty
+                ? const AppEmptyState(
+                    icon: Icons.link_off_rounded,
+                    title: 'No links yet',
+                    message:
+                        'Keep docs, tickets and articles with this project.',
+                  )
+                : Column(
+                    children: [
+                      for (final (index, link) in links.data!.indexed) ...[
+                        if (index > 0) const Divider(),
+                        ReferenceLinkRow(
+                          key: ValueKey(link.id),
+                          link: link,
+                          onChanged: links.load,
+                        ),
+                      ],
+                    ],
+                  ),
+          ),
         ],
       ),
     );

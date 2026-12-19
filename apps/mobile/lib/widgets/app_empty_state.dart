@@ -22,13 +22,13 @@ class AppEmptyState extends StatelessWidget {
     final palette = context.palette;
     return Padding(
       padding: const EdgeInsets.symmetric(
-        vertical: AppSpace.xxl,
+        vertical: AppSpace.lg,
         horizontal: AppSpace.lg,
       ),
       child: Column(
         spacing: AppSpace.sm,
         children: [
-          Icon(icon, size: 36, color: palette.mutedForeground),
+          Icon(icon, size: 28, color: palette.mutedForeground),
           Text(
             title,
             style: AppTextStyles.cardTitle.copyWith(color: palette.foreground),

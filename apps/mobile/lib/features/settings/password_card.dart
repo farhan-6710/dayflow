@@ -1,13 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/features/settings/settings_card.dart';
+import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
-import 'package:dayflow/widgets/app_toast.dart';
+import 'package:dayflow/widgets/busy_label.dart';
+import 'package:dayflow/widgets/save_with_toast.dart';
+import 'package:dayflow/widgets/sheet_form.dart';
 
-/// Sets a new sign-in password, at least eight characters, typed twice.
+/// Sets a new sign-in password, typed twice.
 class PasswordCard extends StatefulWidget {
   const PasswordCard({super.key});
 
@@ -16,11 +17,10 @@ class PasswordCard extends StatefulWidget {
 }
 
 class _PasswordCardState extends State<PasswordCard> {
-  static const _minLength = 8;
   final _formKey = GlobalKey<FormState>();
   final _password = TextEditingController();
-  bool _busy = false;
   final _confirm = TextEditingController();
+  bool _isSaving = false;
 
   @override
   void dispose() {
@@ -30,21 +30,19 @@ class _PasswordCardState extends State<PasswordCard> {
   }
 
   Future<void> _save() async {
-    if (!_formKey.currentState!.validate()) {
-      showAppToast(context, 'Fix the highlighted fields first');
-      return;
-    }
-    setState(() => _busy = true);
-    try {
-      await AppDataScope.of(context).auth.updatePassword(_password.text);
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _isSaving = true);
+    final saved = await saveWithToast(
+      context,
+      () => updatePassword(_password.text),
+      done: 'Password changed',
+    );
+    if (!mounted) return;
+    if (saved) {
       _password.clear();
       _confirm.clear();
-      if (mounted) showAppToast(context, 'Password changed');
-    } catch (e) {
-      if (mounted) showAppToast(context, AuthService.messageFor(e));
-    } finally {
-      if (mounted) setState(() => _busy = false);
     }
+    setState(() => _isSaving = false);
   }
 
   @override
@@ -62,9 +60,7 @@ class _PasswordCardState extends State<PasswordCard> {
                 label: 'New password',
                 controller: _password,
                 obscure: true,
-                validator: (value) => (value ?? '').length < _minLength
-                    ? 'Use at least $_minLength characters'
-                    : null,
+                validator: requiredField('New password'),
               ),
               AppTextField(
                 label: 'Confirm password',
@@ -77,8 +73,8 @@ class _PasswordCardState extends State<PasswordCard> {
           ),
         ),
         OutlinedButton(
-          onPressed: _busy ? null : _save,
-          child: const Text('Change password'),
+          onPressed: _isSaving ? null : _save,
+          child: BusyLabel('Change password', isBusy: _isSaving),
         ),
       ],
     );

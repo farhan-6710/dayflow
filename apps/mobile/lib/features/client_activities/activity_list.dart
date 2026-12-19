@@ -4,52 +4,42 @@ import 'package:dayflow/features/client_activities/activity_row.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/widgets/app_empty_state.dart';
 
-/// The tasks or the meetings, earliest first.
+/// The tasks or the meetings of a project, earliest first.
 class ActivityList extends StatelessWidget {
   const ActivityList({
     super.key,
-    required this.kind,
     required this.activities,
-    required this.projects,
     required this.canEdit,
-    required this.side,
+    required this.onChanged,
   });
 
-  final ActivityKind kind;
-  final List<ClientActivity> activities;
-  final List<ActivityProject> projects;
+  final Iterable<ClientActivity> activities;
   final bool canEdit;
 
-  /// Who is looking. A client changes only what they raised themselves.
-  final RaisedBy side;
-
-  bool _canEditRow(ClientActivity activity) =>
-      canEdit &&
-      (side == RaisedBy.workspace || activity.raisedBy == RaisedBy.client);
+  /// Loads the activities again.
+  final Future<void> Function() onChanged;
 
   @override
   Widget build(BuildContext context) {
-    final rows = activities.where((a) => a.kind == kind).toList()
-      ..sort((a, b) => a.date.compareTo(b.date));
-    if (rows.isEmpty) {
+    if (activities.isEmpty) {
       return AppEmptyState(
         icon: Icons.inbox_outlined,
-        title: 'No ${kind.label.toLowerCase()} yet',
-        message: canEdit && projects.isNotEmpty
+        title: 'Nothing here yet',
+        message: canEdit
             ? 'Add one with the + button.'
             : 'Nothing has been added here.',
       );
     }
+    final sorted = [...activities]..sort((a, b) => a.date.compareTo(b.date));
     return Column(
       children: [
-        for (final (index, activity) in rows.indexed) ...[
+        for (final (index, activity) in sorted.indexed) ...[
           if (index > 0) const Divider(),
           ActivityRow(
             key: ValueKey(activity.id),
             activity: activity,
-            projects: projects,
-            canEdit: _canEditRow(activity),
-            side: side,
+            canEdit: canEdit,
+            onChanged: onChanged,
           ),
         ],
       ],

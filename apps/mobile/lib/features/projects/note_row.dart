@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/constants/app_routes.dart';
-import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/models/note.dart';
+import 'package:dayflow/services/note_service.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
@@ -10,12 +9,20 @@ import 'package:dayflow/widgets/save_with_toast.dart';
 
 /// One note: drag handle, title and category; tap opens it, the bin deletes it.
 class NoteRow extends StatelessWidget {
-  const NoteRow({super.key, required this.note, required this.index});
+  const NoteRow({
+    super.key,
+    required this.note,
+    required this.index,
+    required this.onOpen,
+    required this.onDeleted,
+  });
 
   final Note note;
 
   /// Its place in the list, which the drag handle reports.
   final int index;
+  final VoidCallback onOpen;
+  final Future<void> Function() onDeleted;
 
   Future<void> _delete(BuildContext context) async {
     final confirmed = await showAppConfirmDialog(
@@ -25,22 +32,17 @@ class NoteRow extends StatelessWidget {
       confirmLabel: 'Delete',
     );
     if (!confirmed || !context.mounted) return;
-    await saveWithToast(
-      context,
-      () => AppDataScope.of(context).notes.delete(note),
-      done: 'Note deleted',
-      failed: 'Could not delete the note',
-    );
+    await saveWithToast(context, () async {
+      await deleteNote(note.id);
+      await onDeleted();
+    }, done: 'Note deleted');
   }
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
     return InkWell(
-      onTap: () => Navigator.of(context).pushNamed(
-        AppRoutes.note,
-        arguments: (projectId: note.projectId, noteId: note.id),
-      ),
+      onTap: onOpen,
       child: Row(
         children: [
           ReorderableDragStartListener(

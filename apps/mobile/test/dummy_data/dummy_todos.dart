@@ -17,7 +17,7 @@ abstract final class DummyTodos {
       id: 'd3',
       title: 'Renew Mantoor domain',
       details: 'Expires next week',
-      done: true,
+      isDone: true,
     ),
     Todo(
       id: 'd4',

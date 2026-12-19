@@ -1,42 +1,33 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/constants/app_urls.dart';
-import 'package:dayflow/features/client_activities/activity_actions.dart';
-import 'package:dayflow/features/client_activities/activity_meta.dart';
-import 'package:dayflow/features/client_activities/activity_status_badge.dart';
+import 'package:dayflow/features/client_activities/activity_menu.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/safe_link.dart';
-import 'package:dayflow/widgets/app_row_menu.dart';
 import 'package:dayflow/widgets/app_toast.dart';
+import 'package:dayflow/widgets/status_chip.dart';
 
-/// One activity: title, status, who raised it and its details, Join for an
-/// open meeting, and the row menu (Edit, Mark completed or Reopen, Delete) when it is editable.
+/// One task or meeting: title, status and details, Join for an open meeting,
+/// and the three dots when it can be changed.
 class ActivityRow extends StatelessWidget {
   const ActivityRow({
     super.key,
     required this.activity,
-    required this.projects,
     required this.canEdit,
-    required this.side,
+    required this.onChanged,
   });
 
   final ClientActivity activity;
-
-  /// The projects on this page, for the name.
-  final List<ActivityProject> projects;
   final bool canEdit;
 
-  /// Who is looking at it.
-  final RaisedBy side;
+  /// Loads the activities again.
+  final Future<void> Function() onChanged;
 
-  /// Null when the page shows one project, or it is no longer active.
-  String? get _projectName => projects.length < 2
-      ? null
-      : projects.where((p) => p.id == activity.projectId).firstOrNull?.name;
-
+  /// The video call opens in the browser.
   Future<void> _join(BuildContext context) async {
     final opened = await SafeLink.open(AppUrls.meeting(activity.id));
     if (!opened && context.mounted) {
@@ -47,12 +38,6 @@ class ActivityRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final done = activity.status == ActivityStatus.completed;
-    final meta = [
-      ...activityMeta(activity, _projectName),
-      if (activity.raisedBy == RaisedBy.client)
-        side == RaisedBy.client ? 'Raised by you' : 'Raised by client',
-    ];
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpace.sm),
       child: Row(
@@ -69,9 +54,16 @@ class ActivityRow extends StatelessWidget {
                     color: palette.foreground,
                   ),
                 ),
-                ActivityStatusBadge(status: activity.status),
+                StatusChip(
+                  label: activity.status.label,
+                  color: switch (activity.status) {
+                    ActivityStatus.pending => palette.mutedForeground,
+                    ActivityStatus.inProgress => palette.chartAccent,
+                    ActivityStatus.completed => palette.success,
+                  },
+                ),
                 Text(
-                  meta.join(' · '),
+                  activityDetails(activity),
                   style: AppTextStyles.caption.copyWith(
                     color: palette.mutedForeground,
                   ),
@@ -79,31 +71,27 @@ class ActivityRow extends StatelessWidget {
               ],
             ),
           ),
-          // The video call opens in the browser.
-          if (activity is ActivityMeeting && !done)
+          if (activity is ActivityMeeting && activity.isOpen)
             TextButton.icon(
               onPressed: () => _join(context),
               icon: const Icon(Icons.videocam_outlined),
               label: Text('Join', semanticsLabel: 'Join ${activity.title}'),
             ),
-          if (canEdit)
-            AppRowMenu(
-              itemName: activity.title,
-              onEdit: () => ActivityActions.edit(context, activity, side),
-              onDelete: () => ActivityActions.delete(context, activity, side),
-              extra: [
-                (
-                  label: done ? 'Reopen' : 'Mark completed',
-                  icon: done
-                      ? Icons.replay_rounded
-                      : Icons.check_circle_outline_rounded,
-                  onSelected: () =>
-                      ActivityActions.toggleDone(context, activity, side),
-                ),
-              ],
-            ),
+          if (canEdit) ActivityMenu(activity: activity, onChanged: onChanged),
         ],
       ),
     );
   }
+}
+
+/// The small text under a title: when, the priority or venue, and who raised it.
+String activityDetails(ClientActivity activity) {
+  final day = DateFormatters.weekdayMonthDay(activity.date);
+  final details = switch (activity) {
+    ActivityTask(:final time, :final priority) =>
+      'Due $day, $time · ${priority.label} priority',
+    ActivityMeeting(:final time, :final endTime, :final venue) =>
+      '$day, $time to $endTime · ${venue.label}',
+  };
+  return activity.isFromClient ? '$details · Raised by client' : details;
 }

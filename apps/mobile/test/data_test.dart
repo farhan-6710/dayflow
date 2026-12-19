@@ -2,13 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/constants/project_colors.dart';
-import 'package:dayflow/data/list_store.dart';
-import 'package:dayflow/models/project.dart';
 import 'package:dayflow/models/status_filter.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
-
-import 'dummy_data/dummy_projects.dart';
 
 void main() {
   test('StatusFilter.matches keeps only the chosen status', () {
@@ -16,35 +12,6 @@ void main() {
     expect(StatusFilter.active.matches(isActive: false), isFalse);
     expect(StatusFilter.inactive.matches(isActive: false), isTrue);
     expect(StatusFilter.inactive.matches(isActive: true), isFalse);
-  });
-
-  group('ListStore', () {
-    final day = DateTime(2026, 12, 9);
-    final extra = Project(
-      id: 'x',
-      name: 'Extra',
-      clientId: null,
-      colorHex: '#3b82f6',
-      createdAt: day,
-      updatedAt: day,
-    );
-
-    test('adds, updates, removes and moves without changing old lists', () {
-      final store = ListStore<Project>(DummyProjects.all);
-      final before = store.value;
-
-      store.add(extra);
-      store.update(extra.copyWith(name: 'Renamed'));
-      expect(store.value.last.name, 'Renamed');
-      expect(before, hasLength(DummyProjects.all.length));
-
-      store.move(store.value.length - 1, 0);
-      expect(store.value.first.id, 'x');
-
-      store.remove('x');
-      expect(store.value.any((project) => project.id == 'x'), isFalse);
-      expect(() => store.value.add(extra), throwsUnsupportedError);
-    });
   });
 
   test(
@@ -71,7 +38,6 @@ void main() {
 
     test('formats the app date styles', () {
       expect(DateFormatters.monthYear(date), 'November 2026');
-      expect(DateFormatters.shortMonthYear(date), 'Nov 2026');
       expect(DateFormatters.weekdayMonthDay(date), 'Thu, Nov 5');
       expect(DateFormatters.fullDay(date), 'Thu, 5 Nov 2026');
     });

@@ -6,7 +6,7 @@ import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/app_card.dart';
 
-/// The public demo credentials, for display only. They are never submitted or checked.
+/// The public demo login, for people who are just looking around.
 class DemoAccountCard extends StatelessWidget {
   const DemoAccountCard({super.key, required this.onDismiss});
 
@@ -31,7 +31,6 @@ class DemoAccountCard extends StatelessWidget {
                 child: Text(
                   'Just looking around?',
                   style: AppTextStyles.cardTitle.copyWith(
-                    fontSize: 17,
                     color: palette.success,
                   ),
                 ),

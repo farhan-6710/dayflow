@@ -61,9 +61,11 @@ class _DayChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    // Smaller where it only shows the days
+    final double size = onTap == null ? 28 : 36;
     final chip = Container(
-      width: 36,
-      height: 36,
+      width: size,
+      height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,

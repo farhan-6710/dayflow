@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/widgets/status_colors.dart';
+import 'package:dayflow/features/tasks/task_status_color.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/theme/app_palette.dart';
 
@@ -44,7 +44,7 @@ class CalendarDayCell extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: inMonth ? onTap : null,
         child: Container(
-          height: 52,
+          height: 46,
           margin: const EdgeInsets.symmetric(horizontal: 3),
           decoration: BoxDecoration(
             color: selected ? palette.insightUpBg : Colors.transparent,
@@ -55,7 +55,7 @@ class CalendarDayCell extends StatelessWidget {
               AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
                 width: 40,
-                height: 36,
+                height: 32,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: selected ? palette.primary : Colors.transparent,

@@ -1,20 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/models/task.dart';
+import 'package:dayflow/services/task_service.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/app_dropdown_field.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
 import 'package:dayflow/widgets/picker_fields.dart';
+import 'package:dayflow/widgets/sheet_form.dart';
 
-/// New or edit task: title, day, start time and status. A task lasts an
-/// hour, as on web, so there is no end time to set. An empty time is saved
-/// as no time.
+/// Adds a task, or edits [task]: title, day, start time and status. A task
+/// lasts an hour, as on web, so there is no end time to set.
 class TaskForm extends StatefulWidget {
-  const TaskForm({super.key, this.initial, required this.day});
+  const TaskForm({super.key, this.task, required this.day});
 
-  /// The task being edited, or null for a new one.
-  final Task? initial;
+  final Task? task;
 
   /// The day a new task starts on: the day selected in the calendar.
   final DateTime day;
@@ -24,15 +24,15 @@ class TaskForm extends StatefulWidget {
 }
 
 class _TaskFormState extends State<TaskForm> {
-  late final _title = TextEditingController(text: widget.initial?.title);
+  late final _title = TextEditingController(text: widget.task?.title);
   late final _start = TextEditingController(
-    text: widget.initial == null ? '9:00 AM' : widget.initial?.start,
+    text: widget.task == null ? '9:00 AM' : widget.task?.start,
   );
-  late DateTime _date = widget.initial?.date ?? widget.day;
+  late DateTime _date = widget.task?.date ?? widget.day;
   late final _dateText = TextEditingController(
     text: DateFormatters.fullDay(_date),
   );
-  late TaskStatus _status = widget.initial?.status ?? TaskStatus.todo;
+  late TaskStatus _status = widget.task?.status ?? TaskStatus.todo;
 
   @override
   void dispose() {
@@ -42,20 +42,27 @@ class _TaskFormState extends State<TaskForm> {
     super.dispose();
   }
 
-  Task _build() => Task(
-    id: widget.initial?.id ?? '',
-    title: _title.text.trim(),
-    date: DateFormatters.dayOf(_date),
-    start: _start.text.isEmpty ? null : _start.text,
-    status: _status,
-    description: widget.initial?.description,
-    priority: widget.initial?.priority ?? 'medium',
-  );
+  Future<String> _save() async {
+    final tasks = AppDataScope.of(context).tasks;
+    final isNew = widget.task == null;
+    final task = Task(
+      id: widget.task?.id ?? '',
+      title: _title.text.trim(),
+      date: _date,
+      start: _start.text.isEmpty ? null : _start.text,
+      status: _status,
+      description: widget.task?.description,
+      priority: widget.task?.priority ?? 'medium',
+    );
+    await (isNew ? createTask(task) : updateTask(task));
+    await tasks.load();
+    return isNew ? 'Task added' : 'Task updated';
+  }
 
   @override
   Widget build(BuildContext context) {
-    return SheetForm<Task>(
-      onSave: _build,
+    return SheetForm(
+      onSave: _save,
       fields: [
         AppTextField(
           label: 'Title',

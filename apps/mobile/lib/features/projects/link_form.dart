@@ -1,26 +1,33 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/models/reference_link.dart';
+import 'package:dayflow/services/link_service.dart';
 import 'package:dayflow/utils/safe_link.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/sheet_form.dart';
 
-/// New or edit reference link: web address and an optional name.
+/// Adds a link to a project, or edits [link]: address and an optional name.
 class LinkForm extends StatefulWidget {
-  const LinkForm({super.key, required this.projectId, this.initial});
+  const LinkForm({
+    super.key,
+    required this.projectId,
+    this.link,
+    required this.onSaved,
+  });
 
   final String projectId;
+  final ReferenceLink? link;
 
-  /// The link being edited, or null for a new one.
-  final ReferenceLink? initial;
+  /// Loads the project's links again.
+  final Future<void> Function() onSaved;
 
   @override
   State<LinkForm> createState() => _LinkFormState();
 }
 
 class _LinkFormState extends State<LinkForm> {
-  late final _url = TextEditingController(text: widget.initial?.url);
-  late final _label = TextEditingController(text: widget.initial?.label);
+  late final _url = TextEditingController(text: widget.link?.url);
+  late final _label = TextEditingController(text: widget.link?.label);
 
   @override
   void dispose() {
@@ -29,17 +36,23 @@ class _LinkFormState extends State<LinkForm> {
     super.dispose();
   }
 
-  ReferenceLink _build() => ReferenceLink(
-    id: widget.initial?.id ?? '',
-    projectId: widget.projectId,
-    url: _url.text.trim(),
-    label: _label.text.trim(),
-  );
+  Future<String> _save() async {
+    final isNew = widget.link == null;
+    final link = ReferenceLink(
+      id: widget.link?.id ?? '',
+      projectId: widget.projectId,
+      url: _url.text.trim(),
+      label: _label.text.trim(),
+    );
+    await (isNew ? createLink(link) : updateLink(link));
+    await widget.onSaved();
+    return isNew ? 'Link added' : 'Link updated';
+  }
 
   @override
   Widget build(BuildContext context) {
-    return SheetForm<ReferenceLink>(
-      onSave: _build,
+    return SheetForm(
+      onSave: _save,
       fields: [
         AppTextField(
           label: 'Web address',

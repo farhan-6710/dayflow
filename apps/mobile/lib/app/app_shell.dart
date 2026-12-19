@@ -1,41 +1,53 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/app/app_destination.dart';
-import 'package:dayflow/app/tab_shell.dart';
-import 'package:dayflow/constants/more_menu.dart';
-import 'package:dayflow/features/clients/clients_screen.dart';
+import 'package:dayflow/app/app_bottom_nav.dart';
+import 'package:dayflow/app/app_menu.dart';
+import 'package:dayflow/app/app_tab.dart';
+import 'package:dayflow/app/fading_page.dart';
 import 'package:dayflow/features/dashboard/dashboard_screen.dart';
-import 'package:dayflow/features/more/more_screen.dart';
+import 'package:dayflow/features/profile/profile_screen.dart';
 import 'package:dayflow/features/projects/projects_screen.dart';
 import 'package:dayflow/features/reminders/reminders_screen.dart';
 import 'package:dayflow/features/tasks/tasks_calendar_screen.dart';
-import 'package:dayflow/models/portal.dart';
 
-/// The workspace: five tabs, with Daily Reminders in the drawer.
-class AppShell extends StatelessWidget {
-  const AppShell({super.key, required this.tab, required this.onOpenPortal});
+/// The signed-in app: five pages, the bottom bar and the menu. Every page stays
+/// mounted, so it keeps its filters, search text and selected day.
+class AppShell extends StatefulWidget {
+  const AppShell({super.key});
 
-  final ValueNotifier<AppDestination> tab;
-  final ValueChanged<Portal> onOpenPortal;
+  @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  AppTab _tab = AppTab.home;
+
+  void _open(AppTab tab) => setState(() => _tab = tab);
+
+  Widget _pageFor(AppTab tab) => switch (tab) {
+    AppTab.home => DashboardScreen(onOpenTab: _open),
+    AppTab.tasks => const TasksCalendarScreen(),
+    AppTab.projects => const ProjectsScreen(),
+    AppTab.reminders => const RemindersScreen(),
+    AppTab.profile => const ProfileScreen(),
+  };
 
   @override
   Widget build(BuildContext context) {
-    return TabShell<AppDestination>(
-      tab: tab,
-      destinations: AppDestination.values,
-      tabs: AppDestination.tabs,
-      pageFor: (destination) => switch (destination) {
-        AppDestination.home => const DashboardScreen(),
-        AppDestination.tasks => const TasksCalendarScreen(),
-        AppDestination.projects => const ProjectsScreen(),
-        AppDestination.clients => const ClientsScreen(),
-        AppDestination.reminders => const RemindersScreen(),
-        AppDestination.more => MoreScreen(
-          portal: Portal.workspace,
-          items: MoreMenu.workspace,
-          onOpenPortal: onOpenPortal,
-        ),
-      },
+    // Landscape is too low for the bar. The menu leads to every page
+    final isLandscape =
+        MediaQuery.orientationOf(context) == Orientation.landscape;
+    return Scaffold(
+      endDrawer: AppMenu(current: _tab, onSelect: _open),
+      body: Stack(
+        children: [
+          for (final tab in AppTab.values)
+            FadingPage(active: tab == _tab, child: _pageFor(tab)),
+        ],
+      ),
+      bottomNavigationBar: isLandscape
+          ? null
+          : AppBottomNav(current: _tab, onSelect: _open),
     );
   }
 }

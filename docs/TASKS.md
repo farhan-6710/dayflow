@@ -17,12 +17,11 @@ How to do the first three: [Deploy](./DEPLOY.md).
 - [ ] Chat between a freelancer and a client
 - [ ] A video meeting between two devices on different networks, also in the desktop app, with screen sharing and sound. If it stays on "Connecting", set a TURN server
 - [ ] Portal access with real logins: one client, a client of two freelancers, and after changing a client's email
-- [ ] Mobile on a phone: sign-in, every page, chat, the client portal, reminder alerts. iOS is not tested at all
+- [ ] Mobile on a phone: sign-in, every page, chat, an email change, reminder alerts. iOS is not tested at all
 
 ## Before a mobile release
 - [ ] Build with the server's `https` address in `API_URL`
 - [ ] Choose the app id. It is `com.dayflow.dayflow` now and hard to change after a release
-- [ ] Replace `hero-plant-cup.png`, which is soft
 
 ## Decide
 - [ ] Four settings are saved but do nothing: in-app reminders, email updates, desktop notifications, weekly digest. Build or remove them

@@ -4,8 +4,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:dayflow/app/app.dart';
+import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/services/api_client.dart';
 
-import 'fake_services.dart';
+import 'fake_phone.dart';
+import 'fake_server.dart';
+
+export 'fake_server.dart';
 
 /// Tests use a blocky default font, so load the real ones to measure real text widths.
 Future<void> loadFonts() async {
@@ -27,8 +32,10 @@ void useSize(WidgetTester tester, Size size) {
 /// Starts the app on an in-memory server (no network), signed out.
 Future<void> startApp(WidgetTester tester, {FakeServer? server}) async {
   SharedPreferences.setMockInitialValues({});
-  final services = FakeServices(server ?? FakeServer());
-  await tester.pumpWidget(DayFlowApp(services: services));
+  api.client = (server ?? FakeServer()).client;
+  await api.session.load();
+  final data = AppData(alerts: FakeReminderAlerts(), openChat: fakeChat);
+  await tester.pumpWidget(DayFlowApp(data: data));
   await tester.pumpAndSettle();
 }
 
@@ -36,8 +43,7 @@ Future<void> startApp(WidgetTester tester, {FakeServer? server}) async {
 Future<void> enterApp(WidgetTester tester, {FakeServer? server}) async {
   await startApp(tester, server: server);
   final demo = find.text('Continue with demo account');
-  await tester.ensureVisible(demo);
-  await tester.pumpAndSettle();
+  await scrollTo(tester, demo);
   await tester.tap(demo);
   await tester.pumpAndSettle();
 }
@@ -48,10 +54,21 @@ Future<void> openTab(WidgetTester tester, String label) async {
   await tester.pumpAndSettle();
 }
 
+/// Signs out from Profile.
+Future<void> signOut(WidgetTester tester) async {
+  await openTab(tester, 'Profile');
+  await tester.tap(find.text('Sign out').hitTestable());
+  await tester.pumpAndSettle();
+}
+
 /// Fills the open sheet's fields, in order, then taps Save.
 Future<void> fillSheetAndSave(WidgetTester tester, List<String> values) async {
   for (final (index, value) in values.indexed) {
-    await tester.enterText(find.byType(TextFormField).at(index), value);
+    final fields = find.descendant(
+      of: find.byType(BottomSheet),
+      matching: find.byType(TextFormField),
+    );
+    await tester.enterText(fields.at(index), value);
   }
   // Long forms scroll inside the sheet.
   await tester.ensureVisible(find.text('Save'));
@@ -80,5 +97,7 @@ Future<void> scrollTo(WidgetTester tester, Finder finder) async {
     200,
     scrollable: find.byType(Scrollable).hitTestable().first,
   );
+  // Not only its first pixel, at the edge of the screen
+  await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
 }

@@ -4,29 +4,29 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
 
-/// One extra row-menu entry, shown between Edit and Delete.
+/// One more row-menu entry, between Edit and Delete.
 typedef MenuAction = ({String label, IconData icon, VoidCallback onSelected});
 
-/// The three dots on a row or card: Edit, any [extra] actions, and Delete
-/// after a confirmation.
+/// The three dots on a row or card: Edit, an [extra] action, and Delete after
+/// a confirmation.
 class AppRowMenu extends StatelessWidget {
   const AppRowMenu({
     super.key,
     required this.itemName,
     required this.onEdit,
     required this.onDelete,
-    this.extra = const [],
+    this.extra,
     this.deleteMessage = "This can't be undone.",
   });
 
   final String itemName;
   final VoidCallback onEdit;
-  final List<MenuAction> extra;
+  final MenuAction? extra;
 
-  /// What the delete confirmation says goes with the item.
+  /// What the confirmation says goes with the item.
   final String deleteMessage;
 
-  /// Runs only once the user has confirmed the delete.
+  /// Runs only once the user has confirmed.
   final VoidCallback onDelete;
 
   Future<void> _confirmDelete(BuildContext context) async {
@@ -42,7 +42,8 @@ class AppRowMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    return PopupMenuButton<String>(
+    final extra = this.extra;
+    return PopupMenuButton<VoidCallback>(
       tooltip: 'Actions for $itemName',
       icon: Icon(Icons.more_vert_rounded, size: 22, color: palette.foreground),
       color: palette.card,
@@ -52,38 +53,30 @@ class AppRowMenu extends StatelessWidget {
       ),
       constraints: const BoxConstraints(minWidth: 140),
       padding: EdgeInsets.zero,
-      onSelected: (action) => switch (action) {
-        'Edit' => onEdit(),
-        'Delete' => _confirmDelete(context),
-        _ => extra.firstWhere((item) => item.label == action).onSelected(),
-      },
+      onSelected: (action) => action(),
       itemBuilder: (_) => [
-        const PopupMenuItem(
-          value: 'Edit',
-          child: ListTile(
-            leading: Icon(Icons.edit_outlined),
-            title: Text('Edit'),
-            contentPadding: EdgeInsets.zero,
-          ),
-        ),
-        for (final item in extra)
-          PopupMenuItem(
-            value: item.label,
-            child: ListTile(
-              leading: Icon(item.icon),
-              title: Text(item.label),
-              contentPadding: EdgeInsets.zero,
-            ),
-          ),
-        const PopupMenuItem(
-          value: 'Delete',
-          child: ListTile(
-            leading: Icon(Icons.delete_outline_rounded),
-            title: Text('Delete'),
-            contentPadding: EdgeInsets.zero,
-          ),
+        menuRow('Edit', Icons.edit_outlined, onEdit),
+        if (extra != null) menuRow(extra.label, extra.icon, extra.onSelected),
+        menuRow(
+          'Delete',
+          Icons.delete_outline_rounded,
+          () => _confirmDelete(context),
         ),
       ],
     );
   }
 }
+
+/// One row of a popup menu: an icon and a label. Choosing it runs [action].
+PopupMenuItem<VoidCallback> menuRow(
+  String label,
+  IconData icon,
+  VoidCallback action,
+) => PopupMenuItem(
+  value: action,
+  child: ListTile(
+    leading: Icon(icon),
+    title: Text(label),
+    contentPadding: EdgeInsets.zero,
+  ),
+);

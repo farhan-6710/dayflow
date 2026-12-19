@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'helpers.dart';
 
-/// Project and client pages, opened from their lists.
+/// Project pages, opened from the list.
 void main() {
   setUpAll(loadFonts);
 
@@ -19,14 +19,14 @@ void main() {
     tester,
   ) async {
     await openRow(tester, 'Projects', 'Eat Rite site upkeep');
-    expect(find.text('Project Details'), findsOneWidget);
+    expect(find.text('Details'), findsOneWidget);
     expect(find.textContaining('For Eat Rite'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Actions for Eat Rite site upkeep').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Mark inactive'));
     await tester.pumpAndSettle();
-    expect(find.text('Project marked inactive'), findsOneWidget);
+    expect(find.text('Marked inactive'), findsOneWidget);
     expect(find.text('Inactive').hitTestable(), findsWidgets);
   });
 
@@ -55,49 +55,7 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
     await tester.pumpAndSettle();
     expect(find.text('Project deleted'), findsOneWidget);
-    expect(find.text('Project Details'), findsNothing);
+    expect(find.text('Details'), findsNothing);
     expect(find.text('Testing site').hitTestable(), findsNothing);
-  });
-
-  testWidgets('a client page lists their projects and adds one', (
-    tester,
-  ) async {
-    await openRow(tester, 'Clients', 'Eat Rite');
-    expect(find.text('Client Details'), findsOneWidget);
-    expect(find.text('Rohan (accounts) · +91 99300 44557'), findsOneWidget);
-
-    await tester.tap(find.text('Projects').last);
-    await tester.pumpAndSettle();
-    expect(find.text('Eat Rite site upkeep'), findsOneWidget);
-
-    await tester.tap(find.byTooltip('New project for Eat Rite'));
-    await tester.pumpAndSettle();
-    await fillSheetAndSave(tester, ['Eat Rite app']);
-    expect(find.text('Project added'), findsOneWidget);
-    expect(find.text('Eat Rite app'), findsOneWidget);
-  });
-
-  testWidgets('deleting a client keeps their projects as personal', (
-    tester,
-  ) async {
-    await openRow(tester, 'Clients', 'Hotel Saptagiri');
-    await tester.tap(find.byTooltip('Actions for Hotel Saptagiri').last);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Delete').last);
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
-    await tester.pumpAndSettle();
-    expect(find.text('Client deleted'), findsOneWidget);
-
-    await openTab(tester, 'Projects');
-    await tester.tap(find.byTooltip('Search projects'));
-    await tester.pumpAndSettle();
-    await tester.enterText(
-      find.widgetWithText(TextField, 'Search projects...'),
-      'saptagiri',
-    );
-    await tester.pumpAndSettle();
-    // Both of their projects remain, now labelled Personal.
-    expect(find.text('Personal').hitTestable(), findsNWidgets(2));
   });
 }
