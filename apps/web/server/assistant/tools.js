@@ -52,6 +52,12 @@ export const ASSISTANT_TOOLS = [
         parameters: { type: "object", properties: { status: { type: "string", enum: ["pending", "completed"] } } },
       },
       {
+        name: "get_reminders",
+        description:
+          "The user's reminders, which ring on their phone: when each rings next, and its repeat days or its one date. Only the mobile app has them.",
+        parameters: { type: "object", properties: {} },
+      },
+      {
         name: "search_notes",
         description: "Searches project notes by title and text, newest first, with links. An empty query returns recent notes.",
         parameters: { type: "object", properties: { query: { type: "string" } } },

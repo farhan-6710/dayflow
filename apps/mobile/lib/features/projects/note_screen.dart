@@ -1,16 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/features/projects/note_body_editor.dart';
 import 'package:dayflow/features/projects/note_menu.dart';
 import 'package:dayflow/features/projects/unsaved_changes_guard.dart';
 import 'package:dayflow/models/note.dart';
 import 'package:dayflow/services/note_service.dart';
-import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/widgets/app_dropdown_field.dart';
-import 'package:dayflow/widgets/app_text_field.dart';
 import 'package:dayflow/widgets/busy_label.dart';
 import 'package:dayflow/widgets/page_scaffold.dart';
 import 'package:dayflow/widgets/save_with_toast.dart';
+import 'package:dayflow/features/projects/note_fields.dart';
 
 /// One note: title, category and the Markdown text, with Save. Leaving with
 /// unsaved changes asks first.
@@ -65,10 +62,16 @@ class _NoteScreenState extends State<NoteScreen> {
       category: _category,
     );
     setState(() => _isSaving = true);
-    final saved = await saveWithToast(context, () async {
-      _saved = await (_isNew ? createNote(note) : updateNote(note));
-      await widget.onChanged();
-    }, done: 'Note saved');
+    final saved = await saveWithToast(
+      context,
+      () async {
+        _saved = await (_isNew ? createNote(note) : updateNote(note));
+        await widget.onChanged();
+      },
+      done: 'Note saved',
+      busy: 'Saving note',
+      item: note.title.isEmpty ? null : note.title,
+    );
     if (!mounted) return;
     // The server gives an empty title a name. Typing that went on stays
     if (saved && _title.text.trim() == note.title) {
@@ -94,21 +97,11 @@ class _NoteScreenState extends State<NoteScreen> {
             if (!_isNew) NoteMenu(note: _saved, onChanged: widget.onChanged),
           ],
           children: [
-            AppTextField(
-              label: 'Title',
-              hint: 'Untitled note',
-              controller: _title,
-            ),
-            const SizedBox(height: AppSpace.lg),
-            AppDropdownField<NoteCategory>(
-              label: 'Category',
-              value: _category,
-              options: [for (final c in NoteCategory.values) (c, c.label)],
-              onChanged: (category) => setState(() => _category = category),
-            ),
-            const SizedBox(height: AppSpace.lg),
-            NoteBodyEditor(
-              controller: _body,
+            NoteFields(
+              title: _title,
+              body: _body,
+              category: _category,
+              onCategory: (category) => setState(() => _category = category),
               startInPreview: widget.note != null,
             ),
           ],

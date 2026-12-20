@@ -86,7 +86,7 @@ The link is `/meet/<meeting id>`. The server only introduces the two browsers to
 
 ## Assistant
 
-The browser sends the chat to `POST /assistant`, and the server asks Gemini. When Gemini needs data, it names a tool. The browser runs it with the normal services (`utils/assistant/`) and sends the result back. Tool names must match in `server/assistant/tools.js` and `assistantTools.js`.
+The browser or the phone sends the chat to `POST /assistant`, and the server asks Gemini. When Gemini needs data, it names a tool. The browser runs it with the normal services (`utils/assistant/`), the phone with `features/assistant/`, and sends the result back. Tool names must match in `server/assistant/tools.js`, `assistantTools.js` and `assistant_tools.dart`.
 
 ## Login addresses
 

@@ -8,6 +8,7 @@ import 'package:dayflow/models/activity_message.dart';
 import 'package:dayflow/services/chat_service.dart';
 import 'package:dayflow/widgets/load_view.dart';
 import 'package:dayflow/widgets/save_with_toast.dart';
+import 'package:dayflow/features/client_activities/chat_messages.dart';
 
 /// The live chat of a project between the freelancer and the client.
 class ActivityChat extends StatefulWidget {
@@ -41,9 +42,9 @@ class _ActivityChatState extends State<ActivityChat> {
     _closeConnection = AppDataScope.of(context).openChat(
       onConnect: _messages.load,
       onMessage: (message) {
-        if (message.projectId == widget.projectId) _show(message);
+        if (message.projectId == widget.projectId) _messages.show(message);
       },
-      onDeleted: _hide,
+      onDeleted: _messages.hide,
     );
   }
 
@@ -54,20 +55,10 @@ class _ActivityChatState extends State<ActivityChat> {
     super.dispose();
   }
 
-  void _show(ActivityMessage message) {
-    final known = _messages.data;
-    if (known != null) _messages.setData(withMessage(known, message));
-  }
-
-  void _hide(String id) {
-    final rest = _messages.data?.where((message) => message.id != id).toList();
-    if (rest != null) _messages.setData(rest);
-  }
-
   Future<bool> _send(String text) async {
     final editing = _editing;
     final sent = await saveWithToast(context, () async {
-      _show(
+      _messages.show(
         await (editing == null
             ? createMessage(widget.side, widget.projectId, text)
             : updateMessage(editing.id, text)),
@@ -80,13 +71,18 @@ class _ActivityChatState extends State<ActivityChat> {
   Future<void> _react(ActivityMessage message, String emoji) =>
       saveWithToast(context, () async {
         final next = message.myReaction(widget.side) == emoji ? null : emoji;
-        _show(await reactToMessage(widget.side, message.id, next));
+        _messages.show(await reactToMessage(widget.side, message.id, next));
       });
 
   Future<void> _delete(ActivityMessage message) async {
-    final save = saveWithToast(context, () => deleteMessage(message.id));
-    if (!await save || !mounted) return;
-    _hide(message.id);
+    // The message fades until it is gone, which says enough
+    final deleted = await saveWithToast(
+      context,
+      () => deleteMessage(message.id),
+      busyId: message.id,
+    );
+    if (!deleted || !mounted) return;
+    _messages.hide(message.id);
     if (_editing?.id == message.id) setState(() => _editing = null);
   }
 

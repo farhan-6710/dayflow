@@ -15,6 +15,7 @@ import 'package:dayflow/services/reminder_service.dart';
 import 'package:dayflow/services/session_store.dart';
 import 'package:dayflow/services/task_service.dart';
 import 'package:dayflow/services/todo_service.dart';
+import 'package:dayflow/features/assistant/assistant_chat.dart';
 
 /// The data that several screens show. What only one page shows, such as a
 /// project's notes, is a [Query] in that page.
@@ -26,9 +27,6 @@ class AppData {
   final ReminderAlerts alerts;
   final ChatConnector openChat;
 
-  /// Follows the phone until the user chooses. It stays on this phone.
-  final themeMode = ValueNotifier(ThemeMode.system);
-
   final profile = Query(getProfile);
   final pageTransitions = Query(getPageTransitions);
   final tasks = Query(getTasks);
@@ -37,6 +35,9 @@ class AppData {
 
   /// Whether this user is someone's client, so the client portal opens.
   final isClient = Query(linkPortalUser);
+
+  /// The chat with Flowy. It lasts until sign-out.
+  final assistant = AssistantChat();
 
   /// Every load also schedules the phone's alerts again.
   late final reminders = Query(getReminders, onLoaded: _scheduleAlerts);
@@ -71,6 +72,7 @@ class AppData {
   /// On sign-out: forgets everything and stops every alert.
   void clear() {
     _reminderTimer?.cancel();
+    assistant.reset();
     for (final query in _queries) {
       query.clear();
     }
@@ -90,7 +92,7 @@ class AppData {
 
   void dispose() {
     _reminderTimer?.cancel();
-    themeMode.dispose();
+    assistant.dispose();
     for (final query in _queries) {
       query.dispose();
     }

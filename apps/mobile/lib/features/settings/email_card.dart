@@ -49,6 +49,8 @@ class _EmailCardState extends State<EmailCard> {
       context,
       () => updateEmail(email),
       done: 'Links sent. Check both inboxes',
+      busy: 'Sending links',
+      item: email,
     );
     if (!mounted) return;
     if (saved) _newEmail.clear();

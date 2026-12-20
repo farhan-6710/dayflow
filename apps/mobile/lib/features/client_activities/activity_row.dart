@@ -10,6 +10,7 @@ import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/safe_link.dart';
 import 'package:dayflow/widgets/app_toast.dart';
 import 'package:dayflow/widgets/status_chip.dart';
+import 'package:dayflow/widgets/busy_area.dart';
 
 /// One task or meeting: title, status and details, Join for an open meeting,
 /// and the three dots when it can be changed.
@@ -40,52 +41,55 @@ class ActivityRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpace.lg,
-        AppSpace.md,
-        AppSpace.xs,
-        AppSpace.md,
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: AppSpace.xs,
-              children: [
-                Text(
-                  activity.title,
-                  style: AppTextStyles.cardTitle.copyWith(
-                    color: palette.foreground,
+    return BusyArea(
+      id: activity.id,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpace.lg,
+          AppSpace.md,
+          AppSpace.xs,
+          AppSpace.md,
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppSpace.xs,
+                children: [
+                  Text(
+                    activity.title,
+                    style: AppTextStyles.cardTitle.copyWith(
+                      color: palette.foreground,
+                    ),
                   ),
-                ),
-                StatusChip(
-                  label: activity.status.label,
-                  color: switch (activity.status) {
-                    ActivityStatus.pending => palette.mutedForeground,
-                    ActivityStatus.inProgress => palette.brand,
-                    ActivityStatus.completed => palette.successText,
-                  },
-                ),
-                Text(
-                  activityDetails(activity, side),
-                  style: AppTextStyles.caption.copyWith(
-                    color: palette.mutedForeground,
+                  StatusChip(
+                    label: activity.status.label,
+                    color: switch (activity.status) {
+                      ActivityStatus.pending => palette.mutedForeground,
+                      ActivityStatus.inProgress => palette.brand,
+                      ActivityStatus.completed => palette.successText,
+                    },
                   ),
-                ),
-              ],
+                  Text(
+                    activityDetails(activity, side),
+                    style: AppTextStyles.caption.copyWith(
+                      color: palette.mutedForeground,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          if (activity is ActivityMeeting && activity.isOpen)
-            TextButton.icon(
-              onPressed: () => _join(context),
-              icon: const Icon(Icons.videocam_outlined),
-              label: Text('Join', semanticsLabel: 'Join ${activity.title}'),
-            ),
-          if (canEdit) ActivityMenu(activity: activity, onChanged: onChanged),
-        ],
+            if (activity is ActivityMeeting && activity.isOpen)
+              TextButton.icon(
+                onPressed: () => _join(context),
+                icon: const Icon(Icons.videocam_outlined),
+                label: Text('Join', semanticsLabel: 'Join ${activity.title}'),
+              ),
+            if (canEdit) ActivityMenu(activity: activity, onChanged: onChanged),
+          ],
+        ),
       ),
     );
   }

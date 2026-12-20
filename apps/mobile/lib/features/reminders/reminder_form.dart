@@ -8,9 +8,10 @@ import 'package:dayflow/services/reminder_service.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
 import 'package:dayflow/widgets/picker_fields.dart';
 import 'package:dayflow/widgets/sheet_form.dart';
+import 'package:dayflow/features/reminders/reminder_repeat.dart';
 
-/// Adds a reminder, or edits [reminder], as on web. It repeats on weekdays and can
-/// be turned off for now, or it rings once on a date.
+/// Adds a reminder, or edits [reminder]: when it rings, then how often. One
+/// that repeats can be turned off for now; one for a single date can't.
 class ReminderForm extends StatefulWidget {
   const ReminderForm({super.key, this.reminder});
 
@@ -29,10 +30,13 @@ class _ReminderFormState extends State<ReminderForm> {
     text: widget.reminder?.time ?? '9:00 AM',
   );
   late DateTime? _date = widget.reminder?.remindOn;
-  late bool _isOnce = _date != null;
-  late List<bool> _days = widget.reminder == null || _isOnce
-      ? List.filled(7, true)
-      : widget.reminder!.days;
+  late ReminderRepeat _repeat = ReminderRepeat.of(widget.reminder);
+  bool get _isOnce => _repeat == ReminderRepeat.once;
+
+  /// The custom days. They start as the saved ones, or every day.
+  late List<bool> _days = widget.reminder?.days.contains(true) ?? false
+      ? widget.reminder!.days
+      : List.filled(7, true);
   late bool _isOff = widget.reminder?.isDisabled ?? false;
   late DateTime? _offUntil = widget.reminder?.disabledUntil;
 
@@ -50,7 +54,7 @@ class _ReminderFormState extends State<ReminderForm> {
     title: _title.text.trim(),
     description: _description.text.trim(),
     time: _time.text,
-    days: _isOnce ? List.filled(7, false) : _days,
+    days: _repeat.days(_days),
     remindOn: _isOnce ? _date : null,
     isDisabled: _isOff && !_isOnce,
     disabledUntil: _isOff && !_isOnce ? _offUntil : null,
@@ -82,15 +86,15 @@ class _ReminderFormState extends State<ReminderForm> {
           validator: requiredField('Title'),
         ),
         AppTextField(label: 'Description (optional)', controller: _description),
+        TimeField(label: 'Time', controller: _time, validator: _checkTime),
         ReminderWhenField(
-          isOnce: _isOnce,
+          repeat: _repeat,
           date: _date,
           days: _days,
-          onKind: (isOnce) => setState(() => _isOnce = isOnce),
+          onRepeat: (repeat) => setState(() => _repeat = repeat),
           onDate: (date) => _date = date,
           onDays: (days) => setState(() => _days = days),
         ),
-        TimeField(label: 'Time', controller: _time, validator: _checkTime),
         if (!_isOnce)
           ReminderOffField(
             isOff: _isOff,

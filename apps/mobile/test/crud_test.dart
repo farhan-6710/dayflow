@@ -13,6 +13,13 @@ void main() {
     await openTab(tester, tab);
   }
 
+  Future<void> pickRepeat(WidgetTester tester, String choice) async {
+    await tester.tap(find.text('Every day'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(choice));
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('editing a project renames it', (tester) async {
     await start(tester, 'Projects');
     await rowAction(tester, 'Testing site', 'Edit');
@@ -55,6 +62,7 @@ void main() {
     await start(tester, 'Reminders');
     await tester.tap(find.bySemanticsLabel('New reminder').hitTestable());
     await tester.pumpAndSettle();
+    await pickRepeat(tester, 'Custom days');
     for (final day in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']) {
       // `.last`: the calendar's weekday names have the same labels.
       await tester.tap(find.bySemanticsLabel(day).last);
@@ -78,9 +86,8 @@ void main() {
     await start(tester, 'Reminders');
     await tester.tap(find.bySemanticsLabel('New reminder').hitTestable());
     await tester.pumpAndSettle();
-    await tester.tap(find.text('One time'));
-    await tester.pumpAndSettle();
-    expect(find.text('Repeat on'), findsNothing);
+    await pickRepeat(tester, 'Only once, on a date');
+    expect(find.text('On these days'), findsNothing);
     expect(find.text('Turn off for now'), findsNothing);
     await fillSheetAndSave(tester, ['Wish happy new year']);
     expect(find.text('Date is required'), findsOneWidget);

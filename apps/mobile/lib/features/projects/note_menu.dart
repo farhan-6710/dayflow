@@ -17,11 +17,16 @@ class NoteMenu extends StatelessWidget {
   /// Loads the project's notes again.
   final Future<void> Function() onChanged;
 
-  Future<void> _duplicate(BuildContext context) =>
-      saveWithToast(context, () async {
-        await createNote(note.copyWith(title: '${note.displayTitle} (copy)'));
-        await onChanged();
-      }, done: 'Note duplicated');
+  Future<void> _duplicate(BuildContext context) => saveWithToast(
+    context,
+    () async {
+      await createNote(note.copyWith(title: '${note.displayTitle} (copy)'));
+      await onChanged();
+    },
+    done: 'Note duplicated',
+    busy: 'Duplicating note',
+    item: note.displayTitle,
+  );
 
   Future<void> _delete(BuildContext context) async {
     final confirmed = await showAppConfirmDialog(
@@ -35,6 +40,8 @@ class NoteMenu extends StatelessWidget {
       context,
       () => deleteNote(note.id),
       done: 'Note deleted',
+      busy: 'Deleting note',
+      item: note.displayTitle,
     );
     if (!deleted) return;
     onChanged();

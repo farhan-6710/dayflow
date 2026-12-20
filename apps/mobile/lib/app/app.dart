@@ -12,6 +12,7 @@ import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/services/portal_store.dart';
 import 'package:dayflow/theme/app_theme.dart';
 import 'package:dayflow/widgets/app_toast.dart';
+import 'package:dayflow/services/theme_store.dart';
 
 /// The root widget: shows Sign in, the workspace or the client portal, and loads or clears [data] when
 /// someone signs in or out.
@@ -98,14 +99,14 @@ class _DayFlowAppState extends State<DayFlowApp> {
     return AppDataScope(
       data: widget.data,
       child: ListenableBuilder(
-        listenable: Listenable.merge([widget.data.themeMode, portal]),
+        listenable: Listenable.merge([theme, portal]),
         builder: (context, _) => MaterialApp(
           navigatorKey: _navigator,
           title: BrandManifest.name,
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
-          themeMode: widget.data.themeMode.value,
+          themeMode: theme.value,
           builder: (context, child) => SystemBars(
             child: AppOpener(child: child ?? const SizedBox.shrink()),
           ),

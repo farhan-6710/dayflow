@@ -7,6 +7,7 @@ import 'package:dayflow/widgets/app_confirm_dialog.dart';
 import 'package:dayflow/widgets/app_menu_button.dart';
 import 'package:dayflow/widgets/app_toast.dart';
 import 'package:dayflow/widgets/dropdown_row.dart';
+import 'package:dayflow/widgets/busy_area.dart';
 
 /// The three dots of a chat message: react, copy, and change or delete an
 /// own one.
@@ -45,6 +46,7 @@ class ChatMessageMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (BusyArea.isBusyIn(context)) return const RowSpinner();
     return AppMenuButton(
       label: 'Message actions',
       color: context.palette.mutedForeground,

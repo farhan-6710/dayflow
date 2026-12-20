@@ -53,6 +53,15 @@ class ActivityMessage {
 
 /// [messages] with [message] added, or in place of its older version. One can
 /// arrive twice: as the answer to a save and over the live connection.
+/// [messages] without the one with [id].
+List<ActivityMessage> withoutMessage(
+  List<ActivityMessage> messages,
+  String id,
+) => [
+  for (final message in messages)
+    if (message.id != id) message,
+];
+
 List<ActivityMessage> withMessage(
   List<ActivityMessage> messages,
   ActivityMessage message,

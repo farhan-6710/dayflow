@@ -6,6 +6,7 @@ import 'package:http/testing.dart';
 import 'package:dayflow/constants/demo_account.dart';
 import 'package:dayflow/services/api_client.dart';
 
+import 'fake_assistant.dart';
 import 'fake_tables.dart';
 
 /// The Express API in memory: login, profile, and which path gets which rows. It answers as the real
@@ -34,6 +35,9 @@ class FakeServer {
   /// The server refuses every login from now on.
   bool hasEndedSession = false;
 
+  /// How long each answer takes, to see what shows while saving.
+  Duration delay = Duration.zero;
+
   /// Requests starting with this "METHOD /path" fail.
   String? failing;
 
@@ -49,6 +53,7 @@ class FakeServer {
   Future<http.Response> _answer(http.Request request) async {
     final path = request.url.path;
     final name = '${request.method} $path';
+    if (delay > Duration.zero) await Future<void>.delayed(delay);
     requests.add('$name ${request.body}'.trim());
     final body = request.body.isEmpty
         ? const <String, dynamic>{}
@@ -65,6 +70,7 @@ class FakeServer {
       'PUT /profile' => jsonAnswer(profile..addAll(body)),
       'GET /profile/settings' => jsonAnswer(settings),
       'PUT /profile/settings' => jsonAnswer(settings..addAll(body)),
+      'POST /assistant' => fakeAssistant(body),
       'POST /portal/link' => jsonAnswer({'is_client': isClient}),
       'GET /portal/projects' => jsonAnswer(_tables.portalProjects()),
       'GET /portal/activities' => jsonAnswer(_tables.activities('p2')),

@@ -20,10 +20,17 @@ class ProjectMenu extends StatelessWidget {
 
   Future<void> _toggleActive(BuildContext context) async {
     final projects = AppDataScope.of(context).projects;
-    await saveWithToast(context, () async {
-      await updateProjectStatus(project.id, isActive: !project.isActive);
-      await projects.load();
-    }, done: project.isActive ? 'Marked inactive' : 'Marked active');
+    await saveWithToast(
+      context,
+      () async {
+        await updateProjectStatus(project.id, isActive: !project.isActive);
+        await projects.load();
+      },
+      done: project.isActive ? 'Marked inactive' : 'Marked active',
+      busy: project.isActive ? 'Marking inactive' : 'Marking active',
+      item: project.name,
+      busyId: project.id,
+    );
   }
 
   Future<void> _delete(BuildContext context) async {
@@ -32,6 +39,9 @@ class ProjectMenu extends StatelessWidget {
       context,
       () => deleteProject(project.id),
       done: 'Project deleted',
+      busy: 'Deleting project',
+      item: project.name,
+      busyId: project.id,
     );
     if (!deleted) return;
     onDeleted?.call();

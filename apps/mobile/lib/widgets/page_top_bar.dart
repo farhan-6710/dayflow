@@ -33,15 +33,24 @@ class PageTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final color = isOnBanner ? palette.card : palette.background;
-    return AnimatedContainer(
+    // Animates the place, not the colours: a page off screen has its
+    // animations paused, and would show a colour animation from before a
+    // theme change for a frame
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: isOnBanner ? 1 : 0),
       duration: _change,
-      decoration: BoxDecoration(
-        color: color,
-        border: Border(
-          bottom: BorderSide(color: hasLine ? palette.border : color),
-        ),
-      ),
+      builder: (context, onBanner, child) {
+        final color = Color.lerp(palette.background, palette.card, onBanner)!;
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            color: color,
+            border: Border(
+              bottom: BorderSide(color: hasLine ? palette.border : color),
+            ),
+          ),
+          child: child,
+        );
+      },
       child: Stack(
         clipBehavior: Clip.none,
         children: [

@@ -7,6 +7,10 @@ import 'package:dayflow/app/menu_preferences.dart';
 import 'package:dayflow/app/portal_row.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/features/assistant/assistant_route.dart';
+import 'package:dayflow/constants/brand_manifest.dart';
+import 'package:dayflow/constants/app_icons.dart';
+import 'package:dayflow/app/menu_row.dart';
 
 /// The menu that slides in from the right: who is signed in, the main pages
 /// with what is going on there, then the preferences and Sign out. In landscape
@@ -49,6 +53,15 @@ class AppMenu extends StatelessWidget {
               child: Column(
                 children: [
                   MenuPages(current: current, onOpen: open),
+                  MenuRow(
+                    icon: AppIcons.assistant,
+                    label: 'Ask ${BrandManifest.assistantName}',
+                    note: 'Your workspace assistant',
+                    onTap: () {
+                      navigator.pop();
+                      openAssistant(context);
+                    },
+                  ),
                   const Divider(height: AppSpace.xxl),
                   const PortalRow(),
                   const Expanded(child: MenuPreferences()),

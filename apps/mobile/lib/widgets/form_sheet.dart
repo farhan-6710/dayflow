@@ -40,10 +40,30 @@ Future<void> showFormSheet(
                 color: palette.foreground,
               ),
             ),
-            form,
+            FormSheetTitle(title: title, child: form),
           ],
         ),
       ),
     ),
   );
+}
+
+/// Lets the form in a sheet name what it saves.
+class FormSheetTitle extends InheritedWidget {
+  const FormSheetTitle({super.key, required this.title, required super.child});
+
+  final String title;
+
+  /// "New task" saves as "Adding task", "Edit task" as "Saving task".
+  static String busyOf(BuildContext context) {
+    final title =
+        context.dependOnInheritedWidgetOfExactType<FormSheetTitle>()?.title ??
+        '';
+    if (title.startsWith('New ')) return 'Adding ${title.substring(4)}';
+    if (title.startsWith('Edit ')) return 'Saving ${title.substring(5)}';
+    return 'Saving';
+  }
+
+  @override
+  bool updateShouldNotify(FormSheetTitle old) => title != old.title;
 }

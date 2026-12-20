@@ -12,7 +12,10 @@ class RepeatDaysField extends StatelessWidget {
     super.key,
     required this.days,
     required this.onChanged,
+    this.label = 'Repeat on',
   });
+
+  final String label;
 
   /// Which days repeat, Monday first.
   final List<bool> days;
@@ -34,7 +37,7 @@ class RepeatDaysField extends StatelessWidget {
           spacing: AppSpace.sm,
           children: [
             Text(
-              'Repeat on',
+              label,
               style: AppTextStyles.label.copyWith(color: palette.foreground),
             ),
             WeekdayChips(

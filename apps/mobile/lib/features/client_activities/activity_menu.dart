@@ -39,20 +39,32 @@ class ActivityMenu extends StatelessWidget {
     },
   );
 
-  Future<void> _toggleDone(BuildContext context) =>
-      saveWithToast(context, () async {
-        await updateActivityStatus(
-          activity,
-          activity.isOpen ? ActivityStatus.completed : ActivityStatus.pending,
-        );
-        await onChanged();
-      }, done: activity.isOpen ? 'Marked as completed' : 'Reopened');
+  Future<void> _toggleDone(BuildContext context) => saveWithToast(
+    context,
+    () async {
+      await updateActivityStatus(
+        activity,
+        activity.isOpen ? ActivityStatus.completed : ActivityStatus.pending,
+      );
+      await onChanged();
+    },
+    done: activity.isOpen ? 'Marked as completed' : 'Reopened',
+    busy: activity.isOpen ? 'Marking as completed' : 'Reopening',
+    item: activity.title,
+    busyId: activity.id,
+  );
 
-  Future<void> _delete(BuildContext context) =>
-      saveWithToast(context, () async {
-        await deleteActivity(activity);
-        await onChanged();
-      }, done: activity is ActivityTask ? 'Task deleted' : 'Meeting deleted');
+  Future<void> _delete(BuildContext context) => saveWithToast(
+    context,
+    () async {
+      await deleteActivity(activity);
+      await onChanged();
+    },
+    done: activity is ActivityTask ? 'Task deleted' : 'Meeting deleted',
+    busy: activity is ActivityTask ? 'Deleting task' : 'Deleting meeting',
+    item: activity.title,
+    busyId: activity.id,
+  );
 
   @override
   Widget build(BuildContext context) {

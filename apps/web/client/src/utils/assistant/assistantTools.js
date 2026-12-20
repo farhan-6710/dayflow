@@ -12,6 +12,8 @@ const TOOLS = {
   get_schedule: getSchedule,
   get_todos: getTodos,
   search_notes: searchNotes,
+  // Reminders are only in the mobile app
+  get_reminders: async () => ({ error: "Reminders are only in the DayFlow mobile app. Open it to see them." }),
 };
 
 /** Never throws: a failure becomes an error the model can explain to the user. */

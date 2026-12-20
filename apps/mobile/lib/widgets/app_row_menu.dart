@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
 import 'package:dayflow/widgets/app_menu_button.dart';
 import 'package:dayflow/widgets/dropdown_row.dart';
+import 'package:dayflow/widgets/busy_area.dart';
 
 /// One more row-menu entry, between Edit and Delete.
 typedef MenuAction = ({String label, IconData icon, VoidCallback onSelected});
@@ -41,6 +42,7 @@ class AppRowMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (BusyArea.isBusyIn(context)) return const RowSpinner();
     final extra = this.extra;
     return AppMenuButton(
       label: 'Actions for $itemName',

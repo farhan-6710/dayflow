@@ -1,5 +1,6 @@
 /// Our own icons, drawn on a 24 grid with round lines and a soft fill.
 abstract final class AppIcons {
+  static const assistant = 'images/icons/assistant.svg';
   static const home = 'images/icons/home.svg';
   static const tasks = 'images/icons/tasks.svg';
   static const todos = 'images/icons/todos.svg';

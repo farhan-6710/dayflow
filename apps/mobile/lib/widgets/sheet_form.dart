@@ -2,13 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_toast.dart';
+import 'package:dayflow/widgets/form_sheet.dart';
 import 'package:dayflow/widgets/busy_label.dart';
 
 /// The fields of a form and its Save button. It closes once the save worked.
-/// If it fails, the form stays open with everything typed, and says why.
+/// A toast at the top says what is saving, then how it went. If it fails, the
+/// form stays open with everything typed.
 class SheetForm extends StatefulWidget {
   const SheetForm({
     super.key,
@@ -30,32 +30,31 @@ class SheetForm extends StatefulWidget {
 class _SheetFormState extends State<SheetForm> {
   final _formKey = GlobalKey<FormState>();
   bool _isSaving = false;
-  String? _error;
 
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
-    setState(() {
-      _isSaving = true;
-      _error = null;
-    });
+    setState(() => _isSaving = true);
+    final busy = FormSheetTitle.busyOf(context);
+    final toast = showLoadingToast(
+      context,
+      busy,
+      description: busy.startsWith('Adding')
+          ? 'It shows up in a moment'
+          : 'Your changes are on their way',
+    );
     try {
-      final done = await widget.onSave();
-      if (!mounted) return;
-      showAppToast(context, done);
-      Navigator.of(context).pop();
+      toast.done(await widget.onSave());
+      if (mounted) Navigator.of(context).pop();
     } catch (e) {
       debugPrint('Saving failed: $e');
-      if (!mounted) return;
-      setState(() {
-        _isSaving = false;
-        _error = errorMessage(e);
-      });
+      // The form stays open with everything typed
+      toast.failed(errorMessage(e));
+      if (mounted) setState(() => _isSaving = false);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final error = _error;
     return PopScope(
       canPop: !_isSaving,
       child: Form(
@@ -65,17 +64,6 @@ class _SheetFormState extends State<SheetForm> {
           spacing: 14,
           children: [
             ...widget.fields,
-            // Not a toast: the sheet would cover it
-            if (error != null)
-              Semantics(
-                liveRegion: true,
-                child: Text(
-                  error,
-                  style: AppTextStyles.label.copyWith(
-                    color: context.palette.destructive,
-                  ),
-                ),
-              ),
             FilledButton(
               onPressed: _isSaving ? null : _save,
               style: FilledButton.styleFrom(

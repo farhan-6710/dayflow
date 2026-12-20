@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 420" preserveAspectRatio="xMidYMax slice" fill="none">
+  <path d="M448 225C390 270 320 275 250 240C170 200 90 190 0 250V420H448Z" fill="#000" fill-opacity=".045"/>
+  <path d="M0 300C80 268 150 256 230 286C310 316 380 320 448 284V420H0Z" fill="#000" fill-opacity=".05"/>
+  <path d="M0 334C90 312 170 306 250 326C330 346 390 344 448 322V420H0Z" fill="#000" fill-opacity=".04"/>
+  <path d="M448 225C390 270 320 275 250 240C170 200 90 190 0 250" stroke="#000" stroke-opacity=".1"/>
+  <path d="M0 300C80 268 150 256 230 286C310 316 380 320 448 284" stroke="#000" stroke-opacity=".08"/>
+</svg>

@@ -76,7 +76,7 @@ void main() {
 
   testWidgets('Settings switches to dark mode', (tester) async {
     await openSettings(tester);
-    await tester.tap(find.text('Dark mode'));
+    await tester.tap(find.bySemanticsLabel('Dark theme'));
     await tester.pumpAndSettle();
     final context = tester.element(find.text('Appearance').last);
     expect(Theme.of(context).brightness, Brightness.dark);

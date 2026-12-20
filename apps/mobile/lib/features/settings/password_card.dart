@@ -36,6 +36,7 @@ class _PasswordCardState extends State<PasswordCard> {
       context,
       () => updatePassword(_password.text),
       done: 'Password changed',
+      busy: 'Changing password',
     );
     if (!mounted) return;
     if (saved) {

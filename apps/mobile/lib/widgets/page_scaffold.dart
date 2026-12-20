@@ -97,15 +97,19 @@ class _PageScaffoldState extends State<PageScaffold> {
           hasLine: _isScrolled,
         ),
         Expanded(
-          child: NotificationListener<ScrollNotification>(
-            onNotification: _onScroll,
-            child: onRefresh == null
-                ? list
-                : RefreshIndicator(
-                    color: context.palette.brand,
-                    onRefresh: onRefresh,
-                    child: list,
-                  ),
+          // A short page doesn't clip by itself, and the banner's shadow
+          // would then fall over the bar
+          child: ClipRect(
+            child: NotificationListener<ScrollNotification>(
+              onNotification: _onScroll,
+              child: onRefresh == null
+                  ? list
+                  : RefreshIndicator(
+                      color: context.palette.brand,
+                      onRefresh: onRefresh,
+                      child: list,
+                    ),
+            ),
           ),
         ),
       ],

@@ -31,7 +31,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await enterApp(tester);
       await open(tester, 'Profile', 'Settings');
-      await tester.tap(find.text('Dark mode'));
+      await tester.tap(find.bySemanticsLabel('Dark theme'));
       await tester.pumpAndSettle();
       await back(tester);
 

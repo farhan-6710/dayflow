@@ -16,10 +16,17 @@ class ReminderMenu extends StatelessWidget {
 
   Future<void> _delete(BuildContext context) async {
     final reminders = AppDataScope.of(context).reminders;
-    await saveWithToast(context, () async {
-      await deleteReminder(reminder.id);
-      await reminders.load();
-    }, done: 'Reminder deleted');
+    await saveWithToast(
+      context,
+      () async {
+        await deleteReminder(reminder.id);
+        await reminders.load();
+      },
+      done: 'Reminder deleted',
+      busy: 'Deleting reminder',
+      item: reminder.title,
+      busyId: reminder.id,
+    );
   }
 
   @override

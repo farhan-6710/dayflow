@@ -52,6 +52,13 @@ Example: the user adds a task.
 - Google and email links come back through the web page `/auth/desktop-oauth-bridge` to `dayflow://auth/callback`. Forgot password opens the web form.
 - Video calls open `WEB_URL/meet/<id>` in the browser.
 
+## Flowy
+
+The assistant works as on web, through the same `POST /assistant`. The answer arrives as JSON lines (`assistant_service.dart`), and is always read to the end. When Gemini names a tool, the phone runs it with the user's own login (`features/assistant/assistant_tools.dart`) and asks again (`assistant_loop.dart`), at most six rounds. Tool names match `server/assistant/tools.js`.
+
+- Flowy writes web links. `openAssistantLink` opens the app's own page for them, and pages only the web has in the browser.
+- The chat (`AssistantChat` in `AppData`) lasts until sign-out or New chat. Only the workspace has Flowy (`ShellTabs`).
+
 ## Reminder alerts
 
 The phone schedules its own alerts (`flutter_local_notifications`), so they work offline and with the app closed.

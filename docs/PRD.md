@@ -20,7 +20,7 @@
 ## Apps
 - **Web:** workspace, client portal and the public website
 - **Desktop:** the web app in a Tauri window ([releases](https://github.com/farhan-6710/dayflow/releases))
-- **Mobile:** Flutter, not released. Home (tasks, to-do list, recent projects, reminders), tasks, projects (with notes, links, client activities and chat), reminders, profile and settings. The client portal (shared projects, activities and chat). The rest is only on web, such as giving a client portal access. Video calls open in the browser
+- **Mobile:** Flutter, not released. Home (tasks, to-do list, recent projects, reminders), tasks, projects (with notes, links, client activities and chat), reminders, profile and settings. The Flowy assistant. The client portal (shared projects, activities and chat). The rest is only on web, such as giving a client portal access. Video calls open in the browser
 
 ## Not now
 - Server-sent reminders, emails and push messages

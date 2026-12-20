@@ -16,10 +16,17 @@ class TaskMenu extends StatelessWidget {
 
   Future<void> _delete(BuildContext context) async {
     final tasks = AppDataScope.of(context).tasks;
-    await saveWithToast(context, () async {
-      await deleteTask(task.id);
-      await tasks.load();
-    }, done: 'Task deleted');
+    await saveWithToast(
+      context,
+      () async {
+        await deleteTask(task.id);
+        await tasks.load();
+      },
+      done: 'Task deleted',
+      busy: 'Deleting task',
+      item: task.title,
+      busyId: task.id,
+    );
   }
 
   @override

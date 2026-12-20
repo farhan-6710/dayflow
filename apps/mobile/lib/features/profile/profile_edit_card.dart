@@ -39,6 +39,7 @@ class _ProfileEditCardState extends State<ProfileEditCard> {
       context,
       () => updateName(_name.text.trim()),
       done: 'Profile updated',
+      busy: 'Saving profile',
     );
     if (saved) await profile.load();
     if (mounted) setState(() => _isSaving = false);

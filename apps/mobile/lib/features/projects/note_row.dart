@@ -6,6 +6,7 @@ import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
 import 'package:dayflow/widgets/save_with_toast.dart';
+import 'package:dayflow/widgets/busy_area.dart';
 
 /// One note: drag handle, title and category; tap opens it, the bin deletes it.
 class NoteRow extends StatelessWidget {
@@ -32,56 +33,74 @@ class NoteRow extends StatelessWidget {
       confirmLabel: 'Delete',
     );
     if (!confirmed || !context.mounted) return;
-    await saveWithToast(context, () async {
-      await deleteNote(note.id);
-      await onDeleted();
-    }, done: 'Note deleted');
+    await saveWithToast(
+      context,
+      () async {
+        await deleteNote(note.id);
+        await onDeleted();
+      },
+      done: 'Note deleted',
+      busy: 'Deleting note',
+      item: note.displayTitle,
+      busyId: note.id,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    return InkWell(
-      onTap: onOpen,
-      child: Row(
-        children: [
-          ReorderableDragStartListener(
-            index: index,
-            child: Semantics(
-              label: 'Reorder ${note.displayTitle}',
-              child: SizedBox.square(
-                dimension: 48,
-                child: Icon(
-                  Icons.drag_indicator_rounded,
-                  color: palette.mutedForeground,
-                ),
-              ),
-            ),
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  note.displayTitle,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.body.copyWith(color: palette.foreground),
-                ),
-                Text(
-                  note.category.label,
-                  style: AppTextStyles.caption.copyWith(
+    return BusyArea(
+      id: note.id,
+      child: InkWell(
+        onTap: onOpen,
+        child: Row(
+          children: [
+            ReorderableDragStartListener(
+              index: index,
+              child: Semantics(
+                label: 'Reorder ${note.displayTitle}',
+                child: SizedBox.square(
+                  dimension: 48,
+                  child: Icon(
+                    Icons.drag_indicator_rounded,
                     color: palette.mutedForeground,
                   ),
                 ),
-              ],
+              ),
             ),
-          ),
-          IconButton(
-            tooltip: 'Delete ${note.displayTitle}',
-            onPressed: () => _delete(context),
-            icon: Icon(Icons.delete_outline_rounded, color: palette.foreground),
-          ),
-        ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    note.displayTitle,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.body.copyWith(
+                      color: palette.foreground,
+                    ),
+                  ),
+                  Text(
+                    note.category.label,
+                    style: AppTextStyles.caption.copyWith(
+                      color: palette.mutedForeground,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (BusyArea.isBusyIn(context))
+              const RowSpinner()
+            else
+              IconButton(
+                tooltip: 'Delete ${note.displayTitle}',
+                onPressed: () => _delete(context),
+                icon: Icon(
+                  Icons.delete_outline_rounded,
+                  color: palette.foreground,
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

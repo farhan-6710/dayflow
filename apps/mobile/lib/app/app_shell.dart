@@ -9,6 +9,7 @@ import 'package:dayflow/features/profile/profile_screen.dart';
 import 'package:dayflow/features/projects/projects_screen.dart';
 import 'package:dayflow/features/reminders/reminders_screen.dart';
 import 'package:dayflow/features/tasks/tasks_calendar_screen.dart';
+import 'package:dayflow/app/shell_tabs.dart';
 
 /// The signed-in app: five pages, the bottom bar and the menu. Every page stays
 /// mounted, so it keeps its filters, search text and selected day.
@@ -37,17 +38,21 @@ class _AppShellState extends State<AppShell> {
     // Landscape is too low for the bar. The menu leads to every page
     final isLandscape =
         MediaQuery.orientationOf(context) == Orientation.landscape;
-    return Scaffold(
-      endDrawer: AppMenu(current: _tab, onSelect: _open),
-      body: Stack(
-        children: [
-          for (final tab in AppTab.values)
-            FadingPage(active: tab == _tab, child: _pageFor(tab)),
-        ],
+    return ShellTabs(
+      current: _tab,
+      open: _open,
+      child: Scaffold(
+        endDrawer: AppMenu(current: _tab, onSelect: _open),
+        body: Stack(
+          children: [
+            for (final tab in AppTab.values)
+              FadingPage(active: tab == _tab, child: _pageFor(tab)),
+          ],
+        ),
+        bottomNavigationBar: isLandscape
+            ? null
+            : AppBottomNav(current: _tab, onSelect: _open),
       ),
-      bottomNavigationBar: isLandscape
-          ? null
-          : AppBottomNav(current: _tab, onSelect: _open),
     );
   }
 }

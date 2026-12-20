@@ -34,16 +34,22 @@ class UnderlineTab extends StatelessWidget {
           width: width,
           height: AppSizes.tapTarget,
           child: Center(
-            child: AnimatedDefaultTextStyle(
+            // Animates being chosen, not the colours, as in `PageTopBar`
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(end: selected ? 1 : 0),
               duration: AppMotion.slideOf(context),
-              style: DefaultTextStyle.of(context).style.merge(
-                AppTextStyles.label.copyWith(
-                  color: selected
-                      ? palette.foreground
-                      : palette.mutedForeground,
+              builder: (context, chosen, _) => Text(
+                label,
+                maxLines: 1,
+                softWrap: false,
+                style: AppTextStyles.label.copyWith(
+                  color: Color.lerp(
+                    palette.mutedForeground,
+                    palette.foreground,
+                    chosen,
+                  ),
                 ),
               ),
-              child: Text(label, maxLines: 1, softWrap: false),
             ),
           ),
         ),

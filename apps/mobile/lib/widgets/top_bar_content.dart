@@ -6,6 +6,8 @@ import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/brand_title.dart';
 import 'package:dayflow/widgets/page_scaffold.dart';
+import 'package:dayflow/features/assistant/assistant_route.dart';
+import 'package:dayflow/app/shell_tabs.dart';
 
 /// What the top bar holds: the brand or a back arrow and the title, the page's
 /// actions, and the menu on the main pages.
@@ -56,6 +58,9 @@ class TopBarContent extends StatelessWidget {
                   ),
           ),
           ...actions,
+          // Flowy belongs to the workspace, whose pages have no title
+          if (title == null && ShellTabs.of(context) != null)
+            const AssistantButton(),
           if (title == null)
             AppIconButton(
               icon: Icons.notes_rounded,

@@ -19,6 +19,7 @@ const constants = [
   ["tagline", manifest.tagline],
   ["description", manifest.description],
   ["siteUrl", manifest.siteUrl],
+  ["assistantName", manifest.assistant.name],
 ];
 
 // "dart format off" keeps `dart format .` from rewrapping lines, which would fail --check.

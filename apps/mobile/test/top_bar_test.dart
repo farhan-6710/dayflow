@@ -13,10 +13,9 @@ void main() {
   BoxDecoration barOf(WidgetTester tester) {
     final bar = find.descendant(
       of: find.byType(PageTopBar).hitTestable(),
-      matching: find.byType(AnimatedContainer),
+      matching: find.byType(DecoratedBox),
     );
-    return tester.widget<AnimatedContainer>(bar.first).decoration!
-        as BoxDecoration;
+    return tester.widget<DecoratedBox>(bar.first).decoration as BoxDecoration;
   }
 
   Color lineOf(WidgetTester tester) =>

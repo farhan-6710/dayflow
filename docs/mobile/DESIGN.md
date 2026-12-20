@@ -33,11 +33,14 @@ The same paper, charcoal and orange look as [web](../web/DESIGN.md), in a phone 
 - **Home:** the time, the day as a 24-hour dial (`DayDial`: midnight on top, like the 12 of a clock, a dot for everything to come, a tap turns the text in the middle) and what is up next (`UpNext`: a stack of cards, where a tap or a swipe sends the front one away and the next comes forward. Each has a countdown and its icon on a `primary` disc, whose orange ring fills in the last hour). Then Tasks (today, overdue, upcoming), To-do list, recent projects and Reminders. A card with nothing in it shows one dashed place to tap (`EmptySlot`): "Add your first task" with a short example. The `+` in its heading hides then, so there is one thing to do. No greeting, statistics or charts.
 - From 600 wide, Home and Tasks show two columns (`TwoColumns`). Content is never wider than 960.
 - Pages on top have a back arrow. One main action per card, the `+`.
-- A choice between two things is a `PillSwitch`: Workspace or Client portal, a reminder that repeats or rings one time. The fields below it follow the choice.
+- A choice between two things is a `PillSwitch`: Workspace or Client portal.
+- **Flowy:** its mark in the top bar of the workspace's pages, and "Ask Flowy" in the menu. The chat rises over the page: a welcome with four questions, then bubbles (yours orange on the right, Flowy's on a card on the left). Answers type out with a soft caret; three dots while it thinks; the mark's arc turns while it works. The send key sends, and the round button stops an answer. A long press copies a bubble.
+- **A reminder's form:** Title, Description, Time, then Repeat, like in a calendar app: Every day, Weekdays, Custom days or Only once, on a date. Custom days shows the weekday circles, Only once shows a Date field.
 - Rows have a menu (`AppRowMenu`). Forms are bottom sheets.
 - **Every menu and dropdown** opens with `showAppDropdown`: a card that fades and grows out of its button, up or down, where there is room. The choice that is on has an orange tick, Delete is red and comes last. Use `AppMenuButton` for three dots and `AppDropdownField` in a form, never Flutter's own.
 
 ## Every screen
 - Works from 310 wide to tablets, in light and dark, with large text.
 - Shows loading, error and empty states (`LoadView`, `AppEmptyState`). Status is never shown by colour alone.
-- Confirms a delete (`showAppConfirmDialog`) and shows a toast after each change.
+- Confirms a delete (`showAppConfirmDialog`).
+- **While a change saves:** one toast at the top in the middle (`showLoadingToast`, through `saveWithToast` and `SheetForm`) says what is going on, with a spinner on the left, and then turns into how it went. The row being changed fades and shows a spinner in place of its three dots (`BusyArea`). Quick changes that show at once (a reaction, a new order, a switch) only toast if they fail.
