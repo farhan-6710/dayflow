@@ -56,7 +56,7 @@ class ProjectsStrip extends StatelessWidget {
   }
 }
 
-/// One project: its colour, name and client. Tapping opens it.
+/// One project: its icon, name and client. Tapping opens it.
 class _ProjectTile extends StatelessWidget {
   const _ProjectTile({super.key, required this.project});
 
@@ -68,7 +68,6 @@ class _ProjectTile extends StatelessWidget {
     return SizedBox(
       width: 152,
       child: AppCard(
-        tint: project.color,
         child: InkWell(
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(

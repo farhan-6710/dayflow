@@ -9,14 +9,10 @@ class AppCard extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = EdgeInsets.zero,
-    this.tint,
   });
 
   final Widget child;
   final EdgeInsetsGeometry padding;
-
-  /// Colours the card lightly, such as with the colour of a project.
-  final Color? tint;
 
   @override
   Widget build(BuildContext context) {
@@ -25,14 +21,9 @@ class AppCard extends StatelessWidget {
       padding: padding,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: Color.alphaBlend(
-          tint?.withValues(alpha: 0.12) ?? Colors.transparent,
-          palette.card,
-        ),
+        color: palette.card,
         borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(
-          color: tint?.withValues(alpha: 0.3) ?? palette.border,
-        ),
+        border: Border.all(color: palette.border),
         boxShadow: AppShadows.card,
       ),
       // A see-through Material, so taps on rows inside show their ink.

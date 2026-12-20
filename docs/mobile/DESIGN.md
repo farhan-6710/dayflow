@@ -10,7 +10,7 @@ The same paper, charcoal and coral look as [web](../web/DESIGN.md), in a phone l
   - **Soft coral** (`accentSoft`): only behind a chip, such as a date (`SoftChip`).
   - **Coral lines and small text** (`accentText`): what is waiting for you (the box to tick, the bell), and text you can tap.
   - **Green** (`success`, `successText`): done.
-  - **A project's own colour:** its icon, its card on Home and the icons of its details.
+  - **A project's own colour:** its icon and the icons of its details. Never its card.
 - Rows on Home look the same in every card: a coral box to tick or a coral bell in a thin neutral border, the title, a soft chip, and the three dots to edit or delete. A status chip (`StatusChip`) is a light tint of its colour.
 - Ovo for text, Young Serif for titles and numbers. Never bold them.
 - Sizes from `app_dimensions.dart`: page edge 16, card corner 16, tap area 48.
