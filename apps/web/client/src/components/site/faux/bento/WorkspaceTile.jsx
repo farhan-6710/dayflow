@@ -54,7 +54,7 @@ export default function WorkspaceTile() {
             <div className="mt-3 flex items-center gap-3">
               <div className="h-1.5 w-32 overflow-hidden rounded-full bg-muted/70">
                 <m.div
-                  className="h-full rounded-full bg-chart-1"
+                  className="h-full rounded-full bg-brand-gradient"
                   initial={false}
                   animate={{ width: `${(doneCount / 3) * 100}%` }}
                   transition={{ duration: 0.7, ease: FAUX_EASE, delay: 0.15 }}

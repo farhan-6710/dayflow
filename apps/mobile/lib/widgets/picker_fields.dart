@@ -13,19 +13,30 @@ class DateField extends StatelessWidget {
     required this.date,
     required this.controller,
     required this.onChanged,
+    this.firstDate,
+    this.validator,
   });
 
   final String label;
-  final DateTime date;
+
+  /// Null when no date is chosen yet.
+  final DateTime? date;
   final TextEditingController controller;
   final ValueChanged<DateTime> onChanged;
 
+  /// The first day that can be chosen. Without it, a year back.
+  final DateTime? firstDate;
+  final FormFieldValidator<String>? validator;
+
   Future<void> _pick(BuildContext context) async {
+    final start = date ?? DateTime.now();
+    final first = firstDate ?? DateTime(start.year - 1);
     final picked = await showDatePicker(
       context: context,
-      initialDate: date,
-      firstDate: DateTime(date.year - 1),
-      lastDate: DateTime(date.year + 2),
+      // A date already past can't start the picker.
+      initialDate: start.isBefore(first) ? first : start,
+      firstDate: first,
+      lastDate: DateTime(start.year + 2),
     );
     if (picked == null) return;
     controller.text = DateFormatters.fullDay(picked);
@@ -37,6 +48,8 @@ class DateField extends StatelessWidget {
     return AppTextField(
       label: label,
       controller: controller,
+      validator: validator,
+      hint: 'Choose a date',
       readOnly: true,
       onTap: () => _pick(context),
       suffix: const Icon(Icons.calendar_today_outlined),

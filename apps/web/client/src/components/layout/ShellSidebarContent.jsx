@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { Link } from "react-router";
 import { PanelLeftClose, PanelRightClose } from "lucide-react";
 
@@ -16,6 +17,8 @@ export default function ShellSidebarContent({
   onNavigate,
   onToggleSidebar,
 }) {
+  const markId = useId();
+
   return (
     <div className="flex h-full min-h-0 flex-col">
       <Reveal kind="shell-left" className="shrink-0 border-b border-border">
@@ -52,15 +55,16 @@ export default function ShellSidebarContent({
 
       <nav
         aria-label="Main"
-        className="min-h-0 flex-1 overflow-y-auto px-3 py-3"
+        className="min-h-0 flex-1 overflow-y-auto px-3 py-2"
       >
-        <ul className="grid gap-1">
+        <ul className="grid gap-0.5">
           {config.nav.map((item) => (
             <Reveal as="li" kind="shell-left" key={item.to}>
               <ShellNavLink
                 item={item}
                 collapsed={collapsed}
                 onNavigate={onNavigate}
+                markId={markId}
               />
             </Reveal>
           ))}
@@ -81,7 +85,7 @@ export default function ShellSidebarContent({
           <Button
             type="button"
             variant="outline"
-            className={`h-10 w-full gap-3 px-3 bg-sidebar ${collapsed ? "justify-center" : "justify-start"}`}
+            className={`h-10 w-full gap-3 px-3 ${collapsed ? "justify-center" : "justify-start"}`}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             aria-expanded={!collapsed}
             onClick={onToggleSidebar}

@@ -52,7 +52,7 @@ export default function ProfileCard() {
   };
 
   return (
-    <SettingsCard title="Profile" description={`How your name and picture appear across ${BRAND_NAME}.`} icon={UserRound} art="people">
+    <SettingsCard title="Profile" description={`How your name and picture appear across ${BRAND_NAME}.`} icon={UserRound}>
       <form onSubmit={onSubmit} className="space-y-4">
         <div className="flex items-center gap-3">
           <UserAvatar

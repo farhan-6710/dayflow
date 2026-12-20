@@ -8,6 +8,7 @@ import 'package:dayflow/widgets/app_empty_state.dart';
 class ChatMessageList extends StatelessWidget {
   const ChatMessageList({
     super.key,
+    required this.side,
     required this.messages,
     required this.canEdit,
     required this.onReact,
@@ -16,6 +17,8 @@ class ChatMessageList extends StatelessWidget {
   });
 
   static const double _height = 380;
+
+  final ActivitySide side;
 
   /// Oldest first.
   final List<ActivityMessage> messages;
@@ -27,10 +30,10 @@ class ChatMessageList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (messages.isEmpty) {
-      return const AppEmptyState(
+      return AppEmptyState(
         icon: Icons.forum_outlined,
         title: 'No messages yet',
-        message: 'What you write here goes straight to the client.',
+        message: 'What you write here goes straight to the ${side.other}.',
       );
     }
     return SizedBox(
@@ -43,6 +46,7 @@ class ChatMessageList extends StatelessWidget {
           final message = messages[messages.length - 1 - index];
           return ChatMessageBubble(
             key: ValueKey(message.id),
+            side: side,
             message: message,
             canEdit: canEdit,
             onReact: (emoji) => onReact(message, emoji),

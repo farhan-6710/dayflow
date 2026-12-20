@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/constants/app_assets.dart';
 import 'package:dayflow/features/dashboard/home_queries.dart';
 import 'package:dayflow/features/dashboard/home_task_row.dart';
+import 'package:dayflow/features/dashboard/tasks_empty.dart';
 import 'package:dayflow/features/tasks/task_form.dart';
 import 'package:dayflow/features/tasks/task_queries.dart';
 import 'package:dayflow/models/task.dart';
@@ -11,6 +11,7 @@ import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/form_sheet.dart';
 import 'package:dayflow/widgets/section_card.dart';
 import 'package:dayflow/widgets/section_empty.dart';
+import 'package:dayflow/widgets/tab_reveal.dart';
 import 'package:dayflow/widgets/underline_tabs.dart';
 
 /// The open tasks: today's, the overdue and the upcoming ones, as tabs.
@@ -35,6 +36,12 @@ class _TasksCardState extends State<TasksCard> {
   int _tab = _today;
   bool _showAll = false;
 
+  void _add() => showFormSheet(
+    context,
+    title: 'New task',
+    form: TaskForm(day: DateFormatters.dayOf(DateTime.now())),
+  );
+
   static String _day(Task task) => DateFormatters.monthDay(task.date!);
 
   @override
@@ -46,6 +53,14 @@ class _TasksCardState extends State<TasksCard> {
     final overdue = overdueTasks(widget.tasks, now);
     final upcoming = upcomingTasks(widget.tasks, now);
     final tasks = [today, overdue, upcoming][_tab];
+    if (today.isEmpty && overdue.isEmpty && upcoming.isEmpty) {
+      return TasksEmpty(
+        isFirst: widget.tasks.isEmpty,
+        isAllDone: all.isNotEmpty,
+        onAdd: _add,
+        onOpenCalendar: widget.onOpenCalendar,
+      );
+    }
     final hasMore = tasks.length > _maxRows && !_showAll;
     final empty = [
       all.isEmpty ? 'Nothing planned for today.' : 'All done for today.',
@@ -53,19 +68,11 @@ class _TasksCardState extends State<TasksCard> {
       'Nothing planned after today.',
     ][_tab];
     return SectionCard(
-      art: AppAssets.tasksArt,
       title: 'Tasks',
       summary: all.isEmpty
           ? 'No tasks today'
           : '$done of ${all.length} done today',
-      trailing: AppAddButton(
-        label: 'New task',
-        onPressed: () => showFormSheet(
-          context,
-          title: 'New task',
-          form: TaskForm(day: DateFormatters.dayOf(now)),
-        ),
-      ),
+      trailing: AppAddButton(label: 'New task', onPressed: _add),
       footer: hasMore ? 'Show all ${tasks.length}' : 'Open calendar',
       onFooter: hasMore
           ? () => setState(() => _showAll = true)
@@ -84,13 +91,21 @@ class _TasksCardState extends State<TasksCard> {
             _showAll = false;
           }),
         ),
-        if (tasks.isEmpty) SectionEmpty(empty),
-        for (final task in hasMore ? tasks.take(_maxRows) : tasks)
-          HomeTaskRow(
-            key: ValueKey(task.id),
-            task: task,
-            when: _tab == _today ? task.start ?? 'No time' : _day(task),
+        TabReveal(
+          tab: _tab,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (tasks.isEmpty) SectionEmpty(empty),
+              for (final task in hasMore ? tasks.take(_maxRows) : tasks)
+                HomeTaskRow(
+                  key: ValueKey(task.id),
+                  task: task,
+                  when: _tab == _today ? task.start ?? 'No time' : _day(task),
+                ),
+            ],
           ),
+        ),
       ],
     );
   }

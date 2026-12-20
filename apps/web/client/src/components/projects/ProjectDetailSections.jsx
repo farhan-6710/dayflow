@@ -2,6 +2,7 @@ import ClientActivitiesBlock from "@/components/client-activities/ClientActiviti
 import ProjectDetailsPanel from "@/components/projects/ProjectDetailsPanel";
 import ProjectNotesTable from "@/components/projects/ProjectNotesTable";
 import ReferenceLinksSection from "@/components/reference-links/ReferenceLinksSection";
+import TabReveal from "@/components/shared/TabReveal";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
 import {
@@ -16,10 +17,10 @@ export default function ProjectDetailSections({ project, tab, notes, links, acti
   const isOverview = tab === "overview";
 
   return (
-    <div className={cn("grid min-w-0 items-start gap-4", isOverview && "xl:grid-cols-[minmax(0,1fr)_24rem]")}>
+    <TabReveal tab={tab} className={cn("grid min-w-0 items-start gap-4", isOverview && "xl:grid-cols-[minmax(0,1fr)_24rem]")}>
       <div className={cn("grid min-w-0 grid-cols-1 gap-4", !isOverview && tab !== "activities" && "hidden")}>
         <div className={cn("min-w-0", !isOverview && "hidden")}>
-          <ProjectDetailsPanel project={project} />
+          <ProjectDetailsPanel project={project} notesCount={notes.length} linksCount={links.length} />
         </div>
         {project.project_for && (
           <div className="min-w-0">
@@ -43,6 +44,6 @@ export default function ProjectDetailSections({ project, tab, notes, links, acti
           />
         </div>
       </div>
-    </div>
+    </TabReveal>
   );
 }

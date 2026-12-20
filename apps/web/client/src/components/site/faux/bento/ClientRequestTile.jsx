@@ -27,7 +27,7 @@ export default function ClientRequestTile() {
         className="w-full max-w-[19rem] rounded-xl border border-border bg-card p-4 shadow-md"
       >
         <div className="flex items-center gap-2.5">
-          <FauxAvatar initials="MC" tone="coral" />
+          <FauxAvatar initials="MC" tone="orange" />
           <div className="min-w-0">
             <div className="truncate text-sm leading-[1.3] text-foreground">Maya Chen</div>
             <div className="truncate text-xs leading-[1.3] text-muted-foreground">Fernleaf · raised a meeting</div>

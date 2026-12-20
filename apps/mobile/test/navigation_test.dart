@@ -48,7 +48,7 @@ void main() {
         ('Projects', find.byTooltip('Search projects')),
         ('Reminders', find.bySemanticsLabel('New reminder')),
         ('View profile', find.text('Display name')),
-        ('Home', find.text('Up next')),
+        ('Home', find.text('Up next today')),
       ]) {
         await openFromMenu(tester, label);
         expect(onPage.hitTestable(), findsWidgets);

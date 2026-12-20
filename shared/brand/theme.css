@@ -9,10 +9,10 @@
   --popover-foreground: #1e1e1e;
   --primary: #2e2e2e;
   --primary-foreground: #e6e4d7;
-  --brand: #f26a4b;
-  --brand-foreground: #1e1e1e;
-  --brand-text: #a83f0e;
-  --brand-soft: #f8dfd0;
+  --brand: #b95836;
+  --brand-foreground: #ffffff;
+  --brand-text: #9c4526;
+  --brand-soft: #f5dfd4;
   --secondary: #d8d2c4;
   --secondary-foreground: #2e2e2e;
   --muted: #cfc8b8;
@@ -24,7 +24,8 @@
   --border: #d2cbbb;
   --input: #d2cbbb;
   --ring: #2e2e2e;
-  --chart-1: #f26a4b;
+  --shine: #ffffffb3;
+  --chart-1: #b95836;
   --chart-2: #1e1e1e;
   --chart-3: #5e5a52;
   --chart-4: #a89f8f;
@@ -46,14 +47,7 @@
   --sidebar-accent-foreground: #2e2e2e;
   --sidebar-border: #d2cbbb;
   --sidebar-ring: #2e2e2e;
-  --project-tangerine: #cf7a45;
-  --project-rust: #b0573a;
-  --project-blue: #5577a3;
-  --project-emerald: #4d8a6c;
-  --project-violet: #7b679f;
-  --project-rose: #b0637f;
-  --project-amber: #c09040;
-  --project-slate: #6f6a62;
+  --shadow-card: 0 1px 2px 0 #0000000a, 0 4px 12px -4px #00000012;
   --shadow-2xs: 0px 4px 10px 0px #0000000d;
   --shadow-xs: 0px 4px 10px 0px #0000000d;
   --shadow-sm: 0px 4px 10px 0px #0000001a, 0px 1px 2px -1px #0000001a;
@@ -66,24 +60,26 @@
   --font-heading: "Young Serif", ui-serif, serif;
   --font-serif: Merriweather, ui-serif, serif;
   --font-mono: Merriweather, ui-serif, serif;
+  --brand-gradient: linear-gradient(to top right, #b95836, #e9a15b);
+  --brand-glow: 0 0 14px #b9583680;
   --radius: 1rem;
   --tracking-normal: 0.01em;
   --spacing: 0.25rem;
 }
 
 .dark {
-  --background: #141414;
+  --background: #0b0b0b;
   --foreground: #e8e3da;
-  --card: #1c1c1c;
+  --card: #141414;
   --card-foreground: #e8e3da;
-  --popover: #1c1c1c;
+  --popover: #141414;
   --popover-foreground: #e8e3da;
   --primary: #d1cfc0;
   --primary-foreground: #363636;
-  --brand: #f26a4b;
-  --brand-foreground: #1e1e1e;
-  --brand-text: #f26a4b;
-  --brand-soft: #3a2a23;
+  --brand: #b95836;
+  --brand-foreground: #ffffff;
+  --brand-text: #cf6f4c;
+  --brand-soft: #2a1c16;
   --secondary: #222222;
   --secondary-foreground: #d1cfc0;
   --muted: #2a2a2a;
@@ -95,7 +91,8 @@
   --border: #2c2c2c;
   --input: #2c2c2c;
   --ring: #d1cfc0;
-  --chart-1: #f26a4b;
+  --shine: #e8e3da52;
+  --chart-1: #b95836;
   --chart-2: #d9cfc2;
   --chart-3: #8e8a83;
   --chart-4: #5c5a56;
@@ -109,7 +106,7 @@
   --insight-down: #e2baac;
   --insight-down-bg: #2f231f;
   --insight-down-border: #513d36;
-  --sidebar: #1c1c1c;
+  --sidebar: #141414;
   --sidebar-foreground: #e8e3da;
   --sidebar-primary: #d1cfc0;
   --sidebar-primary-foreground: #363636;
@@ -117,14 +114,7 @@
   --sidebar-accent-foreground: #d1cfc0;
   --sidebar-border: #2c2c2c;
   --sidebar-ring: #d1cfc0;
-  --project-tangerine: #e08a55;
-  --project-rust: #cf6b4b;
-  --project-blue: #6a92cf;
-  --project-emerald: #4fab86;
-  --project-violet: #9682d2;
-  --project-rose: #cf7a9b;
-  --project-amber: #d4a64c;
-  --project-slate: #8a857d;
+  --shadow-card: 0 1px 2px 0 #00000080, 0 6px 16px -4px #000000cc;
   --shadow-2xs: 0px 6px 15px 0px #00000026;
   --shadow-xs: 0px 6px 15px 0px #00000026;
   --shadow-sm: 0px 6px 15px 0px #0000004d, 0px 1px 2px -1px #0000004d;
@@ -159,6 +149,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-shine: var(--shine);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -181,14 +172,8 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-project-tangerine: var(--project-tangerine);
-  --color-project-rust: var(--project-rust);
-  --color-project-blue: var(--project-blue);
-  --color-project-emerald: var(--project-emerald);
-  --color-project-violet: var(--project-violet);
-  --color-project-rose: var(--project-rose);
-  --color-project-amber: var(--project-amber);
-  --color-project-slate: var(--project-slate);
+
+  --background-image-brand-gradient: var(--brand-gradient);
 
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
@@ -200,6 +185,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
+  --shadow-card: var(--shadow-card);
   --shadow-2xs: var(--shadow-2xs);
   --shadow-xs: var(--shadow-xs);
   --shadow-sm: var(--shadow-sm);

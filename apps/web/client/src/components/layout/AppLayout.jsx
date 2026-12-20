@@ -7,14 +7,12 @@ import {
   WORKSPACE_ANALYTICS_PATH,
   WORKSPACE_AUTH_PATH,
   WORKSPACE_CLIENTS_MANAGEMENT_PATH,
-  WORKSPACE_DAILY_REMINDERS_PATH,
   WORKSPACE_DASHBOARD_PATH,
   WORKSPACE_NOTIFICATIONS_PATH,
   WORKSPACE_PROJECTS_MANAGEMENT_PATH,
   WORKSPACE_SETTINGS_PATH,
   WORKSPACE_TASKS_CALENDAR_PATH,
 } from "@/constants/routes/workspaceRoutes";
-import { useReminderAlerts } from "@/hooks/reminders/useReminderAlerts";
 
 const sidebarConfig = {
   homeLink: WORKSPACE_DASHBOARD_PATH,
@@ -24,7 +22,6 @@ const sidebarConfig = {
     { label: "Tasks Calendar", to: WORKSPACE_TASKS_CALENDAR_PATH, icon: "tasks" },
     { label: "Projects Management", to: WORKSPACE_PROJECTS_MANAGEMENT_PATH, icon: "projects" },
     { label: "Clients Management", to: WORKSPACE_CLIENTS_MANAGEMENT_PATH, icon: "clients" },
-    { label: "Daily Reminders", to: WORKSPACE_DAILY_REMINDERS_PATH, icon: "reminders" },
     { label: "Notifications", to: WORKSPACE_NOTIFICATIONS_PATH, icon: "notifications" },
     { label: "Analytics", to: WORKSPACE_ANALYTICS_PATH, icon: "analytics" },
     { label: "Account", to: WORKSPACE_ACCOUNT_PATH, icon: "account" },
@@ -44,7 +41,6 @@ const sidebarConfig = {
 
 // The workspace frame: sidebar links, bell and assistant around every page
 export default function AppLayout() {
-  useReminderAlerts();
 
   return (
     <>

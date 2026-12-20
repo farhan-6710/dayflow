@@ -15,12 +15,12 @@ Future<List<ActivityMessage>> getMessages(String projectId) async {
 }
 
 /// Write a message.
-Future<ActivityMessage> createMessage(String projectId, String text) async {
-  final body = {
-    'project_id': projectId,
-    'raised_by': 'workspace',
-    'body': text,
-  };
+Future<ActivityMessage> createMessage(
+  ActivitySide side,
+  String projectId,
+  String text,
+) async {
+  final body = {'project_id': projectId, 'raised_by': side.name, 'body': text};
   return ActivityMessage.fromJson(await api.post(_path, body));
 }
 
@@ -29,8 +29,12 @@ Future<ActivityMessage> updateMessage(String id, String text) async =>
     ActivityMessage.fromJson(await api.put('$_path/$id', {'body': text}));
 
 /// React to a message. Null takes the reaction back.
-Future<ActivityMessage> reactToMessage(String id, String? emoji) async {
-  final body = {'raised_by': 'workspace', 'reaction': emoji};
+Future<ActivityMessage> reactToMessage(
+  ActivitySide side,
+  String id,
+  String? emoji,
+) async {
+  final body = {'raised_by': side.name, 'reaction': emoji};
   return ActivityMessage.fromJson(await api.put('$_path/$id/reaction', body));
 }
 

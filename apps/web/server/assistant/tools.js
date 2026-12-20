@@ -40,7 +40,7 @@ export const ASSISTANT_TOOLS = [
       },
       {
         name: "get_schedule",
-        description: "Everything for one day: tasks due that day, overdue open tasks, and reminders that ring that day.",
+        description: "Everything for one day: tasks due that day and overdue open tasks.",
         parameters: {
           type: "object",
           properties: { date: { ...DATE, description: "Day as YYYY-MM-DD. Omit for today." } },

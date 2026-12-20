@@ -13,11 +13,16 @@ class ActivityTaskForm extends StatefulWidget {
   const ActivityTaskForm({
     super.key,
     required this.projectId,
+    this.side = ActivitySide.workspace,
     this.task,
     required this.onSaved,
   });
 
   final String projectId;
+
+  /// Who adds it.
+  final ActivitySide side;
+
   final ActivityTask? task;
 
   /// Loads the activities again.
@@ -58,6 +63,7 @@ class _ActivityTaskFormState extends State<ActivityTaskForm> {
     final task = ActivityTask(
       id: widget.task?.id ?? '',
       projectId: widget.projectId,
+      isFromClient: widget.side.isClient,
       title: _title.text.trim(),
       description: _description.text.trim(),
       status: _status,

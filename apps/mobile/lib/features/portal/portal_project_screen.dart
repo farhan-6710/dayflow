@@ -1,0 +1,94 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'package:dayflow/data/query.dart';
+import 'package:dayflow/features/client_activities/activities_block.dart';
+import 'package:dayflow/features/projects/project_icon.dart';
+import 'package:dayflow/models/activity_side.dart';
+import 'package:dayflow/models/portal_project.dart';
+import 'package:dayflow/services/activity_service.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/widgets/app_empty_state.dart';
+import 'package:dayflow/widgets/load_view.dart';
+import 'package:dayflow/widgets/page_banner.dart';
+import 'package:dayflow/widgets/page_scaffold.dart';
+
+/// One shared project: its tasks, meetings and the chat with the freelancer.
+class PortalProjectScreen extends StatefulWidget {
+  const PortalProjectScreen({
+    super.key,
+    required this.projectId,
+    required this.projects,
+  });
+
+  final String projectId;
+
+  /// All shared projects. This one is gone once it is no longer shared.
+  final Query<List<PortalProject>> projects;
+
+  @override
+  State<PortalProjectScreen> createState() => _PortalProjectScreenState();
+}
+
+class _PortalProjectScreenState extends State<PortalProjectScreen> {
+  late final _activities = Query(() => getActivities(widget.projectId));
+
+  @override
+  void initState() {
+    super.initState();
+    _activities.load();
+  }
+
+  @override
+  void dispose() {
+    _activities.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: widget.projects,
+    builder: (context, _) {
+      final project = widget.projects.data
+          ?.where((project) => project.id == widget.projectId)
+          .firstOrNull;
+      return PageScaffold(
+        title: project?.name ?? 'Project',
+        onRefresh: () =>
+            Future.wait([widget.projects.load(), _activities.load()]),
+        banner: project == null ? null : _banner(project),
+        children: [
+          LoadView(
+            queries: [widget.projects],
+            builder: (context) => project == null
+                ? const AppEmptyState(
+                    icon: Icons.folder_off_outlined,
+                    title: 'Project not found',
+                    message: 'It may no longer be shared with you.',
+                  )
+                : ActivitiesBlock(
+                    side: ActivitySide.client,
+                    projectId: project.id,
+                    summary: 'Your work with ${project.providerName}',
+                    activities: _activities,
+                  ),
+          ),
+        ],
+      );
+    },
+  );
+
+  Widget _banner(PortalProject project) => PageBanner(
+    child: Row(
+      spacing: AppSpace.md,
+      children: [
+        ProjectIcon(colorHex: project.colorHex, size: 52),
+        Expanded(
+          child: BannerTitle(
+            title: project.name,
+            summary: 'Shared by ${project.providerName}',
+          ),
+        ),
+      ],
+    ),
+  );
+}

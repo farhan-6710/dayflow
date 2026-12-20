@@ -1,13 +1,3 @@
-export const PROJECTS_GRID_CLASS = "md:grid-cols-[2.5rem_1.6fr_1.2fr_6rem_3.5rem]";
-
-export const projectsColumns = [
-  { label: "" },
-  { label: "Project" },
-  { label: "Client / Organization" },
-  { label: "Status" },
-  { label: "Actions", align: "right" },
-];
-
 export const PROJECT_TYPE_FILTERS = [
   { value: "all", label: "All types" },
   { value: "client", label: "Client projects" },

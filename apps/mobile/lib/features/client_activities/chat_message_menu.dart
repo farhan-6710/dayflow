@@ -2,23 +2,25 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/models/activity_message.dart';
-import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
-import 'package:dayflow/widgets/app_row_menu.dart';
+import 'package:dayflow/widgets/app_menu_button.dart';
 import 'package:dayflow/widgets/app_toast.dart';
+import 'package:dayflow/widgets/dropdown_row.dart';
 
 /// The three dots of a chat message: react, copy, and change or delete an
 /// own one.
 class ChatMessageMenu extends StatelessWidget {
   const ChatMessageMenu({
     super.key,
+    required this.side,
     required this.message,
     required this.onReact,
     required this.onEdit,
     required this.onDelete,
   });
 
+  final ActivitySide side;
   final ActivityMessage message;
   final ValueChanged<String> onReact;
   final VoidCallback onEdit;
@@ -43,50 +45,50 @@ class ChatMessageMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
-    return PopupMenuButton<VoidCallback>(
-      tooltip: 'Message actions',
-      icon: Icon(Icons.more_vert_rounded, color: palette.mutedForeground),
-      // Wide enough for every reaction side by side.
-      constraints: BoxConstraints.tightFor(
-        width: AppSizes.tapTarget * ActivityMessage.reactionChoices.length,
-      ),
-      onSelected: (action) => action(),
-      itemBuilder: (menuContext) => [
-        PopupMenuItem(
-          enabled: false, // Each emoji takes its own tap.
-          padding: EdgeInsets.zero,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final emoji in ActivityMessage.reactionChoices)
-                IconButton(
-                  tooltip: emoji == message.myReaction
-                      ? 'Remove $emoji'
-                      : 'React $emoji',
-                  style: IconButton.styleFrom(
-                    backgroundColor: emoji == message.myReaction
-                        ? palette.secondary
-                        : null,
-                  ),
-                  onPressed: () =>
-                      Navigator.of(menuContext)
-                          .pop<VoidCallback>(() => onReact(emoji)),
-                  icon: Text(emoji, style: const TextStyle(fontSize: 20)),
-                ),
-            ],
-          ),
+    return AppMenuButton(
+      label: 'Message actions',
+      color: context.palette.mutedForeground,
+      rows: [
+        _Reactions(mine: message.myReaction(side), onReact: onReact),
+        DropdownRow(
+          label: 'Copy',
+          icon: Icons.copy_rounded,
+          value: () => _copy(context),
         ),
-        menuRow('Copy', Icons.copy_rounded, () => _copy(context)),
-        if (message.isMine) ...[
-          menuRow('Edit', Icons.edit_outlined, onEdit),
-          menuRow(
-            'Delete',
-            Icons.delete_outline_rounded,
-            () => _confirmDelete(context),
+        if (message.isMine(side)) ...[
+          DropdownRow(label: 'Edit', icon: Icons.edit_outlined, value: onEdit),
+          DropdownRow(
+            label: 'Delete',
+            icon: Icons.delete_outline_rounded,
+            value: () => _confirmDelete(context),
+            isDanger: true,
           ),
         ],
       ],
     );
   }
+}
+
+/// The emojis on top of the menu, side by side. The own one is marked.
+class _Reactions extends StatelessWidget {
+  const _Reactions({required this.mine, required this.onReact});
+
+  final String? mine;
+  final ValueChanged<String> onReact;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    children: [
+      for (final emoji in ActivityMessage.reactionChoices)
+        IconButton(
+          tooltip: emoji == mine ? 'Remove $emoji' : 'React $emoji',
+          style: IconButton.styleFrom(
+            backgroundColor: emoji == mine ? context.palette.secondary : null,
+          ),
+          onPressed: () =>
+              Navigator.of(context).pop<VoidCallback>(() => onReact(emoji)),
+          icon: Text(emoji, style: const TextStyle(fontSize: 20)),
+        ),
+    ],
+  );
 }

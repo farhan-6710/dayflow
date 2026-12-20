@@ -1,18 +1,17 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { CircleCheck, CircleOff, Folder, Plus, Users } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 
 import DeleteProjectDialog from "@/components/projects/DeleteProjectDialog";
 import ProjectFormDialog from "@/components/projects/ProjectFormDialog";
+import ProjectStack from "@/components/projects/ProjectStack";
 import ProjectsTable from "@/components/projects/ProjectsTable";
+import RecentProjects from "@/components/projects/RecentProjects";
 import ErrorBanner from "@/components/shared/ErrorBanner";
 import PageHeader from "@/components/shared/PageHeader";
-import SummaryStats from "@/components/shared/SummaryStats";
-import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { cn } from "@/lib/utils";
 import { fetchProjects } from "@/services/projects/projectsService";
-import { newThisMonthLabel } from "@/utils/shared/newThisMonthLabel";
 
 // The list of projects
 export default function ProjectsManagementPage() {
@@ -33,21 +32,22 @@ export default function ProjectsManagementPage() {
   };
 
   const projectList = projects.data ?? [];
-  const activeCount = projectList.filter((project) => project.is_active).length;
-  const clientCount = projectList.filter((project) => project.project_for).length;
+  const activeProjects = projectList.filter((project) => project.is_active);
+  const clientCount = new Set(activeProjects.map((project) => project.project_for).filter(Boolean)).size;
+
+  // The projects that changed last, newest first
+  const recentProjects = [...projectList].sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
 
   // Render the projects page
   return (
     <>
       <PageHeader
         heading="Projects Management"
-        description="Organize your client and personal projects, with their notes and links, in one place."
-        actions={
-          <Button variant="brand" size="lg" onClick={() => setEditing("new")}>
-            <Plus aria-hidden="true" />
-            New Project
-          </Button>
+        // A blank line until the projects are there, so nothing jumps
+        description={
+          projects.data ? `${activeProjects.length} active, for ${clientCount} ${clientCount === 1 ? "client" : "clients"}` : "\u00a0"
         }
+        aside={<ProjectStack projects={recentProjects.slice(0, 4)} />}
       />
       {projects.isError && (
         <div className="mb-4">
@@ -55,23 +55,7 @@ export default function ProjectsManagementPage() {
         </div>
       )}
       {!projects.isLoadingError && (
-        <div className="grid min-w-0 grid-cols-1 gap-4">
-          <SummaryStats
-            isLoading={projects.isPending}
-            items={[
-              {
-                id: "total",
-                label: "Total Projects",
-                value: projectList.length,
-                icon: Folder,
-                art: "line",
-                trend: newThisMonthLabel(projectList),
-              },
-              { id: "active", label: "Active Projects", value: activeCount, icon: CircleCheck, art: "rings", tone: "success" },
-              { id: "inactive", label: "Inactive", value: projectList.length - activeCount, icon: CircleOff, art: "dots" },
-              { id: "client", label: "Client Projects", value: clientCount, icon: Users, art: "dots" },
-            ]}
-          />
+        <div className={cn("grid min-w-0 items-start gap-4", (projects.isPending || projectList.length > 0) && "xl:grid-cols-[minmax(0,1fr)_20rem]")}>
           <ProjectsTable
             projects={projectList}
             isLoading={projects.isPending}
@@ -79,6 +63,12 @@ export default function ProjectsManagementPage() {
             onEdit={setEditing}
             onDelete={askToDelete}
           />
+          {/* Beside the list on wide screens only, and it stays there while the list scrolls */}
+          {projectList.length > 0 && (
+            <div className="hidden min-w-0 xl:sticky xl:top-4 xl:block">
+              <RecentProjects projects={recentProjects.slice(0, 5)} />
+            </div>
+          )}
         </div>
       )}
       <AnimatePresence>

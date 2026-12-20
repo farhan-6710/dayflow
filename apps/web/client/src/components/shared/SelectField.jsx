@@ -20,7 +20,6 @@ export default function SelectField({
         options={options}
         placeholder={placeholder}
         disabled={disabled}
-        className="bg-background"
       />
     </div>
   );

@@ -16,11 +16,13 @@ import 'package:dayflow/widgets/status_chip.dart';
 class ActivityRow extends StatelessWidget {
   const ActivityRow({
     super.key,
+    required this.side,
     required this.activity,
     required this.canEdit,
     required this.onChanged,
   });
 
+  final ActivitySide side;
   final ClientActivity activity;
   final bool canEdit;
 
@@ -63,12 +65,12 @@ class ActivityRow extends StatelessWidget {
                   label: activity.status.label,
                   color: switch (activity.status) {
                     ActivityStatus.pending => palette.mutedForeground,
-                    ActivityStatus.inProgress => palette.accent,
+                    ActivityStatus.inProgress => palette.brand,
                     ActivityStatus.completed => palette.successText,
                   },
                 ),
                 Text(
-                  activityDetails(activity),
+                  activityDetails(activity, side),
                   style: AppTextStyles.caption.copyWith(
                     color: palette.mutedForeground,
                   ),
@@ -90,7 +92,7 @@ class ActivityRow extends StatelessWidget {
 }
 
 /// The small text under a title: when, the priority or venue, and who raised it.
-String activityDetails(ClientActivity activity) {
+String activityDetails(ClientActivity activity, ActivitySide side) {
   final day = DateFormatters.weekdayMonthDay(activity.date);
   final details = switch (activity) {
     ActivityTask(:final time, :final priority) =>
@@ -98,5 +100,10 @@ String activityDetails(ClientActivity activity) {
     ActivityMeeting(:final time, :final endTime, :final venue) =>
       '$day, $time to $endTime · ${venue.label}',
   };
-  return activity.isFromClient ? '$details · Raised by client' : details;
+  return [
+    // Only a list across projects names them
+    if (side.isClient && activity.projectName.isNotEmpty) activity.projectName,
+    details,
+    if (activity.isFromClient) 'Raised by ${side.isClient ? 'you' : 'client'}',
+  ].join(' · ');
 }

@@ -49,7 +49,6 @@ export default function ClientSummary({ client }) {
   return (
     <DetailsPanel
       icon={Info}
-      art="people"
       title="Client Details"
       rows={rows.map((row) => ({ ...row, value: row.value || <span className="text-muted-foreground">Not added</span> }))}
     />

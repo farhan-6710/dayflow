@@ -1,3 +1,3 @@
-/** The standard raised surface for page sections. `isolate` keeps a drawing (see Art) between it and its content. */
+/** The standard surface for page sections: nearly solid, so the waves of the page (see PageArt) only show faintly. `card-shine` draws its border and `shadow-card` lifts it slightly. `isolate` keeps a drawing (see Art) between it and its content. */
 export const panelClassName =
-  "relative isolate rounded-xl border border-border bg-card text-card-foreground";
+  "relative isolate card-shine rounded-xl bg-card/90 shadow-card backdrop-blur-sm text-card-foreground";

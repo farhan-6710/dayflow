@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/features/dashboard/projects_empty.dart';
 import 'package:dayflow/features/projects/project_detail_screen.dart';
 import 'package:dayflow/features/projects/project_icon.dart';
 import 'package:dayflow/models/project.dart';
@@ -10,8 +11,7 @@ import 'package:dayflow/widgets/app_card.dart';
 import 'package:dayflow/widgets/app_section_header.dart';
 import 'package:dayflow/widgets/two_columns.dart';
 
-/// The active projects that changed last, side by side. Takes no space when
-/// there are none.
+/// The active projects that changed last, side by side.
 class ProjectsStrip extends StatelessWidget {
   const ProjectsStrip({
     super.key,
@@ -28,8 +28,10 @@ class ProjectsStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     final recent = projects.where((project) => project.isActive).toList()
       ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    if (recent.isEmpty) {
+      return ProjectsEmpty(isFirst: projects.isEmpty, onOpenAll: onOpenAll);
+    }
     final isWide = MediaQuery.sizeOf(context).width >= TwoColumns.minWidth;
-    if (recent.isEmpty) return const SizedBox.shrink();
     return Column(
       children: [
         AppSectionHeader(
@@ -79,7 +81,7 @@ class _ProjectTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ProjectIcon(project: project, size: 34),
+                ProjectIcon(colorHex: project.colorHex, size: 34),
                 const SizedBox(height: AppSpace.sm),
                 Text(
                   project.name,

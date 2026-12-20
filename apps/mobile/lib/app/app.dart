@@ -1,16 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/app/app_opener.dart';
 import 'package:dayflow/app/app_shell.dart';
 import 'package:dayflow/app/system_bars.dart';
 import 'package:dayflow/constants/brand_manifest.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/auth/sign_in_screen.dart';
+import 'package:dayflow/features/portal/portal_gate.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/services/auth_service.dart';
+import 'package:dayflow/services/portal_store.dart';
 import 'package:dayflow/theme/app_theme.dart';
 import 'package:dayflow/widgets/app_toast.dart';
 
-/// The root widget: shows Sign in or the app, and loads or clears [data] when
+/// The root widget: shows Sign in, the workspace or the client portal, and loads or clears [data] when
 /// someone signs in or out.
 class DayFlowApp extends StatefulWidget {
   const DayFlowApp({super.key, required this.data});
@@ -34,6 +37,7 @@ class _DayFlowAppState extends State<DayFlowApp> {
     _userId == null ? widget.data.clear() : widget.data.start();
     api.session.addListener(_onSession);
     authLinkMessage.addListener(_showLinkMessage);
+    portal.addListener(_closePages);
     // The app may have been opened by the link itself
     WidgetsBinding.instance.addPostFrameCallback((_) => _showLinkMessage());
     // Back in front: load again, which also picks up changes made on web
@@ -48,6 +52,7 @@ class _DayFlowAppState extends State<DayFlowApp> {
   void dispose() {
     api.session.removeListener(_onSession);
     authLinkMessage.removeListener(_showLinkMessage);
+    portal.removeListener(_closePages);
     _lifecycle.dispose();
     widget.data.dispose();
     super.dispose();
@@ -62,9 +67,12 @@ class _DayFlowAppState extends State<DayFlowApp> {
     setState(() => _userId = session?.userId);
     widget.data.clear();
     if (session != null) return widget.data.start();
-    // Signed out, or the login ended: close the pages on top of Sign in
-    _navigator.currentState?.popUntil((route) => route.isFirst);
+    _closePages();
   }
+
+  /// Signed out, or on the other side of the app: nothing stays on top.
+  void _closePages() =>
+      _navigator.currentState?.popUntil((route) => route.isFirst);
 
   /// Says how a Google sign-in or email link went.
   void _showLinkMessage() {
@@ -75,23 +83,33 @@ class _DayFlowAppState extends State<DayFlowApp> {
     authLinkMessage.value = null;
   }
 
+  Widget _home() {
+    if (_userId == null) return const SignInScreen();
+    return switch (portal.value) {
+      AppPortal.workspace => const AppShell(),
+      // A new key starts again when another person signs in
+      AppPortal.client => PortalGate(key: ValueKey(_userId)),
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     // Above MaterialApp, so sheets, dialogs and pushed pages reach the data
     return AppDataScope(
       data: widget.data,
-      child: ValueListenableBuilder(
-        valueListenable: widget.data.themeMode,
-        builder: (context, themeMode, _) => MaterialApp(
+      child: ListenableBuilder(
+        listenable: Listenable.merge([widget.data.themeMode, portal]),
+        builder: (context, _) => MaterialApp(
           navigatorKey: _navigator,
           title: BrandManifest.name,
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
-          themeMode: themeMode,
-          builder: (context, child) =>
-              SystemBars(child: child ?? const SizedBox.shrink()),
-          home: _userId == null ? const SignInScreen() : const AppShell(),
+          themeMode: widget.data.themeMode.value,
+          builder: (context, child) => SystemBars(
+            child: AppOpener(child: child ?? const SizedBox.shrink()),
+          ),
+          home: _home(),
         ),
       ),
     );

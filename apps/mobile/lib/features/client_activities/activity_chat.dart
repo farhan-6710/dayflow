@@ -13,10 +13,12 @@ import 'package:dayflow/widgets/save_with_toast.dart';
 class ActivityChat extends StatefulWidget {
   const ActivityChat({
     super.key,
+    required this.side,
     required this.projectId,
     required this.canEdit,
   });
 
+  final ActivitySide side;
   final String projectId;
   final bool canEdit;
 
@@ -52,7 +54,6 @@ class _ActivityChatState extends State<ActivityChat> {
     super.dispose();
   }
 
-  /// Adds a message, or replaces its older version.
   void _show(ActivityMessage message) {
     final known = _messages.data;
     if (known != null) _messages.setData(withMessage(known, message));
@@ -63,13 +64,12 @@ class _ActivityChatState extends State<ActivityChat> {
     if (rest != null) _messages.setData(rest);
   }
 
-  /// Sends a new message, or saves the one being edited.
   Future<bool> _send(String text) async {
     final editing = _editing;
     final sent = await saveWithToast(context, () async {
       _show(
         await (editing == null
-            ? createMessage(widget.projectId, text)
+            ? createMessage(widget.side, widget.projectId, text)
             : updateMessage(editing.id, text)),
       );
     });
@@ -77,11 +77,10 @@ class _ActivityChatState extends State<ActivityChat> {
     return sent;
   }
 
-  /// Choosing the same emoji again takes it back.
   Future<void> _react(ActivityMessage message, String emoji) =>
       saveWithToast(context, () async {
-        final next = message.myReaction == emoji ? null : emoji;
-        _show(await reactToMessage(message.id, next));
+        final next = message.myReaction(widget.side) == emoji ? null : emoji;
+        _show(await reactToMessage(widget.side, message.id, next));
       });
 
   Future<void> _delete(ActivityMessage message) async {
@@ -98,6 +97,7 @@ class _ActivityChatState extends State<ActivityChat> {
         LoadView(
           queries: [_messages],
           builder: (context) => ChatMessageList(
+            side: widget.side,
             messages: _messages.data!,
             canEdit: widget.canEdit,
             onReact: _react,

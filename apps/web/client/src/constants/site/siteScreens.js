@@ -36,7 +36,7 @@ export const SITE_SCREENS = {
   reminders: {
     id: "reminders",
     label: "Reminders",
-    alt: `${BRAND_NAME} daily reminders, each with its next time and repeat days`,
+    alt: `${BRAND_NAME} reminders, each with its next time and repeat days. In the app they ring on your phone`,
     ...screenImages("reminders"),
   },
 };

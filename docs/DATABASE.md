@@ -28,7 +28,8 @@ df_profiles            one row per user, with their settings
 | `raised_by` | Who added an activity: `workspace` or `client` |
 | `portal_enabled` | The "Portal access" switch of a client |
 | `auth_user_id` | The client's own login, set on their first visit |
-| `color_hex` | The project's colour. The app shows its nearest theme colour |
+| `remind_on` | The date of a reminder that rings once. Empty means it repeats on `days_of_week` |
+| `color_hex` | The colour of a project or a client, chosen from `avatarColors.js`. `#2e2e2e` (charcoal) shows as the `primary` colour, so it follows light and dark mode |
 
 Times are text such as `"10:00 AM"`. Note images are in the Storage bucket `note-images`.
 
@@ -49,7 +50,8 @@ A new database runs these in order:
 
 Only when the owner asks.
 
-1. Write the next file, `005_<what_it_does>.sql`. Never edit a file that has run.
-2. Look at the current state first, then run it with the Supabase connector (`apply_migration`, project `woitixlwfncszdmapqll`).
-3. Check that the change is there. After a timeout, check before trying again.
-4. Update this page.
+1. Change the files above, so a new database is right from the start. Add no new file for a change.
+2. Write a separate SQL script that brings the live database to the same state. It is not kept in the repository.
+3. Look at the current state first. Then the owner runs the script, in the Supabase SQL editor (project `woitixlwfncszdmapqll`).
+4. Check that the change is there. After a timeout, check before trying again.
+5. Update this page.

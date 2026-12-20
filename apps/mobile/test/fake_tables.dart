@@ -15,6 +15,12 @@ class FakeTables {
   final _tables = sampleRows();
   int _nextId = 0;
 
+  void clear() {
+    for (final rows in _tables.values) {
+      rows.clear();
+    }
+  }
+
   /// What every list path does: read (with filters), add, order, change and
   /// delete.
   http.Response answer(
@@ -86,6 +92,18 @@ class FakeTables {
     }
     return jsonAnswer(row);
   }
+
+  /// One project, shared with the user by a freelancer.
+  List<Json> portalProjects() => [
+    for (final row in _tables['/projects']!)
+      if (row['id'] == 'p2')
+        {
+          'id': row['id'],
+          'name': row['name'],
+          'color_hex': row['color_hex'],
+          'provider_name': 'Asha',
+        },
+  ];
 
   Json activities(String? projectId) => {
     for (final kind in ['tasks', 'meetings'])

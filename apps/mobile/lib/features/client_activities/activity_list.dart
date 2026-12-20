@@ -4,15 +4,17 @@ import 'package:dayflow/features/client_activities/activity_row.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/widgets/section_empty.dart';
 
-/// The tasks or the meetings of a project, earliest first.
+/// Tasks or meetings, earliest first.
 class ActivityList extends StatelessWidget {
   const ActivityList({
     super.key,
+    required this.side,
     required this.activities,
     required this.canEdit,
     required this.onChanged,
   });
 
+  final ActivitySide side;
   final Iterable<ClientActivity> activities;
   final bool canEdit;
 
@@ -35,8 +37,10 @@ class ActivityList extends StatelessWidget {
           if (index > 0) const Divider(),
           ActivityRow(
             key: ValueKey(activity.id),
+            side: side,
             activity: activity,
-            canEdit: canEdit,
+            // A client only changes what they raised themselves
+            canEdit: canEdit && (!side.isClient || activity.isFromClient),
             onChanged: onChanged,
           ),
         ],

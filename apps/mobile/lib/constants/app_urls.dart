@@ -25,6 +25,7 @@ abstract final class AppUrls {
       '${BrandManifest.siteUrl}/auth/desktop-oauth-bridge';
 
   /// The web's forgot-password form. The reset finishes there, in one browser.
-  static const forgotPassword =
-      '${BrandManifest.siteUrl}/workspace/auth?form-type=forgot-password';
+  static String forgotPassword({required bool isClient}) =>
+      '${BrandManifest.siteUrl}/${isClient ? 'client-portal' : 'workspace'}'
+      '/auth?form-type=forgot-password';
 }

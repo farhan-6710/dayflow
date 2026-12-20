@@ -1,3 +1,4 @@
+import ColorPicker from "@/components/shared/ColorPicker";
 import TextField from "@/components/shared/TextField";
 import { Switch } from "@/components/ui/switch";
 
@@ -64,6 +65,7 @@ export default function ClientFormFields({ form, onChange, disabled, isNew, lose
         onChange={(websiteUrl) => onChange({ ...form, websiteUrl })}
         disabled={disabled}
       />
+      <ColorPicker value={form.color} onChange={(color) => onChange({ ...form, color })} />
       {!isNew && (
         <div className="flex min-h-10 items-center justify-between gap-4">
           <label htmlFor="client-active" className="text-sm">

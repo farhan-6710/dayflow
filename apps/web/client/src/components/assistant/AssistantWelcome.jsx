@@ -7,11 +7,11 @@ export default function AssistantWelcome({ name, onAsk }) {
   return (
     <div className="relative flex flex-1 flex-col">
       <div className="relative z-10 flex flex-col items-center px-6 pt-8 text-center">
-        <span className="grid size-20 animate-message-in place-items-center rounded-3xl border border-border bg-card text-chart-1 shadow-md">
+        <span className="grid size-20 animate-message-in place-items-center rounded-3xl border border-border bg-card text-chart-1">
           <AssistantMark className="size-11" active />
         </span>
         <h2 className="mt-6 text-3xl leading-tight">
-          Hello, <span className="text-brand-text">{name || "there"}!</span>
+          Hello, <span className="text-brand-gradient">{name || "there"}!</span>
         </h2>
         <p className="mt-2 max-w-[19rem] text-sm leading-relaxed text-muted-foreground">
           I'm {ASSISTANT_NAME}, your {BRAND_NAME} assistant. Ask me anything about your workspace, tasks, projects or how to get started!

@@ -55,7 +55,7 @@ export default function TaskCompletionChart({ isLoading, tasks }) {
               value={primaryMonth}
               onChange={setPrimaryMonth}
               options={monthOptions}
-              className="w-36 bg-card"
+              className="w-36"
             />
             <span className="text-sm text-muted-foreground">vs</span>
             <OptionDropdown
@@ -63,7 +63,7 @@ export default function TaskCompletionChart({ isLoading, tasks }) {
               value={compareMonth}
               onChange={setCompareMonth}
               options={monthOptions}
-              className="w-36 bg-card"
+              className="w-36"
             />
           </div>
         </div>

@@ -18,10 +18,10 @@ export default function PageOutlet({ sidebarConfig }) {
       id="main-content"
       ref={mainRef}
       tabIndex={-1}
-      className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain outline-none"
+      className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain outline-none"
     >
       <Suspense fallback={null}>
-        <div key={pathname} className="mx-auto w-full max-w-7xl px-4 py-6 md:px-6 lg:px-8 lg:py-8">
+        <div key={pathname} className="mx-auto w-full max-w-[88rem] px-3 pt-3 pb-6 lg:px-4 lg:pt-4">
           {/* No room in the header on phones, so the trail sits above the page. */}
           <Breadcrumbs nav={sidebarConfig.nav} homeLink={sidebarConfig.homeLink} className="mb-3 md:hidden" />
           <Outlet />

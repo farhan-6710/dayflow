@@ -8,15 +8,20 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.background,
     required this.foreground,
     required this.card,
+    required this.raised,
+    required this.field,
     required this.primary,
     required this.primaryForeground,
     required this.secondary,
     required this.mutedForeground,
     required this.border,
-    required this.accent,
-    required this.onAccent,
-    required this.accentText,
-    required this.accentSoft,
+    required this.shine,
+    required this.shadow,
+    required this.brand,
+    required this.onBrand,
+    required this.brandText,
+    required this.brandTextEnd,
+    required this.brandSoft,
     required this.success,
     required this.successText,
     required this.destructive,
@@ -31,7 +36,11 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// Cards, sheets, menus, dialogs and the bottom bar.
   final Color card;
 
-  /// Main buttons and chosen weekdays.
+  /// The face of quiet buttons and menus, and the inside of a text field.
+  final Color raised;
+  final Color field;
+
+  /// Main buttons, chosen weekdays and the icon of what is up next.
   final Color primary;
   final Color primaryForeground;
 
@@ -42,17 +51,24 @@ class AppPalette extends ThemeExtension<AppPalette> {
   final Color mutedForeground;
   final Color border;
 
-  /// The brand coral: the open page, the `+`. The same in both themes.
-  final Color accent;
+  /// The light on the edge of a card, and the shadow under it.
+  final Color shine;
+  final Color shadow;
 
-  /// Text and icons on `accent`. White is too faint there.
-  final Color onAccent;
+  /// Our orange: the chosen day, the `+`. The same in both themes.
+  final Color brand;
 
-  /// Coral that reads as small text.
-  final Color accentText;
+  /// Text and icons on `brand`.
+  final Color onBrand;
 
-  /// A coral tint. Only behind a chip.
-  final Color accentSoft;
+  /// Orange that reads as small text.
+  final Color brandText;
+
+  /// Where large text in the orange gradient ends (`BrandText`).
+  final Color brandTextEnd;
+
+  /// An orange tint. Only behind a chip.
+  final Color brandSoft;
   final Color success;
 
   /// Green that reads as small text and dots.
@@ -72,15 +88,20 @@ class AppPalette extends ThemeExtension<AppPalette> {
       background: mix(background, other.background),
       foreground: mix(foreground, other.foreground),
       card: mix(card, other.card),
+      raised: mix(raised, other.raised),
+      field: mix(field, other.field),
       primary: mix(primary, other.primary),
       primaryForeground: mix(primaryForeground, other.primaryForeground),
       secondary: mix(secondary, other.secondary),
       mutedForeground: mix(mutedForeground, other.mutedForeground),
       border: mix(border, other.border),
-      accent: mix(accent, other.accent),
-      onAccent: mix(onAccent, other.onAccent),
-      accentText: mix(accentText, other.accentText),
-      accentSoft: mix(accentSoft, other.accentSoft),
+      shine: mix(shine, other.shine),
+      shadow: mix(shadow, other.shadow),
+      brand: mix(brand, other.brand),
+      onBrand: mix(onBrand, other.onBrand),
+      brandText: mix(brandText, other.brandText),
+      brandTextEnd: mix(brandTextEnd, other.brandTextEnd),
+      brandSoft: mix(brandSoft, other.brandSoft),
       success: mix(success, other.success),
       successText: mix(successText, other.successText),
       destructive: mix(destructive, other.destructive),

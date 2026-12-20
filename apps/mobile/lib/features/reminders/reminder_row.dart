@@ -10,7 +10,8 @@ import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/soft_chip.dart';
 
-/// One reminder in the list: icon, title, description, next time and repeat days.
+/// One reminder in the list: icon, title, description, next time, and its
+/// repeat days or "One time".
 class ReminderRow extends StatelessWidget {
   const ReminderRow({super.key, required this.reminder});
 
@@ -75,7 +76,15 @@ class ReminderRow extends StatelessWidget {
               ),
             ),
           const SizedBox(height: AppSpace.sm),
-          WeekdayChips(days: reminder.days),
+          if (reminder.remindOn == null)
+            WeekdayChips(days: reminder.days)
+          else
+            Text(
+              'One time',
+              style: AppTextStyles.bodySmall.copyWith(
+                color: palette.mutedForeground,
+              ),
+            ),
         ],
       ),
     );

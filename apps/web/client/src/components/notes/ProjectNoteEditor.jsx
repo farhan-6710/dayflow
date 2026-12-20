@@ -6,6 +6,7 @@ import NoteEditorToolbar from "@/components/notes/NoteEditorToolbar";
 import NoteMarkdownSource from "@/components/notes/NoteMarkdownSource";
 import NotePreviewEditor from "@/components/notes/NotePreviewEditor";
 import Reveal from "@/components/shared/Reveal";
+import TabReveal from "@/components/shared/TabReveal";
 import { DEFAULT_NOTE_MODE } from "@/constants/notes/noteEditor";
 import { buildProjectNotePath } from "@/constants/routes/workspaceRoutes";
 import { panelClassName } from "@/constants/shared/layoutStyles";
@@ -90,11 +91,13 @@ export default function ProjectNoteEditor({ note, project }) {
             className="w-full min-w-0 bg-transparent font-heading text-4xl leading-tight outline-none placeholder:text-muted-foreground/60"
           />
           {/* Only one view is open at a time. Both edit the same text */}
-          {mode === "markdown" ? (
-            <NoteMarkdownSource value={body} editable={project.is_active} onChange={setBody} />
-          ) : (
-            <NotePreviewEditor value={body} editable={project.is_active} onChange={setBody} />
-          )}
+          <TabReveal tab={mode} className="flex flex-1 flex-col">
+            {mode === "markdown" ? (
+              <NoteMarkdownSource value={body} editable={project.is_active} onChange={setBody} />
+            ) : (
+              <NotePreviewEditor value={body} editable={project.is_active} onChange={setBody} />
+            )}
+          </TabReveal>
         </div>
       </form>
     </Reveal>

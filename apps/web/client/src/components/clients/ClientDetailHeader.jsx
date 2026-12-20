@@ -4,6 +4,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router";
 import { AnimatePresence } from "framer-motion";
 
+import ClientChip from "@/components/clients/ClientChip";
 import ClientFormDialog from "@/components/clients/ClientFormDialog";
 import DeleteClientDialog from "@/components/clients/DeleteClientDialog";
 import { WORKSPACE_CLIENTS_MANAGEMENT_PATH } from "@/constants/routes/workspaceRoutes";
@@ -27,11 +28,7 @@ export default function ClientDetailHeader({ client }) {
   return (
     <>
       <PageHeader
-        leading={
-          <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-full bg-primary text-2xl text-primary-foreground">
-            {client.company_name.charAt(0).toUpperCase()}
-          </span>
-        }
+        leading={<ClientChip client={client} className="size-14 text-2xl" />}
         heading={<span className="break-words">{client.company_name}</span>}
         description={
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">

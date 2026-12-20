@@ -3,7 +3,6 @@ import { Link, Navigate, useSearchParams } from "react-router";
 
 import AuthShellLayout from "@/components/auth/AuthShellLayout";
 import CheckInbox from "@/components/auth/CheckInbox";
-import DemoAccountDialog from "@/components/auth/DemoAccountDialog";
 import ForgotPasswordForm from "@/components/auth/ForgotPasswordForm";
 import LoginForm from "@/components/auth/LoginForm";
 import ResetPasswordForm from "@/components/auth/ResetPasswordForm";
@@ -60,7 +59,6 @@ export default function AuthScreen({ config }) {
 
   return (
     <AuthShellLayout config={config}>
-      {isLogin && <DemoAccountDialog description={config.demoDescription} />}
       {isInboxCheck && <CheckInbox email={inboxEmail} onChangeEmail={() => setInboxEmail(null)} />}
       {!isInboxCheck && (
         <header className="mb-6">
@@ -72,7 +70,7 @@ export default function AuthScreen({ config }) {
       {isReset && <ResetPasswordForm homePath={config.homePath} />}
       {isForgot && <ForgotPasswordForm authPath={config.authPath} />}
       {isSignup && !isInboxCheck && <SignupForm homePath={config.homePath} onConfirmationSent={setInboxEmail} />}
-      {isLogin && <LoginForm authPath={config.authPath} homePath={config.homePath} />}
+      {isLogin && <LoginForm authPath={config.authPath} homePath={config.homePath} demoDescription={config.demoDescription} />}
 
       {(isLogin || isSignup) && (
         <p className="mt-6 text-center text-sm text-muted-foreground">

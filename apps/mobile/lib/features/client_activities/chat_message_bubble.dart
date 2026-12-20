@@ -8,11 +8,12 @@ import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
 
-/// One chat message: own ones on the right, the client's on the left,
+/// One chat message: own ones on the right, the other person's on the left,
 /// with its reactions underneath and the three dots beside it.
 class ChatMessageBubble extends StatelessWidget {
   const ChatMessageBubble({
     super.key,
+    required this.side,
     required this.message,
     required this.canEdit,
     required this.onReact,
@@ -20,6 +21,7 @@ class ChatMessageBubble extends StatelessWidget {
     required this.onDelete,
   });
 
+  final ActivitySide side;
   final ActivityMessage message;
   final bool canEdit;
   final ValueChanged<String> onReact;
@@ -31,8 +33,8 @@ class ChatMessageBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final isMine = message.isMine;
-    final ink = isMine ? palette.onAccent : palette.foreground;
+    final isMine = message.isMine(side);
+    final ink = isMine ? palette.onBrand : palette.foreground;
     final sent = message.sentAt;
     final when =
         '${message.isEdited ? 'Edited · ' : ''}'
@@ -56,7 +58,7 @@ class ChatMessageBubble extends StatelessWidget {
                     vertical: AppSpace.sm,
                   ),
                   decoration: BoxDecoration(
-                    color: isMine ? palette.accent : palette.secondary,
+                    color: isMine ? palette.brand : palette.secondary,
                     borderRadius: BorderRadius.circular(AppRadius.control),
                   ),
                   child: Column(
@@ -66,7 +68,7 @@ class ChatMessageBubble extends StatelessWidget {
                       Text(
                         message.body,
                         semanticsLabel:
-                            '${isMine ? 'You' : 'Client'}: ${message.body}',
+                            '${isMine ? 'You' : 'The ${side.other}'}: ${message.body}',
                         style: AppTextStyles.body.copyWith(color: ink),
                       ),
                       Text(
@@ -86,6 +88,7 @@ class ChatMessageBubble extends StatelessWidget {
           ),
           if (canEdit)
             ChatMessageMenu(
+              side: side,
               message: message,
               onReact: onReact,
               onEdit: onEdit,

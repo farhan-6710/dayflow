@@ -1,7 +1,6 @@
 import {
   BarChart3,
   Bell,
-  CalendarClock,
   FolderKanban,
   LayoutDashboard,
   ListTodo,
@@ -15,7 +14,6 @@ export const shellNavIcons = {
   tasks: ListTodo,
   projects: FolderKanban,
   clients: Users,
-  reminders: CalendarClock,
   notifications: Bell,
   analytics: BarChart3,
   account: UserRound,

@@ -71,4 +71,32 @@ void main() {
     await scrollTo(tester, find.text('Water plants').last);
     expect(find.text('Water plants').hitTestable(), findsOneWidget);
   });
+
+  testWidgets('a one-time reminder needs a date, and then shows it', (
+    tester,
+  ) async {
+    await start(tester, 'Reminders');
+    await tester.tap(find.bySemanticsLabel('New reminder').hitTestable());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('One time'));
+    await tester.pumpAndSettle();
+    expect(find.text('Repeat on'), findsNothing);
+    expect(find.text('Turn off for now'), findsNothing);
+    await fillSheetAndSave(tester, ['Wish happy new year']);
+    expect(find.text('Date is required'), findsOneWidget);
+
+    await tester.tap(find.text('Choose a date'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Next month').hitTestable());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('15').hitTestable());
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Reminder added'), findsOneWidget);
+    // The toast may cover the row, so only check that it is there
+    expect(find.text('One time'), findsOneWidget);
+    expect(find.text('Wish happy new year'), findsWidgets);
+  });
 }

@@ -1,11 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_motion.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/surfaces.dart';
+import 'package:dayflow/widgets/underline_tab.dart';
 
-/// Section tabs on a divider line, like the web's `UnderlineTabs`. The row
-/// scrolls sideways when the labels don't fit.
+/// Section tabs on a divider line, like the web's `UnderlineTabs`. The line of
+/// the selected tab slides along. The row scrolls sideways when the labels
+/// don't fit.
 class UnderlineTabs extends StatelessWidget {
   const UnderlineTabs({
     super.key,
@@ -20,71 +24,61 @@ class UnderlineTabs extends StatelessWidget {
   final int selected;
   final ValueChanged<int> onSelect;
 
+  /// As wide as its label, measured so the line knows where to go.
+  static double _widthOf(BuildContext context, String label) {
+    final text = TextPainter(
+      text: TextSpan(
+        text: label,
+        style: DefaultTextStyle.of(context).style.merge(AppTextStyles.label),
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final width = text.width.ceilToDouble() + AppSpace.md * 2;
+    text.dispose();
+    return width;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
+    final widths = [for (final label in labels) _widthOf(context, label)];
     // Full width, so the divider line spans its card or page.
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: palette.border)),
+        border: Border(bottom: BorderSide(color: context.palette.border)),
       ),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        child: Row(
+        child: Stack(
           children: [
-            for (final (index, label) in labels.indexed)
-              _Tab(
-                label: label,
-                selected: index == selected,
-                onTap: () => onSelect(index),
+            Row(
+              children: [
+                for (final (index, label) in labels.indexed)
+                  UnderlineTab(
+                    label: label,
+                    width: widths[index],
+                    selected: index == selected,
+                    onTap: () => onSelect(index),
+                  ),
+              ],
+            ),
+            AnimatedPositioned(
+              duration: AppMotion.slideOf(context),
+              curve: AppMotion.slideCurve,
+              left: widths.take(selected).fold<double>(0, (sum, w) => sum + w),
+              width: widths[selected],
+              bottom: 0,
+              height: 2,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: brandGradient,
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
+                ),
               ),
+            ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Tab extends StatelessWidget {
-  const _Tab({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.palette;
-    return Semantics(
-      button: true,
-      selected: selected,
-      excludeSemantics: true,
-      label: label,
-      child: InkWell(
-        onTap: onTap,
-        child: Container(
-          height: AppSizes.tapTarget,
-          padding: const EdgeInsets.symmetric(horizontal: AppSpace.md),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(
-                width: 2,
-                color: selected ? palette.foreground : Colors.transparent,
-              ),
-            ),
-          ),
-          child: Text(
-            label,
-            style: AppTextStyles.label.copyWith(
-              color: selected ? palette.foreground : palette.mutedForeground,
-            ),
-          ),
         ),
       ),
     );

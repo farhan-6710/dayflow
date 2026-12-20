@@ -37,17 +37,10 @@ export const API_URL = {
   REORDER_TODOS: { url: `${BASE}/todos/order`, type: REQUEST_TYPE.PUT },
   DELETE_TODO: { url: `${BASE}/todos`, type: REQUEST_TYPE.DELETE },
 
-  // Reminders
-  GET_REMINDERS: { url: `${BASE}/reminders`, type: REQUEST_TYPE.GET },
-  CREATE_REMINDER: { url: `${BASE}/reminders`, type: REQUEST_TYPE.POST },
-  UPDATE_REMINDER: { url: `${BASE}/reminders`, type: REQUEST_TYPE.PUT },
-  DELETE_REMINDER: { url: `${BASE}/reminders`, type: REQUEST_TYPE.DELETE },
 
   // Notifications
   GET_NOTIFICATIONS: { url: `${BASE}/notifications`, type: REQUEST_TYPE.GET },
   GET_NOTIFICATIONS_COUNT: { url: `${BASE}/notifications/count`, type: REQUEST_TYPE.GET },
-  GET_REMINDER_SENT: { url: `${BASE}/notifications/reminder-sent`, type: REQUEST_TYPE.GET },
-  CREATE_NOTIFICATION: { url: `${BASE}/notifications`, type: REQUEST_TYPE.POST },
   MARK_NOTIFICATION_READ: { url: `${BASE}/notifications`, type: REQUEST_TYPE.PATCH },
 
   // Clients. Portal access is at /clients/:id/portal-access

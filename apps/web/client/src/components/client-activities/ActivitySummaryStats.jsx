@@ -15,10 +15,10 @@ export default function ActivitySummaryStats({ activities }) {
     <SummaryStats
       isLoading={!activities}
       items={[
-        { id: "open", label: "Open Tasks", value: openTasks.length, icon: ListTodo, art: "bars", tone: "brand" },
-        { id: "completed", label: "Completed Tasks", value: tasks.length - openTasks.length, icon: CircleCheck, art: "rings", tone: "success" },
-        { id: "open-meetings", label: "Open Meetings", value: openMeetings.length, icon: Calendar, art: "bars", tone: "brand" },
-        { id: "held", label: "Completed Meetings", value: meetings.length - openMeetings.length, icon: CalendarCheck, art: "rings", tone: "success" },
+        { id: "open", label: "Open Tasks", value: openTasks.length, icon: ListTodo, tone: "brand" },
+        { id: "completed", label: "Completed Tasks", value: tasks.length - openTasks.length, icon: CircleCheck, tone: "success" },
+        { id: "open-meetings", label: "Open Meetings", value: openMeetings.length, icon: Calendar, tone: "brand" },
+        { id: "held", label: "Completed Meetings", value: meetings.length - openMeetings.length, icon: CalendarCheck, tone: "success" },
       ]}
     />
   );

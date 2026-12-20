@@ -2,41 +2,55 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/theme/app_palette.dart';
 
-/// The values of both themes, from shared/brand/theme.json. There the coral is
-/// called `brand` (`accent` here), `brand-foreground` (`onAccent`), `brand-text`
-/// and `brand-soft`. This is the only file with theme hex values.
+/// The values of both themes, from shared/brand/theme.json, where the names are
+/// the same (`onBrand` is `brand-foreground` there). This is the only file with
+/// theme hex values.
 abstract final class AppColors {
+  /// Our orange, the same in both themes, and where its gradient ends.
+  static const brand = Color(0xFFB95836);
+  static const amber = Color(0xFFE9A15B);
+
   static const light = AppPalette(
     background: Color(0xFFE9E4D8),
     foreground: Color(0xFF1E1E1E),
     card: Color(0xFFF4EFE4),
+    raised: Color(0xFFF0ECE2),
+    field: Color(0xFFE9E4D8),
     primary: Color(0xFF2E2E2E),
     primaryForeground: Color(0xFFE6E4D7),
     secondary: Color(0xFFD8D2C4),
     mutedForeground: Color(0xFF5E5A52),
     border: Color(0xFFD2CBBB),
-    accent: Color(0xFFF26A4B),
-    onAccent: Color(0xFF1E1E1E),
-    accentText: Color(0xFFA83F0E),
-    accentSoft: Color(0xFFF8DFD0),
+    shine: Color(0xB3FFFFFF),
+    shadow: Color(0x14000000),
+    brand: brand,
+    onBrand: Color(0xFFFFFFFF),
+    brandText: Color(0xFF9C4526),
+    brandTextEnd: brand,
+    brandSoft: Color(0xFFF5DFD4),
     success: Color(0xFF21763C),
     successText: Color(0xFF0B5D2A),
     destructive: Color(0xFFDC2626),
   );
 
   static const dark = AppPalette(
-    background: Color(0xFF141414),
+    background: Color(0xFF0B0B0B),
     foreground: Color(0xFFE8E3DA),
-    card: Color(0xFF1C1C1C),
+    card: Color(0xFF141414),
+    raised: Color(0xFF1C1C1C),
+    field: Color(0xFF1B1B1B),
     primary: Color(0xFFD1CFC0),
     primaryForeground: Color(0xFF363636),
     secondary: Color(0xFF2A2A2A),
     mutedForeground: Color(0xFF8E8A83),
     border: Color(0xFF2C2C2C),
-    accent: Color(0xFFF26A4B),
-    onAccent: Color(0xFF1E1E1E),
-    accentText: Color(0xFFF26A4B),
-    accentSoft: Color(0xFF3A2A23),
+    shine: Color(0x52E8E3DA),
+    shadow: Color(0xCC000000),
+    brand: brand,
+    onBrand: Color(0xFFFFFFFF),
+    brandText: Color(0xFFCF6F4C),
+    brandTextEnd: amber,
+    brandSoft: Color(0xFF2A1C16),
     success: Color(0xFF3A714B),
     successText: Color(0xFF88C999),
     destructive: Color(0xFFEF4444),

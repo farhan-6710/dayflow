@@ -61,9 +61,10 @@ Every address needs `Authorization: Bearer <token>`, except the first two rows.
 | `GET /auth/user` · `POST /auth/logout` · `PUT /auth/password`, `/auth/email` | The own login |
 | `/profile`, `/profile/settings` | `GET`, `PUT` |
 | `/tasks`, `/todos`, `/projects`, `/notes` | `GET`, `POST`, `PUT /:id`, `DELETE /:id`, `PUT /order`. Also `PATCH /todos/:id` and `/projects/:id` for the status, `GET /projects/:id` and `/notes/:id` |
-| `/reminders`, `/project-links`, `/note-links`, `/client-messages` | `GET`, `POST`, `PUT /:id`, `DELETE /:id` |
+| `/reminders` (only the mobile app) | `GET`, `POST`, `PUT /:id`, `DELETE /:id` |
+| `/project-links`, `/note-links`, `/client-messages` | `GET`, `POST`, `PUT /:id`, `DELETE /:id` |
 | `/clients` | The same, plus `GET /:id` and `PUT` / `DELETE /:id/portal-access` |
-| `/notifications` | `GET` unread, `POST`, `PATCH /:id` read, `GET /count`, `GET /reminder-sent` |
+| `/notifications` | `GET` unread, `PATCH /:id` read, `GET /count` |
 | `/activities` | `GET ?project_id=` or `?client_id=`, `GET /open-count` |
 | `/activities/tasks`, `/activities/meetings` | `POST`, `PUT /:id`, `PATCH /:id` status, `DELETE /:id`, `GET /activities/meetings/:id` |
 | `/activities/messages` | `GET ?project_id=`, `POST`, `PUT /:id`, `PUT /:id/reaction`, `DELETE /:id` |
@@ -103,4 +104,3 @@ These are on the Supabase allow list. Do not change them.
 - `constants/brand/brandManifest.js` and `vite.config.js` fill the page title, icons and share texts from `brand_manifest.js`. When the site address changes, also edit `VITE_APP_ORIGIN`, `public/robots.txt` and `public/sitemap.xml`.
 - `@floating-ui/dom` and `@tiptap/pm` are not imported by our code, but the note editor needs them. `serde_json` must stay in `Cargo.toml`.
 - The completion chart uses a task's `updated_at`, because no column says when it was completed.
-- Reminder alerts on web run in the browser, while a workspace tab is open.

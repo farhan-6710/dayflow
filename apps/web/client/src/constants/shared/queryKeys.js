@@ -6,7 +6,6 @@ export const QUERY_KEYS = {
 
   TODOS: ["todos"],
 
-  REMINDERS: ["reminders"],
 
   NOTIFICATIONS: ["notifications"],
   NOTIFICATIONS_COUNT: ["notifications", "count"],

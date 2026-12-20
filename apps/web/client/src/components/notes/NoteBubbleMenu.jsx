@@ -32,7 +32,7 @@ export default function NoteBubbleMenu({ editor }) {
     <BubbleMenu
       editor={editor}
       options={{ placement: "top", offset: 8, onHide: () => setEditingLink(false) }}
-      className="z-50 flex items-center gap-0.5 rounded-lg border border-border bg-popover p-1 font-sans text-popover-foreground shadow-md"
+      className="z-50 flex items-center gap-0.5 btn-3d-popup rounded-md p-1 font-sans text-popover-foreground"
     >
       {editingLink ? (
         <NoteLinkInput editor={editor} onDone={() => setEditingLink(false)} />

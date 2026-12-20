@@ -1,6 +1,7 @@
 import { PanelWaves } from "@/components/shared/Art";
 import Phantom from "@/components/shared/Phantom";
 import Reveal from "@/components/shared/Reveal";
+import TabReveal from "@/components/shared/TabReveal";
 import TaskStatusLegend from "@/components/tasks/TaskStatusLegend";
 import TasksCalendarToolbar from "@/components/tasks/TasksCalendarToolbar";
 import TasksDayView from "@/components/tasks/TasksDayView";
@@ -30,32 +31,34 @@ export default function TasksCalendar({ isLoading, calendar, tasksByDate, onAddA
           onNext={calendar.goNext}
           onToday={calendar.goToday}
         />
-        {calendar.view === "month" && (
-          <TasksMonthView
-            month={calendar.cursorDate}
-            selectedDate={calendar.selectedDate}
-            tasksByDate={tasksByDate}
-            onSelectDate={calendar.selectDate}
-          />
-        )}
-        {calendar.view === "week" && (
-          <TasksWeekView
-            cursor={calendar.cursorDate}
-            selectedDate={calendar.selectedDate}
-            tasksByDate={tasksByDate}
-            onSelectDate={calendar.selectDate}
-            onAddAt={onAddAt}
-            onOpenTask={onOpenTask}
-          />
-        )}
-        {calendar.view === "day" && (
-          <TasksDayView
-            date={calendar.selectedDate}
-            tasks={tasksByDate.get(serializeDateValue(calendar.selectedDate)) ?? []}
-            onAddAt={onAddAt}
-            onOpenTask={onOpenTask}
-          />
-        )}
+        <TabReveal tab={calendar.view} className="flex min-h-0 flex-1 flex-col">
+          {calendar.view === "month" && (
+            <TasksMonthView
+              month={calendar.cursorDate}
+              selectedDate={calendar.selectedDate}
+              tasksByDate={tasksByDate}
+              onSelectDate={calendar.selectDate}
+            />
+          )}
+          {calendar.view === "week" && (
+            <TasksWeekView
+              cursor={calendar.cursorDate}
+              selectedDate={calendar.selectedDate}
+              tasksByDate={tasksByDate}
+              onSelectDate={calendar.selectDate}
+              onAddAt={onAddAt}
+              onOpenTask={onOpenTask}
+            />
+          )}
+          {calendar.view === "day" && (
+            <TasksDayView
+              date={calendar.selectedDate}
+              tasks={tasksByDate.get(serializeDateValue(calendar.selectedDate)) ?? []}
+              onAddAt={onAddAt}
+              onOpenTask={onOpenTask}
+            />
+          )}
+        </TabReveal>
         <TaskStatusLegend />
       </Reveal>
     </Phantom>

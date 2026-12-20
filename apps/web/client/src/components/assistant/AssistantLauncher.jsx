@@ -6,6 +6,7 @@ import AssistantMark from "@/components/assistant/AssistantMark";
 import AssistantMessages from "@/components/assistant/AssistantMessages";
 import AssistantStatusLine from "@/components/assistant/AssistantStatusLine";
 import AssistantWelcome from "@/components/assistant/AssistantWelcome";
+import { AssistantArt } from "@/components/shared/Art";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { ASSISTANT_NAME, ASSISTANT_SHORTCUT_KEY } from "@/constants/assistant/assistantSuggestions";
@@ -38,12 +39,13 @@ export default function AssistantLauncher() {
         aria-label={`Open ${ASSISTANT_NAME} (⌘J)`}
         title={`${ASSISTANT_NAME} (⌘J)`}
         onClick={() => setOpen(true)}
-        className="fixed right-5 bottom-5 z-40 size-14 rounded-full shadow-lg transition-transform hover:scale-105 sm:right-7 sm:bottom-7"
+        className="fixed right-5 bottom-5 z-40 size-14 rounded-full transition-transform hover:scale-105 sm:right-7 sm:bottom-7"
       >
         <AssistantMark className="size-7" />
       </Button>
 
-      <SheetContent className="assistant-panel w-full gap-0 overflow-hidden p-0 sm:inset-y-3 sm:right-3 sm:h-auto sm:max-w-md sm:rounded-2xl sm:border sm:shadow-xl">
+      <SheetContent className="w-full gap-0 overflow-hidden p-0 sm:inset-y-3 sm:right-3 sm:h-auto sm:max-w-md sm:rounded-2xl sm:border sm:shadow-xl">
+        <AssistantArt />
         <header className="flex shrink-0 items-center gap-3 border-b border-border px-5 py-4 pr-14">
           <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-card text-chart-1 shadow-xs">
             <AssistantMark className="size-6" active={isBusy} />

@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ChartPie, CircleCheck, ListChecks, NotebookPen } from "lucide-react";
 
 import NotesByProjectChart from "@/components/analytics/NotesByProjectChart";
+import ProjectsChart from "@/components/analytics/ProjectsChart";
 import TaskStatusChart from "@/components/analytics/TaskStatusChart";
 import ChartSkeleton from "@/components/shared/ChartSkeleton";
 import ErrorBanner from "@/components/shared/ErrorBanner";
@@ -12,7 +13,7 @@ import { fetchNotes } from "@/services/notes/notesService";
 import { fetchProjects } from "@/services/projects/projectsService";
 import { fetchTasks } from "@/services/tasks/tasksService";
 
-// Charts about tasks and notes
+// Charts about tasks, projects and notes
 export default function AnalyticsPage() {
   // Fetch the tasks using the tasks API
   const tasks = useQuery({
@@ -51,7 +52,7 @@ export default function AnalyticsPage() {
   // Render the analytics page
   return (
     <>
-      <PageHeader heading="Analytics" description="How your tasks are moving, and where your notes live." />
+      <PageHeader heading="Analytics" description="How your tasks and projects are doing, and where your notes live." />
       <div className="grid min-w-0 gap-4">
         {(tasks.isError || projects.isError || notes.isError) && (
           <ErrorBanner message="Couldn't load your analytics." onRetry={retry} />
@@ -60,13 +61,12 @@ export default function AnalyticsPage() {
           <StatsCards
             isLoading={isLoading}
             cards={[
-              { id: "total", label: "Total tasks", value: totalTasks, icon: ListChecks, art: "line", description: "Personal tasks" },
+              { id: "total", label: "Total tasks", value: totalTasks, icon: ListChecks, description: "Personal tasks" },
               {
                 id: "completed",
                 label: "Completed",
                 value: `${completedTasks}/${totalTasks}`,
                 icon: CircleCheck,
-                art: "rings",
                 tone: "success",
                 description: "Tasks marked done",
               },
@@ -75,7 +75,6 @@ export default function AnalyticsPage() {
                 label: "Completion rate",
                 value: `${completionRate}%`,
                 icon: ChartPie,
-                art: "rings",
                 description: "Share of tasks done",
               },
               {
@@ -83,7 +82,6 @@ export default function AnalyticsPage() {
                 label: "Total notes",
                 value: notes.data?.length ?? 0,
                 icon: NotebookPen,
-                art: "bars",
                 description: "Across all projects",
               },
             ]}
@@ -92,13 +90,19 @@ export default function AnalyticsPage() {
         <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
           {isLoading && (
             <>
-              <ChartSkeleton title="Tasks by status" chartClassName="h-72" />
+              <div className="grid min-w-0 gap-4">
+                <ChartSkeleton title="Tasks by status" chartClassName="h-72" />
+                <ChartSkeleton title="Projects" chartClassName="h-48" />
+              </div>
               <ChartSkeleton title="Notes per project" chartClassName="h-[32rem]" />
             </>
           )}
           {tasks.data && projects.data && notes.data && (
             <>
-              <TaskStatusChart tasks={tasks.data} />
+              <div className="grid min-w-0 gap-4">
+                <TaskStatusChart tasks={tasks.data} />
+                <ProjectsChart projects={projects.data} />
+              </div>
               <NotesByProjectChart projects={projects.data} notes={notes.data} />
             </>
           )}

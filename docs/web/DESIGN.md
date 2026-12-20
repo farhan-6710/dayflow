@@ -1,6 +1,6 @@
 # Design (web)
 
-Warm paper, charcoal, one coral accent, serif type. Calm and easy to read. The same look as the [mobile app](../mobile/DESIGN.md), in a desktop layout: when they differ, mobile is right.
+Warm paper, charcoal, one orange accent, serif type. Calm and easy to read. The same look as the [mobile app](../mobile/DESIGN.md), in a desktop layout: when they differ, mobile is right.
 
 ## Colours
 
@@ -9,17 +9,20 @@ From [theme.json](../../shared/brand/theme.json), used as classes such as `bg-ca
 | Class | Use |
 |-------|-----|
 | `background`, `foreground` | Page and text |
-| `card`, `popover` | Panels and menus |
+| `card` | Panels, dialogs and the filter bar. In dark mode the page is the darkest black and cards are one step lighter |
 | `primary` | Charcoal: Save and other buttons, the open page in the sidebar, focus |
-| `brand`, `brand-foreground` | Coral: the one main action of a page, the chosen day, a switch that is on, own messages, the avatar |
-| `brand-text` | Small coral text and lines: links, the box to tick, an icon that needs you |
+| `brand`, `brand-foreground` | Orange: the one main action of a page, the chosen day, a switch that is on, own messages, the avatar |
+| `brand-text` | Small orange text and lines: links, the box to tick, an icon that needs you |
 | `brand-soft` | Only behind a small label (`SoftChip`) |
 | `muted`, `muted-foreground` | Quiet fills and small text |
-| `chart-1` | Coral in charts and on the website |
+| `chart-1` | Orange in charts and on the website |
+| `bg-brand-gradient`, `text-brand-gradient` | Orange to amber. Only on large words and thin shapes: the greeting name, a running timer, the open tab, a switch that is on, the thread in the banner (`BannerThread`). Never behind small text |
+| `bg-brand-face` | The shading of the main button, flat: the chosen day and the unread count. No shadow, because it is not a button |
+| `--brand-glow` | Only on thin lines: the thread in the banner and the line of the main chart. Never around a filled orange shape |
 | `success` / `destructive` | Done or active / errors and deletes |
-| `project-*` | The colour of a project, through `resolveProjectColor` |
+| `color_hex` | The colour of a project or a client, from the 12 in `avatarColors.js`, through `avatarStyle`. Charcoal is `primary` |
 
-About 60% paper, 30% cards and charcoal, 10% coral. A colour always means something: coral needs you or is the main action, green is done or active, a project's own colour belongs to that project. Nothing is coloured for decoration.
+About 60% paper, 30% cards and charcoal, 10% orange. A colour always means something: orange needs you or is the main action, green is done or active, a project's own colour belongs to that project. Nothing is coloured for decoration.
 
 Keep small red text in the normal text colour with a red icon: red on paper is hard to read.
 
@@ -28,14 +31,13 @@ Keep small red text in the normal text colour with a red icon: red on paper is h
 - Rounded corners, soft shadows, 4px steps.
 
 ## Pages
-- `PageHeader`, then the content: the title on a card with faint waves (`BannerArt`). One main button (`variant="brand"`), at the top right. Other buttons are `default` or `outline`.
+- **Behind every page** of both portals: one still drawing of soft waves (`PageArt`), the same shape as in the banner. Nothing moves there, so the text stays easy to read. The sidebar, the header and panels (`panelClassName`) are nearly solid cards over it, with the same gap between them. Their border catches a little light at two corners (`card-shine`) and they lift slightly off the page (`shadow-card`). Both modes share the classes: only the `shine` and `card` tokens differ.
+- `PageHeader`, then the content: the title on a card with faint waves (`BannerArt`). One main button (`variant="brand"`), at the top right. Other buttons are `default` or `outline`. All are slightly raised (`styles/buttons.css`), except `ghost` and `link`. `outline` and `secondary` are nearly flat, also when they open a menu (`btn-3d-popup`).
 - **Icons on cards** sit in an `IconTile`, with a tone: neutral, `brand` or `success`. A project is a folder in a circle of its colour (`ProjectChip`).
-- **Drawings** (`components/shared/Art.jsx`, SVGs in `public/images/dayflow/art/`) are faint and take their colour from the theme:
-  - `CardArt` shows what a panel is about, at the right of its heading. Leave it out when filters fill that corner.
-  - `StatArt` is the shape behind a number, in the colour of its icon: a rising line for a total, rings for done or active, bars for open work, dots for a group.
-  - `PanelWaves` runs along the bottom of tables and the calendar.
-- **List:** `SummaryStats`, then `DirectoryTable` with search and filters, 20 rows a page. Row actions in `RowActionsMenu`.
-- **Detail:** header, `UnderlineTabs`, main column and a side column.
+- **Drawings** (`components/shared/Art.jsx`, SVGs in `public/images/dayflow/art/`) are faint waves that take their colour from the theme: `PageArt` behind the page, `BannerArt` in the banner and the sidebar card, `BannerThread` along the bottom of the banner, `PanelWaves` along the bottom of tables and the calendar, `AssistantArt` behind the assistant. Other cards have no drawing.
+- **List:** `DirectoryTable` with search and filters, 20 rows a page. Row actions in `RowActionsMenu`.
+- **Projects and clients:** as on mobile. The banner sums them up beside a stack of their circles, then one card with tabs and two-line rows. On wide screens the ones that changed last stand beside it, so rows stay short. The project numbers are in Analytics.
+- **Detail:** header, `UnderlineTabs`, main column and a side column. A project has no header: its Project Details card holds the name, the actions and the facts.
 - **Form:** a dialog. Delete stands apart on the left.
 - **Loading, error, empty:** see [RULES](../RULES.md#loading-error-and-empty-the-same-everywhere).
 - 3D pictures only on sign-in, empty, error and sidebar areas.
@@ -46,6 +48,8 @@ Keep small red text in the normal text colour with a red icon: red on paper is h
 - A meeting has three steps: camera check, call, and after the call. A blocked camera never stops someone from joining.
 
 ## Motion
+- The window opener plays once, when a portal first opens, the same as on mobile: the logo springs in, a line runs across, an orange ring closes around it (`TransitionLogoMark`) and the shutters slide apart. Between pages it is off, unless someone turns on "Page transitions" in Settings.
+- **Switching tabs:** the mark of the selected tab slides to the new one (`SlidingMark`), everywhere at the same speed: 250 ms, as on mobile. What the tab shows then comes in softly (`TabReveal`, 400 ms).
 - `Reveal` for entrances, `BlurIn` on the website. Nothing moves when the device asks for reduced motion.
 
 ## Website
@@ -55,6 +59,6 @@ Keep small red text in the normal text colour with a red icon: red on paper is h
 - Works from 310px wide, in light and dark, with the keyboard. Icon buttons have a label and are easy to tap.
 
 ## Logos and icons
-- After a change to `public/logo-*-icon.webp`: `bun run icons:generate` makes every icon for web, desktop and mobile.
+- Every icon for web, desktop and mobile comes from two files: `public/logo-light-icon.webp` and `public/logo-dark-icon.webp` (1024 x 1024). Change only those, then run `bun run icons:generate`.
 - After a colour change: `bun run theme:generate`, then `python3 scripts/recolor-logos.py`.
 - The share picture: `bun run share-card`.

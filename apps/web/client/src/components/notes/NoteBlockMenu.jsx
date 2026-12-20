@@ -43,7 +43,7 @@ export default function NoteBlockMenu({ editor, onPickImage }) {
         const { $from, empty } = state.selection;
         return empty && $from.parent.type.name === "paragraph" && $from.parent.textContent === "/";
       }}
-      className="z-50 w-52 rounded-lg border border-border bg-popover p-1 font-sans text-sm text-popover-foreground shadow-md"
+      className="z-50 w-52 btn-3d-popup rounded-md p-1 font-sans text-sm text-popover-foreground"
     >
       <p className="px-2 py-1 text-xs text-muted-foreground">Blocks</p>
       {BLOCKS.map(({ label, icon: Icon, apply }) => (

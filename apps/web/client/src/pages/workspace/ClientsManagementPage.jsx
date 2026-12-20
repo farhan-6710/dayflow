@@ -1,18 +1,17 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { CircleCheck, CircleOff, KeyRound, Plus, Users } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 
 import ClientFormDialog from "@/components/clients/ClientFormDialog";
+import ClientStack from "@/components/clients/ClientStack";
 import ClientsTable from "@/components/clients/ClientsTable";
 import DeleteClientDialog from "@/components/clients/DeleteClientDialog";
+import RecentClients from "@/components/clients/RecentClients";
 import ErrorBanner from "@/components/shared/ErrorBanner";
 import PageHeader from "@/components/shared/PageHeader";
-import SummaryStats from "@/components/shared/SummaryStats";
-import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { cn } from "@/lib/utils";
 import { fetchClients } from "@/services/clients/clientsService";
-import { newThisMonthLabel } from "@/utils/shared/newThisMonthLabel";
 
 // The list of clients
 export default function ClientsManagementPage() {
@@ -36,18 +35,17 @@ export default function ClientsManagementPage() {
   const activeCount = clientList.filter((client) => client.is_active).length;
   const portalCount = clientList.filter((client) => client.portal_enabled).length;
 
+  // The clients that changed last, newest first
+  const recentClients = [...clientList].sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+
   // Render the clients page
   return (
     <>
       <PageHeader
         heading="Clients Management"
-        description="Manage your client relationships and contact details in one place."
-        actions={
-          <Button variant="brand" size="lg" onClick={() => setEditing("new")}>
-            <Plus aria-hidden="true" />
-            New Client
-          </Button>
-        }
+        // A blank line until the clients are there, so nothing jumps
+        description={clients.data ? `${activeCount} active, ${portalCount} with portal access` : "\u00a0"}
+        aside={<ClientStack clients={recentClients.slice(0, 4)} />}
       />
       {clients.isError && (
         <div className="mb-4">
@@ -55,23 +53,7 @@ export default function ClientsManagementPage() {
         </div>
       )}
       {!clients.isLoadingError && (
-        <div className="grid min-w-0 grid-cols-1 gap-4">
-          <SummaryStats
-            isLoading={clients.isPending}
-            items={[
-              {
-                id: "total",
-                label: "Total Clients",
-                value: clientList.length,
-                icon: Users,
-                art: "line",
-                trend: newThisMonthLabel(clientList),
-              },
-              { id: "active", label: "Active Clients", value: activeCount, icon: CircleCheck, art: "rings", tone: "success" },
-              { id: "inactive", label: "Inactive", value: clientList.length - activeCount, icon: CircleOff, art: "dots" },
-              { id: "portal", label: "Portal Access", value: portalCount, icon: KeyRound, art: "dots" },
-            ]}
-          />
+        <div className={cn("grid min-w-0 items-start gap-4", (clients.isPending || clientList.length > 0) && "xl:grid-cols-[minmax(0,1fr)_20rem]")}>
           <ClientsTable
             clients={clientList}
             isLoading={clients.isPending}
@@ -79,6 +61,12 @@ export default function ClientsManagementPage() {
             onEdit={setEditing}
             onDelete={askToDelete}
           />
+          {/* Beside the list on wide screens only, and it stays there while the list scrolls */}
+          {clientList.length > 0 && (
+            <div className="hidden min-w-0 xl:sticky xl:top-4 xl:block">
+              <RecentClients clients={recentClients.slice(0, 5)} />
+            </div>
+          )}
         </div>
       )}
       <AnimatePresence>

@@ -4,6 +4,7 @@ import 'package:dayflow/features/dashboard/home_queries.dart';
 import 'package:dayflow/features/reminders/reminder_schedule.dart';
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/models/task.dart';
+import 'package:dayflow/utils/time_text.dart';
 
 /// What the banner and the cards of Home show.
 Task _task(
@@ -34,7 +35,7 @@ void main() {
     expect(overdueTasks(late, now).map((task) => task.id), ['c', 'h']);
   });
 
-  test('up next is the first task or reminder still to come today', () {
+  test('what is still to come today, tasks and reminders, in order', () {
     Reminder at(String time) => Reminder(
       id: 'r',
       title: 'R',
@@ -43,9 +44,12 @@ void main() {
       days: List.filled(7, true),
     );
     // Task a is open and due today at 2:00 PM; it is 1 PM.
-    expect(upNext(tasks, [at('6:00 PM')], now)?.title, 'Task a');
-    expect(upNext(tasks, [at('1:30 PM')], now)?.title, 'R');
-    expect(upNext(const [], [at('7:00 AM')], now), isNull);
+    List<String> titles(List<Task> tasks, String time) => [
+      for (final item in comingToday(tasks, [at(time)], now)) item.title,
+    ];
+    expect(titles(tasks, '6:00 PM'), ['Task a', 'R']);
+    expect(titles(tasks, '1:30 PM'), ['R', 'Task a']);
+    expect(titles(const [], '7:00 AM'), isEmpty);
   });
 
   test('upcoming tasks are the open ones from tomorrow on', () {
@@ -78,5 +82,9 @@ void main() {
       'tomorrow',
     ]);
     expect(nextReminderTime(reminders.first, now), 'Tomorrow, 7:00 AM');
+  });
+
+  test('a number of minutes reads as hours and minutes', () {
+    expect([42, 120, 125].map(TimeText.span), ['42m', '2h', '2h 5m']);
   });
 }

@@ -44,7 +44,7 @@ export default function ClientDashboardPage() {
   return (
     <>
       <PageHeader
-        heading={<ResponsiveGreeting name={displayName} />}
+        heading={<ResponsiveGreeting name={<span className="text-brand-gradient">{displayName}</span>} />}
         description="Projects and activities shared with you."
       />
       <div className="grid min-w-0 gap-4">
@@ -61,14 +61,12 @@ export default function ClientDashboardPage() {
                 value: projectOptions.length,
                 description: "Shared with you",
                 icon: Folder,
-                art: "line",
                 href: CLIENT_PORTAL_PROJECTS_PATH,
               },
               {
                 id: "tasks",
                 label: "Tasks completed",
                 icon: CircleCheck,
-                art: "rings",
                 tone: "success",
                 ...getProgress(activities.data?.tasks ?? [], "tasks"),
               },
@@ -76,7 +74,6 @@ export default function ClientDashboardPage() {
                 id: "meetings",
                 label: "Meetings completed",
                 icon: CalendarDays,
-                art: "rings",
                 tone: "success",
                 ...getProgress(activities.data?.meetings ?? [], "meetings"),
               },
@@ -86,7 +83,6 @@ export default function ClientDashboardPage() {
                 value: openCount,
                 description: "Tasks and meetings",
                 icon: Hourglass,
-                art: "bars",
                 tone: "brand",
               },
             ]}

@@ -6,7 +6,6 @@ import { AnimatePresence } from "framer-motion";
 import DeleteTodoDialog from "@/components/dashboard/DeleteTodoDialog";
 import TodoFormDialog from "@/components/dashboard/TodoFormDialog";
 import TodoListItems from "@/components/dashboard/TodoListItems";
-import { CardArt } from "@/components/shared/Art";
 import ErrorBanner from "@/components/shared/ErrorBanner";
 import PanelHeading from "@/components/shared/PanelHeading";
 import Phantom from "@/components/shared/Phantom";
@@ -39,7 +38,6 @@ export default function DashboardTodoList() {
   return (
     <Phantom loading={todos.isPending}>
       <Reveal as="section" className={cn(panelClassName, "flex h-full min-w-0 flex-col p-4 sm:p-5")}>
-        <CardArt name="todos" />
         <PanelHeading
           icon={CircleCheck}
           title="Todo list"

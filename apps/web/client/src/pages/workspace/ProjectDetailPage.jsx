@@ -3,8 +3,6 @@ import { useQuery } from "@tanstack/react-query";
 import { Activity, FileText, LayoutGrid, Link2 } from "lucide-react";
 import { useParams } from "react-router";
 
-import ActivitySummaryStats from "@/components/client-activities/ActivitySummaryStats";
-import ProjectDetailHeader from "@/components/projects/ProjectDetailHeader";
 import ProjectDetailSections from "@/components/projects/ProjectDetailSections";
 import ProjectDetailSkeleton from "@/components/projects/ProjectDetailSkeleton";
 import ProjectUnavailable from "@/components/projects/ProjectUnavailable";
@@ -88,7 +86,8 @@ export default function ProjectDetailPage() {
   // Render the project page
   return (
     <>
-      <ProjectDetailHeader project={project} />
+      {/* The name shows in the details card and the breadcrumbs. This one is for screen readers, on every tab */}
+      <h1 className="sr-only">{project.name}</h1>
       <div className="grid min-w-0 grid-cols-1 gap-4">
         <div className="border-b border-border">
           <UnderlineTabs
@@ -98,9 +97,6 @@ export default function ProjectDetailPage() {
             options={project.project_for ? [...TABS, ACTIVITIES_TAB] : TABS}
           />
         </div>
-        {project.project_for && tab === "overview" && !activities.isLoadingError && (
-          <ActivitySummaryStats activities={activities.data} />
-        )}
         <ProjectDetailSections
           project={project}
           tab={tab}

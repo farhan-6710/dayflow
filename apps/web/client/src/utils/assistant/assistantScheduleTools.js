@@ -1,8 +1,7 @@
 import { format } from "date-fns";
 
-import { WORKSPACE_DAILY_REMINDERS_PATH, WORKSPACE_DASHBOARD_PATH } from "@/constants/routes/workspaceRoutes";
+import { WORKSPACE_DASHBOARD_PATH } from "@/constants/routes/workspaceRoutes";
 import { fetchTodos } from "@/services/dashboard/todosService";
-import { fetchReminders } from "@/services/reminders/remindersService";
 import { fetchTasks } from "@/services/tasks/tasksService";
 import {
   calendarLink,
@@ -14,7 +13,6 @@ import {
 import { parseDateValue, serializeDateValue } from "@/utils/shared/dateValue";
 
 const OPEN_STATUSES = new Set(["todo", "in_progress"]);
-const WEEKDAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 
 export const getTasks = async (args) => {
   const status = textArg(args, "status");
@@ -32,18 +30,13 @@ export const getTasks = async (args) => {
 export const getSchedule = async (args) => {
   const day = parseDateValue(textArg(args, "date")) ?? new Date();
   const date = serializeDateValue(day);
-  const [tasks, reminders] = await Promise.all([fetchTasks(), fetchReminders()]);
-  const weekday = WEEKDAY_KEYS[day.getDay()];
+  const tasks = await fetchTasks();
   return {
     date,
     weekday: format(day, "EEEE"),
     calendar_link: calendarLink(date),
     tasks_due: tasks.filter((task) => task.due_date === date).map(describeTask),
     overdue_open_tasks: tasks.filter((task) => task.due_date && task.due_date < date && OPEN_STATUSES.has(task.status)).length,
-    reminders: reminders
-      .filter((reminder) => !reminder.is_disabled && reminder.days_of_week.includes(weekday))
-      .map((reminder) => ({ title: reminder.title, time: reminder.reminder_time })),
-    reminders_link: WORKSPACE_DAILY_REMINDERS_PATH,
   };
 };
 

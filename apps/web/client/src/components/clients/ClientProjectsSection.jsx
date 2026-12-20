@@ -3,7 +3,6 @@ import { Folder, Plus } from "lucide-react";
 import { Link } from "react-router";
 import { AnimatePresence } from "framer-motion";
 
-import { CardArt } from "@/components/shared/Art";
 import EmptyState from "@/components/shared/EmptyState";
 import PanelHeading from "@/components/shared/PanelHeading";
 import ProjectChip from "@/components/shared/ProjectChip";
@@ -21,7 +20,6 @@ export default function ClientProjectsSection({ client, projects }) {
 
   return (
     <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
-      <CardArt name="projects" besideButton />
       <PanelHeading
         icon={Folder}
         title="Projects"

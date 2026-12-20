@@ -42,6 +42,10 @@ Example: the user adds a task.
 4. If it failed, the form stays open with what was typed and the server's message.
 
 ## How it works
+- The app starts with an opening animation (`AppOpener`). Android shows only the page colour before it.
+- `portal` (`portal_store.dart`) says which side opens: the workspace or the client portal. It is chosen on the sign-in screen or in the menu, and kept on the phone.
+- `PortalGate` opens the client portal only for someone's client. It asks `POST /portal/link` on sign-in and each time the app comes back. No access shows `NotAClient`, a failed check shows "Try again".
+- `ActivitySide` says who uses the tasks, meetings and chat. A client changes only what they raised.
 - Data of several screens is in `AppData`. It loads on sign-in and when the app comes back to the front. Data of one page, such as a project's notes, is a `Query` in that page.
 - `api` renews the login token and turns a failure into an error with the server's message. A `401` signs out. No connection never does.
 - The app follows `api.session`. When it ends, the pages on top close and Sign in shows.
@@ -53,6 +57,7 @@ Example: the user adds a task.
 The phone schedules its own alerts (`flutter_local_notifications`), so they work offline and with the app closed.
 
 - Every load of the reminders schedules them again: on sign-in, when the app opens, every minute while it is open, and after each change. Signing out cancels them.
+- A reminder repeats on weekdays, or rings once on its date (`remind_on`). One that has rung stays in the list as "Passed", so it can get a new date or be deleted.
 - A reminder changed on web reaches a closed phone only when the app opens next. A push message (Firebase) would solve that.
 - `USE_EXACT_ALARM` makes alerts fire on the minute on Android 13+. Google Play allows it only for apps about alarms or calendars, so the store page must say so.
 - A new alert sound needs a new channel id, because Android keeps the old one.

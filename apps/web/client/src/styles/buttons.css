@@ -1,0 +1,84 @@
+/*
+ * Raised buttons, from Turbo Shop: a face and an edge that both shade from light to dark, a thin light
+ * on top and a soft drop below. Hover lifts a button by 1px, pressing sinks it.
+ * --face is the colour of a button. Every Button variant uses this, except ghost and link.
+ * .btn-3d-popup is the menu or popover that such a button opens.
+ */
+@layer components {
+  .btn-3d-popup {
+    --face: var(--background);
+  }
+  .btn-3d,
+  .btn-3d-popup {
+    border: 1px solid transparent;
+    background-image:
+      linear-gradient(to bottom, color-mix(in srgb, var(--face) 94%, white), color-mix(in srgb, var(--face) 94%, black)),
+      linear-gradient(to bottom, color-mix(in srgb, var(--face) 55%, white), color-mix(in srgb, var(--face) 65%, black));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      inset 0 -1px 0 rgb(0 0 0 / 0.14),
+      0 1px 2px color-mix(in srgb, var(--face) 35%, transparent),
+      0 3px 8px color-mix(in srgb, var(--face) 22%, transparent);
+  }
+  .btn-3d:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+  }
+  .btn-3d:active {
+    transform: translateY(1px);
+    filter: none;
+    box-shadow:
+      inset 0 2px 4px rgb(0 0 0 / 0.25),
+      0 1px 2px color-mix(in srgb, var(--face) 30%, transparent);
+  }
+  .dark .btn-3d:not(:active) {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.15),
+      inset 0 -1px 0 rgb(0 0 0 / 0.2),
+      0 1px 2px rgb(0 0 0 / 0.4),
+      0 3px 8px rgb(0 0 0 / 0.28);
+  }
+
+  /* The quiet buttons: paper in light mode, charcoal in dark mode. Nearly flat, so they stay in the background */
+  .btn-3d-neutral {
+    background-image:
+      linear-gradient(to bottom, color-mix(in srgb, var(--face) 52%, var(--card)), var(--face)),
+      linear-gradient(to bottom, var(--border), color-mix(in srgb, var(--border) 92%, black));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      0 1px 2px color-mix(in srgb, var(--foreground) 6%, transparent);
+  }
+  .btn-3d-neutral:active {
+    box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.1);
+  }
+  .dark .btn-3d-neutral {
+    background-image:
+      linear-gradient(to bottom, color-mix(in srgb, var(--muted) 72%, black), color-mix(in srgb, var(--card) 97%, white)),
+      linear-gradient(to bottom, color-mix(in srgb, var(--accent) 88%, black), color-mix(in srgb, var(--border) 88%, black));
+  }
+  .dark .btn-3d-neutral:not(:active) {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.025),
+      0 1px 2px rgb(0 0 0 / 0.25);
+  }
+
+  /* A menu is much taller than a button, so its lower end stays lighter than the card behind it */
+  .btn-3d-popup {
+    background-image:
+      linear-gradient(to bottom, color-mix(in srgb, var(--face) 40%, white), var(--card)),
+      linear-gradient(to bottom, var(--border), color-mix(in srgb, var(--border) 85%, black));
+    box-shadow:
+      0 1px 2px color-mix(in srgb, var(--foreground) 10%, transparent),
+      0 3px 8px color-mix(in srgb, var(--foreground) 6%, transparent);
+  }
+  .dark .btn-3d-popup {
+    background-image:
+      linear-gradient(to bottom, color-mix(in srgb, var(--muted) 90%, black), color-mix(in srgb, var(--muted) 65%, black)),
+      linear-gradient(to bottom, color-mix(in srgb, var(--accent) 94%, white), var(--accent));
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.4),
+      0 3px 8px rgb(0 0 0 / 0.25);
+  }
+}

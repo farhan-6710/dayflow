@@ -1,0 +1,46 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'package:dayflow/constants/app_assets.dart';
+import 'package:dayflow/services/portal_store.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/widgets/brand_title.dart';
+import 'package:dayflow/widgets/page_banner.dart';
+import 'package:dayflow/widgets/tab_reveal.dart';
+
+/// The banner of the sign-in screen: the brand, and the picture of the side that
+/// is chosen.
+class AuthHero extends StatelessWidget {
+  const AuthHero({super.key, required this.portal});
+
+  final AppPortal portal;
+
+  @override
+  Widget build(BuildContext context) {
+    final name = portal == AppPortal.client
+        ? 'illo-auth-client'
+        : 'illo-auth-workspace';
+    // Smaller on a low screen, so the form starts in view
+    final height = (MediaQuery.sizeOf(context).height * 0.2).clamp(96.0, 190.0);
+    return PageBanner(
+      isBelowBar: false,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSpace.lg,
+        children: [
+          const BrandTitle(),
+          TabReveal(
+            tab: portal,
+            child: Center(
+              child: Image.asset(
+                AppAssets.pictureFor(name, Theme.of(context).brightness),
+                height: height,
+                excludeFromSemantics: true,
+                gaplessPlayback: true,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

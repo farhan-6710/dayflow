@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/models/note.dart';
 import 'package:dayflow/services/note_service.dart';
-import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
-import 'package:dayflow/widgets/app_row_menu.dart';
+import 'package:dayflow/widgets/app_menu_button.dart';
+import 'package:dayflow/widgets/dropdown_row.dart';
 import 'package:dayflow/widgets/save_with_toast.dart';
 
 /// The three dots on a note's page: Duplicate, and Delete after a
@@ -44,14 +44,20 @@ class NoteMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PopupMenuButton<VoidCallback>(
-      tooltip: 'More note actions',
-      icon: Icon(Icons.more_vert_rounded, color: context.palette.foreground),
-      color: context.palette.card,
-      onSelected: (action) => action(),
-      itemBuilder: (_) => [
-        menuRow('Duplicate', Icons.copy_rounded, () => _duplicate(context)),
-        menuRow('Delete', Icons.delete_outline_rounded, () => _delete(context)),
+    return AppMenuButton(
+      label: 'More note actions',
+      rows: [
+        DropdownRow(
+          label: 'Duplicate',
+          icon: Icons.copy_rounded,
+          value: () => _duplicate(context),
+        ),
+        DropdownRow(
+          label: 'Delete',
+          icon: Icons.delete_outline_rounded,
+          value: () => _delete(context),
+          isDanger: true,
+        ),
       ],
     );
   }

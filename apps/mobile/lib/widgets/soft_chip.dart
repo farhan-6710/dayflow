@@ -4,7 +4,7 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 
-/// A small soft coral label: when something is due, or how much is.
+/// A small soft orange label: when something is due, or how much is.
 class SoftChip extends StatelessWidget {
   const SoftChip(this.text, {super.key});
 
@@ -16,12 +16,12 @@ class SoftChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm, vertical: 2),
       decoration: BoxDecoration(
-        color: palette.accentSoft,
+        color: palette.brandSoft,
         borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Text(
         text,
-        style: AppTextStyles.bodySmall.copyWith(color: palette.accentText),
+        style: AppTextStyles.bodySmall.copyWith(color: palette.brandText),
       ),
     );
   }

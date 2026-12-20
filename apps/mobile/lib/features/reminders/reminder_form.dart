@@ -2,15 +2,15 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/reminders/reminder_off_field.dart';
-import 'package:dayflow/features/reminders/repeat_days_field.dart';
+import 'package:dayflow/features/reminders/reminder_when_field.dart';
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/services/reminder_service.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
 import 'package:dayflow/widgets/picker_fields.dart';
 import 'package:dayflow/widgets/sheet_form.dart';
 
-/// Adds a reminder, or edits [reminder]: title, description, time, repeat days, and
-/// "Turn off for now" with an optional end date, as on web.
+/// Adds a reminder, or edits [reminder], as on web. It repeats on weekdays and can
+/// be turned off for now, or it rings once on a date.
 class ReminderForm extends StatefulWidget {
   const ReminderForm({super.key, this.reminder});
 
@@ -28,7 +28,11 @@ class _ReminderFormState extends State<ReminderForm> {
   late final _time = TextEditingController(
     text: widget.reminder?.time ?? '9:00 AM',
   );
-  late List<bool> _days = widget.reminder?.days ?? List.filled(7, true);
+  late DateTime? _date = widget.reminder?.remindOn;
+  late bool _isOnce = _date != null;
+  late List<bool> _days = widget.reminder == null || _isOnce
+      ? List.filled(7, true)
+      : widget.reminder!.days;
   late bool _isOff = widget.reminder?.isDisabled ?? false;
   late DateTime? _offUntil = widget.reminder?.disabledUntil;
 
@@ -40,18 +44,28 @@ class _ReminderFormState extends State<ReminderForm> {
     super.dispose();
   }
 
+  /// What the fields say now.
+  Reminder get _filled => Reminder(
+    id: widget.reminder?.id ?? '',
+    title: _title.text.trim(),
+    description: _description.text.trim(),
+    time: _time.text,
+    days: _isOnce ? List.filled(7, false) : _days,
+    remindOn: _isOnce ? _date : null,
+    isDisabled: _isOff && !_isOnce,
+    disabledUntil: _isOff && !_isOnce ? _offUntil : null,
+  );
+
+  /// Only the phone knows the user's time, so the server can't check this.
+  String? _checkTime(String? _) =>
+      _isOnce && _date != null && _filled.firstAlerts(DateTime.now()).isEmpty
+      ? 'This time has already passed'
+      : null;
+
   Future<String> _save() async {
     final reminders = AppDataScope.of(context).reminders;
     final isNew = widget.reminder == null;
-    final reminder = Reminder(
-      id: widget.reminder?.id ?? '',
-      title: _title.text.trim(),
-      description: _description.text.trim(),
-      time: _time.text,
-      days: _days,
-      isDisabled: _isOff,
-      disabledUntil: _isOff ? _offUntil : null,
-    );
+    final reminder = _filled;
     await (isNew ? createReminder(reminder) : updateReminder(reminder));
     await reminders.load();
     return isNew ? 'Reminder added' : 'Reminder updated';
@@ -68,19 +82,24 @@ class _ReminderFormState extends State<ReminderForm> {
           validator: requiredField('Title'),
         ),
         AppTextField(label: 'Description (optional)', controller: _description),
-        TimeField(label: 'Time', controller: _time),
-        RepeatDaysField(
+        ReminderWhenField(
+          isOnce: _isOnce,
+          date: _date,
           days: _days,
-          onChanged: (days) => setState(() => _days = days),
+          onKind: (isOnce) => setState(() => _isOnce = isOnce),
+          onDate: (date) => _date = date,
+          onDays: (days) => setState(() => _days = days),
         ),
-        ReminderOffField(
-          isOff: _isOff,
-          until: _offUntil,
-          onChanged: (isOff, until) => setState(() {
-            _isOff = isOff;
-            _offUntil = until;
-          }),
-        ),
+        TimeField(label: 'Time', controller: _time, validator: _checkTime),
+        if (!_isOnce)
+          ReminderOffField(
+            isOff: _isOff,
+            until: _offUntil,
+            onChanged: (isOff, until) => setState(() {
+              _isOff = isOff;
+              _offUntil = until;
+            }),
+          ),
       ],
     );
   }

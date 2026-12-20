@@ -7,6 +7,7 @@ import 'package:dayflow/models/profile.dart';
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/services/chat_service.dart';
+import 'package:dayflow/services/portal_service.dart';
 import 'package:dayflow/services/profile_service.dart';
 import 'package:dayflow/services/project_service.dart';
 import 'package:dayflow/services/reminder_alerts.dart';
@@ -34,12 +35,15 @@ class AppData {
   final todos = Query(getTodos);
   final projects = Query(getProjects);
 
+  /// Whether this user is someone's client, so the client portal opens.
+  final isClient = Query(linkPortalUser);
+
   /// Every load also schedules the phone's alerts again.
   late final reminders = Query(getReminders, onLoaded: _scheduleAlerts);
 
   late final List<Query<Object?>> _queries = [
     ...[profile, pageTransitions, tasks, todos],
-    ...[projects, reminders],
+    ...[projects, reminders, isClient],
   ];
 
   Timer? _reminderTimer;

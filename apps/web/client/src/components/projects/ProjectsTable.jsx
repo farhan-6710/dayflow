@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
+import { Folder, Plus } from "lucide-react";
 
 import ProjectsTableRow from "@/components/projects/ProjectsTableRow";
 import ProjectsTableToolbar from "@/components/projects/ProjectsTableToolbar";
 import DirectoryTable from "@/components/shared/DirectoryTable";
+import PanelHeading from "@/components/shared/PanelHeading";
 import SortableList from "@/components/shared/SortableList";
 import TablePagination from "@/components/shared/TablePagination";
 import { Button } from "@/components/ui/button";
-import { PROJECTS_GRID_CLASS, projectsColumns } from "@/constants/projects/directory";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePagination } from "@/hooks/shared/usePagination";
 import { reorderProjects } from "@/services/projects/projectsService";
@@ -17,7 +17,7 @@ import { matchesListingSearch } from "@/utils/shared/listingSearch";
 import { reorderItems } from "@/utils/shared/reorderItems";
 import { showToast } from "@/utils/shared/showToast";
 
-// The table of projects, with its filters, pages, empty state and drag to reorder
+// The list of projects, as on mobile, with its filters, pages, empty state and drag to reorder
 export default function ProjectsTable({ projects, isLoading, onCreate, onEdit, onDelete }) {
   const queryClient = useQueryClient();
 
@@ -52,8 +52,18 @@ export default function ProjectsTable({ projects, isLoading, onCreate, onEdit, o
 
   return (
     <DirectoryTable
-      gridClass={PROJECTS_GRID_CLASS}
-      columns={projectsColumns}
+      title={
+        <>
+          <PanelHeading icon={Folder} title="Your projects" />
+          <p className="mt-1 text-sm text-muted-foreground">Notes, links and client activities</p>
+        </>
+      }
+      action={
+        <Button variant="brand" size="lg" onClick={onCreate}>
+          <Plus aria-hidden="true" />
+          New Project
+        </Button>
+      }
       isLoading={isLoading}
       isEmpty={filteredProjects.length === 0}
       emptyImage={isFiltered ? "icon-empty-search" : "icon-empty-projects"}
@@ -62,14 +72,6 @@ export default function ProjectsTable({ projects, isLoading, onCreate, onEdit, o
         isFiltered
           ? "Try a different search or status."
           : "Create a project to keep its notes, links and client activities together."
-      }
-      emptyAction={
-        !isFiltered && (
-          <Button size="lg" onClick={onCreate}>
-            <Plus aria-hidden="true" />
-            New Project
-          </Button>
-        )
       }
       headerAside={
         <ProjectsTableToolbar
@@ -83,14 +85,14 @@ export default function ProjectsTable({ projects, isLoading, onCreate, onEdit, o
           onSearchChange={setSearch}
         />
       }
+      tab={status}
       footer={<TablePagination pagination={pagination} noun="projects" />}
     >
       <SortableList ids={pagination.pageItems.map((project) => project.id)} onReorder={reorder}>
-        {pagination.pageItems.map((project, index) => (
+        {pagination.pageItems.map((project) => (
           <ProjectsTableRow
             key={project.id}
             project={project}
-            position={pagination.rangeStart + index}
             onEdit={onEdit}
             onDelete={onDelete}
           />

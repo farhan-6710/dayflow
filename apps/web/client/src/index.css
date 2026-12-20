@@ -9,6 +9,7 @@
 @import "./styles/theme-transition.css";
 @import "./styles/assistant.css";
 @import "./styles/site.css";
+@import "./styles/buttons.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -44,6 +45,44 @@
   }
 }
 
+/*
+ * The edge of every card: a thin line that catches the light at the top left and the bottom right.
+ * It is drawn inside the card, so a card that hides its overflow keeps it.
+ */
+@utility card-shine {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(16rem 5rem at 0% 0%, var(--shine), transparent),
+      radial-gradient(12rem 3rem at 100% 100%, color-mix(in oklab, var(--shine) 50%, transparent), transparent),
+      var(--border);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+}
+
+/* The shading of the main button without its edge and shadow: for what is chosen or counted, not pressed. */
+@utility bg-brand-face {
+  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--brand) 94%, white), color-mix(in srgb, var(--brand) 94%, black));
+}
+
+/* Large words in the brand gradient. On paper it ends in the plain orange, because amber is too light to read there. */
+@utility text-brand-gradient {
+  background-image: linear-gradient(to right, var(--brand-text), var(--brand));
+  background-clip: text;
+  color: transparent;
+
+  @variant dark {
+    background-image: var(--brand-gradient);
+  }
+}
+
 /* phantom-ui draws the element's box, so text must be only as wide as its words while loading. */
 phantom-ui[loading] :is(h1, h2, h3, h4, p, dt, dd, label) {
   width: fit-content;
@@ -59,4 +98,11 @@ phantom-ui[loading] :is(h1, h2, h3, h4, p, dt, dd, label) {
   .animate-orbit {
     animation: none;
   }
+}
+
+/* phantom-ui hides everything that has a mask, so a loading card has a plain border instead of the shine. */
+phantom-ui[loading] .card-shine::before {
+  mask: none;
+  background: none;
+  border: 1px solid var(--border);
 }

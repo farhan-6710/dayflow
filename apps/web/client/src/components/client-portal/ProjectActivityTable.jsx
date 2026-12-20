@@ -1,4 +1,3 @@
-import { CardArt } from "@/components/shared/Art";
 import EmptyState from "@/components/shared/EmptyState";
 import ProjectChip from "@/components/shared/ProjectChip";
 import Reveal from "@/components/shared/Reveal";
@@ -24,7 +23,6 @@ export default function ProjectActivityTable({ projects, activities }) {
 
   return (
     <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
-      <CardArt name="projects" />
       <h2 className="text-xl">By project</h2>
       {rows.length === 0 ? (
         <EmptyState bare className="py-6" image="icon-empty-projects" title="No projects yet" description="Shared projects are counted here." />

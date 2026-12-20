@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dayflow/app/app.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/services/api_client.dart';
+import 'package:dayflow/services/portal_store.dart';
 
 import 'fake_phone.dart';
 import 'fake_server.dart';
@@ -34,6 +35,7 @@ Future<void> startApp(WidgetTester tester, {FakeServer? server}) async {
   SharedPreferences.setMockInitialValues({});
   api.client = (server ?? FakeServer()).client;
   await api.session.load();
+  await portal.load();
   final data = AppData(alerts: FakeReminderAlerts(), openChat: fakeChat);
   await tester.pumpWidget(DayFlowApp(data: data));
   await tester.pumpAndSettle();

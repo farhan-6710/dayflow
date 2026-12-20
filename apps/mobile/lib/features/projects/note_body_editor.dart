@@ -8,6 +8,7 @@ import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/safe_link.dart';
 import 'package:dayflow/widgets/app_card.dart';
 import 'package:dayflow/widgets/app_toast.dart';
+import 'package:dayflow/widgets/tab_reveal.dart';
 import 'package:dayflow/widgets/underline_tabs.dart';
 
 /// Preview (the rendered note) and Markdown (the source) over the same text,
@@ -50,32 +51,40 @@ class _NoteBodyEditorState extends State<NoteBodyEditor> {
           selected: _tab,
           onSelect: (tab) => setState(() => _tab = tab),
         ),
-        if (_tab == 1)
-          TextField(
-            controller: widget.controller,
-            minLines: 12,
-            maxLines: null,
-            keyboardType: TextInputType.multiline,
-            style: body,
-            decoration: const InputDecoration(
-              hintText: 'Write in Markdown: ## heading, **bold**, - list',
-              contentPadding: EdgeInsets.all(AppSpace.md),
-            ),
-          )
-        else
-          AppCard(
-            padding: const EdgeInsets.all(AppSpace.lg),
-            child: widget.controller.text.trim().isEmpty
-                ? Text(
-                    'Nothing to preview yet. Write in the Markdown tab.',
-                    style: body.copyWith(color: palette.mutedForeground),
-                  )
-                : MarkdownBody(
-                    data: widget.controller.text,
-                    onTapLink: (_, href, _) => _openLink(href),
-                    styleSheet: noteMarkdownStyle(palette),
+        TabReveal(
+          tab: _tab,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (_tab == 1)
+                TextField(
+                  controller: widget.controller,
+                  minLines: 12,
+                  maxLines: null,
+                  keyboardType: TextInputType.multiline,
+                  style: body,
+                  decoration: const InputDecoration(
+                    hintText: 'Write in Markdown: ## heading, **bold**, - list',
+                    contentPadding: EdgeInsets.all(AppSpace.md),
                   ),
+                )
+              else
+                AppCard(
+                  padding: const EdgeInsets.all(AppSpace.lg),
+                  child: widget.controller.text.trim().isEmpty
+                      ? Text(
+                          'Nothing to preview yet. Write in the Markdown tab.',
+                          style: body.copyWith(color: palette.mutedForeground),
+                        )
+                      : MarkdownBody(
+                          data: widget.controller.text,
+                          onTapLink: (_, href, _) => _openLink(href),
+                          styleSheet: noteMarkdownStyle(palette),
+                        ),
+                ),
+            ],
           ),
+        ),
       ],
     );
   }

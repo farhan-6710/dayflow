@@ -2,11 +2,10 @@ import { Filter } from "lucide-react";
 
 import ActiveStatusTabs from "@/components/shared/ActiveStatusTabs";
 import ListingSearchInput from "@/components/shared/ListingSearchInput";
-import ListingToolbar from "@/components/shared/ListingToolbar";
 import OptionDropdown from "@/components/shared/OptionDropdown";
 import { PROJECT_TYPE_FILTERS } from "@/constants/projects/directory";
 
-// Search and filters above the projects table
+// Status tabs, search and type above the projects table
 export default function ProjectsTableToolbar({
   projects,
   isLoading,
@@ -23,16 +22,17 @@ export default function ProjectsTableToolbar({
   const counts = { all: projects.length, active: activeCount, inactive: projects.length - activeCount };
 
   return (
-    <ListingToolbar
-      tabs={
-        <ActiveStatusTabs
-          value={status}
-          onChange={onStatusChange}
-          labels={{ all: "All Projects", active: "Active", inactive: "Inactive" }}
-          counts={isLoading ? undefined : counts}
-        />
-      }
-      filter={
+    <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+      <ActiveStatusTabs
+        value={status}
+        onChange={onStatusChange}
+        labels={{ all: "All", active: "Active", inactive: "Inactive" }}
+        counts={isLoading ? undefined : counts}
+      />
+      <div className="flex min-w-0 flex-1 basis-72 items-center gap-2 lg:max-w-md">
+        <div className="min-w-0 flex-1">
+          <ListingSearchInput value={search} onChange={onSearchChange} placeholder="Search projects…" />
+        </div>
         <OptionDropdown
           label="Filter by project type"
           value={type}
@@ -41,8 +41,7 @@ export default function ProjectsTableToolbar({
           icon={Filter}
           className="w-auto"
         />
-      }
-      search={<ListingSearchInput value={search} onChange={onSearchChange} placeholder="Search projects…" />}
-    />
+      </div>
+    </div>
   );
 }

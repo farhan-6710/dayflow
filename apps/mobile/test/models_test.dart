@@ -78,11 +78,11 @@ void main() {
     expect(savedTask.isOpen, isTrue);
     expect(savedMeeting.isOpen, isFalse);
     expect(
-      activityDetails(savedTask),
+      activityDetails(savedTask, ActivitySide.workspace),
       'Due Thu, Dec 10, 9:00 AM · Medium priority · Raised by client',
     );
     expect(
-      activityDetails(savedMeeting),
+      activityDetails(savedMeeting, ActivitySide.workspace),
       'Thu, Dec 10, 3:00 PM to 4:00 PM · Client location',
     );
   });

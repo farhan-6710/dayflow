@@ -21,7 +21,7 @@ export default function HeroScreenWindow() {
               key={id}
               value={id}
               forceMount
-              className="absolute inset-0 transition-[opacity,transform] duration-500 data-[state=inactive]:pointer-events-none data-[state=inactive]:scale-[0.99] data-[state=inactive]:opacity-0"
+              className="absolute inset-0 transition-[opacity,transform] duration-400 data-[state=inactive]:pointer-events-none data-[state=inactive]:scale-[0.99] data-[state=inactive]:opacity-0"
             >
               <img
                 src={isDark ? screen.dark : screen.light}

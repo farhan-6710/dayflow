@@ -2,9 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/dashboard/home_queries.dart';
-import 'package:dayflow/widgets/banner_line.dart';
+import 'package:dayflow/features/dashboard/up_next_empty.dart';
+import 'package:dayflow/features/dashboard/up_next_stack.dart';
 
-/// The next task or reminder of today, in one line on the banner.
+/// The tasks and reminders still to come today, as a stack of cards.
 class UpNext extends StatelessWidget {
   const UpNext({super.key, required this.now});
 
@@ -18,13 +19,15 @@ class UpNext extends StatelessWidget {
       builder: (context, _) {
         final tasks = data.tasks.data;
         final reminders = data.reminders.data;
-        final isLoaded = tasks != null && reminders != null;
-        final next = isLoaded ? upNext(tasks, reminders, now) : null;
-        return BannerLine(
-          label: 'Up next',
-          text: next?.title ?? (isLoaded ? 'Nothing more today' : ''),
-          time: next?.time ?? '',
-        );
+        if (tasks == null || reminders == null) return const UpNextEmpty('');
+        final items = comingToday(tasks, reminders, now);
+        return items.isEmpty
+            ? UpNextEmpty(
+                tasks.isEmpty && reminders.isEmpty
+                    ? 'Your day shows up here'
+                    : 'Nothing more today',
+              )
+            : UpNextStack(items: items, now: now);
       },
     );
   }

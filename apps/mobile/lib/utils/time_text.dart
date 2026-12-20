@@ -27,4 +27,11 @@ abstract final class TimeText {
     final time = parse(text);
     return time == null ? -1 : time.hour * 60 + time.minute;
   }
+
+  /// "42m", "2h" or "2h 5m" from a number of minutes.
+  static String span(int minutes) {
+    final (hours, rest) = (minutes ~/ 60, minutes % 60);
+    if (hours == 0) return '${rest}m';
+    return rest == 0 ? '${hours}h' : '${hours}h ${rest}m';
+  }
 }

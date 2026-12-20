@@ -26,10 +26,10 @@ const tabsListVariants = cva(
       variant: {
         /** Muted track with a raised active pill. */
         default: "rounded-lg bg-muted",
-        /** Text tabs with an underline on the active item. */
+        /** Text tabs. The active one holds a `SlidingMark` as its underline. */
         line: "gap-1 rounded-none bg-transparent p-0",
-        /** Soft track with a filled primary active pill. */
-        solid: "rounded-lg bg-muted/60",
+        /** A bar like the date filters. The active tab holds a `SlidingMark` as its pill. */
+        solid: "rounded-xl border border-border bg-card",
       },
       size: {
         sm: "min-h-8 p-0.5",
@@ -65,17 +65,12 @@ const tabsTriggerVariants = cva(
           "dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 dark:data-[state=active]:text-foreground",
         ],
         line: [
-          "rounded-none bg-transparent",
+          "isolate rounded-none bg-transparent duration-250",
           "data-[state=active]:bg-transparent data-[state=active]:text-foreground",
-          "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity",
-          "group-data-[orientation=horizontal]/tabs:after:inset-x-0 group-data-[orientation=horizontal]/tabs:after:bottom-[-1px] group-data-[orientation=horizontal]/tabs:after:h-0.5",
-          "group-data-[orientation=vertical]/tabs:after:inset-y-0 group-data-[orientation=vertical]/tabs:after:-right-1 group-data-[orientation=vertical]/tabs:after:w-0.5",
-          "data-[state=active]:after:opacity-100",
         ],
         solid: [
-          "rounded-md",
-          "data-[state=active]:bg-primary data-[state=active]:text-primary-foreground",
-          "dark:data-[state=active]:bg-primary dark:data-[state=active]:text-primary-foreground",
+          "isolate rounded-md duration-250",
+          "data-[state=active]:text-primary-foreground dark:data-[state=active]:text-primary-foreground",
         ],
       },
       size: {

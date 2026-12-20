@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/widgets/tab_reveal.dart';
 
 /// Keeps a page mounted while it fades in or out, so it holds its state between
 /// tabs. Hidden pages ignore taps, stay out of screen readers and pause
@@ -27,7 +28,10 @@ class FadingPage extends StatelessWidget {
             ignoring: !active,
             child: ExcludeSemantics(
               excluding: !active,
-              child: TickerMode(enabled: active, child: child),
+              child: TickerMode(
+                enabled: active,
+                child: ActivePage(isActive: active, child: child),
+              ),
             ),
           ),
         );

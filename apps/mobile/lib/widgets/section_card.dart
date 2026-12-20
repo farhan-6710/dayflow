@@ -12,7 +12,6 @@ class SectionCard extends StatelessWidget {
     super.key,
     required this.title,
     required this.summary,
-    this.art,
     this.trailing,
     this.bodyPadding = EdgeInsets.zero,
     required this.children,
@@ -31,9 +30,6 @@ class SectionCard extends StatelessWidget {
   final String title;
   final String summary;
 
-  /// A drawing from `AppAssets` behind the heading. Null shows none.
-  final String? art;
-
   /// Usually an `AppAddButton`.
   final Widget? trailing;
   final EdgeInsets bodyPadding;
@@ -50,12 +46,7 @@ class SectionCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          CardHeading(
-            title: title,
-            summary: summary,
-            art: art,
-            trailing: trailing,
-          ),
+          CardHeading(title: title, summary: summary, trailing: trailing),
           Padding(
             padding: bodyPadding,
             child: Column(

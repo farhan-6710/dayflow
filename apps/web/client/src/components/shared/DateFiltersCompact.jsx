@@ -41,7 +41,6 @@ export default function DateFiltersCompact({ filter, onChange }) {
         placeholder="Custom"
         options={PERIOD_OPTIONS}
         onChange={selectPeriod}
-        className="bg-card"
         menuClassName="min-w-44"
       />
       <DateRangePicker

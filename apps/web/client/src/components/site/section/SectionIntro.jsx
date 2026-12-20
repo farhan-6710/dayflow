@@ -3,7 +3,7 @@ import AccentTitle from "@/components/site/section/AccentTitle";
 import { cn } from "@/lib/utils";
 
 /**
- * Eyebrow with a coral dot, title with its accent words (or a coral rule when it has none), lead and a
+ * Eyebrow with an orange dot, title with its accent words (or an orange rule when it has none), lead and a
  * large faded count, revealed one after another.
  */
 // accent: exact words of `title` set in the accent with a drawn underline.
@@ -21,7 +21,7 @@ export default function SectionIntro({ eyebrow, title, accent, lead, count, cent
           <AccentTitle text={title} accent={accent} />
         </h2>
         {!accent && (
-          <span aria-hidden="true" className={cn("mt-4 block h-[3px] w-12 rounded-full bg-chart-1", center && "mx-auto")} />
+          <span aria-hidden="true" className={cn("mt-4 block h-[3px] w-12 rounded-full bg-brand-gradient", center && "mx-auto")} />
         )}
       </BlurIn>
       {lead && (

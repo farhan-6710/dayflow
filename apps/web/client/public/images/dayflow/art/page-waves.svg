@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none" fill="none">
+  <path d="M0 0H1600V760C1420 930 1180 900 960 740C700 550 380 520 0 700Z" fill="#000" fill-opacity=".03"/>
+  <path d="M340 0H1600V560C1440 720 1250 700 1060 550C860 390 560 310 340 0Z" fill="#000" fill-opacity=".035"/>
+  <path d="M820 0H1600V320C1480 440 1350 420 1220 300C1090 180 940 170 820 0Z" fill="#000" fill-opacity=".04"/>
+  <path d="M0 1000V880C200 780 400 800 600 900C700 950 790 980 880 1000Z" fill="#000" fill-opacity=".035"/>
+  <path d="M0 750C390 560 710 600 970 790C1190 950 1430 980 1600 810" stroke="#000" stroke-opacity=".08" stroke-width="1.5"/>
+  <path d="M0 850C220 740 420 760 630 870C760 940 860 970 980 1000" stroke="#000" stroke-opacity=".07" stroke-width="1.5"/>
+</svg>

@@ -64,7 +64,7 @@ export default function MeetingRoom({
       <div className="absolute inset-x-0 bottom-6 flex justify-center gap-3">
         <MediaButtons stream={stream} media={media} onToggle={onToggle} />
         <ScreenShareButton isSharing={isSharing} onStart={onStartSharing} onStop={onStopSharing} />
-        <Button type="button" variant="destructive" className="h-12 rounded-full px-5 dark:bg-destructive" onClick={onLeave}>
+        <Button type="button" variant="destructive" className="h-12 rounded-full px-5" onClick={onLeave}>
           <PhoneOff aria-hidden="true" />
           Leave
         </Button>

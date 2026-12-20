@@ -2,7 +2,7 @@ import { m } from "framer-motion";
 
 import DayFlowLogo from "@/components/shared/DayFlowLogo";
 
-/** The line and spinning logo mark shown between the shutters (ShopNow's opener and route windows). */
+/** On the shutters, as on mobile: the logo springs in turning, a line runs across, and an orange ring closes around it like a day. */
 export default function TransitionLogoMark({ timing }) {
   return (
     <div className="absolute inset-0 z-50 flex items-center justify-center">
@@ -29,9 +29,18 @@ export default function TransitionLogoMark({ timing }) {
         <m.div
           animate={{ scale: 0, opacity: 0 }}
           transition={{ delay: timing.logoExitDelay, duration: timing.logoExitDuration }}
-          className="flex size-60 items-center justify-center rounded-full border-2 border-foreground bg-background shadow-[0_0_60px_color-mix(in_oklab,var(--foreground)_21%,transparent)] dark:shadow-[0_0_60px_color-mix(in_oklab,var(--foreground)_16%,transparent)]"
+          className="relative flex size-60 items-center justify-center rounded-full border-2 border-foreground bg-background shadow-[0_0_60px_color-mix(in_oklab,var(--foreground)_21%,transparent)] dark:shadow-[0_0_60px_color-mix(in_oklab,var(--foreground)_16%,transparent)]"
         >
-          <DayFlowLogo className="size-32" />
+          {/* The ring: a disc in the brand gradient, uncovered clockwise, with a smaller disc on top */}
+          <m.span
+            initial={{ "--closed": "0%" }}
+            animate={{ "--closed": "100%" }}
+            transition={{ delay: timing.ringDelay, duration: timing.ringDuration, ease: "easeInOut" }}
+            className="absolute inset-2.5 rounded-full bg-brand-gradient mask-[conic-gradient(#000_var(--closed),transparent_0)]"
+          >
+            <span className="absolute inset-0.75 rounded-full bg-background" />
+          </m.span>
+          <DayFlowLogo className="relative size-32" />
         </m.div>
       </m.div>
     </div>

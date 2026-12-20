@@ -10,14 +10,16 @@ String _path(ClientActivity activity) => switch (activity) {
 /// Get the tasks and meetings of a project.
 Future<List<ClientActivity>> getActivities(String projectId) async {
   final query = {'project_id': projectId};
-  final answer = await api.get('/activities', query: query);
-  return [
-    for (final row in answer['tasks'] as List<dynamic>)
-      ActivityTask.fromJson(row as Json),
-    for (final row in answer['meetings'] as List<dynamic>)
-      ActivityMeeting.fromJson(row as Json),
-  ];
+  return activitiesFrom(await api.get('/activities', query: query));
 }
+
+/// The tasks and meetings of an answer.
+List<ClientActivity> activitiesFrom(Json answer) => [
+  for (final row in answer['tasks'] as List<dynamic>)
+    ActivityTask.fromJson(row as Json),
+  for (final row in answer['meetings'] as List<dynamic>)
+    ActivityMeeting.fromJson(row as Json),
+];
 
 /// Add a task or meeting.
 Future<void> createActivity(ClientActivity activity) =>

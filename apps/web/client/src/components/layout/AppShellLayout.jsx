@@ -6,6 +6,7 @@ import RouteTransition from "@/components/layout/RouteTransition";
 import ShellHeader from "@/components/layout/ShellHeader";
 import ShellMobileNavSheet from "@/components/layout/ShellMobileNavSheet";
 import ShellSidebar from "@/components/layout/ShellSidebar";
+import { PageArt } from "@/components/shared/Art";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { BreadcrumbTrailContext } from "@/hooks/layout/usePageBreadcrumbs";
 import { useSidebarCollapsed } from "@/hooks/layout/useSidebarCollapsed";
@@ -23,8 +24,7 @@ export default function AppShellLayout({
   const [trail, setTrail] = useState([]);
 
   return (
-    // Signed-in pages only: the opener plays when the shell first mounts (a refresh or a sign-in),
-    // never on the auth screens.
+    // Signed-in pages only: the opener plays once, when the first one opens, never on the auth screens.
     <AppOpener>
       <UnsavedChangesProvider>
         <BreadcrumbTrailContext.Provider value={{ trail, setTrail }}>
@@ -36,18 +36,22 @@ export default function AppShellLayout({
               Skip to content
             </a>
             <div className="fixed inset-0 flex min-w-0 overflow-hidden bg-background text-foreground">
+              <PageArt />
               <ShellSidebar
                 config={sidebarConfig}
                 collapsed={collapsed}
                 onToggleSidebar={toggle}
               />
               <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-                <ShellHeader
-                  sidebarConfig={sidebarConfig}
-                  signOutRedirect={signOutRedirect}
-                  headerActions={headerActions}
-                  onOpenMobileNav={() => setIsMobileNavOpen(true)}
-                />
+                {/* As wide as the page below. Above it, so the search list is never covered */}
+                <div className="relative z-10 mx-auto w-full max-w-[88rem] shrink-0 px-3 pt-3 lg:px-4 lg:pt-4">
+                  <ShellHeader
+                    sidebarConfig={sidebarConfig}
+                    signOutRedirect={signOutRedirect}
+                    headerActions={headerActions}
+                    onOpenMobileNav={() => setIsMobileNavOpen(true)}
+                  />
+                </div>
                 <PageOutlet sidebarConfig={sidebarConfig} />
               </div>
             </div>

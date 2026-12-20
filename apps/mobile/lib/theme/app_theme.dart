@@ -5,6 +5,7 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/popup_themes.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/surfaces.dart';
 
 /// The light and dark Material themes, built from the same palette tokens.
 /// Shared component looks (button shape, input borders) live here, so widgets
@@ -43,6 +44,8 @@ abstract final class AppTheme {
         style: FilledButton.styleFrom(
           shape: controlShape,
           textStyle: AppTextStyles.body,
+          elevation: 0,
+          backgroundBuilder: raisedButton,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -50,43 +53,45 @@ abstract final class AppTheme {
           shape: controlShape,
           textStyle: AppTextStyles.body,
           foregroundColor: p.foreground,
+          backgroundColor: p.raised,
           side: BorderSide(color: p.border),
+          elevation: 0,
+          backgroundBuilder: quietButton,
         ),
       ),
       inputDecorationTheme: InputDecorationThemeData(
         filled: true,
-        fillColor: p.card,
+        fillColor: p.field,
         border: inputBorder,
         enabledBorder: inputBorder,
         focusedBorder: inputBorder.copyWith(
-          borderSide: BorderSide(color: p.accent),
+          borderSide: BorderSide(color: p.brand),
         ),
       ),
-      // Coral: what you can tap in a line of text, what is on, what is busy
+      // Orange: what you can tap in a line of text, what is on, what is busy
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: p.accentText,
+          foregroundColor: p.brandText,
           textStyle: AppTextStyles.label,
         ),
       ),
       switchTheme: SwitchThemeData(
         thumbColor: whenOn(Colors.white),
-        trackColor: whenOn(p.accent),
+        trackColor: whenOn(p.brand),
       ),
-      // A box to tick is coral, and green once it is done
+      // A box to tick is orange, and green once it is done
       checkboxTheme: CheckboxThemeData(
-        side: BorderSide(color: p.accentText, width: 1.6),
+        side: BorderSide(color: p.brandText, width: 1.6),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
         fillColor: whenOn(p.success),
         checkColor: const WidgetStatePropertyAll(Colors.white),
       ),
-      progressIndicatorTheme: ProgressIndicatorThemeData(color: p.accent),
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: p.brand),
       textSelectionTheme: TextSelectionThemeData(
-        cursorColor: p.accent,
-        selectionColor: p.accent.withValues(alpha: 0.3),
-        selectionHandleColor: p.accent,
+        cursorColor: p.brand,
+        selectionColor: p.brand.withValues(alpha: 0.3),
+        selectionHandleColor: p.brand,
       ),
-      popupMenuTheme: popupMenuThemeOf(p),
       dialogTheme: dialogThemeOf(p),
       datePickerTheme: datePickerThemeOf(p),
       bottomSheetTheme: BottomSheetThemeData(

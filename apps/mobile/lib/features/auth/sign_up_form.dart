@@ -1,64 +1,113 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/constants/brand_manifest.dart';
+import 'package:dayflow/features/auth/auth_error.dart';
+import 'package:dayflow/features/auth/auth_question.dart';
+import 'package:dayflow/features/auth/auth_submit.dart';
+import 'package:dayflow/features/auth/password_field.dart';
+import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/services/auth_service.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
 import 'package:dayflow/widgets/sheet_form.dart';
 
 /// Create an account: name, email and password.
 class SignUpForm extends StatefulWidget {
-  const SignUpForm({super.key});
+  const SignUpForm({
+    super.key,
+    required this.email,
+    required this.onMustConfirm,
+    required this.onSignIn,
+  });
+
+  final TextEditingController email;
+
+  /// The account waits for the link in the email.
+  final VoidCallback onMustConfirm;
+  final VoidCallback onSignIn;
 
   @override
   State<SignUpForm> createState() => _SignUpFormState();
 }
 
 class _SignUpFormState extends State<SignUpForm> {
+  final _formKey = GlobalKey<FormState>();
   final _name = TextEditingController();
-  final _email = TextEditingController();
   final _password = TextEditingController();
+  bool _isBusy = false;
+  String? _error;
 
   @override
   void dispose() {
     _name.dispose();
-    _email.dispose();
     _password.dispose();
     super.dispose();
   }
 
-  /// The emailed link opens the app signed in.
-  Future<String> _save() async {
-    final mustConfirm = await signup(_name.text, _email.text, _password.text);
-    return mustConfirm
-        ? 'Check your email to confirm your account'
-        : 'Welcome to ${BrandManifest.name}';
+  Future<void> _create() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() {
+      _isBusy = true;
+      _error = null;
+    });
+    try {
+      final mustConfirm = await signup(
+        _name.text.trim(),
+        widget.email.text.trim(),
+        _password.text,
+      );
+      TextInput.finishAutofillContext();
+      // Otherwise the app opens by itself
+      if (mustConfirm && mounted) return widget.onMustConfirm();
+    } catch (e) {
+      debugPrint('Signing up failed: $e');
+      if (mounted) setState(() => _error = errorMessage(e));
+    }
+    if (mounted) setState(() => _isBusy = false);
   }
 
   @override
   Widget build(BuildContext context) {
-    return SheetForm(
-      onSave: _save,
-      saveLabel: 'Create account',
-      fields: [
-        AppTextField(
-          label: 'Full name',
-          controller: _name,
-          validator: requiredField('Full name'),
+    return Form(
+      key: _formKey,
+      child: AutofillGroup(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpace.lg,
+          children: [
+            AppTextField(
+              label: 'Full name',
+              controller: _name,
+              validator: requiredField('Full name'),
+              autofillHints: const [AutofillHints.name],
+            ),
+            AppTextField(
+              label: 'Email',
+              hint: 'you@company.com',
+              controller: widget.email,
+              validator: requiredField('Email'),
+              keyboardType: TextInputType.emailAddress,
+              autofillHints: const [AutofillHints.email],
+            ),
+            PasswordField(
+              controller: _password,
+              isNew: true,
+              onSubmitted: _create,
+            ),
+            AuthError(_error),
+            AuthSubmit(
+              label: 'Create account',
+              isBusy: _isBusy,
+              onPressed: _create,
+            ),
+            AuthQuestion(
+              question: 'Already have an account?',
+              answer: 'Sign in',
+              onTap: _isBusy ? null : widget.onSignIn,
+            ),
+          ],
         ),
-        AppTextField(
-          label: 'Email',
-          hint: 'you@company.com',
-          controller: _email,
-          validator: requiredField('Email'),
-          keyboardType: TextInputType.emailAddress,
-        ),
-        AppTextField(
-          label: 'Password',
-          controller: _password,
-          obscure: true,
-          validator: requiredField('Password'),
-        ),
-      ],
+      ),
     );
   }
 }

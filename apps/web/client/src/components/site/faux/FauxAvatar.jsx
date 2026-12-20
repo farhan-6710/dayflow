@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 const AVATAR_TONES = {
-  coral: "bg-chart-1/15 text-chart-1",
+  orange: "bg-chart-1/15 text-chart-1",
   green: "bg-success/15 text-success-text",
   stone: "bg-chart-4/30 text-foreground",
 };

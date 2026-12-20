@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import ProjectColorPicker from "@/components/projects/ProjectColorPicker";
 import ProjectForField from "@/components/projects/ProjectForField";
+import ColorPicker from "@/components/shared/ColorPicker";
 import FormDialog from "@/components/shared/FormDialog";
 import TextField from "@/components/shared/TextField";
-import { DEFAULT_PROJECT_COLOR } from "@/constants/projects/projectColors";
 import { MYSELF } from "@/constants/projects/projectFor";
+import { DEFAULT_PROJECT_COLOR } from "@/constants/shared/avatarColors";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useUnsavedDialog } from "@/hooks/unsaved-changes/useUnsavedDialog";
 import { createProject, updateProject } from "@/services/projects/projectsService";
@@ -84,7 +84,7 @@ export default function ProjectFormDialog({ project, fixedClientId, onClose, onD
         onChange={(projectFor) => setForm({ ...form, projectFor })}
         disabled={saveMutation.isPending || Boolean(fixedClientId)}
       />
-      <ProjectColorPicker value={form.color} onChange={(color) => setForm({ ...form, color })} />
+      <ColorPicker value={form.color} onChange={(color) => setForm({ ...form, color })} />
     </FormDialog>
   );
 }

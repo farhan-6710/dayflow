@@ -3,15 +3,16 @@ import { m, useReducedMotion } from "framer-motion";
 
 import TransitionLogoMark from "@/components/layout/TransitionLogoMark";
 import { APP_OPENER_ANIMATION as ANIM } from "@/constants/layout/routeTransition";
-import { useUserSettings } from "@/hooks/settings/useUserSettings";
 import { holdEntrances, releaseEntrances } from "@/lib/entranceMotion";
+
+/** The opener plays once per visit. Moving between the website and the portals never plays it again. */
+let hasPlayed = false;
 
 /** First load (ShopNow's WindowOpener): closed shutters with the logo mark, then they open on the app. */
 export default function AppOpener({ children }) {
   const reducedMotion = useReducedMotion();
-  const { settings } = useUserSettings();
-  // Decided once on load (from the setting mirrored in this browser); later toggles affect routes only.
-  const [enabled] = useState(() => !reducedMotion && settings.page_transitions);
+  // Decided once. The "Page transitions" setting is only about moving between pages
+  const [enabled] = useState(() => !reducedMotion && !hasPlayed);
   const [mountContent, setMountContent] = useState(false);
   const [animationFinished, setAnimationFinished] = useState(false);
 
@@ -24,7 +25,10 @@ export default function AppOpener({ children }) {
     holdEntrances();
     const mountTimer = window.setTimeout(() => setMountContent(true), ANIM.MOUNT_CONTENT_DELAY_MS);
     const releaseTimer = window.setTimeout(releaseEntrances, ANIM.RELEASE_ENTRANCES_DELAY_MS);
-    const cleanupTimer = window.setTimeout(() => setAnimationFinished(true), ANIM.CLEANUP_DELAY_MS);
+    const cleanupTimer = window.setTimeout(() => {
+      hasPlayed = true;
+      setAnimationFinished(true);
+    }, ANIM.CLEANUP_DELAY_MS);
     return () => {
       window.clearTimeout(mountTimer);
       window.clearTimeout(releaseTimer);
@@ -42,6 +46,11 @@ export default function AppOpener({ children }) {
     delay: ANIM.SHUTTER.DELAY,
     ease: ANIM.SHUTTER.EASE,
   };
+  const seamCover = {
+    initial: { opacity: 1 },
+    animate: { opacity: 0 },
+    transition: { delay: ANIM.SHUTTER.DELAY, duration: 0.2 },
+  };
 
   return (
     <>
@@ -55,12 +64,8 @@ export default function AppOpener({ children }) {
             transition={shutterTransition}
             className="relative w-full flex-1 border-b border-border bg-background"
           >
-            <m.div
-              initial={{ opacity: 1 }}
-              animate={{ opacity: 0 }}
-              transition={{ delay: ANIM.SHUTTER.DELAY, duration: 0.2 }}
-              className="absolute right-0 bottom-0 left-0 h-px bg-background/20"
-            />
+            {/* Hides the seam until the shutters open */}
+            <m.div {...seamCover} className="absolute inset-x-0 -bottom-px h-px bg-background" />
           </m.div>
 
           <m.div
@@ -68,7 +73,9 @@ export default function AppOpener({ children }) {
             animate={{ y: "100%" }}
             transition={shutterTransition}
             className="relative w-full flex-1 border-t border-border bg-background"
-          />
+          >
+            <m.div {...seamCover} className="absolute inset-x-0 -top-px h-px bg-background" />
+          </m.div>
 
           <TransitionLogoMark timing={ANIM.MARK} />
         </div>

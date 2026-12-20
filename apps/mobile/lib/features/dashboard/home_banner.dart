@@ -2,13 +2,14 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/features/dashboard/day_arc.dart';
+import 'package:dayflow/features/dashboard/day_dial.dart';
 import 'package:dayflow/features/dashboard/up_next.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
+import 'package:dayflow/widgets/brand_text.dart';
 import 'package:dayflow/widgets/page_banner.dart';
 
 /// The banner on top of Home: the time, the date, where the day
@@ -49,7 +50,7 @@ class _HomeBannerState extends State<HomeBanner> {
               children: [
                 _Clock(now: now),
                 Expanded(child: UpNext(now: now)),
-                DayArc(now: now),
+                DayDial(now: now),
               ],
             )
           : Column(
@@ -58,7 +59,7 @@ class _HomeBannerState extends State<HomeBanner> {
                 Row(
                   children: [
                     Expanded(child: _Clock(now: now)),
-                    DayArc(now: now),
+                    DayDial(now: now),
                   ],
                 ),
                 UpNext(now: now),
@@ -80,9 +81,9 @@ class _Clock extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
+        BrandText(
           TimeText.format(TimeOfDay.fromDateTime(now)),
-          style: AppTextStyles.clock.copyWith(color: palette.foreground),
+          style: AppTextStyles.clock,
         ),
         Text(
           DateFormatters.longDay(now),

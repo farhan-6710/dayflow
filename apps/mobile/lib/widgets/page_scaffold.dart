@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/page_top_bar.dart';
+import 'package:dayflow/widgets/tab_reveal.dart';
 
 /// One page: a fixed top bar, an optional banner, then the content. On the
 /// banner the bar has its colour too. Once the banner has scrolled away, the bar
@@ -77,9 +78,11 @@ class _PageScaffoldState extends State<PageScaffold> {
               side,
               AppSpace.xxl,
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: widget.children,
+            child: TabReveal(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: widget.children,
+              ),
             ),
           ),
         ),
@@ -99,7 +102,7 @@ class _PageScaffoldState extends State<PageScaffold> {
             child: onRefresh == null
                 ? list
                 : RefreshIndicator(
-                    color: context.palette.accent,
+                    color: context.palette.brand,
                     onRefresh: onRefresh,
                     child: list,
                   ),

@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** What the icon's colour says: coral needs you, green is done or active. */
+/** What the icon's colour says: orange needs you, green is done or active. */
 const TONE_CLASS = {
   neutral: "text-foreground",
   brand: "text-brand-text",

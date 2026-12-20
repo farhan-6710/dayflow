@@ -45,7 +45,6 @@ export default function ClientProjectsPage() {
       )}
       {!projects.isLoadingError && (
         <DirectoryTable
-          art="projects"
           gridClass={GRID_CLASS}
           columns={[{ label: "Project" }, { label: "Freelancer" }]}
           isLoading={projects.isPending}

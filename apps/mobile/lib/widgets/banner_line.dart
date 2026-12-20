@@ -4,7 +4,7 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 
-/// One line on the banner in a tile in the colour of the page: a coral label, what it is, and
+/// One line on the banner in a tile in the colour of the page: an orange label, what it is, and
 /// when.
 class BannerLine extends StatelessWidget {
   const BannerLine({
@@ -34,7 +34,7 @@ class BannerLine extends StatelessWidget {
         children: [
           Text(
             label,
-            style: AppTextStyles.bodySmall.copyWith(color: palette.accentText),
+            style: AppTextStyles.bodySmall.copyWith(color: palette.brandText),
           ),
           Expanded(
             child: Text(text, overflow: TextOverflow.ellipsis, style: style),

@@ -29,6 +29,8 @@ ${declarations(shadowEntries(light.shadows)).join("\n")}
   --font-heading: ${shared.fonts.heading};
   --font-serif: ${shared.fonts.serif};
   --font-mono: ${shared.fonts.mono};
+  --brand-gradient: ${shared["brand-gradient"]};
+  --brand-glow: ${shared["brand-glow"]};
   --radius: ${shared.radius};
   --tracking-normal: ${shared.tracking};
   --spacing: ${shared.spacing};
@@ -41,6 +43,8 @@ ${declarations(shadowEntries(dark.shadows)).join("\n")}
 
 @theme inline {
 ${colorNames.map((name) => `  --color-${name}: var(--${name});`).join("\n")}
+
+  --background-image-brand-gradient: var(--brand-gradient);
 
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);

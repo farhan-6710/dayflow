@@ -1,6 +1,5 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
-import { CardArt } from "@/components/shared/Art";
 import Reveal from "@/components/shared/Reveal";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
@@ -33,7 +32,6 @@ export default function ActivitiesByStatusChart({ activities }) {
 
   return (
     <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
-      <CardArt name="chart" />
       <h2 className="text-xl">Activities by status</h2>
       <div className="mt-3 h-56" role="img" aria-label={summary}>
         <ResponsiveContainer width="100%" height="100%">

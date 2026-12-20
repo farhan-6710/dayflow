@@ -33,7 +33,7 @@ class ProjectListItem extends StatelessWidget {
         ),
         child: Row(
           children: [
-            ProjectIcon(project: project),
+            ProjectIcon(colorHex: project.colorHex),
             const SizedBox(width: AppSpace.md),
             Expanded(
               child: Column(

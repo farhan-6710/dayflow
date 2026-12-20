@@ -1,13 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/app/app_tab.dart';
+import 'package:dayflow/app/nav_item.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_motion.dart';
 import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/widgets/app_icon.dart';
+import 'package:dayflow/theme/surfaces.dart';
 
-/// The rounded bottom bar. The selected tab stands out in the text colour, the
-/// others are muted.
+/// The rounded bottom bar. The selected tab stands out in the text colour, and
+/// its tile slides along. The others are muted.
 class AppBottomNav extends StatelessWidget {
   const AppBottomNav({
     super.key,
@@ -26,7 +27,7 @@ class AppBottomNav extends StatelessWidget {
         color: palette.card,
         border: Border(top: BorderSide(color: palette.border)),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        boxShadow: AppShadows.card,
+        boxShadow: cardShadow(palette),
       ),
       child: SafeArea(
         top: false,
@@ -38,16 +39,21 @@ class AppBottomNav extends StatelessWidget {
             AppSpace.md,
             0,
           ),
-          child: Row(
+          child: Stack(
             children: [
-              for (final tab in AppTab.values)
-                Expanded(
-                  child: _NavItem(
-                    tab: tab,
-                    selected: tab == current,
-                    onTap: () => onSelect(tab),
-                  ),
-                ),
+              Positioned.fill(child: _Tile(index: current.index)),
+              Row(
+                children: [
+                  for (final tab in AppTab.values)
+                    Expanded(
+                      child: NavItem(
+                        tab: tab,
+                        selected: tab == current,
+                        onTap: () => onSelect(tab),
+                      ),
+                    ),
+                ],
+              ),
             ],
           ),
         ),
@@ -56,52 +62,29 @@ class AppBottomNav extends StatelessWidget {
   }
 }
 
-class _NavItem extends StatelessWidget {
-  const _NavItem({
-    required this.tab,
-    required this.selected,
-    required this.onTap,
-  });
+/// The tile behind the selected tab.
+class _Tile extends StatelessWidget {
+  const _Tile({required this.index});
 
-  final AppTab tab;
-  final bool selected;
-  final VoidCallback onTap;
+  final int index;
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
-    final color = selected ? palette.background : palette.mutedForeground;
-    return Semantics(
-      button: true,
-      selected: selected,
-      label: tab.label,
-      excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
+    final count = AppTab.values.length;
+    return AnimatedAlign(
+      duration: AppMotion.slideOf(context),
+      curve: AppMotion.slideCurve,
+      alignment: Alignment(2 * index / (count - 1) - 1, 0),
+      child: FractionallySizedBox(
+        widthFactor: 1 / count,
         child: Center(
-          heightFactor: 1,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeOut,
+          child: Container(
             // Wide enough for "Reminders"
             width: AppSizes.navItem + AppSpace.sm,
             height: AppSizes.navItem,
             decoration: BoxDecoration(
-              color: selected ? palette.foreground : Colors.transparent,
+              color: context.palette.foreground,
               borderRadius: BorderRadius.circular(AppRadius.tile),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                AppIcon(tab.icon, size: 24, color: color),
-                const SizedBox(height: 3),
-                Text(
-                  tab.label,
-                  maxLines: 1,
-                  style: AppTextStyles.navLabel.copyWith(color: color),
-                ),
-              ],
             ),
           ),
         ),

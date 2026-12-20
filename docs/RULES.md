@@ -44,7 +44,7 @@ For every change, in every app. When two options work, take the simpler one.
 - New endpoint: controller, route, `constants/API.js`, service. Web and mobile both use it, so keep both working.
 
 ## Database
-- Change it only when the owner asks, with a small new file in `scripts/migrations/` ([how](./DATABASE.md#change-the-database)).
+- Change it only when the owner asks, by changing the files in `scripts/migrations/` and a separate script for the live database ([how](./DATABASE.md#change-the-database)).
 - Plain tables, few columns. Add a trigger, function or index only when something needs it now.
 
 ## Mobile

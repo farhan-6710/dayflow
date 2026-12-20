@@ -28,6 +28,9 @@ class FakeServer {
 
   String password = DemoAccount.password;
 
+  /// Whether a freelancer gave this user portal access.
+  bool isClient = false;
+
   /// The server refuses every login from now on.
   bool hasEndedSession = false;
 
@@ -36,6 +39,9 @@ class FakeServer {
 
   /// Each request as "METHOD /path", with its body.
   final requests = <String>[];
+
+  /// Like someone who just signed up: no rows anywhere.
+  void clear() => _tables.clear();
 
   /// A task that was there before the app opened.
   void addTask(Json task) => _tables.answer('POST', '/tasks', const {}, task);
@@ -59,6 +65,9 @@ class FakeServer {
       'PUT /profile' => jsonAnswer(profile..addAll(body)),
       'GET /profile/settings' => jsonAnswer(settings),
       'PUT /profile/settings' => jsonAnswer(settings..addAll(body)),
+      'POST /portal/link' => jsonAnswer({'is_client': isClient}),
+      'GET /portal/projects' => jsonAnswer(_tables.portalProjects()),
+      'GET /portal/activities' => jsonAnswer(_tables.activities('p2')),
       'GET /activities' => jsonAnswer(
         _tables.activities(request.url.queryParameters['project_id']),
       ),

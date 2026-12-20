@@ -5,7 +5,7 @@ export const TASK_STATUS_LABELS = {
   missed: "Missed",
 };
 
-/** Tokens per DESIGN.md: to do muted, in progress coral, done green, missed destructive. */
+/** Tokens per DESIGN.md: to do muted, in progress orange, done green, missed destructive. */
 export const TASK_STATUS_DOT_CLASS = {
   todo: "bg-muted-foreground/60",
   in_progress: "bg-brand",

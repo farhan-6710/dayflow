@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import BlurIn from "@/components/site/motion/BlurIn";
 import { SITE_HOME_PATH } from "@/constants/routes/siteRoutes";
 
-/** Inner-page banner: breadcrumb, title and the coral rule, on the primary surface. */
+/** Inner-page banner: breadcrumb, title and the orange rule, on the primary surface. */
 export default function PageBanner({ title, crumb }) {
   return (
     <section className="relative overflow-hidden bg-primary py-20 text-center text-primary-foreground">
@@ -19,7 +19,7 @@ export default function PageBanner({ title, crumb }) {
         </BlurIn>
         <BlurIn immediate y={30} duration={0.8} delay={0.1}>
           <h1 className="mb-3 font-heading text-[clamp(36px,5vw,60px)] leading-tight">{title}</h1>
-          <span aria-hidden="true" className="mx-auto block h-[3px] w-14 rounded-full bg-chart-1" />
+          <span aria-hidden="true" className="mx-auto block h-[3px] w-14 rounded-full bg-brand-gradient" />
         </BlurIn>
       </div>
     </section>

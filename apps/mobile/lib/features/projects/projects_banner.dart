@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dayflow/constants/project_colors.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/theme/app_palette.dart';
@@ -46,6 +47,7 @@ class _Colours extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final recent = ([
       ...projects,
     ]..sort((a, b) => b.updatedAt.compareTo(a.updatedAt))).take(_max).toList();
@@ -64,14 +66,17 @@ class _Colours extends StatelessWidget {
                   height: _size,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: project.color,
+                    color: ProjectColors.of(project.colorHex, palette),
                     shape: BoxShape.circle,
-                    border: Border.all(color: context.palette.card, width: 3),
+                    border: Border.all(color: palette.card, width: 3),
                   ),
                   child: Text(
                     project.name.characters.first.toUpperCase(),
                     textScaler: TextScaler.noScaling,
-                    style: const TextStyle(color: Colors.white, fontSize: 16),
+                    style: TextStyle(
+                      color: ProjectColors.on(project.colorHex, palette),
+                      fontSize: 16,
+                    ),
                   ),
                 ),
               ),

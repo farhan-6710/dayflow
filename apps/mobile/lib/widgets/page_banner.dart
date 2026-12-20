@@ -3,12 +3,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/surfaces.dart';
 import 'package:dayflow/widgets/banner_art.dart';
+import 'package:dayflow/widgets/banner_thread.dart';
 import 'package:dayflow/widgets/page_scaffold.dart';
 import 'package:dayflow/widgets/page_top_bar.dart';
+import 'package:dayflow/widgets/tab_reveal.dart';
 
 /// The top of a page, one piece with the bar above it: the colour of a card
-/// with waves in it, and a thin border with round corners at the bottom.
+/// with waves and a glowing thread in it, and a thin border with round corners at the bottom.
 class PageBanner extends StatelessWidget {
   const PageBanner({super.key, this.isBelowBar = true, required this.child});
 
@@ -24,6 +27,7 @@ class PageBanner extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: palette.card,
+        boxShadow: cardShadow(palette),
         border: Border(bottom: BorderSide(color: palette.border)),
         borderRadius: const BorderRadius.vertical(
           bottom: Radius.circular(AppRadius.banner),
@@ -38,12 +42,16 @@ class PageBanner extends StatelessWidget {
                   (isBelowBar ? PageTopBar.height : 0),
             ),
           ),
+          const Positioned(left: 0, right: 0, bottom: 0, child: BannerThread()),
           Padding(
             padding: EdgeInsets.fromLTRB(side, AppSpace.sm, side, AppSpace.lg),
             child: SafeArea(
               top: false,
               bottom: false,
-              child: Material(type: MaterialType.transparency, child: child),
+              child: Material(
+                type: MaterialType.transparency,
+                child: TabReveal(child: child),
+              ),
             ),
           ),
         ],

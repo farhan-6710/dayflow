@@ -5,6 +5,7 @@ import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/features/tasks/task_status_color.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/theme/surfaces.dart';
 
 /// One day: its number, then one dot per task (up to three), coloured by status.
 class CalendarDayCell extends StatelessWidget {
@@ -31,7 +32,7 @@ class CalendarDayCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     final numberColor = selected
-        ? palette.onAccent
+        ? palette.onBrand
         : inMonth
         ? palette.foreground
         : palette.mutedForeground;
@@ -51,10 +52,9 @@ class CalendarDayCell extends StatelessWidget {
                 width: 40,
                 height: 32,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: selected ? palette.accent : Colors.transparent,
-                  borderRadius: BorderRadius.circular(AppRadius.control),
-                ),
+                decoration: selected
+                    ? raisedDecoration(palette.brand, AppRadius.control)
+                    : null,
                 child: Text(
                   '$day',
                   style: AppTextStyles.body.copyWith(color: numberColor),

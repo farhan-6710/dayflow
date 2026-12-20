@@ -13,6 +13,13 @@ export default function CompletionAreaChart({ chart }) {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <AreaChart data={chart.points} margin={{ top: 8, right: 8, left: -24, bottom: 0 }}>
+        {/* The area fades out towards the bottom */}
+        <defs>
+          <linearGradient id="completion-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={0.35} />
+            <stop offset="100%" stopColor="var(--chart-1)" stopOpacity={0} />
+          </linearGradient>
+        </defs>
         <CartesianGrid vertical={false} stroke="var(--border)" />
         <XAxis
           dataKey="day"
@@ -32,8 +39,9 @@ export default function CompletionAreaChart({ chart }) {
           name={chart.primaryLabel}
           stroke="var(--chart-1)"
           strokeWidth={2}
-          fill="var(--chart-1)"
-          fillOpacity={0.15}
+          fill="url(#completion-fade)"
+          fillOpacity={1}
+          style={{ filter: "drop-shadow(var(--brand-glow))" }}
         />
         <Line
           type="monotone"

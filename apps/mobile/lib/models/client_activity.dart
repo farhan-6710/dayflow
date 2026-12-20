@@ -2,6 +2,7 @@ import 'package:dayflow/models/activity_options.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 
 export 'package:dayflow/models/activity_options.dart';
+export 'package:dayflow/models/activity_side.dart';
 
 /// What a client task and a meeting share. Times are text, such as "10:00 AM".
 sealed class ClientActivity {
@@ -14,6 +15,7 @@ sealed class ClientActivity {
     required this.date,
     required this.time,
     this.isFromClient = false,
+    this.projectName = '',
   });
 
   ClientActivity._fromJson(Map<String, dynamic> json, String prefix)
@@ -24,7 +26,8 @@ sealed class ClientActivity {
       status = ActivityStatus.from(json['status'] as String),
       date = DateTime.parse(json['${prefix}_date'] as String),
       time = json['${prefix}_time'] as String,
-      isFromClient = json['raised_by'] == 'client';
+      isFromClient = json['raised_by'] == 'client',
+      projectName = json['project_name'] as String? ?? '';
 
   final String id;
   final String projectId;
@@ -36,9 +39,9 @@ sealed class ClientActivity {
   final DateTime date;
   final String time;
 
-  /// Added by the client, on web.
+  /// Added by the client, in the client portal.
   final bool isFromClient;
-
+  final String projectName;
   bool get isOpen => status != ActivityStatus.completed;
 
   Map<String, dynamic> toJson() => {

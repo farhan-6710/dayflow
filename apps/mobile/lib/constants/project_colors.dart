@@ -1,28 +1,40 @@
 import 'package:flutter/widgets.dart' show Color;
 
-/// A project's stored colour (`color_hex`) is a key, as on web
-/// (`projectColors.js`): each preset shows as its softer theme shade.
+import 'package:dayflow/theme/app_palette.dart';
+
+/// A project's colour is stored as `color_hex`, as on web (`avatarColors.js`).
 abstract final class ProjectColors {
-  static const _shades = {
-    '#ff7e21': Color(0xFFCF7A45),
-    '#e25505': Color(0xFFB0573A),
-    '#3b82f6': Color(0xFF5577A3),
-    '#10b981': Color(0xFF4D8A6C),
-    '#8b5cf6': Color(0xFF7B679F),
-    '#ec4899': Color(0xFFB0637F),
-    '#f59e0b': Color(0xFFC09040),
-  };
+  /// Our charcoal button colour, which turns light in the dark theme.
+  static const charcoal = '#2e2e2e';
 
-  /// The keys a new project picks from, in turn.
-  static final presets = [..._shades.keys];
+  /// The colours a new project takes, in turn.
+  static const presets = [
+    '#2563eb',
+    '#1d4ed8',
+    '#0891b2',
+    '#16a34a',
+    '#ca8a04',
+    '#dc2626',
+    '#be123c',
+    '#a855f7',
+    '#7c3aed',
+    '#78716c',
+    '#334155',
+    charcoal,
+  ];
 
-  /// The shade of a preset, the colour itself for any other hex value, and
-  /// the first preset for text that is no colour.
-  static Color of(String hex) {
-    final key = hex.trim().toLowerCase();
-    final value = int.tryParse(key.replaceFirst('#', ''), radix: 16);
-    final isHex = key.length == 7 && value != null;
-    return _shades[key] ??
-        (isHex ? Color(0xFF000000 | value) : _shades.values.first);
+  /// The colour to show. Text that is no colour shows as charcoal.
+  static Color of(String hex, AppPalette palette) {
+    final value = hex.length == 7
+        ? int.tryParse(hex.substring(1), radix: 16)
+        : null;
+    if (hex == charcoal || value == null) return palette.primary;
+    return Color(0xFF000000 | value);
   }
+
+  /// The letter or icon on that colour.
+  static Color on(String hex, AppPalette palette) =>
+      of(hex, palette) == palette.primary
+      ? palette.primaryForeground
+      : const Color(0xFFFFFFFF);
 }

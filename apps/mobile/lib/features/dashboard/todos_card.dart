@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/constants/app_assets.dart';
+import 'package:dayflow/constants/app_icons.dart';
 import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/features/dashboard/empty_slot.dart';
 import 'package:dayflow/features/dashboard/todo_form.dart';
 import 'package:dayflow/features/dashboard/todo_row.dart';
 import 'package:dayflow/models/todo.dart';
@@ -11,7 +12,6 @@ import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/form_sheet.dart';
 import 'package:dayflow/widgets/save_with_toast.dart';
 import 'package:dayflow/widgets/section_card.dart';
-import 'package:dayflow/widgets/section_empty.dart';
 
 /// The to-do list: the open ones, in the order they were dragged into. The
 /// done ones show on request.
@@ -29,6 +29,9 @@ class _TodosCardState extends State<TodosCard> {
 
   List<Todo> get _open => widget.todos.where((todo) => !todo.isDone).toList();
   List<Todo> get _done => widget.todos.where((todo) => todo.isDone).toList();
+
+  void _add() =>
+      showFormSheet(context, title: 'New todo', form: const TodoForm());
 
   /// Shows the new order at once, saves it, then loads the saved one.
   Future<void> _reorder(int from, int to) async {
@@ -48,16 +51,13 @@ class _TodosCardState extends State<TodosCard> {
     final open = _open;
     final done = _done;
     return SectionCard(
-      art: AppAssets.todosArt,
       title: 'To-do list',
       summary: open.isEmpty
           ? 'Quick things without a date'
           : '${open.length} to do, no date needed',
-      trailing: AppAddButton(
-        label: 'New todo',
-        onPressed: () =>
-            showFormSheet(context, title: 'New todo', form: const TodoForm()),
-      ),
+      trailing: open.isEmpty
+          ? null
+          : AppAddButton(label: 'New todo', onPressed: _add),
       footer: done.isEmpty
           ? null
           : _showDone
@@ -65,7 +65,13 @@ class _TodosCardState extends State<TodosCard> {
           : 'Show ${done.length} done',
       onFooter: () => setState(() => _showDone = !_showDone),
       children: [
-        if (open.isEmpty) const SectionEmpty('Nothing on your list.'),
+        if (open.isEmpty)
+          EmptySlot(
+            icon: AppIcons.todos,
+            title: done.isEmpty ? 'Add your first to-do' : 'Add a to-do',
+            hint: done.isEmpty ? 'Like “Buy printer paper”' : 'All done',
+            onTap: _add,
+          ),
         // The page scrolls, so the list sizes to its rows
         ReorderableListView(
           shrinkWrap: true,

@@ -14,7 +14,7 @@ import { login } from "@/services/auth/authService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 
 // The sign-in form with email and password
-export default function LoginForm({ authPath, homePath }) {
+export default function LoginForm({ authPath, homePath, demoDescription }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
@@ -74,7 +74,10 @@ export default function LoginForm({ authPath, homePath }) {
         onError={setError}
         onBeforeSignIn={() => setError(null)}
       />
-      <DemoLoginButton label="Continue with demo account" />
+      <div className="space-y-2">
+        <DemoLoginButton label="Continue with demo account" />
+        <p className="text-center text-xs text-muted-foreground text-pretty">{demoDescription}</p>
+      </div>
     </div>
   );
 }

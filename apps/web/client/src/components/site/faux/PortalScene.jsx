@@ -10,7 +10,7 @@ export default function PortalScene({ step }) {
     <div className="grid w-full gap-2">
       <div className="flex items-center gap-2 rounded-md bg-card px-2.5 py-2">
         <span className="text-[13px] text-foreground">Portal access</span>
-        <span className={cn("relative ml-auto h-5 w-9 rounded-full transition-colors duration-300", on ? "bg-chart-1" : "bg-muted")}>
+        <span className={cn("relative ml-auto h-5 w-9 rounded-full transition-colors duration-300", on ? "bg-brand-gradient" : "bg-muted")}>
           <m.span
             initial={false}
             animate={{ x: on ? 16 : 0 }}

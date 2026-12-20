@@ -43,6 +43,7 @@ export default function DashboardStats({ isLoading, tasks, projects, filter }) {
   return (
     <StatsCards
       isLoading={isLoading}
+      tab={period}
       cards={[
         {
           id: "pending",
@@ -50,7 +51,6 @@ export default function DashboardStats({ isLoading, tasks, projects, filter }) {
           value: `${periodTasks.filter(isOpen).length}/${periodTasks.length}`,
           description: `Still to do, ${period}`,
           icon: Hourglass,
-          art: "bars",
           href: WORKSPACE_TASKS_CALENDAR_PATH,
           ...getTrend(pendingChange, false),
         },
@@ -60,7 +60,6 @@ export default function DashboardStats({ isLoading, tasks, projects, filter }) {
           value: `${periodTasks.filter(isOverdue).length}/${periodTasks.length}`,
           description: `Past due, ${period}`,
           icon: CalendarClock,
-          art: "bars",
           tone: "brand",
           href: WORKSPACE_TASKS_CALENDAR_PATH,
           ...getTrend(overdueChange, false),
@@ -71,7 +70,6 @@ export default function DashboardStats({ isLoading, tasks, projects, filter }) {
           value: `${periodProjects.filter((project) => project.is_active).length}/${periodProjects.length}`,
           description: filter.mode === "all" ? "Created so far" : `Created in ${period}`,
           icon: Layers,
-          art: "line",
           href: WORKSPACE_PROJECTS_MANAGEMENT_PATH,
           ...getTrend(projectsChange, true),
         },
@@ -81,7 +79,6 @@ export default function DashboardStats({ isLoading, tasks, projects, filter }) {
           value: `${periodTasks.filter((task) => task.status === "done").length}/${periodTasks.length}`,
           description: `Finished, ${period}`,
           icon: CircleCheck,
-          art: "rings",
           tone: "success",
           href: WORKSPACE_TASKS_CALENDAR_PATH,
           ...getTrend(completedChange, true),

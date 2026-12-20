@@ -11,24 +11,18 @@ RoundedRectangleBorder _shape(AppPalette p, double radius) =>
       side: BorderSide(color: p.border),
     );
 
-PopupMenuThemeData popupMenuThemeOf(AppPalette p) => PopupMenuThemeData(
-  color: p.card,
-  surfaceTintColor: Colors.transparent,
-  shape: _shape(p, AppRadius.control),
-);
-
 DialogThemeData dialogThemeOf(AppPalette p) => DialogThemeData(
   backgroundColor: p.card,
   surfaceTintColor: Colors.transparent,
   shape: _shape(p, AppRadius.card),
 );
 
-/// The chosen day is coral, as in the calendar of Tasks.
+/// The chosen day is orange, as in the calendar of Tasks.
 DatePickerThemeData datePickerThemeOf(AppPalette p) => DatePickerThemeData(
-  dayBackgroundColor: whenOn(p.accent),
-  dayForegroundColor: whenOn(p.onAccent),
-  todayBackgroundColor: whenOn(p.accent),
-  todayForegroundColor: whenOn(p.onAccent),
+  dayBackgroundColor: whenOn(p.brand),
+  dayForegroundColor: whenOn(p.onBrand),
+  todayBackgroundColor: whenOn(p.brand),
+  todayForegroundColor: whenOn(p.onBrand),
 );
 
 /// [color] for a switch, box or day that is on. Off keeps Material's quiet look.

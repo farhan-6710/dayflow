@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 /// Spacing scale and shapes used across the app.
 abstract final class AppSpace {
   static const double xs = 4;
@@ -23,10 +21,4 @@ abstract final class AppSizes {
   /// The smallest tap area for any control.
   static const double tapTarget = 48;
   static const double navItem = 60;
-}
-
-abstract final class AppShadows {
-  static const card = [
-    BoxShadow(color: Color(0x0D000000), blurRadius: 10, offset: Offset(0, 4)),
-  ];
 }

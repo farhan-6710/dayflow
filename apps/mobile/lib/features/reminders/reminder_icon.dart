@@ -20,7 +20,7 @@ class ReminderIcon extends StatelessWidget {
         border: Border.all(color: palette.border),
         borderRadius: BorderRadius.circular(AppRadius.control),
       ),
-      child: AppIcon(AppIcons.reminders, size: 20, color: palette.accentText),
+      child: AppIcon(AppIcons.reminders, size: 20, color: palette.brandText),
     );
   }
 }

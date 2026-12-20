@@ -5,7 +5,6 @@ import { AnimatePresence } from "framer-motion";
 import DeleteReferenceLinkDialog from "@/components/reference-links/DeleteReferenceLinkDialog";
 import ReferenceLinkFormDialog from "@/components/reference-links/ReferenceLinkFormDialog";
 import ReferenceLinkRow from "@/components/reference-links/ReferenceLinkRow";
-import { CardArt } from "@/components/shared/Art";
 import EmptyState from "@/components/shared/EmptyState";
 import PanelHeading from "@/components/shared/PanelHeading";
 import Reveal from "@/components/shared/Reveal";
@@ -36,7 +35,6 @@ export default function ReferenceLinksSection({
 
   return (
     <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
-      <CardArt name="links" />
       <PanelHeading
         icon={Link2}
         title="Reference Links"

@@ -10,7 +10,7 @@ const reminderChannel = NotificationDetails(
   android: AndroidNotificationDetails(
     'reminders_sound',
     'Reminders',
-    channelDescription: 'Alerts for your daily reminders',
+    channelDescription: 'Alerts for your reminders',
     importance: Importance.high,
     priority: Priority.high,
     sound: RawResourceAndroidNotificationSound('notification_sound'),

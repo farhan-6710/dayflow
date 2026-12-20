@@ -1,7 +1,12 @@
+import { useId } from "react";
+
+import SlidingMark from "@/components/shared/SlidingMark";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-/** Section and status tabs: plain text with an underline on the active one (shadcn `line` variant). */
+/** Section and status tabs: plain text with an underline on the active one that slides along (shadcn `line` variant). */
 export default function UnderlineTabs({ label, value, onChange, options }) {
+  const groupId = useId();
+
   return (
     <Tabs value={value} onValueChange={onChange} className="min-w-0 gap-0">
       <TabsList aria-label={label} variant="line" size="lg" className="flex-wrap justify-start">
@@ -13,6 +18,9 @@ export default function UnderlineTabs({ label, value, onChange, options }) {
             aria-controls={undefined}
             className="group flex-none font-normal max-sm:px-2.5"
           >
+            {optionValue === value && (
+              <SlidingMark id={groupId} radius={999} className="inset-x-0 top-auto -bottom-px h-0.5 bg-brand-gradient" />
+            )}
             {Icon && <Icon className="size-4" aria-hidden="true" />}
             {optionLabel}
             {count !== undefined && (

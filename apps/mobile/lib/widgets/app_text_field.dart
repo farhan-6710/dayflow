@@ -18,6 +18,8 @@ class AppTextField extends StatelessWidget {
     this.onTap,
     this.suffix,
     this.keyboardType,
+    this.autofillHints,
+    this.onSubmitted,
   });
 
   final String label;
@@ -29,6 +31,12 @@ class AppTextField extends StatelessWidget {
   final VoidCallback? onTap;
   final Widget? suffix;
   final TextInputType? keyboardType;
+
+  /// What the phone may fill in, such as a saved password.
+  final List<String>? autofillHints;
+
+  /// The done key of the keyboard.
+  final VoidCallback? onSubmitted;
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +56,8 @@ class AppTextField extends StatelessWidget {
           readOnly: readOnly,
           onTap: onTap,
           keyboardType: keyboardType,
+          autofillHints: autofillHints,
+          onFieldSubmitted: (_) => onSubmitted?.call(),
           style: AppTextStyles.body.copyWith(color: palette.foreground),
           decoration: InputDecoration(
             hintText: hint,

@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Build every DayFlow logo-mark icon (web, desktop, mobile) from one source pair.
 
-Source of truth: apps/web/client/public/logo-{light,dark}-icon.webp. Their framing (where the mark sits in
-the square) is kept exactly in every output; nothing is trimmed or re-centred. The pixels come from
-the same art at full size, apps/web/client/design/brand/logo-{light,dark}-icon.png, so large app icons stay
-sharp. The script stops if a master and its webp no longer match.
+The only source: apps/web/client/public/logo-{light,dark}-icon.webp, 1024 x 1024. Their framing (where the
+mark sits in the square) is kept exactly in every output; nothing is trimmed or re-centred.
 
 Writes:
   apps/web/client/public           favicon.ico, favicon-{light,dark}.ico, favicon-{light,dark}.png, apple-touch-icon.png
@@ -30,8 +28,8 @@ ANDROID = MOBILE / "android" / "app" / "src" / "main" / "res"
 
 MODES = ("light", "dark")
 # Favicons crop the same amount from every side, so the mark fills a tiny tab icon but keeps the
-# source's centring. The source's tightest margin is just under 10%, so 8% never clips the mark.
-FAVICON_ZOOM_INSET = 0.08
+# source's centring. The source's tightest margin is 7%, so 6% never clips the mark.
+FAVICON_ZOOM_INSET = 0.06
 FAVICON_PNG_SIZE = 192
 FAVICON_ICO_SIZES = (16, 32, 48)
 APPLE_TOUCH_SIZE = 180

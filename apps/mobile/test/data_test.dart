@@ -2,18 +2,23 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/constants/project_colors.dart';
+import 'package:dayflow/theme/app_colors.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
 
 void main() {
-  test(
-    'a project colour is a preset shade, the colour itself or a default',
-    () {
-      expect(ProjectColors.of('#3B82F6'), const Color(0xFF5577A3));
-      expect(ProjectColors.of('#123456'), const Color(0xFF123456));
-      expect(ProjectColors.of('blue'), ProjectColors.of('#ff7e21'));
-    },
-  );
+  test('a project colour shows as stored, and charcoal follows the theme', () {
+    const charcoal = ProjectColors.charcoal;
+    expect(
+      ProjectColors.of('#123456', AppColors.light),
+      const Color(0xFF123456),
+    );
+    for (final palette in [AppColors.light, AppColors.dark]) {
+      expect(ProjectColors.of(charcoal, palette), palette.primary);
+      expect(ProjectColors.on(charcoal, palette), palette.primaryForeground);
+      expect(ProjectColors.of('blue', palette), palette.primary);
+    }
+  });
 
   group('TimeText', () {
     test('reads and writes display times', () {

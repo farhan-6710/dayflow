@@ -38,7 +38,7 @@ export const MARQUEE = [
   "Notes",
   "Tasks calendar",
   "Video meetings & chat",
-  "Daily reminders",
+  "Reminders on your phone",
   "Notifications",
   "Analytics",
   "Client portal",
@@ -65,7 +65,7 @@ export const PROCESS = {
 export const PROCESS_STEPS = [
   { num: "01", icon: UserPlus, title: "Create your workspace", text: "Sign up with email or Google and land straight on your dashboard." },
   { num: "02", icon: FolderPlus, title: "Add clients and projects", text: "Set up client records and the projects you run for them, or for yourself." },
-  { num: "03", icon: CalendarCheck, title: "Plan the work", text: "Schedule tasks, hold video meetings, and set the reminders you need." },
+  { num: "03", icon: CalendarCheck, title: "Plan the work", text: "Schedule tasks, hold video meetings, and set reminders in the mobile app." },
   { num: "04", icon: Handshake, title: "Bring clients in", text: "Give a client portal access so they follow progress and raise requests." },
 ];
 
@@ -82,7 +82,7 @@ export const USE_CASE_ITEMS = [
   { role: "Web developer", focus: "Tasks calendar", text: "Sprints become tasks on the week view, priorities set, and every meeting with the client logged against the project." },
   { role: "Writer and editor", focus: "Notes", text: "Briefs, outlines and research live as notes inside each client project, ready when the next draft is due." },
   { role: "Consultant", focus: "Meetings and chat", text: "Every meeting has its own video link and every project its own chat, so the next session picks up exactly where the last one ended." },
-  { role: "Social media manager", focus: "Daily reminders", text: "Recurring reminders cover posting days and weekly reports, and the dashboard shows what is still to do." },
+  { role: "Social media manager", focus: "Phone reminders", text: "Reminders in the mobile app ring on posting days and before weekly reports, and the dashboard shows what is still to do." },
   { role: "Photographer", focus: "Clients", text: "Client details, shoot notes and follow-ups sit on one record, from the first enquiry to the final delivery." },
 ];
 

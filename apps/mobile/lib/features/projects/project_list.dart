@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/constants/app_assets.dart';
 import 'package:dayflow/features/projects/project_list_item.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
@@ -8,6 +7,7 @@ import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/app_search_field.dart';
 import 'package:dayflow/widgets/section_card.dart';
 import 'package:dayflow/widgets/section_empty.dart';
+import 'package:dayflow/widgets/tab_reveal.dart';
 import 'package:dayflow/widgets/underline_tabs.dart';
 
 /// The projects in one card, with a search field on request and tabs for all,
@@ -43,7 +43,6 @@ class _ProjectListState extends State<ProjectList> {
     final inactive = all.where((project) => !project.isActive).toList();
     final shown = [all, active, inactive][_tab].where(_matches).toList();
     return SectionCard(
-      art: AppAssets.projectsArt,
       title: 'Your projects',
       summary: 'Notes, links and client activities',
       trailing: AppAddButton(label: 'New project', onPressed: widget.onAdd),
@@ -71,16 +70,24 @@ class _ProjectListState extends State<ProjectList> {
           selected: _tab,
           onSelect: (tab) => setState(() => _tab = tab),
         ),
-        if (shown.isEmpty)
-          SectionEmpty(
-            all.isEmpty
-                ? 'No projects yet. Add one with the + button.'
-                : 'No projects here.',
+        TabReveal(
+          tab: _tab,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (shown.isEmpty)
+                SectionEmpty(
+                  all.isEmpty
+                      ? 'No projects yet. Add one with the + button.'
+                      : 'No projects here.',
+                ),
+              for (final (index, project) in shown.indexed) ...[
+                if (index > 0) const Divider(),
+                ProjectListItem(key: ValueKey(project.id), project: project),
+              ],
+            ],
           ),
-        for (final (index, project) in shown.indexed) ...[
-          if (index > 0) const Divider(),
-          ProjectListItem(key: ValueKey(project.id), project: project),
-        ],
+        ),
       ],
     );
   }

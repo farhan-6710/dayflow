@@ -42,8 +42,8 @@ export default function TodoRow({ todo, position, onEdit, onDelete }) {
       ref={isDone ? undefined : setNodeRef}
       style={isDone ? undefined : style}
       className={cn(
-        "relative flex items-center gap-1 border-b border-border bg-card py-1 last:border-b-0",
-        isDragging && "z-10 opacity-70",
+        "relative flex items-center gap-1 border-b border-border py-1 last:border-b-0",
+        isDragging && "z-10 opacity-70 bg-card",
       )}
     >
       {!isDone && <DragHandle label={`Reorder ${todo.title}`} handleProps={handleProps} />}

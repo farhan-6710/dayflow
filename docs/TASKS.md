@@ -24,5 +24,4 @@ How to do the first three: [Deploy](./DEPLOY.md).
 - [ ] Choose the app id. It is `com.dayflow.dayflow` now and hard to change after a release
 
 ## Decide
-- [ ] Four settings are saved but do nothing: in-app reminders, email updates, desktop notifications, weekly digest. Build or remove them
-- [ ] The coral headline is hard to read for some people on the light theme. Darken it or keep the brand colour
+- [ ] Three settings are saved but do nothing: email updates, desktop notifications, weekly digest. Build or remove them. Nothing creates web notifications any more, since reminders are only on mobile

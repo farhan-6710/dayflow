@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 
-import { BannerArt } from "@/components/shared/Art";
+import { BannerArt, BannerThread } from "@/components/shared/Art";
 import DateFilters from "@/components/shared/DateFilters";
 import ResponsiveGreeting from "@/components/shared/ResponsiveGreeting";
 import Reveal from "@/components/shared/Reveal";
@@ -22,10 +22,11 @@ export default function DashboardHero({ filter, onFilterChange }) {
       )}
     >
       <BannerArt />
+      <BannerThread />
       <div className="min-w-0">
         <Reveal kind="hero">
           <h1 className="text-3xl leading-tight text-balance sm:text-4xl">
-            <ResponsiveGreeting name={<span className="text-brand-text">{name}</span>} />
+            <ResponsiveGreeting name={<span className="text-brand-gradient">{name}</span>} />
           </h1>
         </Reveal>
         <Reveal kind="hero" className="text-muted-foreground">

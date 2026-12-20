@@ -1,7 +1,3 @@
-import 'dart:ui' show Color;
-
-import 'package:dayflow/constants/project_colors.dart';
-
 /// A project, personal or for a client.
 class Project {
   const Project({
@@ -35,11 +31,9 @@ class Project {
   /// The client's company, or "Myself" for a personal project.
   final String clientName;
 
-  /// The stored colour, a key to the shade that shows ([color]).
+  /// The stored colour. `ProjectColors` says how it shows.
   final String colorHex;
   final DateTime createdAt;
   final DateTime updatedAt;
   final bool isActive;
-
-  Color get color => ProjectColors.of(colorHex);
 }

@@ -2,7 +2,6 @@ import { format } from "date-fns";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 
-import { CardArt } from "@/components/shared/Art";
 import EmptyState from "@/components/shared/EmptyState";
 import Phantom from "@/components/shared/Phantom";
 import Reveal from "@/components/shared/Reveal";
@@ -46,7 +45,6 @@ export default function TasksDayPanel({ date, tasks, isLoading, onAdd, onOpen, o
   return (
     <Phantom loading={isLoading} className="min-h-0">
       <Reveal as="section" className={cn(panelClassName, "flex h-[min(32rem,70dvh)] min-w-0 flex-col overflow-hidden p-4 sm:p-5 xl:h-full xl:min-h-0")}>
-        <CardArt name="tasks" />
         <div className="flex shrink-0 items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 className="text-lg leading-tight sm:text-xl">{format(date, "EEEE, d MMM yyyy")}</h2>

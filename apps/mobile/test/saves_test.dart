@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/features/dashboard/todo_row.dart';
+import 'package:dayflow/features/reminders/reminder_menu.dart';
 
 import 'helpers.dart';
 
@@ -55,12 +56,17 @@ void main() {
     useSize(tester, const Size(390, 1600));
     final server = FakeServer();
     await enterApp(tester, server: server);
-    await rowAction(tester, 'Dinner Time', 'Edit');
+    // Which reminder comes first depends on the time of day
+    final first = tester.widget<ReminderMenu>(
+      find.byType(ReminderMenu).hitTestable().first,
+    );
+    final reminder = first.reminder.title;
+    await rowAction(tester, reminder, 'Edit');
     expect(find.text('Edit reminder'), findsOneWidget);
     Navigator.of(tester.element(find.text('Edit reminder'))).pop();
     await tester.pumpAndSettle();
 
-    await rowAction(tester, 'Dinner Time', 'Delete');
+    await rowAction(tester, reminder, 'Delete');
     await rowAction(tester, 'Reply to client emails', 'Delete');
     final deletes = server.requests.where((name) => name.startsWith('DELETE'));
     expect(deletes, [

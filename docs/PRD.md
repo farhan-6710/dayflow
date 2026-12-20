@@ -10,7 +10,7 @@
 - Dashboard with numbers, todo list and time tracker. Tasks calendar by month, week and day
 - Projects with notes and links. Clients with private notes
 - Client activities: tasks, video meetings with screen sharing, and a live chat for each project
-- Reminders, notifications, analytics, account, settings and the Flowy assistant
+- Notifications, analytics, account, settings and the Flowy assistant. Reminders are only in the mobile app, where the phone rings them
 
 ## Client portal
 - Dashboard, projects from every freelancer, activities, analytics, account and settings
@@ -20,7 +20,7 @@
 ## Apps
 - **Web:** workspace, client portal and the public website
 - **Desktop:** the web app in a Tauri window ([releases](https://github.com/farhan-6710/dayflow/releases))
-- **Mobile:** Flutter, not released. Home (tasks, to-do list, recent projects, reminders), tasks, projects (with notes, links, client activities and chat), reminders, profile and settings. The rest is only on web. Video calls open in the browser
+- **Mobile:** Flutter, not released. Home (tasks, to-do list, recent projects, reminders), tasks, projects (with notes, links, client activities and chat), reminders, profile and settings. The client portal (shared projects, activities and chat). The rest is only on web, such as giving a client portal access. Video calls open in the browser
 
 ## Not now
 - Server-sent reminders, emails and push messages

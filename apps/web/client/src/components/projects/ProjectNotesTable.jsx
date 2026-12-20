@@ -49,7 +49,6 @@ export default function ProjectNotesTable({ project, notes }) {
   return (
     <>
       <DirectoryTable
-        art="notes"
         title={<PanelHeading icon={FileText} title="Notes" />}
         gridClass={NOTES_GRID_CLASS}
         columns={notesColumns}

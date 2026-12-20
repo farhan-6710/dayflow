@@ -2,6 +2,7 @@ import ClientActivitiesBlock from "@/components/client-activities/ClientActiviti
 import ClientChat from "@/components/clients/ClientChat";
 import ClientProjectsSection from "@/components/clients/ClientProjectsSection";
 import ClientSummary from "@/components/clients/ClientSummary";
+import TabReveal from "@/components/shared/TabReveal";
 import { cn } from "@/lib/utils";
 
 // Projects, activities and private notes, with the client's details beside them.
@@ -10,7 +11,7 @@ export default function ClientDetailSections({ client, tab, projects, messages, 
   const isOverview = tab === "overview";
 
   return (
-    <div className={cn("grid min-w-0 items-start gap-4", isOverview && "xl:grid-cols-[minmax(0,1fr)_22rem]")}>
+    <TabReveal tab={tab} className={cn("grid min-w-0 items-start gap-4", isOverview && "xl:grid-cols-[minmax(0,1fr)_22rem]")}>
       <div className="grid min-w-0 grid-cols-1 gap-4">
         <div className={cn("min-w-0", !isOverview && tab !== "projects" && "hidden")}>
           <ClientProjectsSection client={client} projects={projects} />
@@ -29,6 +30,6 @@ export default function ClientDetailSections({ client, tab, projects, messages, 
       <div className={cn(isOverview ? "min-w-0 xl:sticky xl:top-4" : "hidden")}>
         <ClientSummary client={client} />
       </div>
-    </div>
+    </TabReveal>
   );
 }

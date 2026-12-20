@@ -1,4 +1,3 @@
-import { BRAND_NAME } from "@/constants/brand/brandManifest";
 
 /** "Our Features": eatrrite's "Our Programs" rail, one chapter per part of the workspace. */
 export const FEATURES_BLOCK = {
@@ -56,13 +55,13 @@ export const FEATURE_CHAPTERS = [
   },
   {
     slug: "reminders",
-    title: "Daily reminders",
+    title: "Reminders on your phone",
     screen: "reminders",
-    summary: "Recurring reminders for the follow-ups that keep work moving.",
+    summary: "Reminders in the mobile app, for the follow-ups that keep work moving.",
     benefits: [
-      "Choose the days and the time once",
+      "Repeat on chosen days, or ring once on a date",
       "Pause a reminder until a date",
-      `Alerts arrive in your notifications while ${BRAND_NAME} is open`,
+      "Alerts ring on your phone, even when the app is closed",
     ],
   },
 ];

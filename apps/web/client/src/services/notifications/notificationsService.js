@@ -20,26 +20,6 @@ export async function fetchUnreadNotificationsCount() {
   return res.data;
 }
 
-// Check if a reminder already alerted between two times
-export async function fetchReminderSent(params) {
-  const res = await axios({
-    url: API_URL.GET_REMINDER_SENT.url,
-    method: API_URL.GET_REMINDER_SENT.type,
-    params,
-  });
-  return res.data;
-}
-
-// Add a notification
-export async function createNotification(payload) {
-  const res = await axios({
-    url: API_URL.CREATE_NOTIFICATION.url,
-    method: API_URL.CREATE_NOTIFICATION.type,
-    data: payload,
-  });
-  return res.data;
-}
-
 // Mark a notification as read
 export async function markNotificationRead(id) {
   const res = await axios({

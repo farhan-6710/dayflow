@@ -10,9 +10,16 @@ import 'package:dayflow/widgets/banner_art.dart';
 /// The top of the menu, like the banner of a page: who is signed in, which
 /// opens the profile, a button to close the menu, and how today is going.
 class MenuHeader extends StatelessWidget {
-  const MenuHeader({super.key, required this.onOpenProfile});
+  const MenuHeader({
+    super.key,
+    required this.onOpenProfile,
+    this.hasToday = true,
+  });
 
   final VoidCallback onOpenProfile;
+
+  /// False in the client portal, which has no tasks of its own.
+  final bool hasToday;
 
   @override
   Widget build(BuildContext context) {
@@ -39,15 +46,16 @@ class MenuHeader extends StatelessWidget {
                   Column(
                     children: [
                       MenuPerson(onTap: onOpenProfile),
-                      const Padding(
-                        padding: EdgeInsets.fromLTRB(
-                          AppSpace.lg,
-                          AppSpace.xs,
-                          AppSpace.lg,
-                          AppSpace.lg,
+                      if (hasToday)
+                        const Padding(
+                          padding: EdgeInsets.fromLTRB(
+                            AppSpace.lg,
+                            AppSpace.xs,
+                            AppSpace.lg,
+                            AppSpace.lg,
+                          ),
+                          child: MenuToday(),
                         ),
-                        child: MenuToday(),
-                      ),
                     ],
                   ),
                   Positioned(

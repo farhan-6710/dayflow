@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import ClientFormFields from "@/components/clients/ClientFormFields";
 import FormDialog from "@/components/shared/FormDialog";
+import { CHARCOAL } from "@/constants/shared/avatarColors";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useUnsavedDialog } from "@/hooks/unsaved-changes/useUnsavedDialog";
 import { createClient, updateClient } from "@/services/clients/clientsService";
@@ -21,6 +22,7 @@ export default function ClientFormDialog({ client, onClose, onDelete }) {
     secondaryContactName: client?.secondary_contact_name ?? "",
     secondaryContactNumber: client?.secondary_contact_number ?? "",
     websiteUrl: client?.website_url ?? "",
+    color: client?.color_hex ?? CHARCOAL,
     isActive: client?.is_active ?? true,
   };
   const [form, setForm] = useState(savedForm);
@@ -40,6 +42,7 @@ export default function ClientFormDialog({ client, onClose, onDelete }) {
         secondary_contact_name: form.secondaryContactName.trim() || null,
         secondary_contact_number: form.secondaryContactNumber.trim() || null,
         website_url: form.websiteUrl.trim() || null,
+        color_hex: form.color,
         is_active: form.isActive,
       };
       return client ? updateClient(client.id, payload) : createClient(payload);

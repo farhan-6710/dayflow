@@ -20,7 +20,7 @@ export default function DemoLoginButton({ label }) {
       <Button
         type="button"
         size="lg"
-        className="w-full bg-success text-success-foreground hover:bg-success/90"
+        className="w-full text-success-foreground [--face:var(--success)]"
         disabled={signInMutation.isPending}
         onClick={() => signInMutation.mutate()}
       >

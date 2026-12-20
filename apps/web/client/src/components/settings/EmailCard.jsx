@@ -54,7 +54,7 @@ export default function EmailCard({ settingsPath }) {
   };
 
   return (
-    <SettingsCard title="Email" description="The address you sign in with." icon={Mail} art="mail">
+    <SettingsCard title="Email" description="The address you sign in with." icon={Mail}>
       <form onSubmit={onSubmit} className="space-y-4">
         <TextField
           id="settings-current-email"

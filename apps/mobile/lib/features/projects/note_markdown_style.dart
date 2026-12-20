@@ -25,7 +25,7 @@ MarkdownStyleSheet noteMarkdownStyle(AppPalette palette) {
     // Ovo has one weight, so bold is shown with the heading face instead.
     strong: body.copyWith(fontFamily: heading.fontFamily),
     a: body.copyWith(
-      color: palette.accentText,
+      color: palette.brandText,
       decoration: TextDecoration.underline,
     ),
     listBullet: body,

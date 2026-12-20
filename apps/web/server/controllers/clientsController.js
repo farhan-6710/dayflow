@@ -2,7 +2,7 @@ import { pool } from "../db";
 import { isFilled } from "../isFilled";
 
 const COLUMNS = `id, owner_user_id, company_name, client_name, mobile_number, email, secondary_contact_name,
-  secondary_contact_number, website_url, is_active, portal_enabled, auth_user_id, created_at, updated_at`;
+  secondary_contact_number, website_url, color_hex, is_active, portal_enabled, auth_user_id, created_at, updated_at`;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -47,24 +47,24 @@ export async function getClient(req, res) {
 
 // Create a client. Portal access starts off
 export async function createClient(req, res) {
-  const { company_name, client_name, mobile_number, email, secondary_contact_name, secondary_contact_number, website_url } =
+  const { company_name, client_name, mobile_number, email, secondary_contact_name, secondary_contact_number, website_url, color_hex } =
     req.body;
   const problem = await findProblem(req.body, res.locals.userId);
   if (problem) return res.status(400).json({ error: problem });
 
   const { rows } = await pool.query(
     `INSERT INTO df_clients (owner_user_id, company_name, client_name, mobile_number, email,
-       secondary_contact_name, secondary_contact_number, website_url)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING ${COLUMNS}`,
+       secondary_contact_name, secondary_contact_number, website_url, color_hex)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING ${COLUMNS}`,
     [res.locals.userId, company_name.trim(), client_name, mobile_number, cleanEmail(email),
-      secondary_contact_name, secondary_contact_number, website_url],
+      secondary_contact_name, secondary_contact_number, website_url, color_hex],
   );
   res.status(201).json(rows[0]);
 }
 
 // Update a client. When the email changes, a database trigger disconnects the login and turns portal access off
 export async function updateClient(req, res) {
-  const { company_name, client_name, mobile_number, email, secondary_contact_name, secondary_contact_number, website_url, is_active } =
+  const { company_name, client_name, mobile_number, email, secondary_contact_name, secondary_contact_number, website_url, color_hex, is_active } =
     req.body;
   const problem = await findProblem(req.body, res.locals.userId);
   if (problem) return res.status(400).json({ error: problem });
@@ -72,10 +72,10 @@ export async function updateClient(req, res) {
   const { rows } = await pool.query(
     `UPDATE df_clients
      SET company_name = $1, client_name = $2, mobile_number = $3, email = $4, secondary_contact_name = $5,
-       secondary_contact_number = $6, website_url = $7, is_active = $8
-     WHERE id = $9 AND owner_user_id = $10 RETURNING ${COLUMNS}`,
+       secondary_contact_number = $6, website_url = $7, color_hex = $8, is_active = $9
+     WHERE id = $10 AND owner_user_id = $11 RETURNING ${COLUMNS}`,
     [company_name.trim(), client_name, mobile_number, cleanEmail(email), secondary_contact_name,
-      secondary_contact_number, website_url, is_active, req.params.id, res.locals.userId],
+      secondary_contact_number, website_url, color_hex, is_active, req.params.id, res.locals.userId],
   );
   if (!rows.length) return res.status(404).json({ error: "Client not found." });
   res.json(rows[0]);

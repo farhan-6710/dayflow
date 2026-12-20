@@ -6,6 +6,8 @@ import ShellNavSearch from "@/components/layout/ShellNavSearch";
 import Reveal from "@/components/shared/Reveal";
 import ThemeToggle from "@/components/shared/ThemeToggle";
 import { Button } from "@/components/ui/button";
+import { panelClassName } from "@/constants/shared/layoutStyles";
+import { cn } from "@/lib/utils";
 
 // The top bar: breadcrumbs, search, theme and account menu
 export default function ShellHeader({
@@ -15,7 +17,7 @@ export default function ShellHeader({
   onOpenMobileNav,
 }) {
   return (
-    <Reveal as="header" kind="shell-down" className="flex h-16 shrink-0 items-center gap-1 border-b border-border bg-sidebar px-3 sm:gap-2 md:gap-3 md:px-6 lg:px-8">
+    <Reveal as="header" kind="shell-down" className={cn(panelClassName, "flex h-16 items-center gap-1 px-2 sm:gap-2 sm:px-3 md:gap-3 md:px-5")}>
       <Button
         variant="ghost"
         size="icon-lg"

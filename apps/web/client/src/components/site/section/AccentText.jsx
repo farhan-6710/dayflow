@@ -9,13 +9,13 @@ const DRAW_VIEWPORT = { once: true, margin: "0px 0px -10% 0px" };
  */
 export default function AccentText({ children, delay = 0.35 }) {
   return (
-    <span className="relative inline-block whitespace-nowrap text-chart-1">
-      {children}
+    <span className="relative inline-block whitespace-nowrap">
+      <span className="text-brand-gradient">{children}</span>
       <svg
         aria-hidden="true"
         viewBox="0 0 200 20"
         preserveAspectRatio="none"
-        className="absolute -bottom-[0.14em] left-0 h-[0.28em] w-[96%] overflow-visible"
+        className="absolute -bottom-[0.14em] left-0 h-[0.28em] w-[96%] overflow-visible text-chart-1"
       >
         <m.path
           d="M3 14 C 48 5, 120 3, 197 9"

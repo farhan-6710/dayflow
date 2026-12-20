@@ -20,7 +20,7 @@ class ProjectBanner extends StatelessWidget {
       child: Row(
         spacing: AppSpace.md,
         children: [
-          ProjectIcon(project: project, size: 52),
+          ProjectIcon(colorHex: project.colorHex, size: 52),
           Expanded(
             child: BannerTitle(
               title: project.name,

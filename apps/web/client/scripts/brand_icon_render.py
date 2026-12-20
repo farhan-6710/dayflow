@@ -1,15 +1,15 @@
-"""Drawing helpers for generate-brand-icons.py: load the logo masters and lay them out at any size."""
+"""Drawing helpers for generate-brand-icons.py: load the two logos and lay them out at any size."""
 
 import json
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageDraw
 
 WEB = Path(__file__).resolve().parents[1]
-BRAND = WEB / "design" / "brand"
 PUBLIC = WEB / "public"
 THEME = WEB.parents[2] / "shared" / "brand" / "theme.json"
 
+SOURCE_SIZE = 1024
 # Desktop icon: a rounded cream tile with a margin, as macOS and Windows icons expect.
 TILE_MARGIN = 0.06
 TILE_RADIUS = 0.22
@@ -22,16 +22,10 @@ def cream() -> tuple[int, int, int, int]:
 
 
 def load_source(mode: str) -> Image.Image:
-    """The full-size master, after checking its shape matches the shipped webp."""
-    master = Image.open(BRAND / f"logo-{mode}-icon.png").convert("RGBA")
-    webp = Image.open(PUBLIC / f"logo-{mode}-icon.webp").convert("RGBA")
-    if master.width != master.height:
-        raise SystemExit(f"logo-{mode}-icon.png must be square")
-    scaled = master.resize(webp.size, Image.Resampling.LANCZOS).getchannel("A")
-    low, high = ImageChops.difference(scaled, webp.getchannel("A")).getextrema()
-    if high > 8:
-        raise SystemExit(f"logo-{mode}-icon.png no longer matches logo-{mode}-icon.webp (alpha differs by {high})")
-    return master
+    source = Image.open(PUBLIC / f"logo-{mode}-icon.webp").convert("RGBA")
+    if source.size != (SOURCE_SIZE, SOURCE_SIZE):
+        raise SystemExit(f"logo-{mode}-icon.webp must be {SOURCE_SIZE} x {SOURCE_SIZE}, so large icons stay sharp")
+    return source
 
 
 def mark(source: Image.Image, size: int, inset: float = 0.0) -> Image.Image:

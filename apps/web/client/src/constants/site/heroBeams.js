@@ -1,5 +1,5 @@
 /**
- * Hero grid beams: coral light that runs along the grid lines and zigzags at the crossings.
+ * Hero grid beams: orange light that runs along the grid lines and zigzags at the crossings.
  * Tune the effect here; `GridBeams` and `utils/gridBeams.js` read nothing else.
  */
 

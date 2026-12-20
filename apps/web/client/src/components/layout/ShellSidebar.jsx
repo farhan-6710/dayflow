@@ -1,12 +1,14 @@
 import ShellSidebarContent from "@/components/layout/ShellSidebarContent";
+import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
-// The sidebar on wide screens
+// The sidebar on wide screens, a card beside the page
 export default function ShellSidebar({ config, collapsed, onToggleSidebar }) {
   return (
     <aside
       className={cn(
-        "hidden shrink-0 border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-600 ease-[cubic-bezier(0.32,0.72,0,1)] lg:block",
+        panelClassName,
+        "my-4 ml-4 hidden shrink-0 overflow-hidden transition-[width] duration-600 ease-[cubic-bezier(0.32,0.72,0,1)] lg:block",
         collapsed ? "w-[4.5rem]" : "w-64",
       )}
     >

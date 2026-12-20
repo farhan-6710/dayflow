@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 // Switches the microphone or the camera. Red while off. Solid, so it stays readable over any picture
 // name: "microphone" or "camera", for screen readers
@@ -16,7 +15,7 @@ export default function MediaButton({ name, isOn, hasDevice, onIcon: OnIcon, off
     <Button
       type="button"
       variant={isOn ? "outline" : "destructive"}
-      className={cn("size-12 rounded-full", isOn ? "bg-card dark:bg-card" : "dark:bg-destructive")}
+      className="size-12 rounded-full"
       aria-label={label}
       title={label}
       disabled={!hasDevice}

@@ -1,13 +1,17 @@
+import 'package:dayflow/models/activity_side.dart';
+
+export 'package:dayflow/models/activity_side.dart';
+
 /// One message in the chat of a project, between the freelancer and the client.
 class ActivityMessage {
   const ActivityMessage({
     required this.id,
     required this.projectId,
-    required this.isMine,
+    required this.isFromClient,
     required this.body,
     required this.sentAt,
     required this.isEdited,
-    required this.myReaction,
+    required this.workspaceReaction,
     required this.clientReaction,
   });
 
@@ -15,31 +19,36 @@ class ActivityMessage {
       ActivityMessage(
         id: json['id'] as String,
         projectId: json['project_id'] as String,
-        isMine: json['raised_by'] == 'workspace',
+        isFromClient: json['raised_by'] == 'client',
         body: json['body'] as String,
         sentAt: DateTime.parse(json['created_at'] as String).toLocal(),
         isEdited: json['edited_at'] != null,
-        myReaction: json['workspace_reaction'] as String?,
+        workspaceReaction: json['workspace_reaction'] as String?,
         clientReaction: json['client_reaction'] as String?,
       );
 
   final String id;
   final String projectId;
 
-  /// Written by the freelancer, who uses this app. The client wrote the others.
-  final bool isMine;
+  /// The freelancer wrote the others.
+  final bool isFromClient;
   final String body;
   final DateTime sentAt;
   final bool isEdited;
 
   /// Each side can leave one emoji.
-  final String? myReaction;
+  final String? workspaceReaction;
   final String? clientReaction;
 
   /// The reactions a message can get. The server accepts only these.
   static const reactionChoices = ['👍', '❤️', '😂', '🎉', '👀', '🙏'];
 
-  List<String> get reactions => [?myReaction, ?clientReaction];
+  List<String> get reactions => [?workspaceReaction, ?clientReaction];
+
+  bool isMine(ActivitySide side) => isFromClient == side.isClient;
+
+  String? myReaction(ActivitySide side) =>
+      side.isClient ? clientReaction : workspaceReaction;
 }
 
 /// [messages] with [message] added, or in place of its older version. One can

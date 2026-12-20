@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/theme/surfaces.dart';
 
 /// A plain icon with a full-size tap area and a screen reader label.
 class AppIconButton extends StatelessWidget {
@@ -35,7 +36,7 @@ class AppIconButton extends StatelessWidget {
   }
 }
 
-/// The coral `+` of a card: its main action.
+/// The orange `+` of a card: its main action.
 class AppAddButton extends StatelessWidget {
   const AppAddButton({super.key, required this.label, required this.onPressed});
 
@@ -58,13 +59,10 @@ class AppAddButton extends StatelessWidget {
             child: Container(
               width: 36,
               height: 36,
-              decoration: BoxDecoration(
-                color: context.palette.accent,
-                borderRadius: BorderRadius.circular(11),
-              ),
+              decoration: raisedDecoration(context.palette.brand, 11),
               child: Icon(
                 Icons.add_rounded,
-                color: context.palette.onAccent,
+                color: context.palette.onBrand,
                 size: 24,
               ),
             ),

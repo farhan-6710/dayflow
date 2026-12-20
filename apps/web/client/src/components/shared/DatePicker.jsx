@@ -9,7 +9,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { parseDateValue, serializeDateValue } from "@/utils/shared/dateValue";
 
-// value: `yyyy-MM-dd`, or empty when nothing is selected.
+// value: `yyyy-MM-dd`, or empty when nothing is selected. minDate: the first day that can be chosen.
 export default function DatePicker({
   id,
   label,
@@ -17,6 +17,7 @@ export default function DatePicker({
   onChange,
   disabled = false,
   placeholder = "Select date",
+  minDate,
   onClear,
 }) {
   const [open, setOpen] = useState(false);
@@ -42,6 +43,7 @@ export default function DatePicker({
           mode="single"
           selected={selected}
           defaultMonth={selected}
+          disabled={minDate && { before: minDate }}
           onSelect={(date) => {
             if (date) {
               onChange(serializeDateValue(date));

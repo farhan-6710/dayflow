@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 
 import HeroBadge from "@/components/site/home/HeroBadge";
@@ -16,47 +16,22 @@ import { WORKSPACE_DASHBOARD_PATH } from "@/constants/routes/workspaceRoutes";
 import { HERO_BEAMS } from "@/constants/site/heroBeams";
 import { SITE_SCREEN_ORDER } from "@/constants/site/siteScreens";
 
-/** Grid lines in the accent, shown only in a soft circle around the pointer (position set on pointer move). */
-const ACCENT_LINE = "color-mix(in oklab, var(--chart-1) 45%, transparent)";
-const POINTER_MASK = "radial-gradient(220px circle at var(--hero-x, -999px) var(--hero-y, -999px), black, transparent)";
-
 function isScreenId(value) {
   return (SITE_SCREEN_ORDER).includes(value);
 }
 
 /**
  * Centered hero: a badge, the tagline with an accent word, both portals, then tabs that switch the
- * workspace window. A warm light falls from the top-left, coral beams run along the grid lines, and the
- * grid lights up around the pointer.
+ * workspace window. A warm light falls from the top-left, and orange beams run along the grid lines.
  */
 export default function Hero() {
-  const sectionRef = useRef(null);
   const [screen, setScreen] = useState(SITE_SCREEN_ORDER[0]);
 
-  // Writes CSS variables straight to the section so following the pointer never re-renders React.
-  const trackPointer = (event) => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const rect = section.getBoundingClientRect();
-    section.style.setProperty("--hero-x", `${event.clientX - rect.left}px`);
-    section.style.setProperty("--hero-y", `${event.clientY - rect.top}px`);
-  };
-
   return (
-    <section
-      ref={sectionRef}
-      onPointerMove={trackPointer}
-      className="group/hero relative overflow-hidden border-b border-border bg-background pt-14 lg:pt-20"
-    >
+    <section className="relative overflow-hidden border-b border-border bg-background pt-14 lg:pt-20">
       <div aria-hidden="true" className="hero-shine pointer-events-none absolute inset-0" />
       <GridBackground cellSize={HERO_BEAMS.cellSize} />
       <GridBeams config={HERO_BEAMS} />
-      <GridBackground
-        cellSize={HERO_BEAMS.cellSize}
-        lineColor={ACCENT_LINE}
-        mask={POINTER_MASK}
-        className="opacity-0 transition-opacity duration-500 group-hover/hero:opacity-100"
-      />
 
       <Tabs value={screen} onValueChange={(value) => isScreenId(value) && setScreen(value)} className="relative block">
         <div className="site-container relative flex flex-col items-center text-center">

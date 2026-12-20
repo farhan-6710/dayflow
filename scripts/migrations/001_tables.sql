@@ -8,7 +8,7 @@ create table public.df_profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   display_name text,
   avatar_url text,
-  page_transitions boolean not null default true,
+  page_transitions boolean not null default false,
   in_app_reminders boolean not null default true,
   email_updates boolean not null default true,
   desktop_alerts boolean not null default true,
@@ -27,6 +27,7 @@ create table public.df_clients (
   secondary_contact_name text,
   secondary_contact_number text,
   website_url text,
+  color_hex text not null default '#2e2e2e',
   is_active boolean not null default true,
   portal_enabled boolean not null default false,
   auth_user_id uuid references public.df_profiles (id) on delete set null,
@@ -52,7 +53,7 @@ create table public.df_projects (
   user_id uuid not null references public.df_profiles (id) on delete cascade,
   project_for uuid references public.df_clients (id) on delete set null,
   name text not null,
-  color_hex text not null default '#028595',
+  color_hex text not null default '#2563eb',
   is_active boolean not null default true,
   sort_order integer not null default 0,
   created_at timestamptz not null default now(),
@@ -115,6 +116,7 @@ create table public.df_todos (
   created_at timestamptz not null default now()
 );
 
+-- A reminder repeats on days_of_week, or rings once on remind_on. Then days_of_week is empty.
 create table public.df_reminders (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.df_profiles (id) on delete cascade,
@@ -122,6 +124,7 @@ create table public.df_reminders (
   description text,
   reminder_time text not null,
   days_of_week text[] not null default '{}',
+  remind_on date,
   is_disabled boolean not null default false,
   disabled_until date,
   created_at timestamptz not null default now()

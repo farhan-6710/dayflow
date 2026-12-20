@@ -17,7 +17,6 @@ export default function TimeSelect({ label, value, onChange, disabled = false })
         options={times.map((time) => ({ value: time, label: time }))}
         placeholder="Select time"
         disabled={disabled}
-        className="bg-background"
       />
     </div>
   );

@@ -39,27 +39,37 @@ List<(Reminder, DateTime)> nextAlerts(List<Reminder> reminders, DateTime now) =>
           (reminder, time),
     ]..sort((a, b) => a.$2.compareTo(b.$2));
 
-/// What comes next today, a task or a reminder, or null when nothing does.
-({String title, String time})? upNext(
+/// A task or reminder that is still to come today, `minutes` after midnight.
+typedef ComingItem = ({
+  String title,
+  String time,
+  int minutes,
+  bool isReminder,
+});
+
+/// The open tasks and the reminders still to come today, the first one first.
+List<ComingItem> comingToday(
   List<Task> tasks,
   List<Reminder> reminders,
   DateTime now,
 ) {
   final minutes = now.hour * 60 + now.minute;
-  final task = tasksOn(tasks, now)
-      .where((task) => task.status.isOpen)
-      .where((task) => TimeText.minutesOf(task.start ?? '') > minutes)
-      .firstOrNull;
-  final alert = nextAlerts(
-    reminders,
-    now,
-  ).where((alert) => DateFormatters.sameDay(alert.$2, now)).firstOrNull;
-  if (alert != null) {
-    final (reminder, time) = alert;
-    final isFirst =
-        task == null ||
-        time.hour * 60 + time.minute <= TimeText.minutesOf(task.start!);
-    if (isFirst) return (title: reminder.title, time: reminder.time);
-  }
-  return task == null ? null : (title: task.title, time: task.start!);
+  return [
+    for (final (reminder, time) in nextAlerts(reminders, now))
+      if (DateFormatters.sameDay(time, now))
+        (
+          title: reminder.title,
+          time: reminder.time,
+          minutes: time.hour * 60 + time.minute,
+          isReminder: true,
+        ),
+    for (final task in tasksOn(tasks, now))
+      if (task.status.isOpen && TimeText.minutesOf(task.start ?? '') > minutes)
+        (
+          title: task.title,
+          time: task.start!,
+          minutes: TimeText.minutesOf(task.start!),
+          isReminder: false,
+        ),
+  ]..sort((a, b) => a.minutes.compareTo(b.minutes));
 }

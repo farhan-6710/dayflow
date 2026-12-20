@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { CalendarRange, X } from "lucide-react";
 
 import DateRangeCalendar from "@/components/shared/DateRangeCalendar";
+import SlidingMark from "@/components/shared/SlidingMark";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
@@ -11,7 +12,8 @@ const ACTIVE_PART_CLASS =
   "rounded-none bg-transparent text-inherit hover:bg-primary-foreground/15 hover:text-inherit focus-visible:ring-inset dark:hover:bg-primary-foreground/15";
 
 // fullWidth: fills its cell as an outlined button, for the phone layout
-export default function DateRangePicker({ label, filter, onChange, fullWidth = false }) {
+// markId: the pill slides here from the other date filters
+export default function DateRangePicker({ label, filter, onChange, fullWidth = false, markId }) {
   const triggerRef = useRef(null);
 
   const [open, setOpen] = useState(false);
@@ -51,18 +53,19 @@ export default function DateRangePicker({ label, filter, onChange, fullWidth = f
     <Popover open={open} onOpenChange={changeOpen}>
       <div
         className={cn(
-          "flex min-w-0 items-center",
+          "relative isolate flex min-w-0 items-center",
           fullWidth && "w-full",
-          isActive && "overflow-hidden rounded-md bg-primary text-primary-foreground",
+          isActive && "rounded-md text-primary-foreground",
         )}
       >
         {isActive && (
           <>
+            <SlidingMark id={markId} className="bg-primary" />
             <Button
               variant="ghost"
               size="icon"
               aria-label="Clear date range"
-              className={cn(ACTIVE_PART_CLASS, "shrink-0", fullWidth ? "size-10" : "size-8")}
+              className={cn(ACTIVE_PART_CLASS, "shrink-0 rounded-l-md", fullWidth ? "size-10" : "size-8")}
               onClick={clearRange}
             >
               <X aria-hidden="true" />
@@ -77,8 +80,7 @@ export default function DateRangePicker({ label, filter, onChange, fullWidth = f
             className={cn(
               "min-w-0 font-normal",
               fullWidth ? "h-10 flex-1 justify-start" : "h-8 rounded-md px-3",
-              fullWidth && !isActive && "bg-card",
-              isActive && ACTIVE_PART_CLASS,
+              isActive && cn(ACTIVE_PART_CLASS, "rounded-r-md"),
               isActive && fullWidth && "px-2.5",
             )}
           >

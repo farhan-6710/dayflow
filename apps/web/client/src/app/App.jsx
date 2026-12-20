@@ -1,4 +1,4 @@
-import { domAnimation, LazyMotion, MotionConfig } from "framer-motion";
+import { domMax, LazyMotion, MotionConfig } from "framer-motion";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "react-router";
 
@@ -15,7 +15,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <LazyMotion features={domAnimation} strict>
+      <LazyMotion features={domMax} strict>
         <QueryClientProvider client={queryClient}>
           <AuthProvider>
             <ThemeProvider>

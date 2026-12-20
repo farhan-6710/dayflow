@@ -84,7 +84,10 @@ class ReminderAlerts {
     await _plugin.cancelAllPendingNotifications();
     var id = 0;
     for (final reminder in reminders) {
-      final repeat = reminder.days.contains(false)
+      // One with a date rings once, so it has no repeat
+      final repeat = reminder.remindOn != null
+          ? null
+          : reminder.days.contains(false)
           ? DateTimeComponents.dayOfWeekAndTime
           : DateTimeComponents.time;
       for (final first in reminder.firstAlerts(DateTime.now())) {

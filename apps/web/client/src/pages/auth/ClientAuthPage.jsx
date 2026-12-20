@@ -8,7 +8,7 @@ const config = {
   illustration: "illo-auth-client",
   signInDescription: "Use the email on your client profile to continue.",
   signUpDescription: "Use the same email your provider has on file for you.",
-  demoDescription: "You don't need an account to try the client portal. Continue with the shared demo account, which already has a project in it.",
+  demoDescription: "No account needed. It opens a shared portal with a sample project.",
   resetDescription: "Enter a new password for your client account.",
 };
 

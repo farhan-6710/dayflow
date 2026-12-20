@@ -1,7 +1,6 @@
 import { ScreenShare, ScreenShareOff } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 // Starts or stops sharing the screen. Phones can't share theirs, so there it is hidden
 export default function ScreenShareButton({ isSharing, onStart, onStop }) {
@@ -14,7 +13,7 @@ export default function ScreenShareButton({ isSharing, onStart, onStop }) {
     <Button
       type="button"
       variant={isSharing ? "default" : "outline"}
-      className={cn("size-12 rounded-full", !isSharing && "bg-card dark:bg-card")}
+      className="size-12 rounded-full"
       aria-label={label}
       title={label}
       onClick={isSharing ? onStop : onStart}

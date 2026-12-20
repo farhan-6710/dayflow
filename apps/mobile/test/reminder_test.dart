@@ -78,6 +78,7 @@ void main() {
       'description': null,
       'reminder_time': '9:30 AM',
       'days_of_week': ['mon', 'fri'],
+      'remind_on': null,
       'is_disabled': true,
       'disabled_until': '2026-12-20',
     };
@@ -89,6 +90,7 @@ void main() {
       'description': null,
       'reminder_time': '9:30 AM',
       'days_of_week': ['mon', 'fri'],
+      'remind_on': null,
       'is_disabled': true,
       'disabled_until': '2026-12-20',
     });

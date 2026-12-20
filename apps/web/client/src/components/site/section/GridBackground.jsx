@@ -10,12 +10,10 @@ const GRID_LINE = "color-mix(in oklab, var(--foreground) 7%, transparent)";
  */
 // cellSize: side of one grid square in px.
 // focus: where the grid is strongest before fading out, as a CSS position ("top", "center", "50% 30%").
-// lineColor: line colour; defaults to the theme's text colour at a low strength.
-// mask: replaces the default radial fade, e.g. to light only the area around the cursor.
-export default function GridBackground({ cellSize = 64, focus = "top", lineColor = GRID_LINE, mask, className }) {
-  const fade = mask ?? `radial-gradient(ellipse 70% 60% at ${focus}, black 20%, transparent 75%)`;
+export default function GridBackground({ cellSize = 64, focus = "top", className }) {
+  const fade = `radial-gradient(ellipse 70% 60% at ${focus}, black 20%, transparent 75%)`;
   const style = {
-    backgroundImage: `linear-gradient(to right, ${lineColor} 1px, transparent 1px), linear-gradient(to bottom, ${lineColor} 1px, transparent 1px)`,
+    backgroundImage: `linear-gradient(to right, ${GRID_LINE} 1px, transparent 1px), linear-gradient(to bottom, ${GRID_LINE} 1px, transparent 1px)`,
     backgroundSize: `${cellSize}px ${cellSize}px`,
     backgroundPosition: "center top",
     maskImage: fade,

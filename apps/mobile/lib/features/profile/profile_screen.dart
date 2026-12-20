@@ -10,12 +10,16 @@ import 'package:dayflow/widgets/page_scaffold.dart';
 
 /// Who you are, your display name, Settings and Sign out.
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({super.key, this.title});
+
+  /// Set when it opens on top of another page, see `PageTopBar`.
+  final String? title;
 
   @override
   Widget build(BuildContext context) {
     final profile = AppDataScope.of(context).profile;
     return PageScaffold(
+      title: title,
       onRefresh: profile.load,
       banner: const ProfileBanner(),
       children: [

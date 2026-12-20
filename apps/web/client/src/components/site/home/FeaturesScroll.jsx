@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { SITE_FEATURES_PATH } from "@/constants/routes/siteRoutes";
 import FeatureChapter from "@/components/site/home/FeatureChapter";
+import SlidingMark from "@/components/shared/SlidingMark";
 import AccentTitle from "@/components/site/section/AccentTitle";
 import SiteLinkButton from "@/components/site/section/SiteLinkButton";
 import { FEATURE_CHAPTERS, FEATURES_BLOCK } from "@/constants/site/featuresContent";
@@ -53,10 +54,11 @@ export default function FeaturesScroll({ showCta = true }) {
                 onClick={() => goTo(index)}
                 aria-current={active === index ? "true" : undefined}
                 className={cn(
-                  "flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
-                  active === index ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70 hover:text-foreground",
+                  "relative isolate flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors duration-250 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                  active === index ? "text-foreground" : "text-muted-foreground hover:bg-card/70 hover:text-foreground",
                 )}
               >
+                {active === index && <SlidingMark id="feature" radius={16} className="bg-card shadow-sm" />}
                 <span className={cn("font-heading text-sm tabular-nums transition-colors", active === index ? "text-chart-1" : "opacity-50")}>
                   {String(index + 1).padStart(2, "0")}
                 </span>

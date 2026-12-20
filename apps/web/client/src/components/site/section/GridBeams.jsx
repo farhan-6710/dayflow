@@ -5,7 +5,7 @@ import { startGridBeams } from "@/utils/site/gridBeams";
 import { cn } from "@/lib/utils";
 
 /**
- * Coral beams running along a `GridBackground`'s lines and zigzagging at the crossings. Give it the same
+ * Orange beams running along a `GridBackground`'s lines and zigzagging at the crossings. Give it the same
  * cell size as the grid it sits on. Nothing is drawn under reduced motion.
  */
 export default function GridBeams({ config, className }) {

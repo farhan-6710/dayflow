@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
+import 'package:dayflow/widgets/app_menu_button.dart';
+import 'package:dayflow/widgets/dropdown_row.dart';
 
 /// One more row-menu entry, between Edit and Delete.
 typedef MenuAction = ({String label, IconData icon, VoidCallback onSelected});
@@ -41,39 +42,23 @@ class AppRowMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final extra = this.extra;
-    return PopupMenuButton<VoidCallback>(
-      tooltip: 'Actions for $itemName',
-      icon: Icon(
-        Icons.more_vert_rounded,
-        size: 22,
-        color: context.palette.foreground,
-      ),
-      constraints: const BoxConstraints(minWidth: 140),
-      padding: EdgeInsets.zero,
-      onSelected: (action) => action(),
-      itemBuilder: (_) => [
-        menuRow('Edit', Icons.edit_outlined, onEdit),
-        if (extra != null) menuRow(extra.label, extra.icon, extra.onSelected),
-        menuRow(
-          'Delete',
-          Icons.delete_outline_rounded,
-          () => _confirmDelete(context),
+    return AppMenuButton(
+      label: 'Actions for $itemName',
+      rows: [
+        DropdownRow(label: 'Edit', icon: Icons.edit_outlined, value: onEdit),
+        if (extra != null)
+          DropdownRow(
+            label: extra.label,
+            icon: extra.icon,
+            value: extra.onSelected,
+          ),
+        DropdownRow(
+          label: 'Delete',
+          icon: Icons.delete_outline_rounded,
+          value: () => _confirmDelete(context),
+          isDanger: true,
         ),
       ],
     );
   }
 }
-
-/// One row of a popup menu: an icon and a label. Choosing it runs [action].
-PopupMenuItem<VoidCallback> menuRow(
-  String label,
-  IconData icon,
-  VoidCallback action,
-) => PopupMenuItem(
-  value: action,
-  child: ListTile(
-    leading: Icon(icon),
-    title: Text(label),
-    contentPadding: EdgeInsets.zero,
-  ),
-);
