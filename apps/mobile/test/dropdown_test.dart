@@ -27,9 +27,10 @@ void main() {
   testWidgets('a menu stays on the smallest screen', (tester) async {
     useSize(tester, const Size(310, 640));
     await enterApp(tester);
-    // The hidden Reminders page has the same one
-    final menu = find.byTooltip('Actions for Lunch Time').first;
-    await scrollTo(tester, menu);
+    await openTab(tester, 'Reminders');
+    final menu = find.byTooltip('Actions for Lunch Time');
+    await tester.ensureVisible(menu);
+    await tester.pumpAndSettle();
     await tester.tap(menu);
     await tester.pumpAndSettle();
     final panel = tester.getRect(find.byType(AppDropdownPanel));

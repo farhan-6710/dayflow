@@ -16,8 +16,13 @@ TILE_RADIUS = 0.22
 SUPERSAMPLE = 4
 
 
+def theme_color(mode: str, name: str) -> str:
+    """A colour from theme.json, such as theme_color("dark", "muted") -> "#2a2a2a"."""
+    return json.loads(THEME.read_text())[mode]["colors"][name]
+
+
 def cream() -> tuple[int, int, int, int]:
-    value = json.loads(THEME.read_text())["light"]["colors"]["background"]
+    value = theme_color("light", "background")
     return (*(int(value[i : i + 2], 16) for i in (1, 3, 5)), 255)
 
 

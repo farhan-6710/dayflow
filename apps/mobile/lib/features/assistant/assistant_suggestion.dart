@@ -36,7 +36,7 @@ class AssistantSuggestion extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 16,
-                backgroundColor: palette.secondary,
+                backgroundColor: palette.muted,
                 child: Icon(icon, size: 17, color: palette.foreground),
               ),
               Expanded(

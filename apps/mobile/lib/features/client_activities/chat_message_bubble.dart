@@ -61,7 +61,7 @@ class ChatMessageBubble extends StatelessWidget {
                       vertical: AppSpace.sm,
                     ),
                     decoration: BoxDecoration(
-                      color: isMine ? palette.brand : palette.secondary,
+                      color: isMine ? palette.brand : palette.muted,
                       borderRadius: BorderRadius.circular(AppRadius.control),
                     ),
                     child: Column(

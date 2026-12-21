@@ -58,7 +58,7 @@ For every change, in every app. When two options work, take the simpler one.
 
 ## One source
 - Brand name and texts: `brand_manifest.js`. Then run `bun run brand:generate` in `apps/web/client`.
-- Colours and shapes: `shared/brand/theme.json`. Then run `bun run theme:generate` there.
+- Colours and shapes: `shared/brand/theme.json`. Then run `bun run theme:generate` there: it writes the web's `theme.css` and the app's `app_colors.dart`.
 
 ## Safety
 - Never commit `.env`, `env.json` or keys. Never put a secret in a `VITE_*` value.

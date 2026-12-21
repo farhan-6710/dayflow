@@ -85,7 +85,7 @@ class _Reactions extends StatelessWidget {
         IconButton(
           tooltip: emoji == mine ? 'Remove $emoji' : 'React $emoji',
           style: IconButton.styleFrom(
-            backgroundColor: emoji == mine ? context.palette.secondary : null,
+            backgroundColor: emoji == mine ? context.palette.muted : null,
           ),
           onPressed: () =>
               Navigator.of(context).pop<VoidCallback>(() => onReact(emoji)),

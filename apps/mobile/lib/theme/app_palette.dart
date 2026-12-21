@@ -12,7 +12,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.field,
     required this.primary,
     required this.primaryForeground,
-    required this.secondary,
+    required this.muted,
     required this.mutedForeground,
     required this.border,
     required this.shine,
@@ -45,7 +45,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
   final Color primaryForeground;
 
   /// Quiet fills.
-  final Color secondary;
+  final Color muted;
 
   /// Small and secondary text.
   final Color mutedForeground;
@@ -92,7 +92,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
       field: mix(field, other.field),
       primary: mix(primary, other.primary),
       primaryForeground: mix(primaryForeground, other.primaryForeground),
-      secondary: mix(secondary, other.secondary),
+      muted: mix(muted, other.muted),
       mutedForeground: mix(mutedForeground, other.mutedForeground),
       border: mix(border, other.border),
       shine: mix(shine, other.shine),

@@ -37,7 +37,7 @@ class MenuRow extends StatelessWidget {
       selected: isSelected,
       child: Material(
         color: isSelected
-            ? palette.secondary.withValues(alpha: 0.6)
+            ? palette.muted.withValues(alpha: 0.6)
             : Colors.transparent,
         borderRadius: BorderRadius.circular(AppRadius.card),
         clipBehavior: Clip.antiAlias,

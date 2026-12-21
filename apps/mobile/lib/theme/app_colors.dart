@@ -1,10 +1,11 @@
+// Generated from shared/brand/theme.json by apps/web/client/scripts/generate-theme-dart.mjs. Do not edit.
+// dart format off
+
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/theme/app_palette.dart';
 
-/// The values of both themes, from shared/brand/theme.json, where the names are
-/// the same (`onBrand` is `brand-foreground` there). This is the only file with
-/// theme hex values.
+/// The values of both themes. Edit shared/brand/theme.json, then run bun run theme:generate.
 abstract final class AppColors {
   /// Our orange, the same in both themes, and where its gradient ends.
   static const brand = Color(0xFFB95836);
@@ -18,15 +19,15 @@ abstract final class AppColors {
     field: Color(0xFFE9E4D8),
     primary: Color(0xFF2E2E2E),
     primaryForeground: Color(0xFFE6E4D7),
-    secondary: Color(0xFFD8D2C4),
+    muted: Color(0xFFCFC8B8),
     mutedForeground: Color(0xFF5E5A52),
     border: Color(0xFFD2CBBB),
     shine: Color(0xB3C0C0C0),
     shadow: Color(0x14000000),
-    brand: brand,
+    brand: Color(0xFFB95836),
     onBrand: Color(0xFFFFFFFF),
     brandText: Color(0xFF9C4526),
-    brandTextEnd: brand,
+    brandTextEnd: Color(0xFFB95836),
     brandSoft: Color(0xFFF5DFD4),
     success: Color(0xFF21763C),
     successText: Color(0xFF0B5D2A),
@@ -41,15 +42,15 @@ abstract final class AppColors {
     field: Color(0xFF212121),
     primary: Color(0xFFD1CFC0),
     primaryForeground: Color(0xFF363636),
-    secondary: Color(0xFF2A2A2A),
+    muted: Color(0xFF2A2A2A),
     mutedForeground: Color(0xFF8E8A83),
     border: Color(0xFF2C2C2C),
     shine: Color(0x16E8E3DA),
     shadow: Color(0xCC000000),
-    brand: brand,
+    brand: Color(0xFFB95836),
     onBrand: Color(0xFFFFFFFF),
     brandText: Color(0xFFCF6F4C),
-    brandTextEnd: amber,
+    brandTextEnd: Color(0xFFE9A15B),
     brandSoft: Color(0xFF2A1C16),
     success: Color(0xFF3A714B),
     successText: Color(0xFF88C999),

@@ -60,7 +60,6 @@ export const FEATURE_CHAPTERS = [
     summary: "Reminders in the mobile app, for the follow-ups that keep work moving.",
     benefits: [
       "Repeat on chosen days, or ring once on a date",
-      "Pause a reminder until a date",
       "Alerts ring on your phone, even when the app is closed",
     ],
   },

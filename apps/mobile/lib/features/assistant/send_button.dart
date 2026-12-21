@@ -33,8 +33,8 @@ class SendButton extends StatelessWidget {
         padding: EdgeInsets.zero,
         backgroundColor: isBusy
             ? palette.foreground
-            : (isOn ? palette.brand : palette.secondary),
-        disabledBackgroundColor: palette.secondary,
+            : (isOn ? palette.brand : palette.muted),
+        disabledBackgroundColor: palette.muted,
       ),
       icon: AnimatedSwitcher(
         duration: const Duration(milliseconds: 180),

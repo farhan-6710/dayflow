@@ -3,7 +3,7 @@
 The same paper, charcoal and orange look as [web](../web/DESIGN.md), in a phone layout. `apps/mobile/images/DayFlow Mobile App Showcase.png` shows the look, not today's pages. Where its colours differ, `theme.json` wins.
 
 ## Look
-- Colours in `theme/app_colors.dart`, copied from `theme.json` with the same names (`brand`, `brandText`, `brandSoft`; `onBrand` is `brand-foreground`). Both themes fill in the same names (`AppPalette`), and widgets only use `context.palette`.
+- Colours in `theme/app_colors.dart`, generated from `theme.json` by `bun run theme:generate` with the same names (`muted`, `brandText`, `brandSoft`; `onBrand` is `brand-foreground`). The few only the app needs (`raised`, `field`, `shadow`, `brandTextEnd`) are under `mobile` there. Both themes fill in the same names (`AppPalette`), and widgets only use `context.palette`.
 - **Every surface follows the theme:** all light in light, all dark in dark. From back to front: `background` (in dark the darkest black), then `card` for cards, sheets, menus, dialogs, toasts and the bottom bar. Only main buttons, chosen weekdays and the icon of what is up next (`primary`) stand out in the opposite tone.
 - **Orange is the brand colour, the same in both themes.** Colour always means something, nothing is coloured for decoration:
   - **Solid orange** (`brand`, with white `onBrand` on it): the chosen day, the `+` of a card, your own chat messages, and a switch that is on.

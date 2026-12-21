@@ -32,7 +32,7 @@ abstract final class AppTheme {
         brightness: brightness,
         primary: p.primary,
         onPrimary: p.primaryForeground,
-        secondary: p.secondary,
+        secondary: p.muted,
         onSecondary: p.foreground,
         error: p.destructive,
         onError: p.card,

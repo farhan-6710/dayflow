@@ -59,6 +59,12 @@
       "lg": "0px 4px 10px 0px #0000001a, 0px 4px 6px -1px #0000001a",
       "xl": "0px 4px 10px 0px #0000001a, 0px 8px 10px -1px #0000001a",
       "2xl": "0px 4px 10px 0px #00000040"
+    },
+    "mobile": {
+      "raised": "#f0ece2",
+      "field": "#e9e4d8",
+      "shadow": "#00000014",
+      "brand-text-end": "#b95836"
     }
   },
   "dark": {
@@ -120,6 +126,12 @@
       "lg": "0px 6px 15px 0px #0000004d, 0px 4px 6px -1px #0000004d",
       "xl": "0px 6px 15px 0px #0000004d, 0px 8px 10px -1px #0000004d",
       "2xl": "0px 6px 15px 0px #000000bf"
+    },
+    "mobile": {
+      "raised": "#222222",
+      "field": "#212121",
+      "shadow": "#000000cc",
+      "brand-text-end": "#e9a15b"
     }
   },
   "shared": {

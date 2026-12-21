@@ -13,7 +13,7 @@ MarkdownStyleSheet noteMarkdownStyle(AppPalette palette) {
     color: palette.foreground,
   );
   final quiet = BoxDecoration(
-    color: palette.secondary,
+    color: palette.muted,
     borderRadius: BorderRadius.circular(AppRadius.control),
   );
   return MarkdownStyleSheet(
@@ -34,7 +34,7 @@ MarkdownStyleSheet noteMarkdownStyle(AppPalette palette) {
     blockquotePadding: const EdgeInsets.all(AppSpace.md),
     code: AppTextStyles.bodySmall.copyWith(
       color: palette.foreground,
-      backgroundColor: palette.secondary,
+      backgroundColor: palette.muted,
     ),
     codeblockDecoration: quiet,
     codeblockPadding: const EdgeInsets.all(AppSpace.md),

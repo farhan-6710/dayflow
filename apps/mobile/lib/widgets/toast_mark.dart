@@ -25,7 +25,7 @@ class ToastMark extends StatelessWidget {
         Icons.priority_high_rounded,
       ),
       ToastKind.info => (
-        palette.secondary,
+        palette.muted,
         palette.foreground,
         Icons.info_outline_rounded,
       ),

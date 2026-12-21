@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "theme:generate": "node scripts/generate-theme.mjs",
+    "theme:generate": "node scripts/generate-theme.mjs && node scripts/generate-theme-dart.mjs",
     "build": "node scripts/generate-theme.mjs --check && bun scripts/generate-brand-dart.mjs --check && vite build",
     "lint": "eslint .",
     "preview": "vite preview",

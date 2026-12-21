@@ -43,6 +43,7 @@ Example: the user adds a task.
 
 ## How it works
 - The app starts with an opening animation (`AppOpener`). Android shows only the page colour before it.
+- The Android home-screen icon (`mipmap-anydpi-v26/ic_launcher.xml`) is the logo on the page colour (in dark mode on `muted`), made by `bun run icons:generate` like every other icon. It follows the phone's dark mode (`mipmap-night-*`, `values-night`), not the theme picked in the app: Android has no safe way to change an icon from inside the app. A one-colour layer serves Android 13+ themed icons.
 - `portal` (`portal_store.dart`) says which side opens: the workspace or the client portal. It is chosen on the sign-in screen or in the menu, and kept on the phone.
 - `PortalGate` opens the client portal only for someone's client. It asks `POST /portal/link` on sign-in and each time the app comes back. No access shows `NotAClient`, a failed check shows "Try again".
 - `ActivitySide` says who uses the tasks, meetings and chat. A client changes only what they raised.
