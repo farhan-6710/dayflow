@@ -8,9 +8,7 @@ Writes:
   apps/web/client/public           favicon.ico, favicon-{light,dark}.ico, favicon-{light,dark}.png, apple-touch-icon.png
   apps/web/client/src-tauri/icons  32x32.png, 128x128.png, 128x128@2x.png, icon.png, icon.ico, icon.icns
   apps/mobile/images/brand  logo-{light,dark}-icon.png
-  apps/mobile ios/android   AppIcon.appiconset/*.png, mipmap-*/ic_launcher.png (Android 7 and older),
-                            mipmap-*/ic_launcher_{foreground,monochrome}.png and
-                            mipmap-night-*/ic_launcher_foreground.png (Android 8+, follow the phone's dark mode),
+  apps/mobile ios/android   AppIcon.appiconset/*.png, mipmap-*/ic_launcher.png,
                             drawable-*/ic_stat_dayflow.png (white status-bar mark for notifications)
 
 Needs Pillow. Run from anywhere: python3 apps/web/client/scripts/generate-brand-icons.py
@@ -20,7 +18,6 @@ import json
 
 from PIL import Image
 
-from android_adaptive_icon import write_adaptive
 from brand_icon_render import PUBLIC, WEB, cream, load_source, mark, on_background, on_tile, save_ico
 
 ROOT = WEB.parents[2]
@@ -79,7 +76,6 @@ def write_mobile(sources: dict[str, Image.Image]) -> None:
     for density, size in ANDROID_SIZES.items():
         icon = on_background(sources["light"], size, cream()).convert("RGB")
         icon.save(ANDROID / f"mipmap-{density}" / "ic_launcher.png", optimize=True)
-    write_adaptive(ANDROID, sources)
 
 
 def write_notification_icon(source: Image.Image) -> None:
