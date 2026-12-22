@@ -28,7 +28,8 @@ void main() {
     useSize(tester, const Size(310, 640));
     await enterApp(tester);
     await openTab(tester, 'Reminders');
-    final menu = find.byTooltip('Actions for Lunch Time');
+    // `.last`: Home also lists it, behind this tab
+    final menu = find.byTooltip('Actions for Lunch Time').last;
     await tester.ensureVisible(menu);
     await tester.pumpAndSettle();
     await tester.tap(menu);

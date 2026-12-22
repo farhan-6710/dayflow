@@ -37,7 +37,6 @@ export const API_URL = {
   REORDER_TODOS: { url: `${BASE}/todos/order`, type: REQUEST_TYPE.PUT },
   DELETE_TODO: { url: `${BASE}/todos`, type: REQUEST_TYPE.DELETE },
 
-
   // Notifications
   GET_NOTIFICATIONS: { url: `${BASE}/notifications`, type: REQUEST_TYPE.GET },
   GET_NOTIFICATIONS_COUNT: { url: `${BASE}/notifications/count`, type: REQUEST_TYPE.GET },

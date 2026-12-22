@@ -12,7 +12,7 @@ export function shuffle(items) {
   return copy;
 }
 
-export function randomInt(min, max) {
+function randomInt(min, max) {
   return min + Math.floor(Math.random() * (max - min + 1));
 }
 
@@ -38,7 +38,7 @@ export function statusesForCount(count) {
   ]);
 }
 
-export function dayBounds(year, month, day) {
+function dayBounds(year, month, day) {
   const weekday = new Date(year, month - 1, day).getDay();
   const weekend = weekday === 0 || weekday === 6;
   return weekend

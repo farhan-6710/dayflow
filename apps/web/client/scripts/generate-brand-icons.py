@@ -5,7 +5,7 @@ The only source: apps/web/client/public/logo-{light,dark}-icon.webp, 1024 x 1024
 mark sits in the square) is kept exactly in every output; nothing is trimmed or re-centred.
 
 Writes:
-  apps/web/client/public           favicon.ico, favicon-{light,dark}.ico, favicon-{light,dark}.png, apple-touch-icon.png
+  apps/web/client/public           favicon.ico, favicon-{light,dark}.ico, apple-touch-icon.png
   apps/web/client/src-tauri/icons  32x32.png, 128x128.png, 128x128@2x.png, icon.png, icon.ico, icon.icns
   apps/mobile/images/brand  logo-{light,dark}-icon.png
   apps/mobile ios/android   AppIcon.appiconset/*.png, mipmap-*/ic_launcher.png (Android 7 and older),
@@ -33,7 +33,6 @@ MODES = ("light", "dark")
 # Favicons crop the same amount from every side, so the mark fills a tiny tab icon but keeps the
 # source's centring. The source's tightest margin is 7%, so 6% never clips the mark.
 FAVICON_ZOOM_INSET = 0.06
-FAVICON_PNG_SIZE = 192
 FAVICON_ICO_SIZES = (16, 32, 48)
 APPLE_TOUCH_SIZE = 180
 MOBILE_LOGO_SIZE = 512
@@ -48,7 +47,6 @@ NOTIFICATION_MARGIN = 0.08
 
 def write_web(sources: dict[str, Image.Image]) -> None:
     for mode, source in sources.items():
-        mark(source, FAVICON_PNG_SIZE, FAVICON_ZOOM_INSET).save(PUBLIC / f"favicon-{mode}.png", optimize=True)
         save_ico([mark(source, size, FAVICON_ZOOM_INSET) for size in FAVICON_ICO_SIZES], PUBLIC / f"favicon-{mode}.ico")
     save_ico([mark(sources["light"], size, FAVICON_ZOOM_INSET) for size in FAVICON_ICO_SIZES], PUBLIC / "favicon.ico")
     apple = on_background(sources["light"], APPLE_TOUCH_SIZE, cream()).convert("RGB")

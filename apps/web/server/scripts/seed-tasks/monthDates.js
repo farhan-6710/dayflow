@@ -1,8 +1,8 @@
 /** Dates and times for the demo seed, in India time (the demo account's zone). */
 
-export const TIME_ZONE = "Asia/Kolkata";
+const TIME_ZONE = "Asia/Kolkata";
 
-export function pad(value) {
+function pad(value) {
   return String(value).padStart(2, "0");
 }
 
@@ -10,11 +10,11 @@ export function formatDate(year, month, day) {
   return `${year}-${pad(month)}-${pad(day)}`;
 }
 
-export function daysInMonth(year, month) {
+function daysInMonth(year, month) {
   return new Date(year, month, 0).getDate();
 }
 
-export function currentYearMonth() {
+function currentYearMonth() {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: TIME_ZONE,
     year: "numeric",
@@ -41,7 +41,7 @@ export function resolveTargetMonth() {
   return { year, month, days };
 }
 
-export function to24Hour(time) {
+function to24Hour(time) {
   const match = time.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
   if (!match) return { hour: 12, minute: 0 };
   let hour = Number.parseInt(match[1], 10);

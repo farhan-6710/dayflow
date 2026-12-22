@@ -32,12 +32,6 @@ abstract final class AppTextStyles {
     fontSize: 27,
     height: 1.2,
   );
-  static const greeting = TextStyle(
-    fontFamily: _youngSerif,
-    fontFeatures: _lining,
-    fontSize: 21,
-    height: 1.2,
-  );
   static const pageTitle = TextStyle(
     fontFamily: _youngSerif,
     fontFeatures: _lining,
