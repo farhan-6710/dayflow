@@ -1,8 +1,8 @@
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/theme/surfaces.dart';
 import 'package:dayflow/widgets/toast/toast_icon.dart';
+import 'package:dayflow/widgets/toast/toast_text.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What a toast is about: something saving, done, failed, or a plain note.
@@ -21,10 +21,16 @@ class ToastCard extends StatelessWidget {
 
   static const _maxWidth = 440.0;
 
+  /// The new icon fades in and grows in place of the old one.
+  static Widget _growIn(Widget icon, Animation<double> animation) =>
+      ScaleTransition(
+        scale: animation,
+        child: FadeTransition(opacity: animation, child: icon),
+      );
+
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final description = content.description;
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppSpace.lg,
@@ -65,42 +71,13 @@ class ToastCard extends StatelessWidget {
                     children: [
                       AnimatedSwitcher(
                         duration: const Duration(milliseconds: 220),
-                        transitionBuilder: (child, animation) =>
-                            ScaleTransition(
-                              scale: animation,
-                              child: FadeTransition(
-                                opacity: animation,
-                                child: child,
-                              ),
-                            ),
+                        transitionBuilder: _growIn,
                         child: ToastIcon(
                           key: ValueKey(content.kind),
                           kind: content.kind,
                         ),
                       ),
-                      Flexible(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              content.title,
-                              style: AppTextStyles.label.copyWith(
-                                color: palette.foreground,
-                              ),
-                            ),
-                            if (description != null && description.isNotEmpty)
-                              Text(
-                                description,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppTextStyles.bodySmall.copyWith(
-                                  color: palette.mutedForeground,
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
+                      Flexible(child: ToastText(content: content)),
                     ],
                   ),
                 ),

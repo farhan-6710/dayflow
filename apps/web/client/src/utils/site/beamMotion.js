@@ -5,6 +5,8 @@ import { DIRS, inside, step, turnOf } from "@/utils/site/beamGrid";
 /** Random tries at finding a start crossing outside the clear band before waiting for the next round. */
 const SPAWN_TRIES = 24;
 
+const OPPOSITE_TURN = { left: "right", right: "left" };
+
 const between = (range) => range.min + Math.random() * (range.max - range.min);
 const pick = (items) => items[Math.floor(Math.random() * items.length)];
 
@@ -61,8 +63,8 @@ function chooseDirection(grid, config, at, dir, lastTurn) {
   const straight = valid(dir);
 
   if (turns.length && (!straight || Math.random() < config.turnChance)) {
-    const zig = lastTurn === "left" ? "right" : lastTurn === "right" ? "left" : null;
-    const turn = zig && turns.includes(zig) && Math.random() < config.zigzag ? zig : pick(turns);
+    const opposite = OPPOSITE_TURN[lastTurn];
+    const turn = turns.includes(opposite) && Math.random() < config.zigzag ? opposite : pick(turns);
     return { dir: turnOf(dir, turn), lastTurn: turn };
   }
   if (straight) return { dir, lastTurn };

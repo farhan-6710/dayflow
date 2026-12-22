@@ -2,7 +2,7 @@ import { lazy } from "react";
 import { Navigate } from "react-router";
 
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
-import PublicRoute from "@/components/auth/PublicRoute";
+import SignedOutRoute from "@/components/auth/SignedOutRoute";
 import WorkspaceLayout from "@/components/layout/WorkspaceLayout";
 import PageLoadingSpinner from "@/components/layout/PageLoadingSpinner";
 import { WORKSPACE_DASHBOARD_PATH, WORKSPACE_PREFIX } from "@/constants/routes/workspaceRoutes";
@@ -28,7 +28,7 @@ export const workspaceRoute = {
   errorElement: <RouteErrorPage />,
   children: [
     {
-      element: <PublicRoute />,
+      element: <SignedOutRoute homePath={WORKSPACE_DASHBOARD_PATH} />,
       children: [{ element: <PageLoadingSpinner />, children: [{ path: "auth", element: <AuthPage /> }] }],
     },
     {

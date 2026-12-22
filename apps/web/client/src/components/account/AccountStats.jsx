@@ -7,6 +7,7 @@ import StatCard from "@/components/shared/StatCard";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchProjects } from "@/services/projects/projectsService";
 import { fetchTasks } from "@/services/tasks/tasksService";
+import { isTaskOpen } from "@/utils/tasks/openTasks";
 
 // Open tasks and projects on the account page
 export default function AccountStats() {
@@ -31,7 +32,7 @@ export default function AccountStats() {
     projects.refetch();
   };
 
-  const pendingTasks = (tasks.data ?? []).filter((task) => task.status === "todo" || task.status === "in_progress");
+  const pendingTasks = (tasks.data ?? []).filter(isTaskOpen);
 
   const items = [
     { label: "Pending tasks", value: pendingTasks.length, description: "Still open", icon: Hourglass, tone: "brand" },

@@ -1,13 +1,13 @@
 import { Navigate, Outlet, useLocation, useSearchParams } from "react-router";
 
-import { CLIENT_PORTAL_DASHBOARD_PATH } from "@/constants/routes/clientPortalRoutes";
 import CenteredLoading from "@/components/shared/CenteredLoading";
 import { AUTH_FORM_TYPE_PARAM, AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { requestedPath } from "@/utils/auth/authUrlParams";
 
-// Client portal sign-in page: someone already signed in goes straight to the dashboard
-export default function ClientPublicRoute() {
+// The sign-in pages: someone already signed in goes straight to their dashboard
+// homePath: the dashboard of this portal
+export default function SignedOutRoute({ homePath }) {
   const { loading, user, isPasswordRecovery } = useAuth();
   const location = useLocation();
   const [searchParams] = useSearchParams();
@@ -18,8 +18,9 @@ export default function ClientPublicRoute() {
     return <CenteredLoading />;
   }
 
+  // Recovery sessions are authenticated: stay on /auth so the user can set a password.
   if (user && !isPasswordRecovery && !isResetPasswordForm) {
-    return <Navigate to={requestedPath(location.state, CLIENT_PORTAL_DASHBOARD_PATH)} replace />;
+    return <Navigate to={requestedPath(location.state, homePath)} replace />;
   }
 
   return <Outlet />;

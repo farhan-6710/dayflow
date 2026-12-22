@@ -4,12 +4,21 @@ import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 
-const _open = {'todo', 'in_progress'};
-
 /// A task without a day comes after every other one.
 String _dueOf(Json task) => task['due_date'] as String? ?? '9999';
 
-bool _isOpen(Json task) => _open.contains(task['status']);
+/// Not completed, with a due date before [day].
+bool _isOverdue(Json task, String day) =>
+    task['status'] != 'done' && _dueOf(task).compareTo(day) < 0;
+
+/// "open" and "overdue" are worked out, as on Home. The others are the saved
+/// status.
+bool _hasStatus(Json task, String? status) => switch (status) {
+  null => true,
+  'open' => task['status'] != 'done',
+  'overdue' => _isOverdue(task, DateFormatters.isoDate(DateTime.now())),
+  _ => task['status'] == status,
+};
 
 /// Tasks by status, due dates and words in the title, by due date.
 Future<Json> getTasks(Json args) async {
@@ -20,10 +29,7 @@ Future<Json> getTasks(Json args) async {
   final rows = await api.getList('/tasks');
   final tasks = rows.where((task) {
     final due = task['due_date'] as String?;
-    if (status == 'open' && !_isOpen(task)) return false;
-    if (status != null && status != 'open' && task['status'] != status) {
-      return false;
-    }
+    if (!_hasStatus(task, status)) return false;
     if (from != null && (due ?? '').compareTo(from) < 0) return false;
     if (to != null && _dueOf(task).compareTo(to) > 0) return false;
     return matchesQuery('${task['title']}', query);
@@ -40,9 +46,7 @@ Future<Json> getSchedule(Json args) async {
   final day = DateTime.tryParse(textArg(args, 'date') ?? '') ?? DateTime.now();
   final date = DateFormatters.isoDate(day);
   final tasks = await api.getList('/tasks');
-  final overdue = tasks.where(
-    (task) => _isOpen(task) && _dueOf(task).compareTo(date) < 0,
-  );
+  final overdue = tasks.where((task) => _isOverdue(task, date));
   return {
     'date': date,
     'weekday': DateFormatters.weekdayNames[day.weekday - 1],

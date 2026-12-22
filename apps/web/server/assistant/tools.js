@@ -30,7 +30,7 @@ export const ASSISTANT_TOOLS = [
             status: {
               type: "string",
               enum: ["todo", "in_progress", "done", "overdue", "open"],
-              description: '"open" means todo or in_progress.',
+              description: '"open" means not done. "overdue" means open with a due date before today.',
             },
             from: DATE,
             to: DATE,

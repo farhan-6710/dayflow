@@ -91,11 +91,11 @@ void main() {
       });
     }
     await enterApp(tester, server: server);
-    await tester.tap(find.text('Overdue (6)'));
+    await tester.tap(find.text('Overdue (7)'));
     await tester.pumpAndSettle();
     expect(find.text('Late 1'), findsNothing);
-    await tester.tap(find.text('To see all 6 tasks, visit My Calendar'));
+    await tester.tap(find.text('To see all 7 tasks, visit My Calendar'));
     await tester.pumpAndSettle();
-    expect(find.text('Overdue (6)').hitTestable(), findsNothing);
+    expect(find.text('Overdue (7)').hitTestable(), findsNothing);
   });
 }

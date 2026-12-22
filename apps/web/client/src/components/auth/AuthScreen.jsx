@@ -11,21 +11,30 @@ import { AUTH_FORM_TYPE_PARAM, AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 
+const { login, signup, forgotPassword, resetPassword } = AUTH_FORM_TYPES;
+
+// The title and the line under it, for each form
+const getHeading = (form, config) =>
+  ({
+    [login]: { title: "Sign in", description: config.signInDescription },
+    [signup]: { title: "Create your account", description: config.signUpDescription },
+    [forgotPassword]: { title: "Reset your password", description: "We'll email you a link to choose a new one." },
+    [resetPassword]: { title: "Choose a new password", description: config.resetDescription },
+  })[form];
+
 /** Sign in, sign up, forgot and reset password, switched by the `form-type` query param. */
 export default function AuthScreen({ config }) {
   const { user, isPasswordRecovery, clearPasswordRecovery } = useAuth();
   const [searchParams] = useSearchParams();
-  const formType = searchParams.get(AUTH_FORM_TYPE_PARAM);
   // Set after sign-up: the address that got the confirmation link
   const [inboxEmail, setInboxEmail] = useState(null);
 
-  const isReset = isPasswordRecovery || formType === AUTH_FORM_TYPES.resetPassword;
-  const isForgot = !isReset && formType === AUTH_FORM_TYPES.forgotPassword;
-  const isSignup = !isReset && formType === AUTH_FORM_TYPES.signup;
-  const isLogin = !isReset && !isForgot && !isSignup;
-  const isInboxCheck = isSignup && inboxEmail !== null;
+  // The form on screen. A reset link always opens the reset form, and an unknown type opens sign in
+  const requestedForm = isPasswordRecovery ? resetPassword : searchParams.get(AUTH_FORM_TYPE_PARAM);
+  const form = Object.values(AUTH_FORM_TYPES).includes(requestedForm) ? requestedForm : login;
+
   // The route guard has already waited for the session, so no user here means the link didn't work.
-  const resetLinkInvalid = isReset && !user;
+  const resetLinkInvalid = form === resetPassword && !user;
 
   // A reset link that did not work ends the reset
   useEffect(() => {
@@ -35,54 +44,48 @@ export default function AuthScreen({ config }) {
   }, [resetLinkInvalid, clearPasswordRecovery]);
 
   if (resetLinkInvalid) {
+    return <Navigate to={buildAuthUrl(config.authPath, forgotPassword)} state={{ linkExpired: true }} replace />;
+  }
+
+  // Under the form: the way from sign in to sign up, and back
+  const switchTo = {
+    [login]: { question: "New here?", label: "Create an account", form: signup },
+    [signup]: { question: "Already have an account?", label: "Sign in", form: login },
+  }[form];
+  const switchLink = switchTo && (
+    <p className="mt-6 text-center text-sm text-muted-foreground">
+      {switchTo.question}{" "}
+      <Link to={buildAuthUrl(config.authPath, switchTo.form)} className="text-brand-text underline underline-offset-4">
+        {switchTo.label}
+      </Link>
+    </p>
+  );
+
+  // After sign-up: where the confirmation link went, in place of the form
+  if (form === signup && inboxEmail) {
     return (
-      <Navigate
-        to={buildAuthUrl(config.authPath, AUTH_FORM_TYPES.forgotPassword)}
-        state={{ linkExpired: true }}
-        replace
-      />
+      <AuthLayout config={config}>
+        <CheckInbox email={inboxEmail} onChangeEmail={() => setInboxEmail(null)} />
+        {switchLink}
+      </AuthLayout>
     );
   }
 
-  let title = "Sign in";
-  let description = config.signInDescription;
-  if (isReset) {
-    title = "Choose a new password";
-    description = config.resetDescription;
-  } else if (isForgot) {
-    title = "Reset your password";
-    description = "We'll email you a link to choose a new one.";
-  } else if (isSignup) {
-    title = "Create your account";
-    description = config.signUpDescription;
-  }
+  const { title, description } = getHeading(form, config);
 
   return (
     <AuthLayout config={config}>
-      {isInboxCheck && <CheckInbox email={inboxEmail} onChangeEmail={() => setInboxEmail(null)} />}
-      {!isInboxCheck && (
-        <header className="mb-6">
-          <h1 className="text-3xl leading-tight text-balance sm:text-4xl">{title}</h1>
-          <p className="mt-2 text-muted-foreground text-pretty">{description}</p>
-        </header>
-      )}
+      <header className="mb-6">
+        <h1 className="text-3xl leading-tight text-balance sm:text-4xl">{title}</h1>
+        <p className="mt-2 text-muted-foreground text-pretty">{description}</p>
+      </header>
 
-      {isReset && <ResetPasswordForm homePath={config.homePath} />}
-      {isForgot && <ForgotPasswordForm authPath={config.authPath} />}
-      {isSignup && !isInboxCheck && <SignupForm homePath={config.homePath} onConfirmationSent={setInboxEmail} />}
-      {isLogin && <LoginForm authPath={config.authPath} homePath={config.homePath} demoDescription={config.demoDescription} />}
+      {form === login && <LoginForm authPath={config.authPath} homePath={config.homePath} demoDescription={config.demoDescription} />}
+      {form === signup && <SignupForm homePath={config.homePath} onConfirmationSent={setInboxEmail} />}
+      {form === forgotPassword && <ForgotPasswordForm authPath={config.authPath} />}
+      {form === resetPassword && <ResetPasswordForm homePath={config.homePath} />}
 
-      {(isLogin || isSignup) && (
-        <p className="mt-6 text-center text-sm text-muted-foreground">
-          {isSignup ? "Already have an account?" : "New here?"}{" "}
-          <Link
-            to={buildAuthUrl(config.authPath, isSignup ? AUTH_FORM_TYPES.login : AUTH_FORM_TYPES.signup)}
-            className="text-brand-text underline underline-offset-4"
-          >
-            {isSignup ? "Sign in" : "Create an account"}
-          </Link>
-        </p>
-      )}
+      {switchLink}
     </AuthLayout>
   );
 }

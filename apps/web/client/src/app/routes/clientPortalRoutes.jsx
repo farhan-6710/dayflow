@@ -2,7 +2,7 @@ import { lazy } from "react";
 import { Navigate } from "react-router";
 
 import ClientProtectedRoute from "@/components/auth/ClientProtectedRoute";
-import ClientPublicRoute from "@/components/auth/ClientPublicRoute";
+import SignedOutRoute from "@/components/auth/SignedOutRoute";
 import ClientPortalLayout from "@/components/layout/ClientPortalLayout";
 import PageLoadingSpinner from "@/components/layout/PageLoadingSpinner";
 import { CLIENT_PORTAL_DASHBOARD_PATH, CLIENT_PORTAL_PREFIX } from "@/constants/routes/clientPortalRoutes";
@@ -24,7 +24,7 @@ export const clientPortalRoute = {
   errorElement: <RouteErrorPage />,
   children: [
     {
-      element: <ClientPublicRoute />,
+      element: <SignedOutRoute homePath={CLIENT_PORTAL_DASHBOARD_PATH} />,
       children: [{ element: <PageLoadingSpinner />, children: [{ path: "auth", element: <ClientAuthPage /> }] }],
     },
     { element: <PageLoadingSpinner />, children: [{ path: "not-a-client", element: <NotAClientPage /> }] },

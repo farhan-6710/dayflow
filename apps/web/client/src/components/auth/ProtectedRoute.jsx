@@ -6,8 +6,8 @@ import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 
-// authPath: the sign-in page for visitors who are not signed in
-export default function ProtectedRoute({ authPath = WORKSPACE_AUTH_PATH }) {
+// Workspace pages: only for a signed-in user
+export default function ProtectedRoute() {
   const { loading, user, isPasswordRecovery } = useAuth();
   const location = useLocation();
 
@@ -16,11 +16,11 @@ export default function ProtectedRoute({ authPath = WORKSPACE_AUTH_PATH }) {
   }
 
   if (isPasswordRecovery) {
-    return <Navigate to={buildAuthUrl(authPath, AUTH_FORM_TYPES.resetPassword)} replace />;
+    return <Navigate to={buildAuthUrl(WORKSPACE_AUTH_PATH, AUTH_FORM_TYPES.resetPassword)} replace />;
   }
 
   if (!user) {
-    return <Navigate to={authPath} state={{ from: location }} replace />;
+    return <Navigate to={WORKSPACE_AUTH_PATH} state={{ from: location }} replace />;
   }
 
   // The key starts every page again when another person signs in

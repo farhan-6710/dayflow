@@ -11,8 +11,15 @@ import {
   textArg,
 } from "@/utils/assistant/assistantToolHelpers";
 import { parseDateValue, serializeDateValue } from "@/utils/shared/dateValue";
+import { isTaskOpen, isTaskOverdue } from "@/utils/tasks/openTasks";
 
-const OPEN_STATUSES = new Set(["todo", "in_progress"]);
+// "open" and "overdue" are worked out, as on the dashboard. The others are the saved status
+function hasStatus(task, status) {
+  if (!status) return true;
+  if (status === "open") return isTaskOpen(task);
+  if (status === "overdue") return isTaskOverdue(task, serializeDateValue(new Date()));
+  return task.status === status;
+}
 
 export const getTasks = async (args) => {
   const status = textArg(args, "status");
@@ -20,7 +27,7 @@ export const getTasks = async (args) => {
   const to = textArg(args, "to");
   const query = textArg(args, "query");
   const tasks = (await fetchTasks())
-    .filter((task) => (status === "open" ? OPEN_STATUSES.has(task.status) : !status || task.status === status))
+    .filter((task) => hasStatus(task, status))
     .filter((task) => (!from || (task.due_date ?? "") >= from) && (!to || (task.due_date ?? "9999") <= to))
     .filter((task) => matchesQuery(task.title, query))
     .sort((a, b) => (a.due_date ?? "9999").localeCompare(b.due_date ?? "9999"));
@@ -36,7 +43,7 @@ export const getSchedule = async (args) => {
     weekday: format(day, "EEEE"),
     calendar_link: calendarLink(date),
     tasks_due: tasks.filter((task) => task.due_date === date).map(describeTask),
-    overdue_open_tasks: tasks.filter((task) => task.due_date && task.due_date < date && OPEN_STATUSES.has(task.status)).length,
+    overdue_open_tasks: tasks.filter((task) => isTaskOverdue(task, date)).length,
   };
 };
 

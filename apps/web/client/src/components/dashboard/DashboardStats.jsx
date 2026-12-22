@@ -5,11 +5,7 @@ import { WORKSPACE_PROJECTS_MANAGEMENT_PATH, WORKSPACE_MY_CALENDAR_PATH } from "
 import { getWeekChange } from "@/utils/dashboard/weekChange";
 import { formatDateFilterLabel, isInDateFilter } from "@/utils/shared/dateFiltersUtils";
 import { serializeDateValue } from "@/utils/shared/dateValue";
-
-const isOpen = (task) => task.status === "todo" || task.status === "in_progress";
-
-const isOverdue = (task) =>
-  isOpen(task) && task.due_date !== null && task.due_date < serializeDateValue(new Date());
+import { isTaskOpen, isTaskOverdue } from "@/utils/tasks/openTasks";
 
 // The "+2 vs last week" part of a card. Going up is good for some cards and bad for others
 const getTrend = (change, upIsGood) => ({
@@ -32,8 +28,11 @@ export default function DashboardStats({ isLoading, tasks, projects, filter }) {
   const periodProjects = projects.filter((project) => isInDateFilter(project.created_at, filter));
   const period = getPeriodText(filter);
 
+  const today = serializeDateValue(new Date());
+  const isOverdue = (task) => isTaskOverdue(task, today);
+
   // The trends always compare the last two weeks, whatever the period
-  const pendingChange = getWeekChange(tasks.filter(isOpen).map((task) => new Date(task.created_at)));
+  const pendingChange = getWeekChange(tasks.filter(isTaskOpen).map((task) => new Date(task.created_at)));
   const overdueChange = getWeekChange(tasks.filter(isOverdue).map((task) => new Date(`${task.due_date}T00:00`)));
   const projectsChange = getWeekChange(projects.map((project) => new Date(project.created_at)));
   const completedChange = getWeekChange(
@@ -48,7 +47,7 @@ export default function DashboardStats({ isLoading, tasks, projects, filter }) {
         {
           id: "pending",
           label: "Pending tasks",
-          value: `${periodTasks.filter(isOpen).length}/${periodTasks.length}`,
+          value: `${periodTasks.filter(isTaskOpen).length}/${periodTasks.length}`,
           description: `Still to do, ${period}`,
           icon: Hourglass,
           href: WORKSPACE_MY_CALENDAR_PATH,

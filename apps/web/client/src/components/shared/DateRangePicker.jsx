@@ -11,6 +11,18 @@ import { cn } from "@/lib/utils";
 const ACTIVE_PART_CLASS =
   "rounded-none bg-transparent text-inherit hover:bg-primary-foreground/15 hover:text-inherit focus-visible:ring-inset dark:hover:bg-primary-foreground/15";
 
+// The two looks, each without and with a range applied
+const LOOKS = {
+  phone: {
+    idle: { box: "w-full", button: "h-10 flex-1 justify-start", icon: "text-muted-foreground" },
+    active: { box: "w-full", clear: "size-10", button: "h-10 flex-1 justify-start px-2.5", icon: "hidden" },
+  },
+  desktop: {
+    idle: { button: "h-8 rounded-md px-3" },
+    active: { clear: "size-8", button: "h-8 px-3" },
+  },
+};
+
 // fullWidth: fills its cell as an outlined button, for the phone layout
 // markId: the pill slides here from the other date filters
 export default function DateRangePicker({ label, filter, onChange, fullWidth = false, markId }) {
@@ -22,6 +34,7 @@ export default function DateRangePicker({ label, filter, onChange, fullWidth = f
   const [range, setRange] = useState();
 
   const isActive = filter.mode === "range";
+  const look = LOOKS[fullWidth ? "phone" : "desktop"][isActive ? "active" : "idle"];
 
   // Start from the applied range each time the calendar opens
   const changeOpen = (nextOpen) => {
@@ -54,7 +67,7 @@ export default function DateRangePicker({ label, filter, onChange, fullWidth = f
       <div
         className={cn(
           "relative isolate flex min-w-0 items-center",
-          fullWidth && "w-full",
+          look.box,
           isActive && "rounded-md text-primary-foreground",
         )}
       >
@@ -65,7 +78,7 @@ export default function DateRangePicker({ label, filter, onChange, fullWidth = f
               variant="ghost"
               size="icon"
               aria-label="Clear date range"
-              className={cn(ACTIVE_PART_CLASS, "shrink-0 rounded-l-md", fullWidth ? "size-10" : "size-8")}
+              className={cn(ACTIVE_PART_CLASS, "shrink-0 rounded-l-md", look.clear)}
               onClick={clearRange}
             >
               <X aria-hidden="true" />
@@ -77,17 +90,9 @@ export default function DateRangePicker({ label, filter, onChange, fullWidth = f
           <Button
             ref={triggerRef}
             variant={fullWidth && !isActive ? "outline" : "ghost"}
-            className={cn(
-              "min-w-0 font-normal",
-              fullWidth ? "h-10 flex-1 justify-start" : "h-8 rounded-md px-3",
-              isActive && cn(ACTIVE_PART_CLASS, "rounded-r-md"),
-              isActive && fullWidth && "px-2.5",
-            )}
+            className={cn("min-w-0 font-normal", look.button, isActive && cn(ACTIVE_PART_CLASS, "rounded-r-md"))}
           >
-            <CalendarRange
-              className={cn(fullWidth && !isActive && "text-muted-foreground", fullWidth && isActive && "hidden")}
-              aria-hidden="true"
-            />
+            <CalendarRange className={look.icon} aria-hidden="true" />
             <span className="truncate">{label}</span>
           </Button>
         </PopoverTrigger>

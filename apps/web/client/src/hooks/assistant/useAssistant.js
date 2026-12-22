@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 
 import { loadChat, saveChat, trimHistory } from "@/utils/assistant/assistantSession";
-import { runAssistantTool } from "@/utils/assistant/assistantTools";
+import { answerToolCalls } from "@/utils/assistant/assistantTools";
 import { streamAssistantTurn } from "@/utils/assistant/streamAssistantTurn";
 import { useAuth } from "@/hooks/auth/useAuth";
 
@@ -10,6 +10,13 @@ import { useAuth } from "@/hooks/auth/useAuth";
 const MAX_STEPS = 6;
 
 const NO_ANSWER = "I couldn't find an answer to that. Try asking another way.";
+
+// The chat with the reply so far: a new bubble at first, then the same one with more text
+function withReply(messages, id, text) {
+  const isShown = messages.some((message) => message.id === id);
+  if (!isShown) return [...messages, { id, role: "assistant", text }];
+  return messages.map((message) => (message.id === id ? { ...message, text } : message));
+}
 
 /**
  * Chat state and the tool loop: stream a turn from the function, show its text as it arrives, run
@@ -54,18 +61,13 @@ export function useAssistant() {
     let contents = trimHistory([...history.current, { role: "user", parts: [{ text: trimmed }] }]);
     const replyId = crypto.randomUUID();
     let shown = "";
-    let paragraphBreak = false;
+    let startsParagraph = false;
 
     function showText(piece) {
-      const isFirst = !shown;
-      shown = `${shown}${paragraphBreak && shown ? "\n\n" : ""}${piece}`;
-      paragraphBreak = false;
-      const text = shown;
-      setMessages((current) =>
-        isFirst
-          ? [...current, { id: replyId, role: "assistant", text }]
-          : current.map((message) => (message.id === replyId ? { ...message, text } : message)),
-      );
+      const text = startsParagraph && shown ? `${shown}\n\n${piece}` : shown + piece;
+      shown = text;
+      startsParagraph = false;
+      setMessages((current) => withReply(current, replyId, text));
       setStreamingId(replyId);
       setStatus("streaming");
     }
@@ -80,18 +82,10 @@ export function useAssistant() {
           if (!shown) showText(NO_ANSWER);
           return;
         }
-        paragraphBreak = true;
+        // Text after a tool call starts a new paragraph
+        startsParagraph = true;
         setStatus("thinking");
-        const responses = await Promise.all(
-          calls.map(async ({ functionCall }) => ({
-            functionResponse: {
-              id: functionCall?.id,
-              name: functionCall?.name ?? "",
-              response: await runAssistantTool(functionCall?.name ?? "", functionCall?.args),
-            },
-          })),
-        );
-        contents = [...contents, { role: "user", parts: responses }];
+        contents = [...contents, await answerToolCalls(calls)];
       }
       setError("That took too many steps. Try a more specific question.");
     } catch (caught) {

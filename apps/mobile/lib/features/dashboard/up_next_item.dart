@@ -20,9 +20,6 @@ class UpNextItem extends StatelessWidget {
     required this.now,
   });
 
-  static const _ringSize = 46.0;
-  static const _discSize = 36.0;
-
   final ComingItem item;
   final int index;
   final int count;
@@ -40,31 +37,7 @@ class UpNextItem extends StatelessWidget {
       child: Row(
         spacing: AppSpace.md,
         children: [
-          ExcludeSemantics(
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                SizedBox.square(
-                  dimension: _ringSize,
-                  child: CircularProgressIndicator(
-                    value: (1 - left / 60).clamp(0, 1).toDouble(),
-                    strokeWidth: 2,
-                    color: palette.brand,
-                    backgroundColor: palette.border,
-                  ),
-                ),
-                CircleAvatar(
-                  radius: _discSize / 2,
-                  backgroundColor: palette.primary,
-                  child: AppIcon(
-                    item.isReminder ? AppIcons.reminders : AppIcons.tasks,
-                    size: 20,
-                    color: palette.primaryForeground,
-                  ),
-                ),
-              ],
-            ),
-          ),
+          _CountdownIcon(isReminder: item.isReminder, minutesLeft: left),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -94,6 +67,47 @@ class UpNextItem extends StatelessWidget {
               SoftChip('in ${TimeText.span(left)}'),
               if (count > 1) Text('${index + 1} of $count', style: small),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The bell or task icon, in a ring that fills in the last hour.
+class _CountdownIcon extends StatelessWidget {
+  const _CountdownIcon({required this.isReminder, required this.minutesLeft});
+
+  static const _ringSize = 46.0;
+  static const _discSize = 36.0;
+
+  final bool isReminder;
+  final int minutesLeft;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    return ExcludeSemantics(
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          SizedBox.square(
+            dimension: _ringSize,
+            child: CircularProgressIndicator(
+              value: (1 - minutesLeft / 60).clamp(0, 1).toDouble(),
+              strokeWidth: 2,
+              color: palette.brand,
+              backgroundColor: palette.border,
+            ),
+          ),
+          CircleAvatar(
+            radius: _discSize / 2,
+            backgroundColor: palette.primary,
+            child: AppIcon(
+              isReminder ? AppIcons.reminders : AppIcons.tasks,
+              size: 20,
+              color: palette.primaryForeground,
+            ),
           ),
         ],
       ),

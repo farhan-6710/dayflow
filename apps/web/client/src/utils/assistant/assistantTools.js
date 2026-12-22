@@ -17,7 +17,7 @@ const TOOLS = {
 };
 
 /** Never throws: a failure becomes an error the model can explain to the user. */
-export async function runAssistantTool(name, args = {}) {
+async function runTool(name, args = {}) {
   const tool = TOOLS[name];
   if (!tool) return { error: `Unknown tool ${name}.` };
   try {
@@ -25,4 +25,14 @@ export async function runAssistantTool(name, args = {}) {
   } catch (error) {
     return { error: error instanceof Error ? error.message : "Could not load that data." };
   }
+}
+
+/** Runs every tool the model asked for, and answers as its next question. */
+export async function answerToolCalls(calls) {
+  const parts = await Promise.all(
+    calls.map(async ({ functionCall: { id, name = "", args } }) => ({
+      functionResponse: { id, name, response: await runTool(name, args) },
+    })),
+  );
+  return { role: "user", parts };
 }

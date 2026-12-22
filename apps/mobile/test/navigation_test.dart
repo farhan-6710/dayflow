@@ -100,12 +100,12 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.text('1 overdue'), findsOneWidget);
+    expect(find.text('2 overdue'), findsOneWidget);
     expect(find.text('13 active'), findsOneWidget);
 
     await tester.tap(find.text('Dark mode'));
     await tester.pumpAndSettle();
-    final context = tester.element(find.text('1 overdue'));
+    final context = tester.element(find.text('2 overdue'));
     expect(Theme.of(context).brightness, Brightness.dark);
 
     await tester.tap(find.byTooltip('Close menu'));

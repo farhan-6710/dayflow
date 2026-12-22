@@ -16,8 +16,8 @@ enum TaskStatus {
   /// What the API uses.
   final String value;
 
-  /// Still waiting to be finished.
-  bool get isOpen => this == todo || this == inProgress;
+  /// Not completed yet, also when it is marked Overdue.
+  bool get isOpen => this != done;
 }
 
 /// A calendar task. Times are display text ("2:00 PM"), as in the database.

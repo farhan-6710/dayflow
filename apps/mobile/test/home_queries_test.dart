@@ -30,9 +30,10 @@ void main() {
   test('overdue tasks are the open ones before today, latest first', () {
     final late = [
       _task('h', DateTime(2026, 11, 20), TaskStatus.todo),
+      _task('i', DateTime(2026, 11, 19), TaskStatus.overdue),
       ...tasks,
     ];
-    expect(overdueTasks(late, now).map((task) => task.id), ['c', 'h']);
+    expect(overdueTasks(late, now).map((task) => task.id), ['c', 'h', 'i']);
   });
 
   test('what is still to come today, tasks and reminders, in order', () {
@@ -58,7 +59,8 @@ void main() {
       _task('x', DateTime(2026, 12, 10), TaskStatus.todo),
       ...tasks,
     ];
-    expect(upcomingTasks(later, now).map((task) => task.id), ['x', 'y']);
+    // Task g is marked Overdue but not done, so it still counts
+    expect(upcomingTasks(later, now).map((task) => task.id), ['x', 'g', 'y']);
   });
 
   test('reminders come in the order they alert', () {
