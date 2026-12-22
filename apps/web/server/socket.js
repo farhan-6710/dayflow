@@ -1,9 +1,8 @@
 import { Server } from "socket.io";
 
-import { handleMeeting } from "./meetingRooms";
 import { verifyLogin } from "./verifyLogin";
 
-// The live connection to the browsers: it delivers new chat messages and connects the two sides of a meeting.
+// The live connection to the browsers: it delivers new chat messages.
 // Everything that is saved goes through the normal API
 export const io = new Server({ maxHttpBufferSize: 100_000 });
 
@@ -23,5 +22,4 @@ io.use(async (socket, next) => {
 // Every tab of a user joins the room named after their id, so sending to a user reaches all their tabs
 io.on("connection", (socket) => {
   socket.join(socket.data.userId);
-  handleMeeting(socket);
 });

@@ -8,7 +8,7 @@ import 'package:dayflow/services/api_client.dart';
 const maxResults = 10;
 
 const projectsPath = '/workspace/projects-management';
-const tasksPath = '/workspace/tasks-calendar';
+const tasksPath = '/workspace/my-calendar';
 
 /// A trimmed text argument, or null when it is missing or blank.
 String? textArg(Json args, String key) {

@@ -6,12 +6,12 @@ import TaskStatusBadge from "@/components/tasks/TaskStatusBadge";
 import { TASK_PRIORITY_LABELS } from "@/constants/tasks/taskStatus";
 import { useSortableRow } from "@/hooks/shared/useSortableRow";
 import { cn } from "@/lib/utils";
-import { formatTaskEndTime } from "@/utils/tasks/taskTimeline";
+import { formatEndTime } from "@/utils/my-calendar/calendarTimeline";
 
 // One task in the panel of the selected day
 export default function TaskRow({ task, onOpen, onEdit, onDelete }) {
   const { setNodeRef, style, handleProps, isDragging } = useSortableRow(task.id);
-  const end = formatTaskEndTime(task.due_time);
+  const end = formatEndTime(task.due_time);
 
   return (
     <li

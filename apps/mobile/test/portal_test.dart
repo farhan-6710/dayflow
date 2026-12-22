@@ -36,6 +36,9 @@ void main() {
 
     await tester.tap(find.text('Shared by Asha'));
     await tester.pumpAndSettle();
+    // The freelancer's tasks on the project, only to read
+    expect(find.text('Reply to client emails'), findsOneWidget);
+    expect(find.byTooltip('Actions for Reply to client emails'), findsNothing);
     await tester.tap(find.bySemanticsLabel('New task'));
     await tester.pumpAndSettle();
     await fillSheetAndSave(tester, ['Send the new logo']);

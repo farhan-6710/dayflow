@@ -7,6 +7,10 @@ String _path(ClientActivity activity) => switch (activity) {
   ActivityMeeting() => '/activities/meetings',
 };
 
+/// Get the tasks and meetings of all the user's projects, for My Calendar.
+Future<List<ClientActivity>> getAllActivities() async =>
+    activitiesFrom(await api.get('/activities'));
+
 /// Get the tasks and meetings of a project.
 Future<List<ClientActivity>> getActivities(String projectId) async {
   final query = {'project_id': projectId};

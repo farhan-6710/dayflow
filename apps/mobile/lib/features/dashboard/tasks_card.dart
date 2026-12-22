@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:dayflow/features/dashboard/home_queries.dart';
 import 'package:dayflow/features/dashboard/home_task_row.dart';
 import 'package:dayflow/features/dashboard/tasks_empty.dart';
-import 'package:dayflow/features/tasks/task_form.dart';
-import 'package:dayflow/features/tasks/task_queries.dart';
+import 'package:dayflow/features/my_calendar/task_form.dart';
+import 'package:dayflow/features/my_calendar/task_queries.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
@@ -30,11 +30,10 @@ class TasksCard extends StatefulWidget {
 }
 
 class _TasksCardState extends State<TasksCard> {
-  /// How many rows show until the user asks for all.
+  /// The most rows a tab shows. My Calendar has the rest.
   static const _maxRows = 4;
   static const _today = 0;
   int _tab = _today;
-  bool _showAll = false;
 
   void _add() => showFormSheet(
     context,
@@ -61,7 +60,7 @@ class _TasksCardState extends State<TasksCard> {
         onOpenCalendar: widget.onOpenCalendar,
       );
     }
-    final hasMore = tasks.length > _maxRows && !_showAll;
+    final hasMore = tasks.length > _maxRows;
     final empty = [
       all.isEmpty ? 'Nothing planned for today.' : 'All done for today.',
       'Nothing is overdue.',
@@ -73,10 +72,10 @@ class _TasksCardState extends State<TasksCard> {
           ? 'No tasks today'
           : '$done of ${all.length} done today',
       trailing: AppAddButton(label: 'New task', onPressed: _add),
-      footer: hasMore ? 'Show all ${tasks.length}' : 'Open calendar',
-      onFooter: hasMore
-          ? () => setState(() => _showAll = true)
-          : widget.onOpenCalendar,
+      footer: hasMore
+          ? 'To see all ${tasks.length} tasks, visit My Calendar'
+          : 'Open My Calendar',
+      onFooter: widget.onOpenCalendar,
       children: [
         const Divider(),
         UnderlineTabs(
@@ -86,10 +85,7 @@ class _TasksCardState extends State<TasksCard> {
             'Upcoming (${upcoming.length})',
           ],
           selected: _tab,
-          onSelect: (tab) => setState(() {
-            _tab = tab;
-            _showAll = false;
-          }),
+          onSelect: (tab) => setState(() => _tab = tab),
         ),
         TabReveal(
           tab: _tab,
@@ -97,7 +93,7 @@ class _TasksCardState extends State<TasksCard> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (tasks.isEmpty) SectionEmpty(empty),
-              for (final task in hasMore ? tasks.take(_maxRows) : tasks)
+              for (final task in tasks.take(_maxRows))
                 HomeTaskRow(
                   key: ValueKey(task.id),
                   task: task,

@@ -19,7 +19,8 @@
 
 | Value | Where |
 |-------|-------|
-| `DATABASE_URL`, `GEMINI_API_KEY`, `TURN_…` | `apps/web/server/.env` and Render. **Secret** |
+| `DATABASE_URL`, `GEMINI_API_KEY`, `MEET_SCRIPT_SECRET` | `apps/web/server/.env` and Render. **Secret** |
+| `MEET_SCRIPT_URL` | `apps/web/server/.env` and Render. Only the server knows it |
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | `apps/web/server/.env` and Render |
 | `VITE_API_URL`, `VITE_APP_ORIGIN` | `apps/web/client/.env` and Vercel, public |
 | `API_URL`, `WEB_URL` | `apps/mobile/env.json`, public |
@@ -32,5 +33,5 @@
 - The demo account is public on purpose. The seed script only touches that account.
 - Note images have secret addresses, but anyone with the link can open them. Deleting a note keeps its images.
 - Saved links open only when they start with `http`, `https` or `mailto`.
-- Video goes directly between the two browsers and is never stored.
+- The Google Meet script answers only with the shared secret. Meet links are saved with the meeting, and anyone with a link can ask to join it.
 - The server's database connection is encrypted, but its certificate is not checked (`sslmode=no-verify`).

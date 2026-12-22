@@ -45,7 +45,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(barReds(), everyElement(26));
 
-    await tester.tap(find.text('Tasks').last);
+    await tester.tap(find.text('My Calendar').last);
     await tester.pump();
     expect(barReds(), everyElement(26));
   });

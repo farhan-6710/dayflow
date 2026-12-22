@@ -3,7 +3,7 @@ import SelectField from "@/components/shared/SelectField";
 import TextAreaField from "@/components/shared/TextAreaField";
 import TextField from "@/components/shared/TextField";
 import TimeSelect from "@/components/shared/TimeSelect";
-import TaskClientField from "@/components/tasks/TaskClientField";
+import TaskProjectField from "@/components/tasks/TaskProjectField";
 import { TASK_PRIORITY_OPTIONS, TASK_STATUS_OPTIONS } from "@/constants/tasks/taskStatus";
 
 // The inputs of the task form. TaskFormDialog saves them
@@ -25,9 +25,9 @@ export default function TaskFormFields({ form, onChange, disabled }) {
         onChange={(description) => onChange({ ...form, description })}
         disabled={disabled}
       />
-      <TaskClientField
-        value={form.clientId}
-        onChange={(clientId) => onChange({ ...form, clientId })}
+      <TaskProjectField
+        value={form.projectId}
+        onChange={(projectId) => onChange({ ...form, projectId })}
         disabled={disabled}
       />
       <div className="grid gap-4 sm:grid-cols-2">

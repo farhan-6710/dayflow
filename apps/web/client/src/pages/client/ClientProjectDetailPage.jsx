@@ -9,13 +9,14 @@ import ErrorBanner from "@/components/shared/ErrorBanner";
 import PageHeader from "@/components/shared/PageHeader";
 import Phantom from "@/components/shared/Phantom";
 import ProjectChip from "@/components/shared/ProjectChip";
+import TasksSection from "@/components/tasks/TasksSection";
 import { CLIENT_PORTAL_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePageBreadcrumbs } from "@/hooks/layout/usePageBreadcrumbs";
 import { fetchActivitiesByProjectId } from "@/services/client-activities/activitiesService";
-import { fetchPortalProjects } from "@/services/client-portal/clientPortalService";
+import { fetchPortalProjects, fetchPortalTasks } from "@/services/client-portal/clientPortalService";
 
-// One shared project with its activities
+// One shared project with its tasks (to read) and its activities
 export default function ClientProjectDetailPage() {
   // Get the project id from the URL
   const { id: projectId = "" } = useParams();
@@ -82,7 +83,14 @@ export default function ClientProjectDetailPage() {
         heading={<span className="break-words">{project.name}</span>}
         description={`Shared by ${project.provider_name}`}
       />
-      <ClientActivitiesBlock activities={activities} projectId={project.id} raisedBy="client" />
+      <div className="grid min-w-0 gap-4">
+        <TasksSection
+          queryKey={QUERY_KEYS.TASKS_OF_PORTAL}
+          queryFn={fetchPortalTasks}
+          match={(task) => task.project_id === project.id}
+        />
+        <ClientActivitiesBlock activities={activities} projectId={project.id} raisedBy="client" />
+      </div>
     </>
   );
 }

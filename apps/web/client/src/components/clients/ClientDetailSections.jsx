@@ -2,9 +2,11 @@ import ClientActivitiesBlock from "@/components/client-activities/ClientActiviti
 import ClientChat from "@/components/clients/ClientChat";
 import ClientProjectsSection from "@/components/clients/ClientProjectsSection";
 import ClientSummary from "@/components/clients/ClientSummary";
-import ClientTasksSection from "@/components/clients/ClientTasksSection";
 import TabReveal from "@/components/shared/TabReveal";
+import TasksSection from "@/components/tasks/TasksSection";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
+import { fetchTasks } from "@/services/tasks/tasksService";
 
 // Projects, tasks, activities and private notes, with the client's details beside them.
 // Other tabs only hide the sections, so a draft is never lost.
@@ -18,7 +20,12 @@ export default function ClientDetailSections({ client, tab, projects, messages, 
           <ClientProjectsSection client={client} projects={projects} />
         </div>
         <div className={cn("min-w-0", !isOverview && tab !== "tasks" && "hidden")}>
-          <ClientTasksSection client={client} />
+          <TasksSection
+            queryKey={QUERY_KEYS.TASKS}
+            queryFn={fetchTasks}
+            match={(task) => task.client_id === client.id}
+            defaultProjectId={projects[0]?.id ?? ""}
+          />
         </div>
         <div className={cn("min-w-0", !isOverview && tab !== "activities" && "hidden")}>
           <ClientActivitiesBlock

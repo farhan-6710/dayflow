@@ -16,6 +16,7 @@ create table public.df_profiles (
 );
 
 -- A freelancer's client. portal_enabled is the "Portal access" switch.
+-- Every client has at least one project (the server keeps it so).
 -- auth_user_id is the client's own login, set on their first visit.
 create table public.df_clients (
   id uuid primary key default gen_random_uuid(),
@@ -92,14 +93,14 @@ create table public.df_note_links (
 
 -- 3. The freelancer's own work
 
--- client_id: the client a task is for, or null. Deleting the client keeps the task.
+-- project_id gives the task's client. Null for a personal task, also after its project is deleted.
 create table public.df_tasks (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.df_profiles (id) on delete cascade,
-  client_id uuid references public.df_clients (id) on delete set null,
+  project_id uuid references public.df_projects (id) on delete set null,
   title text not null,
   description text,
-  status text not null default 'todo' check (status in ('todo', 'in_progress', 'done', 'missed')),
+  status text not null default 'todo' check (status in ('todo', 'done', 'missed')),
   priority text not null default 'medium' check (priority in ('low', 'medium', 'high')),
   due_date date,
   due_time text,
@@ -171,6 +172,7 @@ create table public.df_activity_meetings (
   to_date date not null,
   to_time text not null,
   venue text not null check (venue in ('client_location', 'in_office', 'online')),
+  meet_link text, -- the Google Meet link of an online meeting
   created_at timestamptz not null default now()
 );
 

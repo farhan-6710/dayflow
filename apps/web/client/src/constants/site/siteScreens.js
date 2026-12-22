@@ -30,7 +30,7 @@ export const SITE_SCREENS = {
   calendar: {
     id: "calendar",
     label: "Calendar",
-    alt: `The ${BRAND_NAME} tasks calendar in month view beside the selected day's tasks`,
+    alt: `The ${BRAND_NAME} My Calendar in month view beside the selected day's tasks and meetings`,
     ...screenImages("calendar"),
   },
   reminders: {

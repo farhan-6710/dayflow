@@ -6,7 +6,7 @@ import { getSession } from "@/lib/session";
 
 const RETRY_MS = 5_000;
 
-// The live connection to the server, for chat and meetings. Closed until a screen that needs it opens it,
+// The live connection to the server, for chat. Closed until a screen that needs it opens it,
 // and every (re)connection brings a login token that is still valid
 export const socket = io(BASE, {
   autoConnect: false,

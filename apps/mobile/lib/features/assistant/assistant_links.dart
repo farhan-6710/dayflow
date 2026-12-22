@@ -36,8 +36,8 @@ Future<void> openAssistantLink(
       );
     case 'projects-management':
       leaveFor(AppTab.projects);
-    case 'tasks-calendar':
-      leaveFor(AppTab.tasks);
+    case 'my-calendar':
+      leaveFor(AppTab.calendar);
     case 'dashboard':
       leaveFor(AppTab.home);
     case 'reminders':

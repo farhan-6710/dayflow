@@ -29,8 +29,7 @@ export const ASSISTANT_TOOLS = [
           properties: {
             status: {
               type: "string",
-              enum: ["todo", "in_progress", "done", "missed", "open"],
-              description: '"open" means todo or in_progress.',
+              enum: ["todo", "done", "missed"],
             },
             from: DATE,
             to: DATE,

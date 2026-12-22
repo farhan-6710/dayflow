@@ -4,12 +4,14 @@
 
 ## Users
 - **Freelancer** (`/workspace`): runs client work and their own day.
-- **Client** (`/client-portal`): follows shared projects, adds tasks and meetings, chats and joins video calls.
+- **Client** (`/client-portal`): follows shared projects, adds tasks and meetings, chats and joins Google Meet meetings.
 
 ## Workspace
-- Dashboard with numbers, todo list and time tracker. Tasks calendar by month, week and day. A task can be for a client: the calendar filters by client, and the client's page lists their tasks (web)
-- Projects with notes and links. Clients with private notes
-- Client activities: tasks, video meetings with screen sharing, and a live chat for each project
+- Dashboard with numbers, todo list and time tracker
+- My Calendar by month, week and day: the freelancer's tasks, and the client tasks and meetings of their projects, with a client filter
+- A task is personal or on a project, which gives its client. Client and project pages list their tasks, and the client portal shows them to read
+- Projects with notes and links. Clients with private notes. Every client has at least one project
+- Client activities: tasks, meetings (an online one gets a Google Meet link) and a live chat for each project
 - Notifications, analytics, account, settings and the Flowy assistant. Reminders are only in the mobile app, where the phone rings them
 
 ## Client portal
@@ -20,9 +22,8 @@
 ## Apps
 - **Web:** workspace, client portal and the public website
 - **Desktop:** the web app in a Tauri window ([releases](https://github.com/farhan-6710/dayflow/releases))
-- **Mobile:** Flutter, not released. Home (tasks, to-do list, recent projects, reminders), tasks, projects (with notes, links, client activities and chat), reminders, profile and settings. The Flowy assistant. The client portal (shared projects, activities and chat). The rest is only on web, such as giving a client portal access. Video calls open in the browser
+- **Mobile:** Flutter, not released. Home (tasks, to-do list, recent projects, reminders), My Calendar, projects (with notes, links, client activities and chat), reminders, profile and settings. The Flowy assistant. The client portal (shared projects, activities and chat). The rest is only on web, such as giving a client portal access. Video calls open in the browser
 
 ## Not now
 - Server-sent reminders, emails and push messages
-- Screen sharing, or more than two people in a meeting
 - Unread counts for the chat

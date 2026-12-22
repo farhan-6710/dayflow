@@ -48,7 +48,7 @@ void main() {
   });
 
   testWidgets('a new task lands on the selected day', (tester) async {
-    await start(tester, 'Tasks');
+    await start(tester, 'My Calendar');
     await tester.tap(find.bySemanticsLabel('Add task').hitTestable());
     await tester.pumpAndSettle();
     await fillSheetAndSave(tester, ['Call the printer']);

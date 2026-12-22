@@ -5,7 +5,7 @@ import 'package:dayflow/app/menu_row.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/dashboard/home_queries.dart';
 import 'package:dayflow/features/reminders/reminder_schedule.dart';
-import 'package:dayflow/features/tasks/task_queries.dart';
+import 'package:dayflow/features/my_calendar/task_queries.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/soft_chip.dart';
 
@@ -35,7 +35,7 @@ class MenuPages extends StatelessWidget {
                   note: _note(tab, data, now),
                   isSelected: tab == current,
                   onTap: () => onOpen(tab),
-                  trailing: tab == AppTab.tasks && overdue > 0
+                  trailing: tab == AppTab.calendar && overdue > 0
                       ? SoftChip('$overdue overdue')
                       : null,
                 ),
@@ -50,7 +50,7 @@ class MenuPages extends StatelessWidget {
     switch (tab) {
       case AppTab.home:
         return 'Your day at a glance';
-      case AppTab.tasks:
+      case AppTab.calendar:
         final tasks = data.tasks.data;
         if (tasks == null) return null;
         final left = tasksOn(tasks, now).where((t) => t.status.isOpen).length;

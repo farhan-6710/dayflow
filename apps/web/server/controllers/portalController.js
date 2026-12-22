@@ -36,3 +36,15 @@ export async function getPortalProjects(_req, res) {
 export async function getPortalActivities(_req, res) {
   res.json(await findActivities(`a.project_id IN (${SHARED_PROJECTS})`, [res.locals.userId]));
 }
+
+// Get the freelancer's tasks on the shared projects. The client only reads them
+export async function getPortalTasks(_req, res) {
+  const { rows } = await pool.query(
+    `SELECT t.id, t.project_id, t.title, t.description, t.status, t.priority, t.due_date, t.due_time,
+       p.name AS project_name
+     FROM df_tasks t JOIN df_projects p ON p.id = t.project_id
+     WHERE t.project_id IN (${SHARED_PROJECTS}) ORDER BY t.due_date NULLS LAST, t.sort_order`,
+    [res.locals.userId],
+  );
+  res.json(rows);
+}

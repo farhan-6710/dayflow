@@ -15,6 +15,7 @@ class SheetForm extends StatefulWidget {
     required this.fields,
     required this.onSave,
     this.saveLabel = 'Save',
+    this.savingText,
   });
 
   final List<Widget> fields;
@@ -22,6 +23,9 @@ class SheetForm extends StatefulWidget {
   /// Saves, and returns the toast to show.
   final Future<String> Function() onSave;
   final String saveLabel;
+
+  /// The toast's line while saving, for a save that takes longer than usual.
+  final String? savingText;
 
   @override
   State<SheetForm> createState() => _SheetFormState();
@@ -38,9 +42,11 @@ class _SheetFormState extends State<SheetForm> {
     final toast = showLoadingToast(
       context,
       busy,
-      description: busy.startsWith('Adding')
-          ? 'It shows up in a moment'
-          : 'Your changes are on their way',
+      description:
+          widget.savingText ??
+          (busy.startsWith('Adding')
+              ? 'It shows up in a moment'
+              : 'Your changes are on their way'),
     );
     try {
       toast.done(await widget.onSave());

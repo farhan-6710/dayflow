@@ -54,7 +54,7 @@ Example: the user adds a task.
 - `api` renews the login token and turns a failure into an error with the server's message. A `401` signs out. No connection never does.
 - The app follows `api.session`. When it ends, the pages on top close and Sign in shows.
 - Google and email links come back through the web page `/auth/desktop-oauth-bridge` to `dayflow://auth/callback`. Forgot password opens the web form.
-- Video calls open `WEB_URL/meet/<id>` in the browser.
+- Join opens an online meeting's Google Meet link in the Meet app or the browser. While the server makes a link, the form's toast says so (`meetLinkWait`).
 
 ## Flowy
 
@@ -90,6 +90,7 @@ Android permissions. Only notifications asks the user:
 - Material comes from the `material_ui` package. `flutter/material.dart` is deprecated.
 - `flutter_markdown_plus` cannot see our theme, so `note_markdown_style.dart` sets every style.
 - `PUT` replaces the whole row, so models also carry values the app does not show, such as a task's priority. A status change uses `PATCH`.
-- A task can be for a client (`client_id`), chosen in `TaskForm`. The mobile app has no client pages, so the filter on Tasks (`TaskClientFilter`) shows one client's tasks. The clients are in `AppData`, for the task and project forms.
+- My Calendar (`features/my_calendar/`) shows the tasks of `AppData` with the client tasks and meetings of the user's projects (`getAllActivities`, a `Query` of the page). They can be changed in the day's list.
+- A task is personal or on a project (`project_id`), chosen in `TaskForm`. A project's Overview lists its tasks (`ProjectTasks`), and the portal shows a shared project's tasks to read. The mobile app has no client pages, so My Calendar's filter (`CalendarClientFilter`) shows one client's work. The clients are in `AppData`, for that filter and the project form.
 - `compileSdk` stays at 37: the notifications package needs it. `timezone` loads `latest_all.dart`, because phones report old names such as `Asia/Calcutta`.
 - Tests load the real fonts, and use `.hitTestable()` because hidden tabs stay mounted.

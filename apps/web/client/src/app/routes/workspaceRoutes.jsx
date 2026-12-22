@@ -11,7 +11,7 @@ import RouteErrorPage from "@/pages/RouteErrorPage";
 // Each page loads on its first visit
 const AuthPage = lazy(() => import("@/pages/auth/AuthPage"));
 const DashboardPage = lazy(() => import("@/pages/workspace/DashboardPage"));
-const TasksCalendarPage = lazy(() => import("@/pages/workspace/TasksCalendarPage"));
+const MyCalendarPage = lazy(() => import("@/pages/workspace/MyCalendarPage"));
 const ProjectsManagementPage = lazy(() => import("@/pages/workspace/ProjectsManagementPage"));
 const ProjectDetailPage = lazy(() => import("@/pages/workspace/ProjectDetailPage"));
 const ProjectNotePage = lazy(() => import("@/pages/workspace/ProjectNotePage"));
@@ -39,7 +39,7 @@ export const workspaceRoute = {
           children: [
             { index: true, element: <Navigate to="dashboard" replace /> },
             { path: "dashboard", element: <DashboardPage /> },
-            { path: "tasks-calendar", element: <TasksCalendarPage /> },
+            { path: "my-calendar", element: <MyCalendarPage /> },
             { path: "projects-management", element: <ProjectsManagementPage /> },
             { path: "projects-management/:id", element: <ProjectDetailPage /> },
             { path: "projects-management/:id/notes/:noteId", element: <ProjectNotePage /> },

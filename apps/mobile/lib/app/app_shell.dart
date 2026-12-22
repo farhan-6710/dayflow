@@ -8,7 +8,7 @@ import 'package:dayflow/features/dashboard/dashboard_screen.dart';
 import 'package:dayflow/features/profile/profile_screen.dart';
 import 'package:dayflow/features/projects/projects_screen.dart';
 import 'package:dayflow/features/reminders/reminders_screen.dart';
-import 'package:dayflow/features/tasks/tasks_calendar_screen.dart';
+import 'package:dayflow/features/my_calendar/my_calendar_screen.dart';
 import 'package:dayflow/app/shell_tabs.dart';
 
 /// The signed-in app: five pages, the bottom bar and the menu. Every page stays
@@ -27,7 +27,7 @@ class _AppShellState extends State<AppShell> {
 
   Widget _pageFor(AppTab tab) => switch (tab) {
     AppTab.home => DashboardScreen(onOpenTab: _open),
-    AppTab.tasks => const TasksCalendarScreen(),
+    AppTab.calendar => const MyCalendarScreen(),
     AppTab.projects => const ProjectsScreen(),
     AppTab.reminders => const RemindersScreen(),
     AppTab.profile => const ProfileScreen(),

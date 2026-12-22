@@ -2,6 +2,15 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
+// Get the tasks and meetings of all the user's projects, for My Calendar
+export async function fetchActivities() {
+  const res = await axios({
+    url: API_URL.GET_ACTIVITIES.url,
+    method: API_URL.GET_ACTIVITIES.type,
+  });
+  return res.data;
+}
+
 // Get the tasks and meetings of one project
 export async function fetchActivitiesByProjectId(projectId) {
   const res = await axios({
@@ -67,15 +76,6 @@ export async function updateActivityMeeting(id, payload) {
     url: `${API_URL.UPDATE_ACTIVITY_MEETING.url}/${id}`,
     method: API_URL.UPDATE_ACTIVITY_MEETING.type,
     data: payload,
-  });
-  return res.data;
-}
-
-// Get one meeting, for the video call page
-export async function fetchActivityMeeting(id) {
-  const res = await axios({
-    url: `${API_URL.GET_ACTIVITY_MEETING.url}/${id}`,
-    method: API_URL.GET_ACTIVITY_MEETING.type,
   });
   return res.data;
 }

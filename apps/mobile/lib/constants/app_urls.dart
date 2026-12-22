@@ -15,9 +15,6 @@ abstract final class AppUrls {
     defaultValue: BrandManifest.siteUrl,
   );
 
-  /// A meeting's video call.
-  static String meeting(String id) => '$web/meet/$id';
-
   /// Where Google and email links send the browser: the live site's desktop
   /// bridge page, already on the Supabase allow list. It forwards the `code`
   /// to `dayflow://auth/callback`, which opens the app.

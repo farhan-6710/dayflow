@@ -1,6 +1,8 @@
 import { pool } from "../db";
 import { isFilled } from "../isFilled";
-import { isOwnClient } from "../isOwnClient";
+import { isLastProjectOfClient, isOwnClient } from "../clientProjects";
+
+const LAST_PROJECT = "Every client needs at least one project. Add another project for this client first.";
 
 // Every project comes with its client's name. A personal project is for "Myself"
 const SELECT_PROJECTS = `
@@ -64,6 +66,7 @@ export async function updateProject(req, res) {
   const userId = res.locals.userId;
   if (!isFilled(name)) return res.status(400).json({ error: "Name is required." });
   if (!(await isOwnClient(project_for, userId))) return res.status(404).json({ error: "Client not found." });
+  if (await isLastProjectOfClient(req.params.id, userId, project_for)) return res.status(409).json({ error: LAST_PROJECT });
 
   await pool.query("UPDATE df_projects SET name = $1, color_hex = $2, project_for = $3 WHERE id = $4 AND user_id = $5", [
     name.trim(), color_hex, project_for, req.params.id, userId,
@@ -86,6 +89,7 @@ export async function updateProjectStatus(req, res) {
 
 // Delete a project
 export async function deleteProject(req, res) {
+  if (await isLastProjectOfClient(req.params.id, res.locals.userId)) return res.status(409).json({ error: LAST_PROJECT });
   const { rows } = await pool.query("DELETE FROM df_projects WHERE id = $1 AND user_id = $2 RETURNING id", [
     req.params.id,
     res.locals.userId,

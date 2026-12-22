@@ -48,7 +48,9 @@ export default function ClientFormDialog({ client, onClose, onDelete }) {
       return client ? updateClient(client.id, payload) : createClient(payload);
     },
     onSuccess: () => {
+      // A new client comes with its first project
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENTS });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROJECTS });
       showToast("success", client ? "Client updated." : "Client added.");
       onClose();
     },

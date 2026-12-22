@@ -3,16 +3,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/client_activities/activities_block.dart';
 import 'package:dayflow/features/projects/project_icon.dart';
+import 'package:dayflow/features/projects/project_tasks.dart';
 import 'package:dayflow/models/activity_side.dart';
 import 'package:dayflow/models/portal_project.dart';
 import 'package:dayflow/services/activity_service.dart';
+import 'package:dayflow/services/portal_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/load_view.dart';
 import 'package:dayflow/widgets/page_banner.dart';
 import 'package:dayflow/widgets/page_scaffold.dart';
 
-/// One shared project: its tasks, meetings and the chat with the freelancer.
+/// One shared project: the freelancer's tasks (to read), then its client
+/// tasks, meetings and the chat with the freelancer.
 class PortalProjectScreen extends StatefulWidget {
   const PortalProjectScreen({
     super.key,
@@ -31,18 +34,22 @@ class PortalProjectScreen extends StatefulWidget {
 
 class _PortalProjectScreenState extends State<PortalProjectScreen> {
   late final _activities = Query(() => getActivities(widget.projectId));
+  final _tasks = Query(getPortalTasks);
 
   @override
   void initState() {
     super.initState();
-    _activities.load();
+    _load();
   }
 
   @override
   void dispose() {
     _activities.dispose();
+    _tasks.dispose();
     super.dispose();
   }
+
+  Future<void> _load() => Future.wait([_activities.load(), _tasks.load()]);
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -53,8 +60,7 @@ class _PortalProjectScreenState extends State<PortalProjectScreen> {
           .firstOrNull;
       return PageScaffold(
         title: project?.name ?? 'Project',
-        onRefresh: () =>
-            Future.wait([widget.projects.load(), _activities.load()]),
+        onRefresh: () => Future.wait([widget.projects.load(), _load()]),
         banner: project == null ? null : _banner(project),
         children: [
           LoadView(
@@ -65,11 +71,25 @@ class _PortalProjectScreenState extends State<PortalProjectScreen> {
                     title: 'Project not found',
                     message: 'It may no longer be shared with you.',
                   )
-                : ActivitiesBlock(
-                    side: ActivitySide.client,
-                    projectId: project.id,
-                    summary: 'Your work with ${project.providerName}',
-                    activities: _activities,
+                : Column(
+                    spacing: AppSpace.lg,
+                    children: [
+                      LoadView(
+                        queries: [_tasks],
+                        builder: (context) => ProjectTasks(
+                          tasks: [
+                            for (final task in _tasks.data!)
+                              if (task.projectId == project.id) task,
+                          ],
+                        ),
+                      ),
+                      ActivitiesBlock(
+                        side: ActivitySide.client,
+                        projectId: project.id,
+                        summary: 'Your work with ${project.providerName}',
+                        activities: _activities,
+                      ),
+                    ],
                   ),
           ),
         ],

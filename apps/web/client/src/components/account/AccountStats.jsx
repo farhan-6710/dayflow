@@ -31,7 +31,7 @@ export default function AccountStats() {
     projects.refetch();
   };
 
-  const pendingTasks = (tasks.data ?? []).filter((task) => task.status === "todo" || task.status === "in_progress");
+  const pendingTasks = (tasks.data ?? []).filter((task) => task.status === "todo");
 
   const items = [
     { label: "Pending tasks", value: pendingTasks.length, description: "Still open", icon: Hourglass, tone: "brand" },

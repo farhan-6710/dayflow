@@ -1,0 +1,85 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/features/my_calendar/task_status_color.dart';
+import 'package:dayflow/models/task.dart';
+import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/theme/surfaces.dart';
+
+/// One day: its number, then one dot per task (up to three), coloured by status.
+class CalendarDayCell extends StatelessWidget {
+  const CalendarDayCell({
+    super.key,
+    required this.day,
+    required this.statuses,
+    required this.selected,
+    required this.inMonth,
+    required this.onTap,
+  });
+
+  final int day;
+
+  /// The day's task statuses, in time order.
+  final List<TaskStatus> statuses;
+
+  static const _maxDots = 3;
+  final bool selected;
+  final bool inMonth;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    final numberColor = selected
+        ? palette.onBrand
+        : inMonth
+        ? palette.foreground
+        : palette.mutedForeground;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: '$day, ${statuses.length} tasks',
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: inMonth ? onTap : null,
+        child: SizedBox(
+          height: 46,
+          child: Column(
+            children: [
+              Container(
+                width: 40,
+                height: 32,
+                alignment: Alignment.center,
+                decoration: selected
+                    ? raisedDecoration(palette.brand, AppRadius.control)
+                    : null,
+                child: Text(
+                  '$day',
+                  style: AppTextStyles.body.copyWith(color: numberColor),
+                ),
+              ),
+              const SizedBox(height: 3),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 2,
+                children: [
+                  for (final status in statuses.take(_maxDots))
+                    Container(
+                      width: 5,
+                      height: 5,
+                      decoration: BoxDecoration(
+                        color: taskStatusColor(status, palette),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

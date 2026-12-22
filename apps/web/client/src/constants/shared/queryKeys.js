@@ -3,6 +3,7 @@
 // Keys need no user id: AuthProvider clears everything when another person signs in.
 export const QUERY_KEYS = {
   TASKS: ["tasks"],
+  TASKS_OF_PORTAL: ["tasks", "portal"],
 
   TODOS: ["todos"],
 
@@ -30,12 +31,12 @@ export const QUERY_KEYS = {
   PORTAL_MENU_LINK: ["portal-menu-link"],
 
   ACTIVITIES: ["activities"],
+  ACTIVITIES_ALL: ["activities", "all"],
   ACTIVITIES_OF_PROJECT: (projectId) => ["activities", "project", projectId],
   ACTIVITIES_OF_CLIENT: (clientId) => ["activities", "client", clientId],
   ACTIVITIES_OF_PORTAL: ["activities", "portal"],
   ACTIVITIES_OPEN_COUNT: ["activities", "open-count"],
 
-  ACTIVITY_MEETING: (meetingId) => ["activity-meeting", meetingId],
   ACTIVITY_MESSAGES: (projectId) => ["activity-messages", projectId],
 
   USER_SETTINGS: ["user-settings"],

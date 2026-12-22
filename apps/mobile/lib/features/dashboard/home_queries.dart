@@ -1,4 +1,4 @@
-import 'package:dayflow/features/tasks/task_queries.dart';
+import 'package:dayflow/features/my_calendar/task_queries.dart';
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/utils/date_formatters.dart';

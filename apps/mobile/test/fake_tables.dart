@@ -15,6 +15,9 @@ class FakeTables {
   final _tables = sampleRows();
   int _nextId = 0;
 
+  /// The rows of one path, such as `/tasks`.
+  List<Json> table(String path) => _tables[path]!;
+
   void clear() {
     for (final rows in _tables.values) {
       rows.clear();
@@ -34,7 +37,7 @@ class FakeTables {
       return jsonAnswer([
         for (final row in rows)
           if (filters.entries.every((f) => row[f.key] == f.value))
-            _withClientName(row),
+            _withNames(path, row),
       ]);
     }
     if (rows != null && method == 'POST') {
@@ -44,10 +47,13 @@ class FakeTables {
         'created_at': now,
         'updated_at': now,
         'is_active': true,
+        // The real server gets a Google Meet link for an online meeting
+        if (body['venue'] == 'online')
+          'meet_link': 'https://meet.google.com/new-meet-link',
         ...body,
       };
       rows.add(row);
-      return jsonAnswer(_withClientName(row), 201);
+      return jsonAnswer(_withNames(path, row), 201);
     }
     final cut = path.lastIndexOf('/');
     final id = path.substring(cut + 1);
@@ -61,7 +67,7 @@ class FakeTables {
       return jsonAnswer({'success': true});
     }
     row.addAll(body);
-    return jsonAnswer(_withClientName(row));
+    return jsonAnswer(_withNames(path.substring(0, cut), row));
   }
 
   http.Response _reorder(List<Json> table, List<dynamic> ids) {
@@ -69,13 +75,27 @@ class FakeTables {
     return jsonAnswer({'success': true});
   }
 
-  /// A project comes with its client's name.
-  Json _withClientName(Json row) {
+  /// A project comes with its client's name, and a task with its project's
+  /// name and client, as the real server adds them.
+  Json _withNames(String path, Json row) {
+    if (path == '/tasks') return withProject(row);
     if (!row.containsKey('project_for')) return row;
     final client = _tables['/clients']!
         .where((client) => client['id'] == row['project_for'])
         .firstOrNull;
     return {...row, 'project_for_label': client?['company_name'] ?? 'Myself'};
+  }
+
+  /// A task or activity with its project's name and client.
+  Json withProject(Json row) {
+    final project = _tables['/projects']!
+        .where((project) => project['id'] == row['project_id'])
+        .firstOrNull;
+    return {
+      ...row,
+      'project_name': project?['name'],
+      'client_id': project?['project_for'],
+    };
   }
 
   /// Edit, react to or delete a chat message.
@@ -92,24 +112,4 @@ class FakeTables {
     }
     return jsonAnswer(row);
   }
-
-  /// One project, shared with the user by a freelancer.
-  List<Json> portalProjects() => [
-    for (final row in _tables['/projects']!)
-      if (row['id'] == 'p2')
-        {
-          'id': row['id'],
-          'name': row['name'],
-          'color_hex': row['color_hex'],
-          'provider_name': 'Asha',
-        },
-  ];
-
-  Json activities(String? projectId) => {
-    for (final kind in ['tasks', 'meetings'])
-      kind: [
-        for (final row in _tables['/activities/$kind']!)
-          if (row['project_id'] == projectId) row,
-      ],
-  };
 }

@@ -28,3 +28,12 @@ export async function fetchPortalActivities() {
   });
   return res.data;
 }
+
+// Get the freelancer's tasks on those projects, to read
+export async function fetchPortalTasks() {
+  const res = await axios({
+    url: API_URL.GET_PORTAL_TASKS.url,
+    method: API_URL.GET_PORTAL_TASKS.type,
+  });
+  return res.data;
+}

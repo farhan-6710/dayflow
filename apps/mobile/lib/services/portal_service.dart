@@ -1,5 +1,6 @@
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/models/portal_project.dart';
+import 'package:dayflow/models/task.dart';
 import 'package:dayflow/services/activity_service.dart';
 import 'package:dayflow/services/api_client.dart';
 
@@ -17,3 +18,7 @@ Future<List<PortalProject>> getPortalProjects() async {
 /// Get the tasks and meetings of every shared project.
 Future<List<ClientActivity>> getPortalActivities() async =>
     activitiesFrom(await api.get('/portal/activities'));
+
+/// Get the freelancer's tasks on the shared projects, to read.
+Future<List<Task>> getPortalTasks() async =>
+    (await api.getList('/portal/tasks')).map(Task.fromJson).toList();

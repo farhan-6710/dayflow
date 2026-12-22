@@ -76,7 +76,7 @@ void main() {
     expect(find.text('All done for today.'), findsOneWidget);
   });
 
-  testWidgets('Home shows a few overdue tasks, and all on request', (
+  testWidgets('Home shows four overdue tasks and links to My Calendar', (
     tester,
   ) async {
     useSize(tester, const Size(390, 1600));
@@ -95,9 +95,8 @@ void main() {
     await tester.tap(find.text('Overdue (6)'));
     await tester.pumpAndSettle();
     expect(find.text('Late 1'), findsNothing);
-    await tester.tap(find.text('Show all 6'));
+    await tester.tap(find.text('To see all 6 tasks, visit My Calendar'));
     await tester.pumpAndSettle();
-    expect(find.text('Late 1'), findsOneWidget);
-    expect(find.text('Open calendar'), findsOneWidget);
+    expect(find.text('Overdue (6)').hitTestable(), findsNothing);
   });
 }

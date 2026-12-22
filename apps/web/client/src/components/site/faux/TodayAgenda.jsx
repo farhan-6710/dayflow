@@ -35,7 +35,7 @@ export default function TodayAgenda() {
       </div>
       <AgendaRow time="9:30 AM" title="Standup with Lumen" icon={Users} done />
       <AgendaRow time="11:00 AM" title="Draft the proposal" icon={ListTodo} isTask done={checked} />
-      <AgendaRow time="2:00 PM" title="Video meeting with Priya" icon={Video} />
+      <AgendaRow time="2:00 PM" title="Google Meet with Priya" icon={Video} />
       <Arrive show={raised}>
         <AgendaRow time="4:30 PM" title="Review meeting" icon={Users} badge="Client" />
       </Arrive>

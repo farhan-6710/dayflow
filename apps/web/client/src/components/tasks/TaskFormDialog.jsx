@@ -10,12 +10,12 @@ import { createTask, updateTask } from "@/services/tasks/tasksService";
 import { showToast } from "@/utils/shared/showToast";
 
 // task: null adds a new task
-// defaultDate, defaultClientId: for a new task
+// defaultDate, defaultProjectId: for a new task
 export default function TaskFormDialog({
   task,
   defaultDate,
   defaultTime = DEFAULT_TIME,
-  defaultClientId = "",
+  defaultProjectId = "",
   onClose,
   onDelete,
 }) {
@@ -29,7 +29,7 @@ export default function TaskFormDialog({
     status: task?.status ?? "todo",
     dueDate: task ? (task.due_date ?? "") : defaultDate,
     dueTime: task ? (task.due_time ?? "") : defaultTime,
-    clientId: task ? (task.client_id ?? "") : defaultClientId,
+    projectId: task ? (task.project_id ?? "") : defaultProjectId,
   };
   const [form, setForm] = useState(savedForm);
 
@@ -47,7 +47,7 @@ export default function TaskFormDialog({
         status: form.status,
         due_date: form.dueDate || null,
         due_time: form.dueDate ? form.dueTime || null : null, // a time needs a date
-        client_id: form.clientId || null,
+        project_id: form.projectId || null,
       };
       return task ? updateTask(task.id, payload) : createTask(payload);
     },

@@ -1,7 +1,7 @@
 // Pages that exist without an id. Anything with an id must come from a tool result
 const PAGES = [
   ["Dashboard", "/workspace/dashboard"],
-  ["Tasks calendar (add ?date=YYYY-MM-DD for a day)", "/workspace/tasks-calendar"],
+  ["My Calendar: tasks, client tasks and meetings (add ?date=YYYY-MM-DD for a day)", "/workspace/my-calendar"],
   ["Projects", "/workspace/projects-management"],
   ["Clients", "/workspace/clients-management"],
   ["Notifications", "/workspace/notifications"],
@@ -31,7 +31,7 @@ Right now they have ${describePage(currentPath)} open (${currentPath}). That is 
 ## What DayFlow stores
 - Clients: companies the freelancer works for, with contact details, active or inactive.
 - Projects: belong to the freelancer, are for a client or "Myself", active or inactive, and have notes.
-- Tasks: title, status (todo, in_progress, done, missed), priority (low, medium, high), optional due date and time. They live on the tasks calendar.
+- Tasks: title, status (todo, done, missed), priority (low, medium, high), optional due date and time, and optionally a project (which gives the client). They show in My Calendar.
 - Todos: quick undated items, pending or completed, on the dashboard.
 - Reminders: alerts on the phone at a time, repeating on chosen weekdays or once on a date. Only the mobile app has them. Never answer about reminders with todos.
 

@@ -99,5 +99,5 @@ const server = app.listen(PORT, (error) => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
 
-// Live chat and meetings share the port of the API
+// Live chat shares the port of the API
 io.attach(server, { cors: { origin: CLIENT_ORIGINS } });

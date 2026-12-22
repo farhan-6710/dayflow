@@ -59,7 +59,7 @@ Map<String, List<Json>> sampleRows() {
     ],
     '/activities/meetings': [
       for (final item in activities.whereType<ActivityMeeting>())
-        {'id': item.id, ...item.toJson()},
+        {'id': item.id, ...item.toJson(), 'meet_link': item.meetLink},
     ],
     '/activities/messages': [
       {

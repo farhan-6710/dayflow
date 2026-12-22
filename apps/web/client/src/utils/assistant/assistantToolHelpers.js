@@ -1,4 +1,4 @@
-import { WORKSPACE_TASKS_CALENDAR_PATH } from "@/constants/routes/workspaceRoutes";
+import { WORKSPACE_MY_CALENDAR_PATH } from "@/constants/routes/workspaceRoutes";
 
 // Each tool the model can call is an async function that gets the model's arguments and returns plain data.
 
@@ -23,7 +23,7 @@ export function matchesQuery(haystack, query) {
 }
 
 export function calendarLink(date) {
-  return date ? `${WORKSPACE_TASKS_CALENDAR_PATH}?date=${date}` : WORKSPACE_TASKS_CALENDAR_PATH;
+  return date ? `${WORKSPACE_MY_CALENDAR_PATH}?date=${date}` : WORKSPACE_MY_CALENDAR_PATH;
 }
 
 /** The fields of a task the model needs, plus a link to its day. */

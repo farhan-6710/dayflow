@@ -11,7 +11,7 @@ import {
   WORKSPACE_NOTIFICATIONS_PATH,
   WORKSPACE_PROJECTS_MANAGEMENT_PATH,
   WORKSPACE_SETTINGS_PATH,
-  WORKSPACE_TASKS_CALENDAR_PATH,
+  WORKSPACE_MY_CALENDAR_PATH,
 } from "@/constants/routes/workspaceRoutes";
 
 const sidebarConfig = {
@@ -19,7 +19,7 @@ const sidebarConfig = {
   brandSubtitle: brandManifest.portals.workspace.subtitle,
   nav: [
     { label: "Dashboard", to: WORKSPACE_DASHBOARD_PATH, icon: "dashboard" },
-    { label: "Tasks Calendar", to: WORKSPACE_TASKS_CALENDAR_PATH, icon: "tasks" },
+    { label: "My Calendar", to: WORKSPACE_MY_CALENDAR_PATH, icon: "tasks" },
     { label: "Projects Management", to: WORKSPACE_PROJECTS_MANAGEMENT_PATH, icon: "projects" },
     { label: "Clients Management", to: WORKSPACE_CLIENTS_MANAGEMENT_PATH, icon: "clients" },
     { label: "Notifications", to: WORKSPACE_NOTIFICATIONS_PATH, icon: "notifications" },
@@ -34,8 +34,8 @@ const sidebarConfig = {
     image: "illo-sidebar-workspace",
     title: "Today",
     description: "Keep the day on track from the calendar.",
-    buttonLabel: "Tasks Calendar",
-    buttonTo: WORKSPACE_TASKS_CALENDAR_PATH,
+    buttonLabel: "My Calendar",
+    buttonTo: WORKSPACE_MY_CALENDAR_PATH,
   },
 };
 

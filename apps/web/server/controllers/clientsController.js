@@ -5,7 +5,6 @@ const COLUMNS = `id, owner_user_id, company_name, client_name, mobile_number, em
   secondary_contact_number, website_url, color_hex, is_active, portal_enabled, auth_user_id, created_at, updated_at`;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 // Emails are stored in lower case, and an empty one as null
 const cleanEmail = (email) => (isFilled(email) ? email.trim().toLowerCase() : null);
 
@@ -45,7 +44,7 @@ export async function getClient(req, res) {
   res.json(rows[0] ?? null);
 }
 
-// Create a client. Portal access starts off
+// Create a client and its first project, named after the company (a client always has one). Portal access starts off
 export async function createClient(req, res) {
   const { company_name, client_name, mobile_number, email, secondary_contact_name, secondary_contact_number, website_url, color_hex } =
     req.body;
@@ -53,9 +52,13 @@ export async function createClient(req, res) {
   if (problem) return res.status(400).json({ error: problem });
 
   const { rows } = await pool.query(
-    `INSERT INTO df_clients (owner_user_id, company_name, client_name, mobile_number, email,
-       secondary_contact_name, secondary_contact_number, website_url, color_hex)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING ${COLUMNS}`,
+    `WITH client AS (INSERT INTO df_clients (owner_user_id, company_name, client_name, mobile_number, email,
+         secondary_contact_name, secondary_contact_number, website_url, color_hex)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING ${COLUMNS}),
+     project AS (INSERT INTO df_projects (user_id, name, color_hex, project_for, sort_order)
+       SELECT owner_user_id, company_name, color_hex, id,
+         COALESCE((SELECT min(sort_order) FROM df_projects WHERE user_id = $1), 1) - 1 FROM client)
+     SELECT * FROM client`,
     [res.locals.userId, company_name.trim(), client_name, mobile_number, cleanEmail(email),
       secondary_contact_name, secondary_contact_number, website_url, color_hex],
   );

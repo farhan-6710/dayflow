@@ -32,14 +32,18 @@ class AssistantField extends StatelessWidget {
       maxLength: _maxLength,
       textCapitalization: TextCapitalization.sentences,
       textInputAction: TextInputAction.send,
-      // As tall as the button, with the text in the middle
+      // As tall as the button, with the text in the middle: a 22 point line
+      // and 10 above and below fill the button's 42
       textAlignVertical: TextAlignVertical.center,
       onSubmitted: (_) => onSend(),
       // Keeps the keyboard up after sending
       onEditingComplete: () {},
-      style: AppTextStyles.body.copyWith(color: palette.foreground),
+      style: AppTextStyles.chatInput.copyWith(color: palette.foreground),
       decoration: InputDecoration(
         hintText: 'Ask ${BrandManifest.assistantName} anything…',
+        hintStyle: AppTextStyles.chatInput.copyWith(
+          color: palette.mutedForeground,
+        ),
         counterText: '',
         isDense: true,
         filled: false,

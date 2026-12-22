@@ -49,13 +49,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('To do').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('In progress').last);
+    await tester.tap(find.text('Missed').last);
     await tester.pumpAndSettle();
     expect(find.byType(AppDropdownPanel), findsNothing);
     expect(
       find.descendant(
         of: find.byType(BottomSheet),
-        matching: find.text('In progress'),
+        matching: find.text('Missed'),
       ),
       findsOneWidget,
     );

@@ -4,7 +4,7 @@ import PanelHeading from "@/components/shared/PanelHeading";
 import PanelLink from "@/components/shared/PanelLink";
 import Phantom from "@/components/shared/Phantom";
 import Reveal from "@/components/shared/Reveal";
-import { WORKSPACE_TASKS_CALENDAR_PATH } from "@/constants/routes/workspaceRoutes";
+import { WORKSPACE_MY_CALENDAR_PATH } from "@/constants/routes/workspaceRoutes";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 import { getWeeklyInsights } from "@/utils/dashboard/weeklyInsights";
@@ -26,7 +26,7 @@ export default function WeeklyInsightsCard({ isLoading, tasks }) {
         <PanelHeading
           icon={CalendarRange}
           title="Weekly insights"
-          action={<PanelLink to={WORKSPACE_TASKS_CALENDAR_PATH}>View tasks</PanelLink>}
+          action={<PanelLink to={WORKSPACE_MY_CALENDAR_PATH}>View tasks</PanelLink>}
         />
         <dl className="mt-3 divide-y divide-border text-sm">
           {rows.map((row) => (

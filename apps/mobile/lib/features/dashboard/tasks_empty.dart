@@ -26,7 +26,7 @@ class TasksEmpty extends StatelessWidget {
   Widget build(BuildContext context) => SectionCard(
     title: 'Tasks',
     summary: 'What to do, and when',
-    footer: isFirst ? null : 'Open calendar',
+    footer: isFirst ? null : 'Open My Calendar',
     onFooter: onOpenCalendar,
     children: [
       EmptySlot(

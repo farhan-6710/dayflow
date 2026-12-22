@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/constants/app_urls.dart';
 import 'package:dayflow/features/client_activities/activity_menu.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
@@ -12,8 +11,8 @@ import 'package:dayflow/widgets/app_toast.dart';
 import 'package:dayflow/widgets/status_chip.dart';
 import 'package:dayflow/widgets/busy_area.dart';
 
-/// One task or meeting: title, status and details, Join for an open meeting,
-/// and the three dots when it can be changed.
+/// One task or meeting: title, status and details, Join for an open meeting
+/// with a Google Meet link, and the three dots when it can be changed.
 class ActivityRow extends StatelessWidget {
   const ActivityRow({
     super.key,
@@ -30,9 +29,9 @@ class ActivityRow extends StatelessWidget {
   /// Loads the activities again.
   final Future<void> Function() onChanged;
 
-  /// The video call opens in the browser.
-  Future<void> _join(BuildContext context) async {
-    final opened = await SafeLink.open(AppUrls.meeting(activity.id));
+  /// Google Meet opens in its app or the browser.
+  Future<void> _join(BuildContext context, String link) async {
+    final opened = await SafeLink.open(link);
     if (!opened && context.mounted) {
       showAppToast(context, "Couldn't open the meeting");
     }
@@ -81,9 +80,9 @@ class ActivityRow extends StatelessWidget {
                 ],
               ),
             ),
-            if (activity is ActivityMeeting && activity.isOpen)
+            if (activity case ActivityMeeting(:final meetLink?, isOpen: true))
               TextButton.icon(
-                onPressed: () => _join(context),
+                onPressed: () => _join(context, meetLink),
                 icon: const Icon(Icons.videocam_outlined),
                 label: Text('Join', semanticsLabel: 'Join ${activity.title}'),
               ),

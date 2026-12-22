@@ -1,19 +1,18 @@
 import { Video } from "lucide-react";
-import { Link } from "react-router";
 
 import ActivityStatusBadge from "@/components/client-activities/ActivityStatusBadge";
 import { Button } from "@/components/ui/button";
 
-// The status of a row. An open meeting also gets the button to its video call
+// The status of a row. An open meeting also gets the button to its Google Meet
 export default function ActivityRowStatus({ row }) {
   return (
     <div className="flex shrink-0 items-center gap-2 @md:min-h-10">
-      {row.joinPath && (
+      {row.meetLink && (
         <Button asChild variant="outline" className="h-10">
-          <Link to={row.joinPath} aria-label={`Join "${row.title}"`}>
+          <a href={row.meetLink} target="_blank" rel="noreferrer" aria-label={`Join "${row.title}" on Google Meet`}>
             <Video aria-hidden="true" />
             Join
-          </Link>
+          </a>
         </Button>
       )}
       <ActivityStatusBadge status={row.status} />

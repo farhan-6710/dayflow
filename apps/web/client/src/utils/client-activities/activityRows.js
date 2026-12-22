@@ -1,11 +1,10 @@
 import { PRIORITY_LABELS, VENUE_LABELS } from "@/constants/client-activities/activityOptions";
-import { buildMeetingPath } from "@/constants/routes/meetingRoutes";
 import { formatActivityDateTime } from "@/utils/client-activities/formatActivityDateTime";
 import { isActivityOpen } from "@/utils/client-activities/isActivityOpen";
 
 /**
  * Turns tasks and meetings into list rows: title, status and a short meta line (when, plus priority or
- * venue). An open meeting also gets `joinPath`, the link to its video call. Client-wide lists also lead
+ * venue). An open meeting with a Google Meet link also gets `meetLink`. Client-wide lists also lead
  * the meta with the project name.
  */
 export function buildActivityRows(activities, showProject) {
@@ -28,7 +27,7 @@ export function buildActivityRows(activities, showProject) {
       status: item.status,
       raisedBy: item.raised_by,
       meta: withProject(item.project_name, [formatActivityDateTime(item.from_date, item.from_time), VENUE_LABELS[item.venue]]),
-      joinPath: isActivityOpen(item.status) ? buildMeetingPath(item.id) : null,
+      meetLink: isActivityOpen(item.status) ? item.meet_link : null,
       source: { kind: "meeting", item },
     })),
   };

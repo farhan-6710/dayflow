@@ -58,6 +58,16 @@ abstract final class AppTextStyles {
   );
 
   /// Secondary lines in rows and cards: contacts, descriptions, labels.
+  /// What is typed to Flowy: a size up from [body], to fill its larger
+  /// field. Even leading keeps the line in the middle of the field.
+  static const chatInput = TextStyle(
+    fontFamily: _ovo,
+    letterSpacing: 0,
+    fontSize: 17,
+    height: 1.3,
+    leadingDistribution: TextLeadingDistribution.even,
+  );
+
   static const label = TextStyle(
     fontFamily: _ovo,
     letterSpacing: 0,

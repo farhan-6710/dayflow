@@ -22,7 +22,7 @@ http.Response fakeAssistant(Json body) {
   if (last.first['functionResponse'] case final Json answer) {
     final total = (answer['response'] as Json)['total'];
     const end =
-        '- Send invoice to Eat Rite\n\nSee [the calendar](/workspace/tasks-calendar).';
+        '- Send invoice to Eat Rite\n\nSee [the calendar](/workspace/my-calendar).';
     return stream([
       {'type': 'text', 'text': 'You have **$total open tasks**:\n'},
       {'type': 'text', 'text': end},
@@ -40,7 +40,7 @@ http.Response fakeAssistant(Json body) {
       done({
         'functionCall': {
           'name': 'get_tasks',
-          'args': {'status': 'open'},
+          'args': {'status': 'todo'},
         },
       }),
     ]);

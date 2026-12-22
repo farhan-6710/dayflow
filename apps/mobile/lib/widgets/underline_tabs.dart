@@ -4,7 +4,6 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_motion.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/theme/surfaces.dart';
 import 'package:dayflow/widgets/underline_tab.dart';
 
 /// Section tabs on a divider line, like the web's `UnderlineTabs`. The line of
@@ -73,7 +72,7 @@ class UnderlineTabs extends StatelessWidget {
               height: 2,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  gradient: brandGradient,
+                  color: context.palette.brand,
                   borderRadius: BorderRadius.circular(AppRadius.pill),
                 ),
               ),

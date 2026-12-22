@@ -1,12 +1,12 @@
 import { CalendarClock, CircleCheck, Hourglass, Layers } from "lucide-react";
 
 import StatsCards from "@/components/shared/StatsCards";
-import { WORKSPACE_PROJECTS_MANAGEMENT_PATH, WORKSPACE_TASKS_CALENDAR_PATH } from "@/constants/routes/workspaceRoutes";
+import { WORKSPACE_PROJECTS_MANAGEMENT_PATH, WORKSPACE_MY_CALENDAR_PATH } from "@/constants/routes/workspaceRoutes";
 import { getWeekChange } from "@/utils/dashboard/weekChange";
 import { formatDateFilterLabel, isInDateFilter } from "@/utils/shared/dateFiltersUtils";
 import { serializeDateValue } from "@/utils/shared/dateValue";
 
-const isOpen = (task) => task.status === "todo" || task.status === "in_progress";
+const isOpen = (task) => task.status === "todo";
 
 const isOverdue = (task) =>
   isOpen(task) && task.due_date !== null && task.due_date < serializeDateValue(new Date());
@@ -51,7 +51,7 @@ export default function DashboardStats({ isLoading, tasks, projects, filter }) {
           value: `${periodTasks.filter(isOpen).length}/${periodTasks.length}`,
           description: `Still to do, ${period}`,
           icon: Hourglass,
-          href: WORKSPACE_TASKS_CALENDAR_PATH,
+          href: WORKSPACE_MY_CALENDAR_PATH,
           ...getTrend(pendingChange, false),
         },
         {
@@ -61,7 +61,7 @@ export default function DashboardStats({ isLoading, tasks, projects, filter }) {
           description: `Past due, ${period}`,
           icon: CalendarClock,
           tone: "brand",
-          href: WORKSPACE_TASKS_CALENDAR_PATH,
+          href: WORKSPACE_MY_CALENDAR_PATH,
           ...getTrend(overdueChange, false),
         },
         {
@@ -80,7 +80,7 @@ export default function DashboardStats({ isLoading, tasks, projects, filter }) {
           description: `Finished, ${period}`,
           icon: CircleCheck,
           tone: "success",
-          href: WORKSPACE_TASKS_CALENDAR_PATH,
+          href: WORKSPACE_MY_CALENDAR_PATH,
           ...getTrend(completedChange, true),
         },
       ]}

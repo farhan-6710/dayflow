@@ -44,11 +44,12 @@ export const FEATURE_CHAPTERS = [
   },
   {
     slug: "calendar",
-    title: "Tasks calendar",
+    title: "My Calendar",
     screen: "calendar",
-    summary: "Plan the day on a month, week or hour-by-hour day view.",
+    summary: "Your tasks, client tasks and meetings in one place, on a month, week or hour-by-hour day view.",
     benefits: [
       "Month, week and day timelines",
+      "Client tasks and meetings beside your own tasks",
       "Status and priority on every task",
       "Drag tasks into the order that matters",
     ],

@@ -90,7 +90,6 @@ export const API_URL = {
   UPDATE_ACTIVITY_TASK: { url: `${BASE}/activities/tasks`, type: REQUEST_TYPE.PUT },
   CREATE_ACTIVITY_MEETING: { url: `${BASE}/activities/meetings`, type: REQUEST_TYPE.POST },
   UPDATE_ACTIVITY_MEETING: { url: `${BASE}/activities/meetings`, type: REQUEST_TYPE.PUT },
-  GET_ACTIVITY_MEETING: { url: `${BASE}/activities/meetings`, type: REQUEST_TYPE.GET },
   UPDATE_ACTIVITY_STATUS: { url: `${BASE}/activities`, type: REQUEST_TYPE.PATCH },
   DELETE_ACTIVITY: { url: `${BASE}/activities`, type: REQUEST_TYPE.DELETE },
 
@@ -105,6 +104,7 @@ export const API_URL = {
   LINK_PORTAL_USER: { url: `${BASE}/portal/link`, type: REQUEST_TYPE.POST },
   GET_PORTAL_PROJECTS: { url: `${BASE}/portal/projects`, type: REQUEST_TYPE.GET },
   GET_PORTAL_ACTIVITIES: { url: `${BASE}/portal/activities`, type: REQUEST_TYPE.GET },
+  GET_PORTAL_TASKS: { url: `${BASE}/portal/tasks`, type: REQUEST_TYPE.GET },
 
   // Assistant
   ASK_ASSISTANT: { url: `${BASE}/assistant`, type: REQUEST_TYPE.POST },

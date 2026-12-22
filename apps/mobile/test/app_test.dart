@@ -21,7 +21,13 @@ void main() {
     testWidgets('every tab renders on a $name', (tester) async {
       useSize(tester, size);
       await enterApp(tester);
-      for (final tab in ['Tasks', 'Projects', 'Reminders', 'Profile', 'Home']) {
+      for (final tab in [
+        'My Calendar',
+        'Projects',
+        'Reminders',
+        'Profile',
+        'Home',
+      ]) {
         await openTab(tester, tab);
         expect(tester.takeException(), isNull);
       }
@@ -47,7 +53,7 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 1.3;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await enterApp(tester);
-    for (final tab in ['Tasks', 'Projects', 'Reminders', 'Profile']) {
+    for (final tab in ['My Calendar', 'Projects', 'Reminders', 'Profile']) {
       await openTab(tester, tab);
       expect(tester.takeException(), isNull);
     }

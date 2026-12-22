@@ -3,10 +3,9 @@ import 'package:material_ui/material_ui.dart' show TimeOfDay;
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
 
-/// A task's state, with the same four values and labels as the web app.
+/// A task's state, with the same three values and labels as the web app.
 enum TaskStatus {
   todo('To do', 'todo'),
-  inProgress('In progress', 'in_progress'),
   done('Completed', 'done'),
   missed('Missed', 'missed');
 
@@ -18,13 +17,14 @@ enum TaskStatus {
   final String value;
 
   /// Still waiting to be finished.
-  bool get isOpen => this == todo || this == inProgress;
+  bool get isOpen => this == todo;
 }
 
 /// A calendar task. Times are display text ("2:00 PM"),
 /// as the database stores them. The app doesn't show [description] and
 /// [priority], but sends them back unchanged on every save.
-/// [clientId] is the client it is for, or null.
+/// [projectId] is its project, or null for a personal task. The server adds
+/// the project's name and client, which are only read.
 class Task {
   const Task({
     required this.id,
@@ -34,6 +34,8 @@ class Task {
     this.status = TaskStatus.todo,
     this.description,
     this.priority = 'medium',
+    this.projectId,
+    this.projectName,
     this.clientId,
   });
 
@@ -50,6 +52,8 @@ class Task {
       ),
       description: json['description'] as String?,
       priority: json['priority'] as String,
+      projectId: json['project_id'] as String?,
+      projectName: json['project_name'] as String?,
       clientId: json['client_id'] as String?,
     );
   }
@@ -69,6 +73,8 @@ class Task {
   final TaskStatus status;
   final String? description;
   final String priority;
+  final String? projectId;
+  final String? projectName;
   final String? clientId;
 
   /// When it ends: [minutes] after [start].
@@ -87,6 +93,8 @@ class Task {
     status: status,
     description: description,
     priority: priority,
+    projectId: projectId,
+    projectName: projectName,
     clientId: clientId,
   );
 
@@ -99,7 +107,7 @@ class Task {
       'status': status.value,
       'due_date': date == null ? null : DateFormatters.isoDate(date),
       'due_time': start,
-      'client_id': clientId,
+      'project_id': projectId,
     };
   }
 }

@@ -14,7 +14,7 @@ The server and the web app are live. How to do the rest: [Deploy](./DEPLOY.md).
 ## Try on the real project
 - [ ] Password reset and email change
 - [ ] Chat between a freelancer and a client
-- [ ] A video meeting between two devices on different networks, also in the desktop app, with screen sharing and sound. If it stays on "Connecting", set a TURN server
+- [ ] Google Meet links: deploy the Apps Script and set `MEET_SCRIPT_URL` and `MEET_SCRIPT_SECRET` on Render ([how](./DEPLOY.md#google-meet-links)), then create an online meeting on web and mobile
 - [ ] Portal access with real logins: one client, a client of two freelancers, and after changing a client's email
 - [ ] Mobile on a phone: sign-in, every page, chat, an email change, reminder alerts. iOS is not tested at all
 

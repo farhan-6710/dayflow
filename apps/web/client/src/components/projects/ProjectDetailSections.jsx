@@ -3,6 +3,7 @@ import ProjectDetailsPanel from "@/components/projects/ProjectDetailsPanel";
 import ProjectNotesTable from "@/components/projects/ProjectNotesTable";
 import ReferenceLinksSection from "@/components/reference-links/ReferenceLinksSection";
 import TabReveal from "@/components/shared/TabReveal";
+import TasksSection from "@/components/tasks/TasksSection";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
 import {
@@ -10,8 +11,9 @@ import {
   deleteProjectLink,
   updateProjectLink,
 } from "@/services/projects/projectLinksService";
+import { fetchTasks } from "@/services/tasks/tasksService";
 
-// Details and activities in the main column, notes and links beside them.
+// Details, tasks and activities in the main column, notes and links beside them.
 // Other tabs only hide the sections, so a search or an open dialog is never lost.
 export default function ProjectDetailSections({ project, tab, notes, links, activities }) {
   const isOverview = tab === "overview";
@@ -21,6 +23,14 @@ export default function ProjectDetailSections({ project, tab, notes, links, acti
       <div className={cn("grid min-w-0 grid-cols-1 gap-4", !isOverview && tab !== "activities" && "hidden")}>
         <div className={cn("min-w-0", !isOverview && "hidden")}>
           <ProjectDetailsPanel project={project} notesCount={notes.length} linksCount={links.length} />
+        </div>
+        <div className={cn("min-w-0", !isOverview && "hidden")}>
+          <TasksSection
+            queryKey={QUERY_KEYS.TASKS}
+            queryFn={fetchTasks}
+            match={(task) => task.project_id === project.id}
+            defaultProjectId={project.id}
+          />
         </div>
         {project.project_for && (
           <div className="min-w-0">

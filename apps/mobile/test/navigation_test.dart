@@ -44,7 +44,7 @@ void main() {
       await enterApp(tester);
       expect(find.byType(AppBottomNav), findsNothing);
       for (final (label, onPage) in [
-        ('Tasks', find.byTooltip('Search tasks')),
+        ('My Calendar', find.byTooltip('Search tasks')),
         ('Projects', find.byTooltip('Search projects')),
         ('Reminders', find.bySemanticsLabel('New reminder')),
         ('View profile', find.text('Display name')),

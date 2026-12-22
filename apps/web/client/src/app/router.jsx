@@ -2,7 +2,6 @@ import { createBrowserRouter } from "react-router";
 
 import WorkspacePathRedirect from "@/components/layout/WorkspacePathRedirect";
 import { clientPortalRoute } from "@/app/routes/clientPortalRoutes";
-import { meetingRoute } from "@/app/routes/meetingRoutes";
 import { oauthRoute } from "@/app/routes/oauthRoutes";
 import { siteRoute } from "@/app/routes/siteRoutes";
 import { workspaceRoute } from "@/app/routes/workspaceRoutes";
@@ -14,7 +13,6 @@ export const router = createBrowserRouter([
   oauthRoute,
   workspaceRoute,
   clientPortalRoute,
-  meetingRoute,
   { path: "*", element: <WorkspacePathRedirect /> },
 ]);
 

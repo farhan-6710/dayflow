@@ -31,7 +31,7 @@ class HomeCards extends StatelessWidget {
               children: [
                 TasksCard(
                   tasks: data.tasks.data!,
-                  onOpenCalendar: () => onOpenTab(AppTab.tasks),
+                  onOpenCalendar: () => onOpenTab(AppTab.calendar),
                 ),
                 TodosCard(todos: data.todos.data!),
               ],

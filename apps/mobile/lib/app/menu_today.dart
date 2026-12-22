@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/dashboard/up_next.dart';
-import 'package:dayflow/features/tasks/task_queries.dart';
+import 'package:dayflow/features/my_calendar/task_queries.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';

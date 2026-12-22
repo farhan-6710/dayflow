@@ -1,12 +1,12 @@
 import { format } from "date-fns";
-import { CalendarDays, Clock, Flag, Pencil, Trash2 } from "lucide-react";
+import { CalendarDays, Clock, Flag, Folder, Pencil, Trash2 } from "lucide-react";
 
 import TaskStatusBadge from "@/components/tasks/TaskStatusBadge";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { TASK_PRIORITY_LABELS } from "@/constants/tasks/taskStatus";
 import { parseDateValue } from "@/utils/shared/dateValue";
-import { formatTaskTimeRange } from "@/utils/tasks/taskTimeline";
+import { formatTimeRange } from "@/utils/my-calendar/calendarTimeline";
 
 // The side sheet with a task's details
 export default function TaskDetailsSheet({ task, onClose, onEdit, onDelete }) {
@@ -14,8 +14,9 @@ export default function TaskDetailsSheet({ task, onClose, onEdit, onDelete }) {
   const rows = task
     ? [
         { icon: CalendarDays, label: "Due date", value: due ? format(due, "EEEE, d MMM yyyy") : "No date" },
-        { icon: Clock, label: "Time", value: formatTaskTimeRange(task.due_time) ?? "No time" },
+        { icon: Clock, label: "Time", value: formatTimeRange(task.due_time) ?? "No time" },
         { icon: Flag, label: "Priority", value: TASK_PRIORITY_LABELS[task.priority] },
+        { icon: Folder, label: "Project", value: task.project_name ?? "Personal" },
       ]
     : [];
 

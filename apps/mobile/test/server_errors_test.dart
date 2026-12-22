@@ -64,7 +64,7 @@ void main() {
     useSize(tester, const Size(390, 844));
     final server = FakeServer()..failing = 'POST /tasks';
     await enterApp(tester, server: server);
-    await openTab(tester, 'Tasks');
+    await openTab(tester, 'My Calendar');
     await tester.tap(find.bySemanticsLabel('Add task').hitTestable());
     await tester.pumpAndSettle();
     await fillSheetAndSave(tester, ['Call the printer']);

@@ -9,7 +9,7 @@ import 'package:dayflow/widgets/app_text_field.dart';
 import 'package:dayflow/widgets/picker_fields.dart';
 import 'package:dayflow/widgets/sheet_form.dart';
 
-/// Adds a client meeting to a project, or edits [meeting].
+/// Adds or edits a client meeting. An online one gets a Google Meet link.
 class ActivityMeetingForm extends StatefulWidget {
   const ActivityMeetingForm({
     super.key,
@@ -42,11 +42,7 @@ class _ActivityMeetingFormState extends State<ActivityMeetingForm> {
   late ActivityStatus _status = _old?.status ?? ActivityStatus.pending;
   late MeetingVenue _venue = _old?.venue ?? MeetingVenue.online;
 
-  /// A meeting over several days, made on web, keeps its last day
-  DateTime get _endDate {
-    final old = _old;
-    return old != null && old.date == _date ? old.endDate : _date;
-  }
+  DateTime get _endDate => meetingEndDate(_old, _date);
 
   @override
   void dispose() {
@@ -77,8 +73,11 @@ class _ActivityMeetingFormState extends State<ActivityMeetingForm> {
 
   @override
   Widget build(BuildContext context) {
+    final link = _old?.meetLink;
+    final makesLink = _venue == MeetingVenue.online && link == null;
     return SheetForm(
       onSave: _save,
+      savingText: makesLink ? meetLinkWait : null,
       fields: [
         AppTextField(
           label: 'Title',
@@ -114,6 +113,7 @@ class _ActivityMeetingFormState extends State<ActivityMeetingForm> {
           options: [for (final v in MeetingVenue.values) (v, v.label)],
           onChanged: (venue) => setState(() => _venue = venue),
         ),
+        if (link != null) SelectableText('Google Meet: $link'),
       ],
     );
   }

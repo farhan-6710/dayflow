@@ -31,7 +31,7 @@ async function main() {
 
   const dailyCounts = countsForMonth(year, month, days);
   let added = 0;
-  const byStatus = { done: 0, in_progress: 0, missed: 0 };
+  const byStatus = { done: 0, missed: 0 };
 
   for (let day = 1; day <= days; day += 1) {
     const dueDate = formatDate(year, month, day);
@@ -60,7 +60,7 @@ async function main() {
   console.log(`Demo account ${DEMO_EMAIL} (${userId})`);
   console.log(
     `${monthLabel}: deleted ${deleted}, inserted ${added} tasks (${days} days) — ` +
-      `${byStatus.done} done (${donePct}%), ${byStatus.in_progress} in progress, ${byStatus.missed} missed.`,
+      `${byStatus.done} done (${donePct}%), ${byStatus.missed} missed.`,
   );
 }
 

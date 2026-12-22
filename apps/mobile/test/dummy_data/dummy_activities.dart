@@ -59,7 +59,8 @@ abstract final class DummyActivities {
         time: '3:00 PM',
         endDate: inDays(1),
         endTime: '4:00 PM',
-        venue: MeetingVenue.clientLocation,
+        venue: MeetingVenue.online,
+        meetLink: 'https://meet.google.com/abc-defg-hij',
       ),
       ActivityMeeting(
         id: 'a6',

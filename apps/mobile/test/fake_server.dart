@@ -7,6 +7,7 @@ import 'package:dayflow/constants/demo_account.dart';
 import 'package:dayflow/services/api_client.dart';
 
 import 'fake_assistant.dart';
+import 'fake_reads.dart';
 import 'fake_tables.dart';
 
 /// The Express API in memory: login, profile, and which path gets which rows. It answers as the real
@@ -74,6 +75,7 @@ class FakeServer {
       'POST /portal/link' => jsonAnswer({'is_client': isClient}),
       'GET /portal/projects' => jsonAnswer(_tables.portalProjects()),
       'GET /portal/activities' => jsonAnswer(_tables.activities('p2')),
+      'GET /portal/tasks' => jsonAnswer(_tables.portalTasks()),
       'GET /activities' => jsonAnswer(
         _tables.activities(request.url.queryParameters['project_id']),
       ),

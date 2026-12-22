@@ -13,9 +13,9 @@ df_profiles            one row per user, with their settings
 │   ├── df_notes
 │   │   └── df_note_links
 │   ├── df_activity_tasks      tasks with the client
-│   ├── df_activity_meetings   video meetings
+│   ├── df_activity_meetings   meetings, with a Google Meet link when online
 │   └── df_activity_messages   the chat
-├── df_tasks           the tasks calendar, each for a client or none
+├── df_tasks           My Calendar's tasks, each on a project or personal
 ├── df_todos           the dashboard list
 ├── df_reminders
 └── df_notifications
@@ -24,8 +24,9 @@ df_profiles            one row per user, with their settings
 | Column | Meaning |
 |--------|---------|
 | `user_id`, `owner_user_id` | The freelancer the row belongs to |
-| `project_for` | The client's id. Empty means a personal project |
-| `client_id` (tasks) | The client a task is for. Empty means no client. Deleting the client keeps the task |
+| `project_for` | The client's id. Empty means a personal project. Every client has at least one: the server adds the first with the client and refuses to delete or move the last |
+| `project_id` (tasks) | The project a task is on, which also gives its client. Empty means a personal task. Deleting the project keeps the task |
+| `meet_link` | The Google Meet link of an online meeting, made by the server ([Deploy](./DEPLOY.md#google-meet-links)) |
 | `raised_by` | Who added an activity: `workspace` or `client` |
 | `portal_enabled` | The "Portal access" switch of a client |
 | `auth_user_id` | The client's own login, set on their first visit |

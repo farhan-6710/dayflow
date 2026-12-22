@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Loader2 } from "lucide-react";
 
 import ActivityMeetingFormFields from "@/components/client-activities/ActivityMeetingFormFields";
+import MeetLink from "@/components/client-activities/MeetLink";
 import FormDialog from "@/components/shared/FormDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useUnsavedDialog } from "@/hooks/unsaved-changes/useUnsavedDialog";
@@ -75,10 +77,12 @@ export default function ActivityMeetingFormDialog({
     onClose,
   });
 
+  // One save at a time: getting a Meet link can take a while
   const onSubmit = (event) => {
     event.preventDefault();
-    saveMutation.mutate();
+    if (!saveMutation.isPending) saveMutation.mutate();
   };
+  const isMakingLink = saveMutation.isPending && form.venue === "online" && !meeting?.meet_link;
 
   return (
     <FormDialog
@@ -97,6 +101,13 @@ export default function ActivityMeetingFormDialog({
         projects={projects}
         endsTooEarly={endsTooEarly}
       />
+      {meeting?.meet_link && <MeetLink link={meeting.meet_link} />}
+      {isMakingLink && (
+        <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Loader2 className="size-4 shrink-0 animate-spin" aria-hidden="true" />
+          Your meeting link is being prepared. This might take a minute...
+        </p>
+      )}
     </FormDialog>
   );
 }

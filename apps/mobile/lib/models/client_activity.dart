@@ -4,6 +4,8 @@ import 'package:dayflow/utils/date_formatters.dart';
 export 'package:dayflow/models/activity_options.dart';
 export 'package:dayflow/models/activity_side.dart';
 
+part 'activity_meeting.dart';
+
 /// What a client task and a meeting share. Times are text, such as "10:00 AM".
 sealed class ClientActivity {
   const ClientActivity({
@@ -16,6 +18,7 @@ sealed class ClientActivity {
     required this.time,
     this.isFromClient = false,
     this.projectName = '',
+    this.clientId,
   });
 
   ClientActivity._fromJson(Map<String, dynamic> json, String prefix)
@@ -27,7 +30,8 @@ sealed class ClientActivity {
       date = DateTime.parse(json['${prefix}_date'] as String),
       time = json['${prefix}_time'] as String,
       isFromClient = json['raised_by'] == 'client',
-      projectName = json['project_name'] as String? ?? '';
+      projectName = json['project_name'] as String? ?? '',
+      clientId = json['client_id'] as String?;
 
   final String id;
   final String projectId;
@@ -42,6 +46,9 @@ sealed class ClientActivity {
   /// Added by the client, in the client portal.
   final bool isFromClient;
   final String projectName;
+
+  /// The project's client, for the filter of My Calendar.
+  final String? clientId;
   bool get isOpen => status != ActivityStatus.completed;
 
   Map<String, dynamic> toJson() => {
@@ -79,42 +86,5 @@ class ActivityTask extends ClientActivity {
     'eta_date': DateFormatters.isoDate(date),
     'eta_time': time,
     'priority': priority.name,
-  };
-}
-
-/// A meeting from [date] and [time] to [endDate] and [endTime].
-class ActivityMeeting extends ClientActivity {
-  const ActivityMeeting({
-    required super.id,
-    required super.projectId,
-    required super.title,
-    required super.description,
-    required super.status,
-    required super.date,
-    required super.time,
-    super.isFromClient,
-    required this.endDate,
-    required this.endTime,
-    required this.venue,
-  });
-
-  ActivityMeeting.fromJson(Map<String, dynamic> json)
-    : endDate = DateTime.parse(json['to_date'] as String),
-      endTime = json['to_time'] as String,
-      venue = MeetingVenue.from(json['venue'] as String),
-      super._fromJson(json, 'from');
-
-  final DateTime endDate;
-  final String endTime;
-  final MeetingVenue venue;
-
-  @override
-  Map<String, dynamic> toJson() => {
-    ...super.toJson(),
-    'from_date': DateFormatters.isoDate(date),
-    'from_time': time,
-    'to_date': DateFormatters.isoDate(endDate),
-    'to_time': endTime,
-    'venue': venue.value,
   };
 }

@@ -1,15 +1,29 @@
 import { pool } from "../db";
 import { isFilled } from "../isFilled";
-import { isOwnClient } from "../isOwnClient";
 
-const COLUMNS =
-  "id, user_id, client_id, title, description, status, priority, due_date, due_time, sort_order, created_at, updated_at";
+// Every task comes with its project's name and the project's client. A personal task has neither
+const SELECT_TASKS = `
+  SELECT t.id, t.user_id, t.project_id, t.title, t.description, t.status, t.priority, t.due_date, t.due_time,
+    t.sort_order, t.created_at, t.updated_at, p.name AS project_name, p.project_for AS client_id
+  FROM df_tasks t LEFT JOIN df_projects p ON p.id = t.project_id`;
+
+// A task is personal (no project) or on one of the user's own projects
+async function isOwnProject(projectId, userId) {
+  if (!projectId) return true;
+  const { rows } = await pool.query("SELECT 1 FROM df_projects WHERE id = $1 AND user_id = $2", [projectId, userId]);
+  return rows.length > 0;
+}
+
+// Get one task of the user, with its project
+async function findTask(id, userId) {
+  const { rows } = await pool.query(`${SELECT_TASKS} WHERE t.id = $1 AND t.user_id = $2`, [id, userId]);
+  return rows[0];
+}
 
 // Get all tasks
 export async function getTasks(_req, res) {
   const { rows } = await pool.query(
-    `SELECT ${COLUMNS} FROM df_tasks WHERE user_id = $1
-     ORDER BY due_date NULLS LAST, sort_order, created_at DESC`,
+    `${SELECT_TASKS} WHERE t.user_id = $1 ORDER BY t.due_date NULLS LAST, t.sort_order, t.created_at DESC`,
     [res.locals.userId],
   );
   res.json(rows);
@@ -17,19 +31,20 @@ export async function getTasks(_req, res) {
 
 // Create a task, at the top of its day. The other tasks keep their number, so their updated_at stays the same
 export async function createTask(req, res) {
-  const { title, description, status, priority, due_date, due_time, client_id } = req.body;
+  const { title, description, status, priority, due_date, due_time, project_id } = req.body;
+  const userId = res.locals.userId;
   if (!isFilled(title)) return res.status(400).json({ error: "Title is required." });
-  if (!(await isOwnClient(client_id, res.locals.userId))) return res.status(404).json({ error: "Client not found." });
+  if (!(await isOwnProject(project_id, userId))) return res.status(404).json({ error: "Project not found." });
 
   const { rows } = await pool.query(
-    `INSERT INTO df_tasks (user_id, title, description, status, priority, due_date, due_time, client_id, sort_order)
+    `INSERT INTO df_tasks (user_id, title, description, status, priority, due_date, due_time, project_id, sort_order)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8,
        COALESCE((SELECT min(sort_order) FROM df_tasks
                  WHERE user_id = $1 AND due_date IS NOT DISTINCT FROM $6::date), 1) - 1)
-     RETURNING ${COLUMNS}`,
-    [res.locals.userId, title.trim(), description, status, priority, due_date, due_time, client_id || null],
+     RETURNING id`,
+    [userId, title.trim(), description, status, priority, due_date, due_time, project_id || null],
   );
-  res.status(201).json(rows[0]);
+  res.status(201).json(await findTask(rows[0].id, userId));
 }
 
 // Save the order of the list: the first id gets 1, the next 2, and so on
@@ -45,18 +60,20 @@ export async function reorderTasks(req, res) {
 
 // Update a task
 export async function updateTask(req, res) {
-  const { title, description, status, priority, due_date, due_time, client_id } = req.body;
+  const { title, description, status, priority, due_date, due_time, project_id } = req.body;
+  const userId = res.locals.userId;
   if (!isFilled(title)) return res.status(400).json({ error: "Title is required." });
-  if (!(await isOwnClient(client_id, res.locals.userId))) return res.status(404).json({ error: "Client not found." });
+  if (!(await isOwnProject(project_id, userId))) return res.status(404).json({ error: "Project not found." });
 
-  const { rows } = await pool.query(
+  await pool.query(
     `UPDATE df_tasks
-     SET title = $1, description = $2, status = $3, priority = $4, due_date = $5, due_time = $6, client_id = $7
-     WHERE id = $8 AND user_id = $9 RETURNING ${COLUMNS}`,
-    [title.trim(), description, status, priority, due_date, due_time, client_id || null, req.params.id, res.locals.userId],
+     SET title = $1, description = $2, status = $3, priority = $4, due_date = $5, due_time = $6, project_id = $7
+     WHERE id = $8 AND user_id = $9`,
+    [title.trim(), description, status, priority, due_date, due_time, project_id || null, req.params.id, userId],
   );
-  if (!rows.length) return res.status(404).json({ error: "Task not found." });
-  res.json(rows[0]);
+  const task = await findTask(req.params.id, userId);
+  if (!task) return res.status(404).json({ error: "Task not found." });
+  res.json(task);
 }
 
 // Delete a task

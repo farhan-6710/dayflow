@@ -25,7 +25,7 @@ class AssistantScreen extends StatelessWidget {
   /// The web address of the same page, which the server knows.
   static const _paths = {
     AppTab.home: '/workspace/dashboard',
-    AppTab.tasks: '/workspace/tasks-calendar',
+    AppTab.calendar: '/workspace/my-calendar',
     AppTab.projects: '/workspace/projects-management',
     AppTab.reminders: '/workspace/reminders',
     AppTab.profile: '/workspace/account',
