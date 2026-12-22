@@ -2,10 +2,9 @@ import { useCallback, useRef, useState } from "react";
 import { useBlocker } from "react-router";
 
 import { BRAND_NAME } from "@/constants/brand/brandManifest";
-import UnsavedChangesModal from "@/components/unsaved-changes/UnsavedChangesModal";
+import UnsavedChangesModal from "@/components/shared/UnsavedChangesModal";
 import { UnsavedChangesContext } from "@/providers/unsavedChangesContext";
-import { useBeforeUnloadGuard } from "@/hooks/unsaved-changes/useBeforeUnloadGuard";
-import { useDesktopCloseGuard } from "@/hooks/unsaved-changes/useDesktopCloseGuard";
+import { useLeaveGuards } from "@/hooks/unsaved-changes/useLeaveGuards";
 import { useUnsavedRegistry } from "@/hooks/unsaved-changes/useUnsavedRegistry";
 
 const DEFAULT_TITLE = "Unsaved changes";
@@ -94,8 +93,7 @@ export default function UnsavedChangesProvider({ children }) {
     });
   }, []);
 
-  useBeforeUnloadGuard(dirtyRef, allowLeaveRef);
-  useDesktopCloseGuard(dirtyRef, allowLeaveRef, requestDesktopClose);
+  useLeaveGuards(dirtyRef, allowLeaveRef, requestDesktopClose);
 
   const value = { isDirty, register, unregister, confirmIfDirty, leaveWithoutPrompt: proceedWithLeave };
 

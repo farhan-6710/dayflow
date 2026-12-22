@@ -3,14 +3,22 @@ import { useEffect } from "react";
 import { isDesktopApp } from "@/utils/shared/platform";
 
 /**
- * Desktop app window close: stop it while a form is dirty and call `onCloseRequested` with a
- * function that really closes the window, so the shell can show its unsaved-changes modal first.
+ * Asks before the browser tab or the desktop window closes while a form is dirty. The browser only
+ * allows its own prompt. On desktop, `onCloseRequested` gets a function that really closes the
+ * window, so the app can show its unsaved-changes modal first.
  */
-export function useDesktopCloseGuard(
-  dirtyRef,
-  allowLeaveRef,
-  onCloseRequested,
-) {
+export function useLeaveGuards(dirtyRef, allowLeaveRef, onCloseRequested) {
+  // Let the browser ask before the tab closes or reloads
+  useEffect(() => {
+    function onBeforeUnload(event) {
+      if (dirtyRef.current.length > 0 && !allowLeaveRef.current) {
+        event.preventDefault();
+      }
+    }
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [dirtyRef, allowLeaveRef]);
+
   // Ask before the desktop window closes
   useEffect(() => {
     if (!isDesktopApp()) {
