@@ -72,8 +72,9 @@ class ReminderAlerts {
     await _start();
     await _android?.requestNotificationsPermission();
     final zone = await LocalZone.apply();
+    // An alarm clock alert is never held back by Doze or battery savers
     final mode = await canAlertOnTime()
-        ? AndroidScheduleMode.exactAllowWhileIdle
+        ? AndroidScheduleMode.alarmClock
         : AndroidScheduleMode.inexactAllowWhileIdle;
     final plan = [
       zone,
