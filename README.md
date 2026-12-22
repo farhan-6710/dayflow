@@ -56,7 +56,7 @@ From `apps/web/server`: `bun run seed:present-month-tasks` fills the demo accoun
 
 ## Live
 
-The web app is on Vercel and updates with each push to `main`. The server will run on Render and is not live yet, see [Deploy](./docs/DEPLOY.md).
+The web app is on Vercel and the server on Render. Both update with each push to `main`, see [Deploy](./docs/DEPLOY.md).
 
 ## Try DayFlow (web)
 

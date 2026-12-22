@@ -34,7 +34,7 @@ df_profiles            one row per user, with their settings
 
 Times are text such as `"10:00 AM"`. Note images are in the Storage bucket `note-images`.
 
-The live database also still has `df_activity_calls`. This version does not use it. The live site still reads it, so it goes after the [go-live](./TASKS.md#go-live).
+The live database also still has `df_activity_calls`. Nothing uses it, so it can be dropped ([Tasks](./TASKS.md#go-live)).
 
 ## Files
 

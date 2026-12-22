@@ -3,13 +3,12 @@
 Only what is left.
 
 ## Go live
-How to do the first three: [Deploy](./DEPLOY.md).
+The server and the web app are live. How to do the rest: [Deploy](./DEPLOY.md).
 
-- [ ] Render: create the server
-- [ ] Vercel: set `VITE_API_URL` and `VITE_APP_ORIGIN`. Remove the old `VITE_SUPABASE_…` values
+- [ ] Vercel: remove the old `VITE_SUPABASE_…` values, if they are still there
 - [ ] UptimeRobot: ping the server
 - [ ] Build a new desktop release
-- [ ] When all of it works: drop `df_activity_calls`
+- [ ] Drop `df_activity_calls` from the live database. Nothing reads it any more
 - [ ] Supabase → Auth → Passwords: turn on leaked-password protection
 
 ## Try on the real project

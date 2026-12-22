@@ -42,8 +42,11 @@ Example: the user adds a task.
 4. If it failed, the form stays open with what was typed and the server's message.
 
 ## How it works
-- The app starts with an opening animation (`AppOpener`). Android shows only the page colour before it.
-- The Android home-screen icon (`mipmap-anydpi-v26/ic_launcher.xml`) is the logo on the page colour (in dark mode on `muted`), made by `bun run icons:generate` like every other icon. It follows the phone's dark mode (`mipmap-night-*`, `values-night`), not the theme picked in the app: Android has no safe way to change an icon from inside the app. A one-colour layer serves Android 13+ themed icons. Some launchers grow the icon's colour into the window on launch, so a start from the home screen can flash once when the app's theme differs from the phone's; with System it never does.
+- The app starts with an opening animation (`AppOpener`). Android shows only the page colour before it: `LaunchTheme` in `values`, `values-night`, and on Android 12+ `values-v31` and `values-night-v31`, which also set the start screen's colour. Without one of them Android picks a colour from its own theme or the icon, and the start flashes.
+- Raise the build number in `pubspec.yaml` for every build you give out: some phones (vivo) keep the app's old notification icon until it changes.
+- The Android icon (`mipmap-anydpi-v26/ic_launcher.xml`, from `bun run icons:generate`) follows the phone's dark mode, not the app's theme: Android cannot change an icon from inside the app.
+- The start follows the theme picked in the app, not the phone's: `ThemeStore` tells Android the choice over the `dayflow/theme` channel (`MainActivity.kt`, `setApplicationNightMode`, Android 12+), and Android keeps it for the next start. Older Android shows the phone's theme until the first frame.
+- Known, and not ours to fix: started from the home-screen icon, vivo's launcher grows the icon (in the phone's theme) into the window before the app's start screen shows. So when the app's theme differs from the phone's, that start flashes the icon's colour for about 0.2 s. Started any other way (tested with a direct start), or with System picked, it does not.
 - `portal` (`portal_store.dart`) says which side opens: the workspace or the client portal. It is chosen on the sign-in screen or in the menu, and kept on the phone.
 - `PortalGate` opens the client portal only for someone's client. It asks `POST /portal/link` on sign-in and each time the app comes back. No access shows `NotAClient`, a failed check shows "Try again".
 - `ActivitySide` says who uses the tasks, meetings and chat. A client changes only what they raised.
@@ -67,11 +70,21 @@ The phone schedules its own alerts (`flutter_local_notifications`), so they work
 - Every load of the reminders schedules them again: on sign-in, when the app opens, every minute while it is open, and after each change. Signing out cancels them.
 - A reminder repeats on weekdays, or rings once on its date (`remind_on`). One that has rung stays in the list as "Passed", so it can get a new date or be deleted.
 - A reminder changed on another phone reaches a closed phone only when the app opens next. A push message (Firebase) would solve that.
-- Alerts are set as alarm clocks (`AndroidScheduleMode.alarmClock`, Android's `setAlarmClock`), as alarm apps do. Doze and phone makers' battery savers hold back ordinary exact alerts for minutes, but not these. The status bar shows an alarm icon while one waits.
-- `USE_EXACT_ALARM` allows them on Android 13+ at install. Google Play allows it only for apps about alarms or calendars, so the store page must say so. Without the permission (Android 12 turned off), alerts are inexact and can come late.
-- An alert can still be lost only if the user restricts the app's battery use or force stops it (App info). The app cannot change that setting for the user.
+- Alerts are alarm clocks (`AndroidScheduleMode.alarmClock`), as in alarm apps. Doze and battery savers delay ordinary exact alerts by minutes, but not these. The status bar shows an alarm icon while one waits.
+- An alert is lost only if the user sets the app's battery use to "Restricted" or force stops it (App info). The app cannot change that.
 - A new alert sound needs a new channel id, because Android keeps the old one.
 - iOS keeps at most 64 alerts.
+
+Android permissions. Only notifications asks the user:
+
+| Permission | For | How it is given |
+|------------|-----|-----------------|
+| `POST_NOTIFICATIONS` | Showing the alert | Android 13+ asks "Allow notifications?" when the reminders first load after sign-in. Older Android: on, no question |
+| `USE_EXACT_ALARM` | Ringing on the minute (Android 13+) | At install, no question, no switch. Google Play allows it only for alarm and calendar apps, so the store page must say so |
+| `SCHEDULE_EXACT_ALARM` | The same, on Android 12 only | On by default. If the user turns it off in "Alarms & reminders", alerts can come late |
+| `RECEIVE_BOOT_COMPLETED` | Setting the alerts again after a restart | At install, no question |
+| `INTERNET` | The server | At install, no question |
+| `VIBRATE` | Vibrating with the alert (added by the notifications package) | At install, no question |
 
 ## Good to know
 - Material comes from the `material_ui` package. `flutter/material.dart` is deprecated.
