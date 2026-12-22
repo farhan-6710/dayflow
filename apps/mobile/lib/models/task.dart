@@ -8,7 +8,7 @@ enum TaskStatus {
   todo('To do', 'todo'),
   inProgress('In progress', 'in_progress'),
   done('Completed', 'done'),
-  missed('Missed', 'missed');
+  overdue('Overdue', 'overdue');
 
   const TaskStatus(this.label, this.value);
 

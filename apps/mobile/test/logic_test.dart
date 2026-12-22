@@ -23,7 +23,7 @@ void main() {
     _task('d', DateTime(2026, 12, 3), TaskStatus.done),
     _task('e', DateTime(2026, 11, 3), TaskStatus.done),
     _task('f', DateTime(2026, 11, 4), TaskStatus.done),
-    _task('g', DateTime(2026, 12, 10), TaskStatus.missed),
+    _task('g', DateTime(2026, 12, 10), TaskStatus.overdue),
   ];
 
   test('moving an item gives a new list', () {

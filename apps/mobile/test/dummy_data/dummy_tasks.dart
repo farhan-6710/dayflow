@@ -28,7 +28,7 @@ abstract final class DummyTasks {
         TaskStatus.done,
         'p2',
       ),
-      task('t2', 'Call Mantoor sales team', -3, '2:00 PM', TaskStatus.missed),
+      task('t2', 'Call Mantoor sales team', -3, '2:00 PM', TaskStatus.overdue),
       task('t3', 'Back up laptop', -2, '8:00 PM', TaskStatus.done),
       task('t4', 'Write project notes', -1, '4:00 PM', TaskStatus.inProgress),
       task('t5', 'Plan tomorrow', 0, '8:00 AM', TaskStatus.done),

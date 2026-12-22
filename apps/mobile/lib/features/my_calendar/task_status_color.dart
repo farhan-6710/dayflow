@@ -9,5 +9,5 @@ Color taskStatusColor(TaskStatus status, AppPalette palette) =>
       TaskStatus.todo => palette.mutedForeground,
       TaskStatus.inProgress => palette.brand,
       TaskStatus.done => palette.successText,
-      TaskStatus.missed => palette.destructive,
+      TaskStatus.overdue => palette.destructive,
     };

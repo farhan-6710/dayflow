@@ -10,7 +10,7 @@ const STATUS_COLORS = {
   todo: "var(--chart-4)",
   in_progress: "var(--chart-1)",
   done: "var(--success)",
-  missed: "var(--destructive)",
+  overdue: "var(--destructive)",
 };
 
 const tooltipStyle = {

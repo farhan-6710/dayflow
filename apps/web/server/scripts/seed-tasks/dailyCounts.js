@@ -18,22 +18,22 @@ function randomInt(min, max) {
 
 ;
 
-/** ~85–90% done; the rest split between missed and in_progress for demo charts. */
+/** ~85–90% done; the rest split between overdue and in_progress for demo charts. */
 export function statusesForCount(count) {
   if (count <= 0) return [];
   const doneRatio = 0.85 + Math.random() * 0.05;
   let done = Math.round(count * doneRatio);
   done = Math.min(count, Math.max(0, done));
   const rest = count - done;
-  let missed = Math.floor(rest / 2);
-  let inProgress = rest - missed;
-  if (rest >= 2 && (missed === 0 || inProgress === 0)) {
-    missed = 1;
+  let overdue = Math.floor(rest / 2);
+  let inProgress = rest - overdue;
+  if (rest >= 2 && (overdue === 0 || inProgress === 0)) {
+    overdue = 1;
     inProgress = rest - 1;
   }
   return shuffle([
     ...Array.from({ length: done }, () => "done"),
-    ...Array.from({ length: missed }, () => "missed"),
+    ...Array.from({ length: overdue }, () => "overdue"),
     ...Array.from({ length: inProgress }, () => "in_progress"),
   ]);
 }
