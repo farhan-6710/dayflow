@@ -2,7 +2,7 @@ import { m } from "framer-motion";
 
 import FeatureFloatingCardContent from "@/components/site/previews/FeatureFloatingCardContent";
 import { usePreviewSteps } from "@/hooks/site/usePreviewSteps";
-import { FAUX_EASE } from "@/constants/site/previewMotion";
+import { PREVIEW_EASE } from "@/constants/site/previewMotion";
 
 /** The floating card waits for the chapter's screenshot to rise in first. */
 const HOLDS = [650, 1100];
@@ -25,7 +25,7 @@ export default function FeatureFloatingCard({ slug }) {
       <m.div
         initial={false}
         animate={entrance(slug, step >= 1)}
-        transition={{ duration: 0.65, ease: FAUX_EASE }}
+        transition={{ duration: 0.65, ease: PREVIEW_EASE }}
         className="rounded-xl border border-border bg-popover p-3.5 shadow-lg"
       >
         <FeatureFloatingCardContent slug={slug} step={step} />

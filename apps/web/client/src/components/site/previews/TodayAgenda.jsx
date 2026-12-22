@@ -1,10 +1,12 @@
 import { ListTodo, Users, Video } from "lucide-react";
 
-import AgendaRow from "@/components/site/previews/AgendaRow";
 import ExpandingRow from "@/components/site/previews/ExpandingRow";
 import PreviewTextLine from "@/components/site/previews/PreviewTextLine";
 import RollingText from "@/components/site/previews/RollingText";
+import PreviewCheckbox from "@/components/site/previews/PreviewCheckbox";
+import PreviewBadge from "@/components/site/previews/PreviewBadge";
 import { usePreviewSteps } from "@/hooks/site/usePreviewSteps";
+import { cn } from "@/lib/utils";
 
 /** Beats: settle, tick the task, the client's request arrives, hold. */
 const HOLDS = [900, 1300, 900];
@@ -12,6 +14,21 @@ const HOLDS = [900, 1300, 900];
 const STEP_CHECKED = 1;
 
 const STEP_RAISED = 2;
+
+function AgendaRow({ time, title, icon: Icon, done = false, isTask = false, badge }) {
+  return (
+    <div className="grid grid-cols-[4.25rem_minmax(0,1fr)] items-center gap-3 border-t border-border/70 px-4 py-2.5">
+      <span className="text-xs text-muted-foreground tabular-nums">{time}</span>
+      <div className="flex min-w-0 items-center gap-2.5">
+        {isTask ? <PreviewCheckbox done={done} /> : <Icon className="size-4 flex-none text-muted-foreground" aria-hidden="true" />}
+        <span className={cn("truncate text-sm transition-colors duration-300", done ? "text-muted-foreground line-through" : "text-foreground")}>
+          {title}
+        </span>
+        {badge && <PreviewBadge tone="accent" className="ml-auto">{badge}</PreviewBadge>}
+      </div>
+    </div>
+  );
+}
 
 /**
  * Spotlight's preview "Today" agenda: two meetings and a task. The task ticks off, then a client raises a

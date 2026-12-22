@@ -11,7 +11,21 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useSignedInUser } from "@/hooks/auth/useSignedInUser";
 import { fetchPortalActivities, fetchPortalProjects } from "@/services/client-portal/clientPortalService";
 import { isActivityOpen } from "@/utils/client-activities/isActivityOpen";
-import { getProgress } from "@/utils/client-portal/getProgress";
+
+// The "3/5" and "2 still open" parts of a card on the client dashboard
+function getProgress(items, noun) {
+  const doneCount = items.filter((item) => item.status === "completed").length;
+  const openCount = items.length - doneCount;
+  const value = `${doneCount}/${items.length}`;
+
+  if (items.length === 0) {
+    return { value, description: `No ${noun} yet` };
+  }
+  if (openCount === 0) {
+    return { value, description: `All ${noun} are completed` };
+  }
+  return { value, description: `${openCount} still open` };
+}
 
 // Client portal home: numbers and activities of the shared projects
 export default function ClientDashboardPage() {

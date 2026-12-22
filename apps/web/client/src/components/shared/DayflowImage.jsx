@@ -1,6 +1,11 @@
-import { dayflowImageSrc } from "@/constants/shared/dayflowImages";
 import { useThemeMode } from "@/hooks/layout/useThemeMode";
 import { cn } from "@/lib/utils";
+
+// The address of a 3D picture, in its light or dark version
+function dayflowImageSrc(name, isDark) {
+  const folder = name.startsWith("icon-") ? "icons" : "illustrations";
+  return `/images/dayflow/${folder}/${name}-${isDark ? "dark" : "light"}.webp`;
+}
 
 /** Custom 3D art: picks the file matching the active theme. Decorative, so it has no alt text. */
 export default function DayflowImage({ name, className }) {

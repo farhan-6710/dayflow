@@ -1,6 +1,6 @@
 import { m } from "framer-motion";
 
-import { FAUX_EASE } from "@/constants/site/previewMotion";
+import { PREVIEW_EASE } from "@/constants/site/previewMotion";
 
 /** One preview notification that grows in on arrival and collapses on exit. */
 export default function HeroNotificationRow({ notice }) {
@@ -10,7 +10,7 @@ export default function HeroNotificationRow({ notice }) {
       initial={{ height: 0, opacity: 0 }}
       animate={{ height: "auto", opacity: 1 }}
       exit={{ height: 0, opacity: 0 }}
-      transition={{ height: { duration: 0.5, ease: FAUX_EASE }, opacity: { duration: 0.3 } }}
+      transition={{ height: { duration: 0.5, ease: PREVIEW_EASE }, opacity: { duration: 0.3 } }}
       className="overflow-hidden"
     >
       <div className="pb-2">

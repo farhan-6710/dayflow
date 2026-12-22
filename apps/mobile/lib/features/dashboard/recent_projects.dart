@@ -7,6 +7,7 @@ import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/cards/app_card.dart';
 import 'package:dayflow/widgets/page/two_columns.dart';
+import 'package:dayflow/widgets/title_and_note.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The active projects that changed last, side by side.
@@ -73,7 +74,6 @@ class _ProjectTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
     return SizedBox(
       width: 152,
       child: AppCard(
@@ -90,21 +90,10 @@ class _ProjectTile extends StatelessWidget {
               children: [
                 ProjectIcon(colorHex: project.colorHex, size: 34),
                 const SizedBox(height: AppSpace.sm),
-                Text(
-                  project.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.cardTitle.copyWith(
-                    color: palette.foreground,
-                  ),
-                ),
-                Text(
-                  project.clientName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.bodySmall.copyWith(
-                    color: palette.mutedForeground,
-                  ),
+                TitleAndNote(
+                  title: project.name,
+                  titleStyle: AppTextStyles.cardTitle,
+                  note: project.clientName,
                 ),
               ],
             ),

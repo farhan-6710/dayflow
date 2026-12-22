@@ -1,4 +1,11 @@
-import { REQUEST_TYPE } from "@/constants/requestType";
+// The HTTP methods used in constants/API.js
+const REQUEST_TYPE = {
+  GET: "get",
+  POST: "post",
+  PUT: "put",
+  PATCH: "patch",
+  DELETE: "delete",
+};
 
 // Backend base URL comes from client/.env (see .env.example).
 export const BASE = import.meta.env.VITE_API_URL || "http://localhost:4000";

@@ -1,4 +1,5 @@
 import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/models/profile.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
@@ -27,39 +28,7 @@ class MenuPerson extends StatelessWidget {
               spacing: AppSpace.md,
               children: [
                 ProfileAvatar(initials: profile?.initials ?? '', size: 60),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        // Keeps a long name clear of the close button
-                        padding: const EdgeInsets.only(right: AppSpace.xxl),
-                        child: Text(
-                          profile?.name ?? '',
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.pageTitle.copyWith(
-                            color: palette.foreground,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        profile?.email ?? '',
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.bodySmall.copyWith(
-                          color: palette.foreground.withValues(alpha: 0.85),
-                        ),
-                      ),
-                      const SizedBox(height: AppSpace.xs),
-                      Text(
-                        'View profile',
-                        style: AppTextStyles.bodySmall.copyWith(
-                          color: palette.foreground,
-                          decoration: TextDecoration.underline,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                Expanded(child: _details(palette, profile)),
               ],
             );
           },
@@ -67,4 +36,34 @@ class MenuPerson extends StatelessWidget {
       ),
     );
   }
+
+  Widget _details(AppPalette palette, Profile? profile) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Padding(
+        // Keeps a long name clear of the close button
+        padding: const EdgeInsets.only(right: AppSpace.xxl),
+        child: Text(
+          profile?.name ?? '',
+          overflow: TextOverflow.ellipsis,
+          style: AppTextStyles.pageTitle.copyWith(color: palette.foreground),
+        ),
+      ),
+      Text(
+        profile?.email ?? '',
+        overflow: TextOverflow.ellipsis,
+        style: AppTextStyles.bodySmall.copyWith(
+          color: palette.foreground.withValues(alpha: 0.85),
+        ),
+      ),
+      const SizedBox(height: AppSpace.xs),
+      Text(
+        'View profile',
+        style: AppTextStyles.bodySmall.copyWith(
+          color: palette.foreground,
+          decoration: TextDecoration.underline,
+        ),
+      ),
+    ],
+  );
 }

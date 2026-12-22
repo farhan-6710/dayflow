@@ -1,22 +1,36 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { FileText } from "lucide-react";
+import { FileText, Plus } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
+import { Link } from "react-router";
 
 import DeleteNoteDialog from "@/components/notes/DeleteNoteDialog";
-import AddNoteButton from "@/components/projects/AddNoteButton";
 import ProjectNotesTableRow from "@/components/projects/ProjectNotesTableRow";
 import DataTable from "@/components/shared/DataTable";
 import TableSearchInput from "@/components/shared/TableSearchInput";
 import PanelHeading from "@/components/shared/PanelHeading";
 import SortableList from "@/components/shared/SortableList";
+import { Button } from "@/components/ui/button";
 import { noteCategoryLabel } from "@/constants/notes/noteCategories";
 import { NOTES_GRID_CLASS, notesColumns } from "@/constants/projects/projectsTable";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { buildProjectNotePath } from "@/constants/routes/workspaceRoutes";
 import { reorderNotes } from "@/services/notes/notesService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 import { reorderItems } from "@/utils/shared/reorderItems";
 import { showToast } from "@/utils/shared/showToast";
+
+// Opens the note editor on an empty note
+function AddNoteButton({ projectId }) {
+  return (
+    <Button asChild variant="brand" className="h-10">
+      <Link to={buildProjectNotePath(projectId, "new")}>
+        <Plus aria-hidden="true" />
+        Add Note
+      </Link>
+    </Button>
+  );
+}
 
 // The notes of a project, with search and drag to reorder
 export default function ProjectNotesTable({ project, notes }) {

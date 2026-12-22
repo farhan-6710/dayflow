@@ -1,7 +1,7 @@
 import { useContext, useEffect, useRef } from "react";
 import { m, useAnimationControls, useInView, useReducedMotion } from "framer-motion";
 
-import { entranceDelay, entrancesReleased } from "@/lib/entranceMotion";
+import { entranceDelay, whenEntrancesResume } from "@/lib/entranceMotion";
 import { SkeletonContext } from "@/lib/skeletonContext";
 
 const EASE_OUT_SOFT = [0.22, 1, 0.36, 1];
@@ -29,7 +29,7 @@ export default function FadeIn({ kind = "enter", as = "div", ...props }) {
     }
     let cancelled = false;
     // Waits while a shutter transition covers the screen, so the entrance is seen.
-    entrancesReleased().then(() => {
+    whenEntrancesResume().then(() => {
       if (cancelled || !ref.current) {
         return;
       }

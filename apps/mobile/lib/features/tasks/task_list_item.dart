@@ -7,6 +7,7 @@ import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/saving_row.dart';
 import 'package:dayflow/widgets/status_chip.dart';
+import 'package:dayflow/widgets/title_and_note.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One task: time range (an hour, as on web), title, status chip and
@@ -47,24 +48,14 @@ class TaskListItem extends StatelessWidget {
           children: [
             SizedBox(
               width: 68,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: TitleAndNote(
+                title: firstLine,
+                titleLines: null,
+                titleStyle: AppTextStyles.label,
+                note: secondLine,
+                noteStyle: AppTextStyles.label,
+                noteLines: null,
                 spacing: AppSpace.xs,
-                children: [
-                  Text(
-                    firstLine,
-                    style: AppTextStyles.label.copyWith(
-                      color: palette.foreground,
-                    ),
-                  ),
-                  if (secondLine != null)
-                    Text(
-                      secondLine,
-                      style: AppTextStyles.label.copyWith(
-                        color: palette.mutedForeground,
-                      ),
-                    ),
-                ],
               ),
             ),
             const SizedBox(width: AppSpace.md),

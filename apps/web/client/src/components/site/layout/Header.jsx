@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { Link } from "react-router";
+import { LayoutDashboard, Menu, X } from "lucide-react";
 
-import { SITE_HOME_PATH } from "@/constants/routes/siteRoutes";
 import HeaderNavLinks from "@/components/site/layout/HeaderNavLinks";
-import MenuToggle from "@/components/site/layout/MenuToggle";
-import WorkspaceButton from "@/components/site/layout/WorkspaceButton";
-import { HEADER_EASE } from "@/constants/site/siteMotion";
-import { useScrolled } from "@/hooks/site/useScrolled";
-import { BRAND_NAME } from "@/constants/brand/brandManifest";
 import DayFlowLogo from "@/components/shared/DayFlowLogo";
 import ThemeToggle from "@/components/shared/ThemeToggle";
+import { Button } from "@/components/ui/button";
+import { SITE_HOME_PATH } from "@/constants/routes/siteRoutes";
+import { HEADER_EASE } from "@/constants/site/siteMotion";
+import { BRAND_NAME } from "@/constants/brand/brandManifest";
+import { WORKSPACE_DASHBOARD_PATH } from "@/constants/routes/workspaceRoutes";
+import { useScrolled } from "@/hooks/site/useScrolled";
 import { cn } from "@/lib/utils";
 
 const transition = { duration: 0.45, ease: HEADER_EASE };
@@ -18,6 +19,35 @@ const transition = { duration: 0.45, ease: HEADER_EASE };
 /** Full-width bar at the top; once the page scrolls it shrinks into a floating rounded pill. */
 const BAR = { maxWidth: 1240, marginTop: 0, paddingTop: 14, paddingBottom: 14, borderRadius: 0 };
 const PILL = { maxWidth: 1100, marginTop: 12, paddingTop: 8, paddingBottom: 8, borderRadius: 20 };
+
+/** Header call to action. The workspace is guarded, so signed-out visitors land on its sign-in page. */
+function WorkspaceButton({ className, onClick }) {
+  return (
+    <Button asChild size="lg" className={className}>
+      <Link to={WORKSPACE_DASHBOARD_PATH} onClick={onClick}>
+        <LayoutDashboard aria-hidden="true" />
+        Open Workspace
+      </Link>
+    </Button>
+  );
+}
+
+/** Menu and close icons crossfade with a blur. */
+function MenuToggle({ open, onToggle }) {
+  const icon = "absolute size-6 transition-all duration-300";
+  return (
+    <button
+      type="button"
+      aria-label={open ? "Close menu" : "Open menu"}
+      aria-expanded={open}
+      onClick={onToggle}
+      className="relative flex size-11 cursor-pointer items-center justify-center rounded-lg text-foreground transition-colors outline-none hover:bg-background focus-visible:ring-[3px] focus-visible:ring-ring/50 lg:hidden"
+    >
+      <Menu className={cn(icon, open ? "opacity-0 blur-md" : "opacity-100 blur-0")} aria-hidden="true" />
+      <X className={cn(icon, open ? "opacity-100 blur-0" : "opacity-0 blur-md")} aria-hidden="true" />
+    </button>
+  );
+}
 
 // The top bar of the public website
 export default function Header() {

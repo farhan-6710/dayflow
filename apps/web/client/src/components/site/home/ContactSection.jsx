@@ -1,6 +1,6 @@
-import { Download, LayoutDashboard, LifeBuoy, Users } from "lucide-react";
+import { Download, LayoutDashboard, LifeBuoy, Users, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router";
 
-import ContactCardLink from "@/components/site/home/ContactCardLink";
 import BlurInItem from "@/components/site/motion/BlurInItem";
 import PageSection from "@/components/site/section/PageSection";
 import SectionIntro from "@/components/site/section/SectionIntro";
@@ -17,6 +17,21 @@ const CARDS = [
   { icon: LayoutDashboard, title: "Your workspace", text: "Already have an account? Pick up right where you left off.", label: "Open Workspace", href: WORKSPACE_DASHBOARD_PATH },
   { icon: Users, title: brandManifest.portals.client.name, text: "Invited by a freelancer? Sign in with the email they added.", label: "Open Client Portal", href: CLIENT_PORTAL_DASHBOARD_PATH },
 ];
+
+function ContactCardLink({ card }) {
+  const className = "mt-4 inline-flex items-center gap-1.5 text-sm text-foreground underline-offset-4 hover:underline";
+  const content = (
+    <>
+      {card.label}
+      <ArrowUpRight className="size-4 text-chart-1" aria-hidden="true" />
+    </>
+  );
+  return card.external ? (
+    <a className={className} href={card.href} target="_blank" rel="noopener noreferrer">{content}</a>
+  ) : (
+    <Link className={className} to={card.href}>{content}</Link>
+  );
+}
 
 /** Ways to reach DayFlow, in the working-process card style. */
 export default function ContactSection() {

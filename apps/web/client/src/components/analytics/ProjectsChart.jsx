@@ -1,8 +1,9 @@
+import { isSameMonth } from "date-fns";
+
 import EmptyState from "@/components/shared/EmptyState";
 import FadeIn from "@/components/shared/FadeIn";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
-import { newThisMonthLabel } from "@/utils/shared/newThisMonthLabel";
 
 // One bar split in two parts, with the number of each part under it
 function SplitBar({ label, parts }) {
@@ -32,6 +33,13 @@ function SplitBar({ label, parts }) {
       </ul>
     </div>
   );
+}
+
+/** Chip text for a total stat, or nothing when no items were added this month. */
+function newThisMonthLabel(items) {
+  const now = new Date();
+  const count = items.filter((item) => isSameMonth(new Date(item.created_at), now)).length;
+  return count > 0 ? `+${count} new` : undefined;
 }
 
 // Chart: how many projects there are, how many are active, and how many are for a client

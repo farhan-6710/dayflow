@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePagination } from "@/hooks/shared/usePagination";
 import { reorderProjects } from "@/services/projects/projectsService";
-import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
+import { filterByActiveStatus } from "@/utils/shared/activeStatusFilter";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 import { reorderItems } from "@/utils/shared/reorderItems";
 import { showToast } from "@/utils/shared/showToast";

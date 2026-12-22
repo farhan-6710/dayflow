@@ -1,6 +1,6 @@
 import { m } from "framer-motion";
 
-import { FAUX_SPRING } from "@/constants/site/previewMotion";
+import { PREVIEW_SPRING } from "@/constants/site/previewMotion";
 import { cn } from "@/lib/utils";
 
 const WEEK = ["M", "T", "W", "T", "F"];
@@ -17,7 +17,7 @@ export default function PlanScene({ step }) {
             <m.span
               initial={false}
               animate={step >= 1 ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -18, scale: 1.08 }}
-              transition={FAUX_SPRING}
+              transition={PREVIEW_SPRING}
               className="h-7 w-[calc(100%-0.5rem)] rounded-sm border-l-2 border-chart-1 bg-chart-1/15"
             />
           ) : (

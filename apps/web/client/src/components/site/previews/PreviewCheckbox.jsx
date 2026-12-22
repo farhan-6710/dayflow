@@ -1,7 +1,7 @@
 import { m } from "framer-motion";
 import { Check } from "lucide-react";
 
-import { FAUX_SPRING } from "@/constants/site/previewMotion";
+import { PREVIEW_SPRING } from "@/constants/site/previewMotion";
 import { cn } from "@/lib/utils";
 
 /** A round task check that fills with the accent when done. */
@@ -14,7 +14,7 @@ export default function PreviewCheckbox({ done, className }) {
         className,
       )}
     >
-      <m.span initial={false} animate={{ scale: done ? 1 : 0, opacity: done ? 1 : 0 }} transition={FAUX_SPRING} className="flex">
+      <m.span initial={false} animate={{ scale: done ? 1 : 0, opacity: done ? 1 : 0 }} transition={PREVIEW_SPRING} className="flex">
         <Check className="size-2.5" strokeWidth={3.5} aria-hidden="true" />
       </m.span>
     </span>

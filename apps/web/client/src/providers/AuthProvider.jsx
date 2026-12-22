@@ -20,7 +20,7 @@ export default function AuthProvider({ children }) {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isPasswordRecovery, setIsPasswordRecovery] = useState(isPasswordRecoveryUrl);
-  const openUserId = useRef(null);
+  const signedInUserId = useRef(null);
 
   const clearPasswordRecovery = useCallback(() => setIsPasswordRecovery(false), []);
 
@@ -37,8 +37,8 @@ export default function AuthProvider({ children }) {
   const followSession = useCallback(async () => {
     const nextUser = getSession()?.user ?? null;
     const nextUserId = nextUser?.id ?? null;
-    if (nextUserId === openUserId.current) return; // only the tokens changed
-    openUserId.current = nextUserId;
+    if (nextUserId === signedInUserId.current) return; // only the tokens changed
+    signedInUserId.current = nextUserId;
 
     // Never keep one account's data for the next person who signs in
     queryClient.clear();

@@ -33,25 +33,7 @@ class MenuToday extends StatelessWidget {
             return Column(
               spacing: AppSpace.sm,
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        DateFormatters.longDay(now),
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.cardTitle.copyWith(
-                          color: palette.foreground,
-                        ),
-                      ),
-                    ),
-                    Text(
-                      summary,
-                      style: AppTextStyles.bodySmall.copyWith(
-                        color: palette.mutedForeground,
-                      ),
-                    ),
-                  ],
-                ),
+                _dateAndCount(palette, now, summary),
                 // The line above says the same, so it is only for the eye
                 ExcludeSemantics(
                   child: LinearProgressIndicator(
@@ -70,4 +52,20 @@ class MenuToday extends StatelessWidget {
       ],
     );
   }
+
+  Widget _dateAndCount(AppPalette palette, DateTime now, String summary) => Row(
+    children: [
+      Expanded(
+        child: Text(
+          DateFormatters.longDay(now),
+          overflow: TextOverflow.ellipsis,
+          style: AppTextStyles.cardTitle.copyWith(color: palette.foreground),
+        ),
+      ),
+      Text(
+        summary,
+        style: AppTextStyles.bodySmall.copyWith(color: palette.mutedForeground),
+      ),
+    ],
+  );
 }

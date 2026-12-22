@@ -1,7 +1,7 @@
 import { m } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 
-import { FAUX_SPRING } from "@/constants/site/previewMotion";
+import { PREVIEW_SPRING } from "@/constants/site/previewMotion";
 import { usePreviewSteps } from "@/hooks/site/usePreviewSteps";
 import { useThemeMode } from "@/hooks/layout/useThemeMode";
 import { cn } from "@/lib/utils";
@@ -27,7 +27,7 @@ export default function ThemeTile() {
           className="absolute top-1 left-1 size-[2.125rem] rounded-full bg-primary shadow-sm"
           initial={false}
           animate={{ x: showsDark ? THUMB_TRAVEL : 0 }}
-          transition={FAUX_SPRING}
+          transition={PREVIEW_SPRING}
         />
         <span className={cn("relative flex size-[2.125rem] items-center justify-center transition-colors", showsDark ? "text-muted-foreground" : "text-primary-foreground")}>
           <Sun className="size-4" />

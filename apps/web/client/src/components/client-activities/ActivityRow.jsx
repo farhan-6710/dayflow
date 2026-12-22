@@ -1,9 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2, Video } from "lucide-react";
 
-import ActivityRowStatus from "@/components/client-activities/ActivityRowStatus";
 import RowActionsMenu from "@/components/shared/RowActionsMenu";
 import { Checkbox } from "@/components/ui/checkbox";
+import ActivityStatusBadge from "@/components/client-activities/ActivityStatusBadge";
+import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { updateActivityStatus } from "@/services/client-activities/activitiesService";
 import { isActivityOpen } from "@/utils/client-activities/isActivityOpen";
@@ -11,6 +12,23 @@ import { showToast } from "@/utils/shared/showToast";
 
 // The text and its status: under each other on a narrow panel, side by side on a wider one
 const CONTENT_CLASS = "flex min-w-0 flex-1 flex-col items-start gap-2 @md:flex-row @md:gap-3";
+
+// The status of a row. An open meeting also gets the button to its Google Meet
+function ActivityRowStatus({ row }) {
+  return (
+    <div className="flex shrink-0 items-center gap-2 @md:min-h-10">
+      {row.meetLink && (
+        <Button asChild variant="outline" className="h-10">
+          <a href={row.meetLink} target="_blank" rel="noreferrer" aria-label={`Join "${row.title}" on Google Meet`}>
+            <Video aria-hidden="true" />
+            Join
+          </a>
+        </Button>
+      )}
+      <ActivityStatusBadge status={row.status} />
+    </div>
+  );
+}
 
 // keepMenuSpace: leaves room for the menu in rows without one, so the statuses line up in a mixed list
 // clientLabel: who "Raised by" names: "client", or "you" in the client portal

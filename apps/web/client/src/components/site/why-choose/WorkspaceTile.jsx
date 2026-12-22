@@ -2,13 +2,13 @@ import { m } from "framer-motion";
 import { FolderKanban } from "lucide-react";
 
 import ExpandingRow from "@/components/site/previews/ExpandingRow";
-import WorkspaceTileNote from "@/components/site/why-choose/WorkspaceTileNote";
-import WorkspaceTileTask from "@/components/site/why-choose/WorkspaceTileTask";
 import PreviewTextLine from "@/components/site/previews/PreviewTextLine";
 import PreviewBadge from "@/components/site/previews/PreviewBadge";
 import RollingText from "@/components/site/previews/RollingText";
-import { FAUX_EASE } from "@/constants/site/previewMotion";
+import PreviewCheckbox from "@/components/site/previews/PreviewCheckbox";
+import { PREVIEW_EASE } from "@/constants/site/previewMotion";
 import { usePreviewSteps } from "@/hooks/site/usePreviewSteps";
+import { cn } from "@/lib/utils";
 
 /** Beats: settle, tick a task (progress follows), a note lands beside the work, hold. */
 const HOLDS = [1000, 1400];
@@ -18,6 +18,31 @@ const STEP_CHECKED = 1;
 const STEP_NOTE = 2;
 
 const SIDEBAR_FILLER = ["62%", "48%", "70%", "54%"];
+
+function WorkspaceTileNote({ title, lines }) {
+  return (
+    <div className="rounded-md border border-border bg-background px-3 py-2.5">
+      {title ? <div className="truncate font-serif text-xs text-foreground">{title}</div> : <PreviewTextLine width="58%" className="h-2 bg-muted-foreground/30" />}
+      <div className="mt-2 grid gap-1.5">
+        {lines.map((width) => (
+          <PreviewTextLine key={width} width={width} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function WorkspaceTileTask({ title, done, due }) {
+  return (
+    <div className="flex items-center gap-2.5 rounded-md px-2.5 py-2">
+      <PreviewCheckbox done={done} />
+      <span className={cn("truncate text-[13px] transition-colors duration-300", done ? "text-muted-foreground line-through" : "text-foreground")}>
+        {title}
+      </span>
+      {due && <PreviewBadge className="ml-auto">{due}</PreviewBadge>}
+    </div>
+  );
+}
 
 /**
  * The large tile: a cropped workspace window on one client project. A task ticks off, the progress bar
@@ -57,7 +82,7 @@ export default function WorkspaceTile() {
                   className="h-full rounded-full bg-brand-gradient"
                   initial={false}
                   animate={{ width: `${(doneCount / 3) * 100}%` }}
-                  transition={{ duration: 0.7, ease: FAUX_EASE, delay: 0.15 }}
+                  transition={{ duration: 0.7, ease: PREVIEW_EASE, delay: 0.15 }}
                 />
               </div>
               <RollingText value={`${doneCount} of 3 tasks`} className="text-xs text-muted-foreground" />

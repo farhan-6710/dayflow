@@ -18,14 +18,14 @@ const FRAME_REMOUNT_MS = 1000;
 
 const lastFrameStart = new Map();
 let frameMountedAt = -Infinity;
-let pageGate = 0;
+let pageStartsAfter = 0;
 let lastPage = null;
 
 function frameStart(edge, now) {
   if (now - frameMountedAt > FRAME_REMOUNT_MS) {
     frameMountedAt = now;
     lastFrameStart.clear();
-    pageGate = Math.max(pageGate, now + FRAME_LEAD_MS);
+    pageStartsAfter = Math.max(pageStartsAfter, now + FRAME_LEAD_MS);
   }
   const previous = lastFrameStart.get(edge);
   const start = previous === undefined ? now : Math.max(now, previous + STAGGER_MS.frame);
@@ -34,7 +34,7 @@ function frameStart(edge, now) {
 }
 
 function pageStart(kind, parent, now) {
-  let start = Math.max(now, pageGate);
+  let start = Math.max(now, pageStartsAfter);
   if (lastPage) {
     const sameGroup = lastPage.kind === kind && (kind === "hero" || lastPage.parent === parent);
     const gap = sameGroup ? STAGGER_MS[kind] : GROUP_OFFSET_MS[lastPage.kind];
@@ -44,28 +44,28 @@ function pageStart(kind, parent, now) {
   return start;
 }
 
-/** While held (a shutter transition covers the screen), entrances wait instead of playing unseen. */
-let held = false;
-let releaseWaiters = [];
+/** While paused (a shutter transition covers the screen), entrances wait instead of playing unseen. */
+let isPaused = false;
+let waitingToResume = [];
 
-export function holdEntrances() {
-  held = true;
+export function pauseEntrances() {
+  isPaused = true;
 }
 
 /** Lets waiting entrances schedule, in the order they mounted, so the cascade is unchanged. */
-export function releaseEntrances() {
-  held = false;
-  const waiters = releaseWaiters;
-  releaseWaiters = [];
+export function resumeEntrances() {
+  isPaused = false;
+  const waiters = waitingToResume;
+  waitingToResume = [];
   waiters.forEach((resolve) => resolve());
 }
 
-export function entrancesReleased() {
-  if (!held) {
+export function whenEntrancesResume() {
+  if (!isPaused) {
     return Promise.resolve();
   }
   return new Promise((resolve) => {
-    releaseWaiters = [...releaseWaiters, resolve];
+    waitingToResume = [...waitingToResume, resolve];
   });
 }
 

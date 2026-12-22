@@ -1,8 +1,9 @@
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/theme/surfaces.dart';
 import 'package:dayflow/widgets/toast/toast_icon.dart';
-import 'package:dayflow/widgets/toast/toast_text.dart';
+import 'package:dayflow/widgets/title_and_note.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What a toast is about: something saving, done, failed, or a plain note.
@@ -77,7 +78,15 @@ class ToastCard extends StatelessWidget {
                           kind: content.kind,
                         ),
                       ),
-                      Flexible(child: ToastText(content: content)),
+                      Flexible(
+                        child: TitleAndNote(
+                          title: content.title,
+                          titleStyle: AppTextStyles.label,
+                          titleLines: null,
+                          note: content.description,
+                          noteLines: 2,
+                        ),
+                      ),
                     ],
                   ),
                 ),

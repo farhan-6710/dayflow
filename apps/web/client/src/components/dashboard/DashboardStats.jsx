@@ -1,9 +1,9 @@
 import { CalendarClock, CircleCheck, Hourglass, Layers } from "lucide-react";
+import { differenceInCalendarDays } from "date-fns";
 
 import StatsCards from "@/components/shared/StatsCards";
 import { WORKSPACE_PROJECTS_MANAGEMENT_PATH, WORKSPACE_MY_CALENDAR_PATH } from "@/constants/routes/workspaceRoutes";
-import { getWeekChange } from "@/utils/dashboard/weekChange";
-import { formatDateFilterLabel, isInDateFilter } from "@/utils/shared/dateFiltersUtils";
+import { formatDateFilterLabel, isInDateFilter } from "@/utils/shared/dateFilters";
 import { serializeDateValue } from "@/utils/shared/dateValue";
 import { isTaskOpen, isTaskOverdue } from "@/utils/tasks/openTasks";
 
@@ -20,6 +20,14 @@ const getPeriodText = (filter) => {
   const label = formatDateFilterLabel(filter);
   return filter.mode === "period" ? label.toLowerCase() : label;
 };
+
+// How many dates fall in the last 7 days, minus how many fall in the 7 days before that
+function getWeekChange(dates) {
+  const daysAgo = dates.map((date) => differenceInCalendarDays(new Date(), date));
+  const lastWeek = daysAgo.filter((days) => days >= 0 && days < 7).length;
+  const weekBefore = daysAgo.filter((days) => days >= 7 && days < 14).length;
+  return lastWeek - weekBefore;
+}
 
 // The number cards on the dashboard, for the chosen period
 export default function DashboardStats({ isLoading, tasks, projects, filter }) {

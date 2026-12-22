@@ -2,6 +2,7 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_icon.dart';
+import 'package:dayflow/widgets/title_and_note.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One row of the menu: an icon tile, a label, and an optional line under it.
@@ -30,7 +31,6 @@ class MenuRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final note = this.note;
     return Semantics(
       button: true,
       selected: isSelected,
@@ -65,24 +65,10 @@ class MenuRow extends StatelessWidget {
                   ),
                 ),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        label,
-                        style: AppTextStyles.body.copyWith(
-                          color: palette.foreground,
-                        ),
-                      ),
-                      if (note != null)
-                        Text(
-                          note,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.caption.copyWith(
-                            color: palette.mutedForeground,
-                          ),
-                        ),
-                    ],
+                  child: TitleAndNote(
+                    title: label,
+                    note: note,
+                    noteStyle: AppTextStyles.caption,
                   ),
                 ),
                 ?trailing,

@@ -9,7 +9,7 @@ import TablePagination from "@/components/shared/TablePagination";
 import { Button } from "@/components/ui/button";
 import { usePagination } from "@/hooks/shared/usePagination";
 import { getPortalStatus } from "@/utils/clients/getPortalStatus";
-import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
+import { filterByActiveStatus } from "@/utils/shared/activeStatusFilter";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 // The list of clients, with its filters, pages and empty state

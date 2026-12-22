@@ -1,11 +1,40 @@
 import { useEffect, useRef } from "react";
 
-import AssistantReply from "@/components/assistant/AssistantReply";
-import AssistantTypingBubble from "@/components/assistant/AssistantTypingBubble";
-import { ASSISTANT_BUBBLE_CLASS } from "@/constants/assistant/assistantSuggestions";
+import AssistantAvatar from "@/components/assistant/AssistantAvatar";
+import AssistantRichText from "@/components/assistant/AssistantRichText";
+import { ASSISTANT_BUBBLE_CLASS, ASSISTANT_NAME } from "@/constants/assistant/assistantSuggestions";
+import { useTypewriter } from "@/hooks/assistant/useTypewriter";
 
 /** How close to the bottom (px) the list must be for typing to keep scrolling it. */
 const FOLLOW_DISTANCE_PX = 160;
+
+/** One answer bubble. A reply that starts streaming while on screen types itself out. */
+// live: true while this reply is the one streaming in.
+function AssistantReply({ message, live, onNavigate }) {
+  const { text, isTyping } = useTypewriter(message.text, live);
+  return (
+    <div className="flex animate-message-in items-end gap-2">
+      <AssistantAvatar />
+      <div className={`${ASSISTANT_BUBBLE_CLASS} min-w-0 rounded-bl-md border border-border bg-card`}>
+        <AssistantRichText text={text} onNavigate={onNavigate} streaming={live || isTyping} />
+      </div>
+    </div>
+  );
+}
+
+// The moving dots while Flowy thinks
+function AssistantTypingBubble() {
+  return (
+    <div className="flex animate-message-in items-end gap-2" role="status" aria-label={`${ASSISTANT_NAME} is thinking`}>
+      <AssistantAvatar />
+      <span className="flex h-10 items-center gap-1 rounded-2xl rounded-bl-md border border-border bg-card px-4 shadow-xs">
+        {[0, 1, 2].map((dot) => (
+          <span key={dot} className="size-1.5 animate-bounce rounded-full bg-chart-1/60" style={{ animationDelay: `${dot * 140}ms` }} />
+        ))}
+      </span>
+    </div>
+  );
+}
 
 /** The conversation as chat bubbles: the user's on the right, Flowy's on the left, filling in live. */
 export default function AssistantMessages({ messages, status, streamingId, error, onNavigate }) {

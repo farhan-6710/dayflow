@@ -42,21 +42,7 @@ class MenuHeader extends StatelessWidget {
               bottom: false,
               child: Stack(
                 children: [
-                  Column(
-                    children: [
-                      MenuPerson(onTap: onOpenProfile),
-                      if (hasToday)
-                        const Padding(
-                          padding: EdgeInsets.fromLTRB(
-                            AppSpace.lg,
-                            AppSpace.xs,
-                            AppSpace.lg,
-                            AppSpace.lg,
-                          ),
-                          child: MenuToday(),
-                        ),
-                    ],
-                  ),
+                  _personAndToday,
                   Positioned(
                     top: AppSpace.xs,
                     right: AppSpace.xs,
@@ -75,4 +61,20 @@ class MenuHeader extends StatelessWidget {
       ),
     );
   }
+
+  Widget get _personAndToday => Column(
+    children: [
+      MenuPerson(onTap: onOpenProfile),
+      if (hasToday)
+        const Padding(
+          padding: EdgeInsets.fromLTRB(
+            AppSpace.lg,
+            AppSpace.xs,
+            AppSpace.lg,
+            AppSpace.lg,
+          ),
+          child: MenuToday(),
+        ),
+    ],
+  );
 }

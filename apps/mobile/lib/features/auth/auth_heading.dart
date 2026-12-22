@@ -1,6 +1,6 @@
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/widgets/title_and_note.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The title above a form of the sign-in screen, and a line under it.
@@ -12,24 +12,16 @@ class AuthHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpace.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: TitleAndNote(
+        title: title,
+        titleStyle: AppTextStyles.bannerTitle,
+        titleLines: null,
+        note: text,
+        noteStyle: AppTextStyles.body,
+        noteLines: null,
         spacing: AppSpace.xs,
-        children: [
-          Text(
-            title,
-            style: AppTextStyles.bannerTitle.copyWith(
-              color: palette.foreground,
-            ),
-          ),
-          Text(
-            text,
-            style: AppTextStyles.body.copyWith(color: palette.mutedForeground),
-          ),
-        ],
       ),
     );
   }

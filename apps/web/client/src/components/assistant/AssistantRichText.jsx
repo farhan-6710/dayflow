@@ -1,9 +1,13 @@
 import { Fragment } from "react";
 
-import AssistantCaret from "@/components/assistant/AssistantCaret";
 import AssistantInlineText from "@/components/assistant/AssistantInlineText";
 
 const LIST_ITEM = /^\s*[-*]\s+/;
+
+// The blinking cursor while an answer types out
+function AssistantCaret() {
+  return <span aria-hidden="true" className="ml-0.5 inline-block h-[1.05em] w-0.5 translate-y-[0.15em] animate-caret rounded-full bg-chart-1" />;
+}
 
 /** Renders the small markdown subset the assistant is told to use: paragraphs, "- " lists, bold, links. */
 // streaming: true while the answer is still arriving: shows a blinking caret after the last word.

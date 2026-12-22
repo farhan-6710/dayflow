@@ -22,7 +22,6 @@ class PillSwitch<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final duration = AppMotion.slideOf(context);
     final (first, _) = options.first;
     return Container(
       height: AppSizes.tapTarget,
@@ -35,7 +34,7 @@ class PillSwitch<T> extends StatelessWidget {
       child: Stack(
         children: [
           AnimatedAlign(
-            duration: duration,
+            duration: AppMotion.slideOf(context),
             curve: AppMotion.slideCurve,
             alignment: selected == first
                 ? Alignment.centerLeft
@@ -54,34 +53,35 @@ class PillSwitch<T> extends StatelessWidget {
           Row(
             children: [
               for (final (option, label) in options)
-                Expanded(
-                  child: Semantics(
-                    button: true,
-                    selected: option == selected,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => onSelect(option),
-                      child: Center(
-                        child: AnimatedDefaultTextStyle(
-                          duration: duration,
-                          style: AppTextStyles.label.copyWith(
-                            color: option == selected
-                                ? palette.primaryForeground
-                                : palette.foreground,
-                          ),
-                          child: Text(
-                            label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+                Expanded(child: _choice(context, option, label)),
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  /// One of the two choices, on top of the pill.
+  Widget _choice(BuildContext context, T option, String label) {
+    final palette = context.palette;
+    final isSelected = option == selected;
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => onSelect(option),
+        child: Center(
+          child: AnimatedDefaultTextStyle(
+            duration: AppMotion.slideOf(context),
+            style: AppTextStyles.label.copyWith(
+              color: isSelected
+                  ? palette.primaryForeground
+                  : palette.foreground,
+            ),
+            child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+          ),
+        ),
       ),
     );
   }

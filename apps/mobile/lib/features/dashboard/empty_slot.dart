@@ -3,6 +3,7 @@ import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/theme/surfaces.dart';
 import 'package:dayflow/widgets/app_icon.dart';
+import 'package:dayflow/widgets/title_and_note.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What a card on Home shows when it has nothing: a dashed place where the
@@ -47,22 +48,12 @@ class EmptySlot extends StatelessWidget {
                 children: [
                   AppIcon(icon, size: 28, color: palette.mutedForeground),
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          title,
-                          style: AppTextStyles.cardTitle.copyWith(
-                            color: palette.foreground,
-                          ),
-                        ),
-                        Text(
-                          hint,
-                          style: AppTextStyles.bodySmall.copyWith(
-                            color: palette.mutedForeground,
-                          ),
-                        ),
-                      ],
+                    child: TitleAndNote(
+                      title: title,
+                      titleStyle: AppTextStyles.cardTitle,
+                      titleLines: null,
+                      note: hint,
+                      noteLines: null,
                     ),
                   ),
                   Container(

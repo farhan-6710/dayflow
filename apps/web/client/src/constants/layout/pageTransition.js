@@ -1,7 +1,7 @@
 const SHUTTER_EASE = [0.76, 0, 0.24, 1];
 
 /** First load, with the same timings as on mobile. Shutters start closed and open after 1s. */
-export const APP_OPENER_ANIMATION = {
+export const OPENING_ANIMATION = {
   MOUNT_CONTENT_DELAY_MS: 1000,
   // Page entrances start 500ms into the 800ms opening, when the shutters are mostly open.
   RELEASE_ENTRANCES_DELAY_MS: 1500,

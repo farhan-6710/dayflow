@@ -1,5 +1,6 @@
 import UnderlineTabs from "@/components/shared/UnderlineTabs";
-import { ACTIVE_STATUS_FILTERS } from "@/constants/shared/activeStatusFilter";
+
+const ACTIVE_STATUS_FILTERS = ["all", "active", "inactive"];
 
 // counts: left out while loading, so the tabs never show a false zero.
 export default function ActiveStatusTabs({ value, onChange, labels, counts }) {

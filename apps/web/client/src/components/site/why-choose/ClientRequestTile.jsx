@@ -5,7 +5,7 @@ import PreviewAvatar from "@/components/site/previews/PreviewAvatar";
 import PreviewTextLine from "@/components/site/previews/PreviewTextLine";
 import PreviewBadge from "@/components/site/previews/PreviewBadge";
 import RollingText from "@/components/site/previews/RollingText";
-import { FAUX_EASE } from "@/constants/site/previewMotion";
+import { PREVIEW_EASE } from "@/constants/site/previewMotion";
 import { usePreviewSteps } from "@/hooks/site/usePreviewSteps";
 
 /** Beats: the request arrives from the portal, then you accept it on the card. */
@@ -23,7 +23,7 @@ export default function ClientRequestTile() {
       <m.div
         initial={false}
         animate={step >= STEP_ARRIVED ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-        transition={{ duration: 0.6, ease: FAUX_EASE }}
+        transition={{ duration: 0.6, ease: PREVIEW_EASE }}
         className="w-full max-w-[19rem] rounded-xl border border-border bg-card p-4 shadow-md"
       >
         <div className="flex items-center gap-2.5">

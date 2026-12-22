@@ -5,7 +5,7 @@ import TabFadeIn from "@/components/shared/TabFadeIn";
 import { FAQ } from "@/constants/site/faqContent";
 import { cn } from "@/lib/utils";
 
-const pad = (n) => String(n).padStart(2, "0");
+const twoDigits = (n) => String(n).padStart(2, "0");
 
 /** Question rail on one side, answer card on the other. */
 export default function FaqPicker({ items }) {
@@ -18,7 +18,7 @@ export default function FaqPicker({ items }) {
         <TabFadeIn tab={activeIndex}>
           <p className="m-0 font-serif text-lg text-muted-foreground italic">{FAQ.aside}</p>
           <p className="mt-2 mb-0 text-xs text-muted-foreground tabular-nums">
-            Question {pad(activeIndex + 1)} of {pad(items.length)}
+            Question {twoDigits(activeIndex + 1)} of {twoDigits(items.length)}
           </p>
           <p aria-hidden="true" className="mt-4 mb-0 font-heading text-xl text-foreground sm:text-2xl">{active.q}</p>
           <p className="mt-4 mb-0 text-sm leading-relaxed text-muted-foreground sm:text-base">{active.a}</p>
@@ -48,7 +48,7 @@ export default function FaqPicker({ items }) {
                 >
                   {selected && <SlidingTabIndicator id="faq" className="bg-background" />}
                   <span className="font-heading text-base leading-snug sm:text-lg">{item.q}</span>
-                  <span className="shrink-0 pt-1 text-xs tabular-nums opacity-60">{pad(index + 1)}</span>
+                  <span className="shrink-0 pt-1 text-xs tabular-nums opacity-60">{twoDigits(index + 1)}</span>
                 </button>
               </h3>
             </li>

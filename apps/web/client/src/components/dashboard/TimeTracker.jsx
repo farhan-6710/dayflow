@@ -9,12 +9,12 @@ import { cn } from "@/lib/utils";
 
 const TICK_MS = 250;
 
-const pad = (value) => value.toString().padStart(2, "0");
+const twoDigits = (value) => value.toString().padStart(2, "0");
 
 // 3723000 becomes "01:02:03"
 const formatClock = (elapsedMs) => {
   const seconds = Math.floor(elapsedMs / 1000);
-  return `${pad(Math.floor(seconds / 3600))}:${pad(Math.floor(seconds / 60) % 60)}:${pad(seconds % 60)}`;
+  return `${twoDigits(Math.floor(seconds / 3600))}:${twoDigits(Math.floor(seconds / 60) % 60)}:${twoDigits(seconds % 60)}`;
 };
 
 // A plain stopwatch

@@ -1,6 +1,14 @@
+import { format } from "date-fns";
+
 import { PRIORITY_LABELS, VENUE_LABELS } from "@/constants/client-activities/activityOptions";
-import { formatActivityDateTime } from "@/utils/client-activities/formatActivityDateTime";
 import { isActivityOpen } from "@/utils/client-activities/isActivityOpen";
+import { parseDateValue } from "@/utils/shared/dateValue";
+
+// "2026-12-18" and "10:00 AM" become "Dec 18, 2026 · 10:00 AM"
+function formatActivityDateTime(date, time) {
+  const parsed = parseDateValue(date);
+  return `${parsed ? format(parsed, "MMM d, yyyy") : date} · ${time}`;
+}
 
 /**
  * Turns tasks and meetings into list rows: title, status and a short meta line (when, plus priority or

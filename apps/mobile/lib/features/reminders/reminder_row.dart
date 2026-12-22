@@ -8,6 +8,7 @@ import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/saving_row.dart';
 import 'package:dayflow/widgets/soft_chip.dart';
+import 'package:dayflow/widgets/title_and_note.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One reminder in the list: icon, title, description, next time, and its
@@ -40,28 +41,16 @@ class ReminderRow extends StatelessWidget {
                 const ReminderIcon(),
                 const SizedBox(width: AppSpace.md),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  child: TitleAndNote(
+                    title: reminder.title,
+                    titleLines: null,
+                    titleStyle: AppTextStyles.cardTitle.copyWith(
+                      color: isActive ? null : palette.mutedForeground,
+                    ),
+                    note: reminder.description,
+                    noteLines: 2,
+                    noteStyle: AppTextStyles.label,
                     spacing: AppSpace.xs,
-                    children: [
-                      Text(
-                        reminder.title,
-                        style: AppTextStyles.cardTitle.copyWith(
-                          color: isActive
-                              ? palette.foreground
-                              : palette.mutedForeground,
-                        ),
-                      ),
-                      if (reminder.description.isNotEmpty)
-                        Text(
-                          reminder.description,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.label.copyWith(
-                            color: palette.mutedForeground,
-                          ),
-                        ),
-                    ],
                   ),
                 ),
                 ReminderMenu(reminder: reminder),

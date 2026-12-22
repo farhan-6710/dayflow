@@ -70,26 +70,7 @@ class _PortalProjectScreenState extends State<PortalProjectScreen> {
                     title: 'Project not found',
                     message: 'It may no longer be shared with you.',
                   )
-                : Column(
-                    spacing: AppSpace.lg,
-                    children: [
-                      LoadView(
-                        queries: [_tasks],
-                        builder: (context) => ProjectTasks(
-                          tasks: [
-                            for (final task in _tasks.data!)
-                              if (task.projectId == project.id) task,
-                          ],
-                        ),
-                      ),
-                      ActivitiesSection(
-                        side: ActivitySide.client,
-                        projectId: project.id,
-                        summary: 'Your work with ${project.providerName}',
-                        activities: _activities,
-                      ),
-                    ],
-                  ),
+                : _content(project),
           ),
         ],
       );
@@ -109,5 +90,27 @@ class _PortalProjectScreenState extends State<PortalProjectScreen> {
         ),
       ],
     ),
+  );
+
+  /// The freelancer's tasks, then the client's own tasks, meetings and chat.
+  Widget _content(PortalProject project) => Column(
+    spacing: AppSpace.lg,
+    children: [
+      LoadView(
+        queries: [_tasks],
+        builder: (context) => ProjectTasks(
+          tasks: [
+            for (final task in _tasks.data!)
+              if (task.projectId == project.id) task,
+          ],
+        ),
+      ),
+      ActivitiesSection(
+        side: ActivitySide.client,
+        projectId: project.id,
+        summary: 'Your work with ${project.providerName}',
+        activities: _activities,
+      ),
+    ],
   );
 }

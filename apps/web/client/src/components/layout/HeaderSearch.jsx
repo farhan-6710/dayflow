@@ -15,9 +15,9 @@ export default function HeaderSearch({ nav, placeholder }) {
   const [focused, setFocused] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const needle = query.trim().toLowerCase();
-  const results = nav.filter((item) => item.label.toLowerCase().includes(needle));
-  const open = focused && needle.length > 0;
+  const searchText = query.trim().toLowerCase();
+  const results = nav.filter((item) => item.label.toLowerCase().includes(searchText));
+  const open = focused && searchText.length > 0;
 
   function close() {
     setFocused(false);

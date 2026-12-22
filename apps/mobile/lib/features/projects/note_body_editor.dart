@@ -39,8 +39,7 @@ class _NoteBodyEditorState extends State<NoteBodyEditor> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
-    final body = AppTextStyles.body.copyWith(color: palette.foreground);
+    final body = AppTextStyles.body.copyWith(color: context.palette.foreground);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpace.md,
@@ -54,37 +53,36 @@ class _NoteBodyEditorState extends State<NoteBodyEditor> {
           tab: _tab,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (_tab == 1)
-                TextField(
-                  controller: widget.controller,
-                  minLines: 12,
-                  maxLines: null,
-                  keyboardType: TextInputType.multiline,
-                  style: body,
-                  decoration: const InputDecoration(
-                    hintText: 'Write in Markdown: ## heading, **bold**, - list',
-                    contentPadding: EdgeInsets.all(AppSpace.md),
-                  ),
-                )
-              else
-                AppCard(
-                  padding: const EdgeInsets.all(AppSpace.lg),
-                  child: widget.controller.text.trim().isEmpty
-                      ? Text(
-                          'Nothing to preview yet. Write in the Markdown tab.',
-                          style: body.copyWith(color: palette.mutedForeground),
-                        )
-                      : MarkdownBody(
-                          data: widget.controller.text,
-                          onTapLink: (_, href, _) => _openLink(href),
-                          styleSheet: noteMarkdownStyle(palette),
-                        ),
-                ),
-            ],
+            children: [if (_tab == 1) _markdownField(body) else _preview(body)],
           ),
         ),
       ],
     );
   }
+
+  Widget _markdownField(TextStyle style) => TextField(
+    controller: widget.controller,
+    minLines: 12,
+    maxLines: null,
+    keyboardType: TextInputType.multiline,
+    style: style,
+    decoration: const InputDecoration(
+      hintText: 'Write in Markdown: ## heading, **bold**, - list',
+      contentPadding: EdgeInsets.all(AppSpace.md),
+    ),
+  );
+
+  Widget _preview(TextStyle style) => AppCard(
+    padding: const EdgeInsets.all(AppSpace.lg),
+    child: widget.controller.text.trim().isEmpty
+        ? Text(
+            'Nothing to preview yet. Write in the Markdown tab.',
+            style: style.copyWith(color: context.palette.mutedForeground),
+          )
+        : MarkdownBody(
+            data: widget.controller.text,
+            onTapLink: (_, href, _) => _openLink(href),
+            styleSheet: noteMarkdownStyle(context.palette),
+          ),
+  );
 }

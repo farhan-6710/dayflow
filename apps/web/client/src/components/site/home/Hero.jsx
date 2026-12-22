@@ -2,7 +2,6 @@ import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 
 import HeroBadge from "@/components/site/home/HeroBadge";
-import HeroHeadline from "@/components/site/home/HeroHeadline";
 import HeroScreenTabs from "@/components/site/home/HeroScreenTabs";
 import HeroScreenWindow from "@/components/site/home/HeroScreenWindow";
 import BlurIn from "@/components/site/motion/BlurIn";
@@ -10,14 +9,26 @@ import GridBackground from "@/components/site/section/GridBackground";
 import GridBeams from "@/components/site/section/GridBeams";
 import SiteLinkButton from "@/components/site/section/SiteLinkButton";
 import { Tabs } from "@/components/ui/tabs";
+import AccentText from "@/components/site/section/AccentText";
 import { BRAND_DESCRIPTION, brandManifest } from "@/constants/brand/brandManifest";
 import { CLIENT_PORTAL_DASHBOARD_PATH } from "@/constants/routes/clientPortalRoutes";
 import { WORKSPACE_DASHBOARD_PATH } from "@/constants/routes/workspaceRoutes";
 import { HERO_BEAMS } from "@/constants/site/heroBeams";
 import { SITE_SCREEN_ORDER } from "@/constants/site/siteScreens";
+import { TAGLINE } from "@/constants/site/homeContent";
 
 function isScreenId(value) {
   return (SITE_SCREEN_ORDER).includes(value);
+}
+
+/** The tagline with its last word in the accent and a hand-drawn underline that draws itself in. */
+function HeroHeadline() {
+  return (
+    <h1 className="m-0 max-w-4xl font-heading text-[clamp(40px,7vw,80px)] leading-[1.05] tracking-tight text-balance">
+      {TAGLINE.lead}{" "}
+      <AccentText delay={0.75}>{TAGLINE.accent}</AccentText>
+    </h1>
+  );
 }
 
 /**

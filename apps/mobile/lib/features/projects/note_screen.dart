@@ -41,7 +41,7 @@ class _NoteScreenState extends State<NoteScreen> {
 
   bool get _isNew => _saved.id.isEmpty;
 
-  bool get _isDirty =>
+  bool get _hasUnsavedChanges =>
       _title.text != _saved.title ||
       _body.text != _saved.body ||
       _category != _saved.category;
@@ -85,7 +85,7 @@ class _NoteScreenState extends State<NoteScreen> {
     return ListenableBuilder(
       listenable: Listenable.merge([_title, _body]),
       builder: (context, _) => UnsavedChangesGuard(
-        isDirty: _isDirty,
+        hasUnsavedChanges: _hasUnsavedChanges,
         child: PageScaffold(
           title: _isNew ? 'New note' : 'Note',
           actions: [

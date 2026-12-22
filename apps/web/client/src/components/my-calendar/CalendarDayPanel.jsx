@@ -14,9 +14,13 @@ import { panelClassName } from "@/constants/shared/layoutStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
 import { reorderTasks } from "@/services/tasks/tasksService";
-import { pluralize } from "@/utils/shared/pluralize";
 import { reorderItems } from "@/utils/shared/reorderItems";
 import { showToast } from "@/utils/shared/showToast";
+
+// "1 task", "5 tasks", "0 tasks"
+function pluralize(count, noun) {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
 
 // The selected day beside the calendar: its tasks, which can be dragged into order, then its client tasks and meetings
 export default function CalendarDayPanel({ date, tasks, activities, isLoading, onAdd, onOpen, onEdit, onDelete }) {

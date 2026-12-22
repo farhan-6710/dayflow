@@ -3,13 +3,21 @@ import { Pencil, Trash2 } from "lucide-react";
 
 import DragHandle from "@/components/shared/DragHandle";
 import RowActionsMenu from "@/components/shared/RowActionsMenu";
-import SoftChip from "@/components/shared/SoftChip";
 import { Checkbox } from "@/components/ui/checkbox";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useSortableRow } from "@/hooks/shared/useSortableRow";
 import { cn } from "@/lib/utils";
 import { updateTodoStatus } from "@/services/dashboard/todosService";
 import { showToast } from "@/utils/shared/showToast";
+
+/** A small soft orange label: when something is due, or its place in a list. */
+function SoftChip({ children }) {
+  return (
+    <span className="inline-flex h-6 w-fit shrink-0 items-center rounded-full bg-brand-soft px-2.5 text-xs text-brand-text tabular-nums">
+      {children}
+    </span>
+  );
+}
 
 // One todo, with its checkbox and menu
 // position: its place in the order the todos were dragged into. Left out for a completed one

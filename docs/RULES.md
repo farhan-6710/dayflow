@@ -10,6 +10,7 @@ For every change, in every app. When two options work, take the simpler one.
 - Follow the pattern that is already there. Same problem, same solution, everywhere.
 - One function does one job. Return early instead of nesting.
 - **Name things after what the user sees or does,** not how the code works inside: `Sidebar`, `HeaderSearch`, `useWarnBeforeLeaving`, `hasUnsavedChanges`. No `registry`, `shell`, `dirty` or `faux`. The same thing has the same name on web and mobile.
+- A small part, constant or helper that only one file uses stays in that file. It gets its own file when a second one needs it, or when the file grows too long.
 - Files stay under 120 lines (not `components/ui/`, generated files and test data).
 - Delete unused code, files and images at once. Git keeps the history.
 
@@ -52,6 +53,7 @@ For every change, in every app. When two options work, take the simpler one.
 - The flow is: screen → `Query` → function in `lib/services/` → our API. Every service function is one request to `api`.
 - Several screens show it: a `Query` in `AppData`. One page shows it: a `Query` in that page. Show it with `LoadView`.
 - After a save, call `load()` on the query. Forms save themselves in a `SheetForm`, everything else with `saveWithToast`.
+- Keep `build` shallow: deeper parts go in a small `_part()` method. A title with a line under it is `TitleAndNote`.
 - Flutter built-ins before packages. `setState` and `Query` are enough. Open a screen with `Navigator.push`.
 - Data classes never change. They read and write their own JSON. Check `context.mounted` after `await`.
 - `snake_case` files, `package:dayflow/` imports, and Material from `package:material_ui/`.

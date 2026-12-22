@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 
 import DayFlowLogo from "@/components/shared/DayFlowLogo";
-import SiteFooterTitle from "@/components/site/layout/SiteFooterTitle";
 import BlurIn from "@/components/site/motion/BlurIn";
 import { BRAND_DESCRIPTION, BRAND_NAME, BRAND_TAGLINE, brandManifest } from "@/constants/brand/brandManifest";
 import { SUPPORT_URL } from "@/constants/layout/support";
@@ -15,6 +14,10 @@ const PORTAL_LINKS = [
   { label: "Workspace", to: WORKSPACE_DASHBOARD_PATH },
   { label: brandManifest.portals.client.name, to: CLIENT_PORTAL_DASHBOARD_PATH },
 ];
+
+function SiteFooterTitle({ children }) {
+  return <h3 className="m-0 font-heading text-base text-foreground">{children}</h3>;
+}
 
 /** Four columns on the deeper paper, then the copyright line. */
 export default function SiteFooter() {

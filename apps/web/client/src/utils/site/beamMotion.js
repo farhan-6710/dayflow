@@ -1,4 +1,4 @@
-import { DIRS, inside, step, turnOf } from "@/utils/site/beamGrid";
+import { DIRECTIONS, isInsideGrid, nextCrossing, turnDirection } from "@/utils/site/beamGrid";
 
 /** How each beam waits, starts, wanders the grid and fades out. */
 
@@ -10,12 +10,12 @@ const OPPOSITE_TURN = { left: "right", right: "left" };
 const between = (range) => range.min + Math.random() * (range.max - range.min);
 const pick = (items) => items[Math.floor(Math.random() * items.length)];
 
-export function waiting(config, first = false) {
+export function createWaitingBeam(config, first = false) {
   const delay = between(config.respawnDelay);
   return {
     state: "waiting",
     path: [],
-    dir: DIRS[0],
+    dir: DIRECTIONS[0],
     lastTurn: null,
     progress: 0,
     speed: 0,
@@ -32,20 +32,20 @@ function randomStart(grid, config) {
   const bottomRow = Math.max(topRow, Math.floor(grid.rows * config.spawnRows.bottom));
   for (let attempt = 0; attempt < SPAWN_TRIES; attempt += 1) {
     const node = { col: Math.floor(Math.random() * (grid.cols + 1)), row: topRow + Math.floor(Math.random() * (bottomRow - topRow + 1)) };
-    if (inside(grid, node)) return node;
+    if (isInsideGrid(grid, node)) return node;
   }
   return null;
 }
 
-function spawn(grid, config) {
+function startBeam(grid, config) {
   const node = randomStart(grid, config);
   // No room beside the clear band (a narrow screen): try again after the usual pause.
-  if (!node) return waiting(config);
-  const options = DIRS.filter((dir) => inside(grid, step(node, dir)));
+  if (!node) return createWaitingBeam(config);
+  const options = DIRECTIONS.filter((dir) => isInsideGrid(grid, nextCrossing(node, dir)));
   return {
     state: "running",
     path: [node],
-    dir: options.length ? pick(options) : DIRS[0],
+    dir: options.length ? pick(options) : DIRECTIONS[0],
     lastTurn: null,
     progress: 0,
     speed: between(config.speed),
@@ -58,14 +58,14 @@ function spawn(grid, config) {
 
 /** At a crossing: carry on, or turn, preferring the opposite turn to the last one for a zigzag. */
 function chooseDirection(grid, config, at, dir, lastTurn) {
-  const valid = (next) => inside(grid, step(at, next));
-  const turns = (["left", "right"]).filter((turn) => valid(turnOf(dir, turn)));
+  const valid = (next) => isInsideGrid(grid, nextCrossing(at, next));
+  const turns = (["left", "right"]).filter((turn) => valid(turnDirection(dir, turn)));
   const straight = valid(dir);
 
   if (turns.length && (!straight || Math.random() < config.turnChance)) {
     const opposite = OPPOSITE_TURN[lastTurn];
     const turn = turns.includes(opposite) && Math.random() < config.zigzag ? opposite : pick(turns);
-    return { dir: turnOf(dir, turn), lastTurn: turn };
+    return { dir: turnDirection(dir, turn), lastTurn: turn };
   }
   if (straight) return { dir, lastTurn };
   return { dir: { dc: -dir.dc, dr: -dir.dr }, lastTurn: null };
@@ -75,14 +75,14 @@ function chooseDirection(grid, config, at, dir, lastTurn) {
 // progress: distance travelled along the current segment, in px.
 // fade: opacity multiplier while fading out, 1 to 0.
 // wait: time left before a waiting beam starts, in ms.
-export function advance(beam, grid, config, ms) {
+export function moveBeam(beam, grid, config, ms) {
   if (beam.state === "waiting") {
     const wait = beam.wait - ms;
-    return wait > 0 ? { ...beam, wait } : spawn(grid, config);
+    return wait > 0 ? { ...beam, wait } : startBeam(grid, config);
   }
 
   const fade = beam.state === "fading" ? beam.fade - ms / config.fadeMs : beam.fade;
-  if (fade <= 0) return waiting(config);
+  if (fade <= 0) return createWaitingBeam(config);
 
   let { path, dir, lastTurn, segmentsLeft, state } = beam;
   let progress = beam.progress + (beam.speed * ms) / 1000;
@@ -90,7 +90,7 @@ export function advance(beam, grid, config, ms) {
 
   while (progress >= grid.cell) {
     progress -= grid.cell;
-    const reached = step(path[path.length - 1], dir);
+    const reached = nextCrossing(path[path.length - 1], dir);
     path = [...path, reached].slice(-keep);
     segmentsLeft -= 1;
     if (segmentsLeft <= 0) state = "fading";

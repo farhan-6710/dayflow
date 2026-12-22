@@ -43,48 +43,8 @@ class AssistantHeader extends StatelessWidget {
                   label: 'Close',
                   onPressed: () => Navigator.of(context).maybePop(),
                 ),
-                Container(
-                  width: 40,
-                  height: 40,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: palette.background,
-                    borderRadius: BorderRadius.circular(AppRadius.control),
-                    border: Border.all(color: palette.border),
-                  ),
-                  child: AssistantLogo(
-                    color: palette.brandText,
-                    isActive: chat.isAnswering,
-                  ),
-                ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        BrandManifest.assistantName,
-                        style: AppTextStyles.cardTitle.copyWith(
-                          color: palette.foreground,
-                        ),
-                      ),
-                      Row(
-                        spacing: 6,
-                        children: [
-                          OnlineDot(color: palette.success),
-                          Semantics(
-                            liveRegion: true,
-                            child: Text(
-                              _status[chat.status]!,
-                              style: AppTextStyles.caption.copyWith(
-                                color: palette.mutedForeground,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
+                _logo(palette),
+                Expanded(child: _nameAndStatus(palette)),
                 if (chat.messages.isNotEmpty)
                   AppIconButton(
                     icon: Icons.refresh_rounded,
@@ -98,4 +58,43 @@ class AssistantHeader extends StatelessWidget {
       ),
     );
   }
+
+  /// Flowy's mark in a tile. It moves while Flowy answers.
+  Widget _logo(AppPalette palette) => Container(
+    width: 40,
+    height: 40,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      color: palette.background,
+      borderRadius: BorderRadius.circular(AppRadius.control),
+      border: Border.all(color: palette.border),
+    ),
+    child: AssistantLogo(color: palette.brandText, isActive: chat.isAnswering),
+  );
+
+  /// "Flowy", and under it a green dot with what it is doing now.
+  Widget _nameAndStatus(AppPalette palette) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        BrandManifest.assistantName,
+        style: AppTextStyles.cardTitle.copyWith(color: palette.foreground),
+      ),
+      Row(
+        spacing: 6,
+        children: [
+          OnlineDot(color: palette.success),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              _status[chat.status]!,
+              style: AppTextStyles.caption.copyWith(
+                color: palette.mutedForeground,
+              ),
+            ),
+          ),
+        ],
+      ),
+    ],
+  );
 }

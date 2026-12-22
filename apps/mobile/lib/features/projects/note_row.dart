@@ -5,6 +5,7 @@ import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
 import 'package:dayflow/widgets/saving_row.dart';
 import 'package:dayflow/widgets/toast/save_with_toast.dart';
+import 'package:dayflow/widgets/title_and_note.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One note: drag handle, title and category; tap opens it, the bin deletes it.
@@ -68,23 +69,10 @@ class NoteRow extends StatelessWidget {
               ),
             ),
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    note.displayTitle,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.body.copyWith(
-                      color: palette.foreground,
-                    ),
-                  ),
-                  Text(
-                    note.category.label,
-                    style: AppTextStyles.caption.copyWith(
-                      color: palette.mutedForeground,
-                    ),
-                  ),
-                ],
+              child: TitleAndNote(
+                title: note.displayTitle,
+                note: note.category.label,
+                noteStyle: AppTextStyles.caption,
               ),
             ),
             // Its own context, inside the SavingRow, so it knows when it is saving

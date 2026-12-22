@@ -1,13 +1,31 @@
 import { BellRing, CheckCircle2, Flag, NotebookPen } from "lucide-react";
+import { m } from "framer-motion";
 
 import PreviewAvatar from "@/components/site/previews/PreviewAvatar";
 import PreviewTextLine from "@/components/site/previews/PreviewTextLine";
 import PreviewBadge from "@/components/site/previews/PreviewBadge";
 import CountUpNumber from "@/components/site/previews/CountUpNumber";
-import FloatingCardIcon from "@/components/site/previews/FloatingCardIcon";
-import TypingDots from "@/components/site/previews/TypingDots";
 
 const DONE_THIS_WEEK = 12;
+
+function FloatingCardIcon({ children }) {
+  return <span className="flex size-8 flex-none items-center justify-center rounded-lg bg-chart-1/12 text-chart-1">{children}</span>;
+}
+
+function TypingDots() {
+  return (
+    <span className="flex items-center gap-1 py-1">
+      {[0, 1, 2].map((dot) => (
+        <m.span
+          key={dot}
+          className="size-1.5 rounded-full bg-muted-foreground/60"
+          animate={{ opacity: [0.3, 1, 0.3] }}
+          transition={{ duration: 1, repeat: Infinity, delay: dot * 0.15 }}
+        />
+      ))}
+    </span>
+  );
+}
 
 /** What each feature chapter's floating card shows; `step` advances its small animation. */
 export default function FeatureFloatingCardContent({ slug, step }) {

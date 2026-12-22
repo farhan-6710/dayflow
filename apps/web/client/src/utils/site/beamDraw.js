@@ -1,8 +1,8 @@
-import { pointOf } from "@/utils/site/beamGrid";
+import { pixelOf } from "@/utils/site/beamGrid";
 
-export function draw(ctx, beam, grid, config, rgb) {
+export function drawBeam(ctx, beam, grid, config, rgb) {
   if (beam.state === "waiting" || !beam.path.length) return;
-  const last = pointOf(grid, beam.path[beam.path.length - 1]);
+  const last = pixelOf(grid, beam.path[beam.path.length - 1]);
   const head = { x: last.x + beam.dir.dc * beam.progress, y: last.y + beam.dir.dr * beam.progress };
   const peak = config.opacity * beam.fade;
   const alphaAt = (distance) => peak * Math.max(0, 1 - distance / beam.trail) ** 1.4;
@@ -11,7 +11,7 @@ export function draw(ctx, beam, grid, config, rgb) {
   let from = head;
   let distance = 0;
   for (let index = beam.path.length - 1; index >= 0 && distance < beam.trail; index -= 1) {
-    const to = pointOf(grid, beam.path[index]);
+    const to = pixelOf(grid, beam.path[index]);
     const length = Math.abs(to.x - from.x) + Math.abs(to.y - from.y);
     const reach = Math.min(length, beam.trail - distance);
     if (reach > 0) {

@@ -10,6 +10,7 @@ import 'package:dayflow/widgets/forms/form_sheet.dart';
 import 'package:dayflow/widgets/menus/app_row_menu.dart';
 import 'package:dayflow/widgets/toast/app_toast.dart';
 import 'package:dayflow/widgets/toast/save_with_toast.dart';
+import 'package:dayflow/widgets/title_and_note.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One link: tap opens it outside the app; the menu edits or deletes it.
@@ -46,7 +47,6 @@ class ReferenceLinkRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
     return SavingRow(
       id: link.id,
       child: InkWell(
@@ -56,27 +56,12 @@ class ReferenceLinkRow extends StatelessWidget {
           child: Row(
             spacing: AppSpace.md,
             children: [
-              Icon(Icons.link_rounded, color: palette.brandText),
+              Icon(Icons.link_rounded, color: context.palette.brandText),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      link.displayName,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.body.copyWith(
-                        color: palette.foreground,
-                      ),
-                    ),
-                    if (link.label.isNotEmpty)
-                      Text(
-                        link.url,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.caption.copyWith(
-                          color: palette.mutedForeground,
-                        ),
-                      ),
-                  ],
+                child: TitleAndNote(
+                  title: link.displayName,
+                  note: link.label.isEmpty ? null : link.url,
+                  noteStyle: AppTextStyles.caption,
                 ),
               ),
               AppRowMenu(

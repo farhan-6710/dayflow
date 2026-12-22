@@ -52,6 +52,17 @@ class AssistantScreen extends StatelessWidget {
       chat.ask(question, whereAmI());
     }
 
+    final conversation = ListenableBuilder(
+      listenable: chat,
+      builder: (context, _) => chat.messages.isEmpty
+          ? AssistantWelcome(name: name, onAsk: ask)
+          : AssistantMessages(
+              chat: chat,
+              onRetry: () => chat.retry(whereAmI()),
+              onLink: (link) => openAssistantLink(context, link, openTab),
+            ),
+    );
+
     // The drawing sits behind the whole screen, at its bottom: the keyboard
     // covers it instead of pushing it up with the chat
     return ColoredBox(
@@ -64,19 +75,7 @@ class AssistantScreen extends StatelessWidget {
             body: Column(
               children: [
                 AssistantHeader(chat: chat),
-                Expanded(
-                  child: ListenableBuilder(
-                    listenable: chat,
-                    builder: (context, _) => chat.messages.isEmpty
-                        ? AssistantWelcome(name: name, onAsk: ask)
-                        : AssistantMessages(
-                            chat: chat,
-                            onRetry: () => chat.retry(whereAmI()),
-                            onLink: (link) =>
-                                openAssistantLink(context, link, openTab),
-                          ),
-                  ),
-                ),
+                Expanded(child: conversation),
                 AssistantComposer(chat: chat, onSend: ask),
               ],
             ),

@@ -1,11 +1,10 @@
-import { useRef } from "react";
-import { AnimatePresence, useInView, useReducedMotion } from "framer-motion";
+import { useRef, useEffect, useState } from "react";
+import { AnimatePresence, useInView, useReducedMotion, m } from "framer-motion";
 import { BellRing, CheckCircle2, Video } from "lucide-react";
 
 import HeroNotificationRow from "@/components/site/previews/HeroNotificationRow";
-import HeroFloatingCard from "@/components/site/previews/HeroFloatingCard";
 import HeroTimeTracker from "@/components/site/previews/HeroTimeTracker";
-import { useLiveCounter } from "@/hooks/site/useLiveCounter";
+import { PREVIEW_EASE } from "@/constants/site/previewMotion";
 
 /** The floating cards arrive after the window has risen in. */
 const ENTER_DELAY = 1.1;
@@ -23,6 +22,30 @@ const NOTICES = [
   { icon: CheckCircle2, title: "Homepage copy is done", meta: "Task · Brand refresh" },
   { icon: Video, title: "Atlas Coffee raised a meeting", meta: "Client portal · Fri" },
 ];
+
+function HeroFloatingCard({ children, className, delay }) {
+  return (
+    <m.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, ease: PREVIEW_EASE, delay }}
+      className={className}
+    >
+      {children}
+    </m.div>
+  );
+}
+
+/** Ticks while on screen and motion is allowed; held still otherwise. */
+function useLiveCounter(stepMs, active) {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (!active) return;
+    const id = window.setInterval(() => setCount((value) => value + 1), stepMs);
+    return () => window.clearInterval(id);
+  }, [active, stepMs]);
+  return count;
+}
 
 /**
  * Two preview cards straddling the hero window's edges on wide screens: a time tracker ticking on the left

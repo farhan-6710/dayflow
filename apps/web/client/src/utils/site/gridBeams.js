@@ -1,6 +1,6 @@
-import { makeGrid } from "@/utils/site/beamGrid";
-import { draw, toRgb } from "@/utils/site/beamDraw";
-import { advance, waiting } from "@/utils/site/beamMotion";
+import { createGrid } from "@/utils/site/beamGrid";
+import { drawBeam, toRgb } from "@/utils/site/beamDraw";
+import { moveBeam, createWaitingBeam } from "@/utils/site/beamMotion";
 
 /** Longest frame step, so a background tab coming back doesn't teleport the beams. */
 const MAX_FRAME_MS = 50;
@@ -14,8 +14,8 @@ export function startGridBeams(canvas, config) {
   if (!ctx) return () => undefined;
 
   const rgb = toRgb(ctx, getComputedStyle(canvas).getPropertyValue("--chart-1").trim());
-  let grid = makeGrid(1, 1, config);
-  let beams = Array.from({ length: config.count }, () => waiting(config, true));
+  let grid = createGrid(1, 1, config);
+  let beams = Array.from({ length: config.count }, () => createWaitingBeam(config, true));
   let frame = 0;
   let last = 0;
   let visible = true;
@@ -26,21 +26,21 @@ export function startGridBeams(canvas, config) {
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    grid = makeGrid(width, height, config);
+    grid = createGrid(width, height, config);
     // Beams on the old grid may sit outside the new one: start them again.
-    beams = beams.map(() => waiting(config, true));
+    beams = beams.map(() => createWaitingBeam(config, true));
   };
 
   const tick = (time) => {
     const ms = last ? Math.min(time - last, MAX_FRAME_MS) : 0;
     last = time;
-    beams = beams.map((beam) => advance(beam, grid, config, ms));
+    beams = beams.map((beam) => moveBeam(beam, grid, config, ms));
     ctx.clearRect(0, 0, grid.width, grid.height);
     ctx.lineWidth = config.lineWidth;
     ctx.lineCap = "round";
     ctx.shadowBlur = config.glow;
     ctx.shadowColor = `rgba(${rgb}, 0.9)`;
-    beams.forEach((beam) => draw(ctx, beam, grid, config, rgb));
+    beams.forEach((beam) => drawBeam(ctx, beam, grid, config, rgb));
     frame = visible ? requestAnimationFrame(tick) : 0;
   };
 

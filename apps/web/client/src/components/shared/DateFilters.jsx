@@ -8,7 +8,7 @@ import FadeIn from "@/components/shared/FadeIn";
 import { DATE_FILTER_PERIODS } from "@/constants/shared/dateFilters";
 import { useMediaQuery } from "@/hooks/shared/useMediaQuery";
 import { cn } from "@/lib/utils";
-import { formatDateFilterLabel } from "@/utils/shared/dateFiltersUtils";
+import { formatDateFilterLabel } from "@/utils/shared/dateFilters";
 
 const ALL = "all";
 const PERIOD_OPTIONS = [

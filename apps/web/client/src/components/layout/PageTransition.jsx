@@ -4,7 +4,7 @@ import { m } from "framer-motion";
 import AnimatedLogo from "@/components/layout/AnimatedLogo";
 import { PAGE_TRANSITION_ANIMATION as ANIM } from "@/constants/layout/pageTransition";
 import { usePageTransition } from "@/hooks/layout/usePageTransition";
-import { holdEntrances, releaseEntrances } from "@/lib/entranceMotion";
+import { pauseEntrances, resumeEntrances } from "@/lib/entranceMotion";
 
 /** Must sit inside `UnsavedChangesProvider`. Two shutters close over the page, then open around the logo mark and a line once the route has changed. */
 export default function PageTransition() {
@@ -16,7 +16,7 @@ export default function PageTransition() {
   useEffect(() => {
     if (isNavigating) {
       // The next page mounts behind the shutters; its entrances wait until they open.
-      holdEntrances();
+      pauseEntrances();
       // eslint-disable-next-line react-hooks/set-state-in-effect -- restart the sequence
       setIsFinished(false);
       setOpenShutters(false);
@@ -26,7 +26,7 @@ export default function PageTransition() {
       return;
     }
     const shutterTimer = window.setTimeout(() => setOpenShutters(true), ANIM.SHUTTER_OPEN_DELAY_MS);
-    const releaseTimer = window.setTimeout(releaseEntrances, ANIM.RELEASE_ENTRANCES_DELAY_MS);
+    const releaseTimer = window.setTimeout(resumeEntrances, ANIM.RELEASE_ENTRANCES_DELAY_MS);
     const cleanupTimer = window.setTimeout(() => setIsFinished(true), ANIM.CLEANUP_DELAY_MS);
     return () => {
       window.clearTimeout(shutterTimer);
@@ -36,7 +36,7 @@ export default function PageTransition() {
   }, [isNavigating, isFinished]);
 
   // Never leave entrances held if the page frame unmounts mid-transition.
-  useEffect(() => releaseEntrances, []);
+  useEffect(() => resumeEntrances, []);
 
   if (isFinished && !isNavigating) {
     return null;

@@ -11,6 +11,7 @@ import 'package:dayflow/widgets/forms/form_sheet.dart';
 import 'package:dayflow/widgets/menus/app_row_menu.dart';
 import 'package:dayflow/widgets/soft_chip.dart';
 import 'package:dayflow/widgets/toast/save_with_toast.dart';
+import 'package:dayflow/widgets/title_and_note.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One todo: checkbox, title and details, the row menu and the drag handle.
@@ -54,7 +55,6 @@ class TodoRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
     final dragIndex = this.dragIndex;
     return SavingRow(
       id: todo.id,
@@ -62,28 +62,17 @@ class TodoRow extends StatelessWidget {
         children: [
           Checkbox(value: todo.isDone, onChanged: (_) => _tick(context)),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  todo.title,
-                  style: AppTextStyles.body.copyWith(
-                    color: todo.isDone
-                        ? palette.mutedForeground
-                        : palette.foreground,
-                    decoration: todo.isDone ? TextDecoration.lineThrough : null,
-                  ),
-                ),
-                if (todo.details.isNotEmpty)
-                  Text(
-                    todo.details,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.caption.copyWith(
-                      color: palette.mutedForeground,
-                    ),
-                  ),
-              ],
+            child: TitleAndNote(
+              title: todo.title,
+              titleLines: null,
+              titleStyle: todo.isDone
+                  ? AppTextStyles.body.copyWith(
+                      color: context.palette.mutedForeground,
+                      decoration: TextDecoration.lineThrough,
+                    )
+                  : AppTextStyles.body,
+              note: todo.details,
+              noteStyle: AppTextStyles.caption,
             ),
           ),
           // Its place, because the list is in the order you drag it

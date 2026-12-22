@@ -3,6 +3,6 @@ export function matchesTableSearch(
   query,
   fields,
 ) {
-  const needle = query.trim().toLowerCase();
-  return !needle || fields.some((field) => (field ?? "").toLowerCase().includes(needle));
+  const searchText = query.trim().toLowerCase();
+  return !searchText || fields.some((field) => (field ?? "").toLowerCase().includes(searchText));
 }

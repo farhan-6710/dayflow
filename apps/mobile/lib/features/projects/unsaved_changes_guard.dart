@@ -6,11 +6,11 @@ import 'package:material_ui/material_ui.dart';
 class UnsavedChangesGuard extends StatelessWidget {
   const UnsavedChangesGuard({
     super.key,
-    required this.isDirty,
+    required this.hasUnsavedChanges,
     required this.child,
   });
 
-  final bool isDirty;
+  final bool hasUnsavedChanges;
   final Widget child;
 
   Future<void> _confirmLeave(BuildContext context) async {
@@ -26,7 +26,7 @@ class UnsavedChangesGuard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: !isDirty,
+      canPop: !hasUnsavedChanges,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _confirmLeave(context);
       },

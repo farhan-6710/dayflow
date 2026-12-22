@@ -4,9 +4,14 @@ import NotificationList from "@/components/notifications/NotificationList";
 import ErrorBanner from "@/components/shared/ErrorBanner";
 import PageHeader from "@/components/shared/PageHeader";
 import TableSkeleton from "@/components/shared/TableSkeleton";
-import { NOTIFICATION_SKELETON_CELLS } from "@/constants/notifications/notificationSkeleton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchUnreadNotifications } from "@/services/notifications/notificationsService";
+
+/** Placeholder text shaped like one notification, for the loading skeleton. */
+const NOTIFICATION_SKELETON_CELLS = [
+  ["A notification title", "A short message about what happened", "2 hours ago"],
+  "Mark read",
+];
 
 // Unread notifications
 export default function NotificationsPage() {

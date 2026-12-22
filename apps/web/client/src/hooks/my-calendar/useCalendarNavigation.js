@@ -20,7 +20,7 @@ export function useCalendarNavigation() {
   const view = CALENDAR_VIEWS.find((item) => item.value === viewParam)?.value ?? "month";
   const selectedDate = useMemo(() => parseDateValue(dateParam) ?? new Date(), [dateParam]);
   // What the month and week views show. Paging moves this without changing the selected day.
-  const [cursorDate, setCursorDate] = useState(selectedDate);
+  const [shownDate, setShownDate] = useState(selectedDate);
 
   function updateParams(date, nextView) {
     setSearchParams({ [DATE_PARAM]: serializeDateValue(date), [VIEW_PARAM]: nextView }, { replace: true });
@@ -28,31 +28,31 @@ export function useCalendarNavigation() {
 
   function selectDate(date) {
     updateParams(date, view);
-    setCursorDate(date);
+    setShownDate(date);
   }
 
   function setView(nextView) {
     updateParams(selectedDate, nextView);
-    setCursorDate(selectedDate);
+    setShownDate(selectedDate);
   }
 
   function step(direction) {
     if (view === "day") {
       selectDate(addDays(selectedDate, direction));
     } else {
-      setCursorDate(view === "month" ? addMonths(cursorDate, direction) : addWeeks(cursorDate, direction));
+      setShownDate(view === "month" ? addMonths(shownDate, direction) : addWeeks(shownDate, direction));
     }
   }
 
   const today = new Date();
   const titles = {
-    month: format(cursorDate, "MMMM yyyy"),
-    week: formatWeekTitle(cursorDate),
+    month: format(shownDate, "MMMM yyyy"),
+    week: formatWeekTitle(shownDate),
     day: format(selectedDate, "EEEE, d MMMM yyyy"),
   };
   const showsToday = {
-    month: isSameMonth(cursorDate, today),
-    week: isSameWeek(cursorDate, today),
+    month: isSameMonth(shownDate, today),
+    week: isSameWeek(shownDate, today),
     day: isSameDay(selectedDate, today),
   };
 
@@ -60,7 +60,7 @@ export function useCalendarNavigation() {
     view,
     setView,
     title: titles[view],
-    cursorDate,
+    shownDate,
     goPrevious: () => step(-1),
     goNext: () => step(1),
     // Left out when today is already on screen
