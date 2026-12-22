@@ -22,9 +22,9 @@ class ReminderMenu extends StatelessWidget {
         await reminders.load();
       },
       done: 'Reminder deleted',
-      busy: 'Deleting reminder',
+      savingText: 'Deleting reminder',
       item: reminder.title,
-      busyId: reminder.id,
+      savingRowId: reminder.id,
     );
   }
 

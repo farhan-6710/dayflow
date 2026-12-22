@@ -1,5 +1,5 @@
-import 'package:dayflow/app/app_opener.dart';
-import 'package:dayflow/app/app_shell.dart';
+import 'package:dayflow/app/opening_animation.dart';
+import 'package:dayflow/app/workspace_layout.dart';
 import 'package:dayflow/app/system_bars.dart';
 import 'package:dayflow/constants/brand_manifest.dart';
 import 'package:dayflow/data/app_data.dart';
@@ -90,7 +90,7 @@ class _DayFlowAppState extends State<DayFlowApp> {
 
   Widget _home() {
     if (_userId == null) return const SignInScreen();
-    if (portal.value == AppPortal.workspace) return const AppShell();
+    if (portal.value == AppPortal.workspace) return const WorkspaceLayout();
     // A new key starts again when another person signs in
     return PortalGate(key: ValueKey(_userId));
   }
@@ -110,7 +110,7 @@ class _DayFlowAppState extends State<DayFlowApp> {
           darkTheme: AppTheme.dark,
           themeMode: theme.value,
           builder: (context, child) => SystemBars(
-            child: AppOpener(child: child ?? const SizedBox.shrink()),
+            child: OpeningAnimation(child: child ?? const SizedBox.shrink()),
           ),
           home: _home(),
         ),

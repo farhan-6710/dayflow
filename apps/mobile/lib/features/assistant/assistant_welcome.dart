@@ -1,5 +1,5 @@
 import 'package:dayflow/constants/brand_manifest.dart';
-import 'package:dayflow/features/assistant/assistant_mark.dart';
+import 'package:dayflow/features/assistant/assistant_logo.dart';
 import 'package:dayflow/features/assistant/assistant_suggestion.dart';
 import 'package:dayflow/features/assistant/staggered_in.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
@@ -72,7 +72,7 @@ class _AssistantWelcomeState extends State<AssistantWelcome>
                 borderRadius: BorderRadius.circular(22),
                 border: Border.all(color: palette.border),
               ),
-              child: AssistantMark(size: 42, color: palette.brandText),
+              child: AssistantLogo(size: 42, color: palette.brandText),
             ),
           ),
         ),

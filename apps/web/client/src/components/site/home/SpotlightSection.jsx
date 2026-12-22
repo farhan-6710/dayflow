@@ -1,5 +1,5 @@
 import { SITE_FEATURES_PATH } from "@/constants/routes/siteRoutes";
-import TodayAgenda from "@/components/site/faux/TodayAgenda";
+import TodayAgenda from "@/components/site/previews/TodayAgenda";
 import BrandSeal from "@/components/site/home/BrandSeal";
 import SpotlightBadge from "@/components/site/home/SpotlightBadge";
 import SpotlightStats from "@/components/site/home/SpotlightStats";

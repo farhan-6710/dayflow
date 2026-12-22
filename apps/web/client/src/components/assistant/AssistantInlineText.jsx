@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { Link } from "react-router";
 
-import AssistantWords from "@/components/assistant/AssistantWords";
+import AssistantTypingText from "@/components/assistant/AssistantTypingText";
 
 // Finds `[label](/path)` and `**bold**`
 const MARKED_TEXT = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
@@ -26,7 +26,7 @@ export default function AssistantInlineText({ text, onNavigate }) {
 
         return (
           <Fragment key={match.index}>
-            <AssistantWords text={text.slice(plainStart, match.index)} />
+            <AssistantTypingText text={text.slice(plainStart, match.index)} />
             {bold && <strong className="inline-block animate-stream-word font-semibold">{bold}</strong>}
             {!bold && isAppLink && (
               <Link
@@ -37,11 +37,11 @@ export default function AssistantInlineText({ text, onNavigate }) {
                 {label}
               </Link>
             )}
-            {!bold && !isAppLink && <AssistantWords text={label} />}
+            {!bold && !isAppLink && <AssistantTypingText text={label} />}
           </Fragment>
         );
       })}
-      <AssistantWords key={`rest-${restStart}`} text={text.slice(restStart)} />
+      <AssistantTypingText key={`rest-${restStart}`} text={text.slice(restStart)} />
     </>
   );
 }

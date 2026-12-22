@@ -9,6 +9,7 @@ For every change, in every app. When two options work, take the simpler one.
 - No extra layers: no repositories, base classes, factories, wrappers or generic CRUD hooks.
 - Follow the pattern that is already there. Same problem, same solution, everywhere.
 - One function does one job. Return early instead of nesting.
+- **Name things after what the user sees or does,** not how the code works inside: `Sidebar`, `HeaderSearch`, `useWarnBeforeLeaving`, `hasUnsavedChanges`. No `registry`, `shell`, `dirty` or `faux`. The same thing has the same name on web and mobile.
 - Files stay under 120 lines (not `components/ui/`, generated files and test data).
 - Delete unused code, files and images at once. Git keeps the history.
 

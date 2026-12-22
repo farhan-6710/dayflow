@@ -2,11 +2,11 @@ import { format } from "date-fns";
 import { Pencil, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { useUserDisplay } from "@/hooks/auth/useUserDisplay";
+import { useSignedInUser } from "@/hooks/auth/useSignedInUser";
 
 // Every note is from the signed-in freelancer
 export default function ClientChatMessageRow({ message, onEdit, onDelete }) {
-  const { displayName } = useUserDisplay();
+  const { displayName } = useSignedInUser();
 
   return (
     <li className="flex justify-end">

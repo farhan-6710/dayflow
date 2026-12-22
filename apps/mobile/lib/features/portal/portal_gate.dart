@@ -1,7 +1,7 @@
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/portal/not_a_client.dart';
-import 'package:dayflow/features/portal/portal_shell.dart';
+import 'package:dayflow/features/portal/portal_layout.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/load_view.dart';
 import 'package:material_ui/material_ui.dart';
@@ -42,7 +42,7 @@ class _PortalGateState extends State<PortalGate> {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: _isClient,
     builder: (context, _) => switch (_isClient.data) {
-      true => const PortalShell(),
+      true => const PortalLayout(),
       false => NotAClient(isClient: _isClient),
       // Loading, or the check failed, which says nothing about access
       null => Scaffold(

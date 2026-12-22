@@ -1,4 +1,4 @@
-import SlidingMark from "@/components/shared/SlidingMark";
+import SlidingTabIndicator from "@/components/shared/SlidingTabIndicator";
 import { TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SITE_SCREEN_ORDER, SITE_SCREENS } from "@/constants/site/siteScreens";
 
@@ -17,7 +17,7 @@ export default function HeroScreenTabs({ active }) {
           className="group/tab isolate flex-none rounded-full px-4 py-2 text-sm font-normal text-muted-foreground transition-colors duration-250 focus-visible:border-transparent focus-visible:ring-0 focus-visible:outline-none data-[state=active]:bg-transparent data-[state=active]:text-foreground dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-transparent"
         >
           {active === id && (
-            <SlidingMark
+            <SlidingTabIndicator
               id="hero-screen"
               radius={999}
               className="border border-border bg-background shadow-sm transition-colors group-focus-visible/tab:border-foreground/25"

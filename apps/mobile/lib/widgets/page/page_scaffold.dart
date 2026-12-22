@@ -1,7 +1,7 @@
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/page/page_top_bar.dart';
-import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:dayflow/widgets/tabs/tab_fade_in.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One page: a fixed top bar, an optional banner, then the content. On the
@@ -76,7 +76,7 @@ class _PageScaffoldState extends State<PageScaffold> {
               side,
               AppSpace.xxl,
             ),
-            child: TabReveal(
+            child: TabFadeIn(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: widget.children,
@@ -112,7 +112,7 @@ class _PageScaffoldState extends State<PageScaffold> {
         ),
       ],
     );
-    // The main pages sit in the Scaffold of the app shell
+    // The main pages sit in the Scaffold of the workspace
     return widget.title == null ? page : Scaffold(body: page);
   }
 }

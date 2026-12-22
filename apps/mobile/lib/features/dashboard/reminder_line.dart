@@ -5,7 +5,7 @@ import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/widgets/busy_area.dart';
+import 'package:dayflow/widgets/saving_row.dart';
 import 'package:dayflow/widgets/soft_chip.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,7 +20,7 @@ class ReminderLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     final isComing = reminder.firstAlerts(now).isNotEmpty;
-    return BusyArea(
+    return SavingRow(
       id: reminder.id,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(

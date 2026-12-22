@@ -1,8 +1,8 @@
 import { Calendar, CalendarCheck, CircleCheck, ListTodo } from "lucide-react";
 
 import IconTile from "@/components/shared/IconTile";
-import Phantom from "@/components/shared/Phantom";
-import Reveal from "@/components/shared/Reveal";
+import LoadingSkeleton from "@/components/shared/LoadingSkeleton";
+import FadeIn from "@/components/shared/FadeIn";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 import { isActivityOpen } from "@/utils/client-activities/isActivityOpen";
@@ -23,18 +23,18 @@ export default function ActivitySummaryStats({ activities }) {
   ];
 
   return (
-    <Phantom loading={!activities}>
+    <LoadingSkeleton loading={!activities}>
       <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {items.map(({ id, label, value, icon, tone }) => (
-          <Reveal key={id} className={cn(panelClassName, "flex min-w-0 items-center gap-3 p-3 sm:p-4")}>
+          <FadeIn key={id} className={cn(panelClassName, "flex min-w-0 items-center gap-3 p-3 sm:p-4")}>
             <IconTile icon={icon} tone={tone} className="hidden size-11 sm:flex" />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <p className="truncate text-sm text-muted-foreground">{label}</p>
               <p className="min-w-10 text-2xl leading-tight tabular-nums">{value}</p>
             </div>
-          </Reveal>
+          </FadeIn>
         ))}
       </div>
-    </Phantom>
+    </LoadingSkeleton>
   );
 }

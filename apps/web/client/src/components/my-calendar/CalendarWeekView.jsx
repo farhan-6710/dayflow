@@ -2,9 +2,9 @@ import { useEffect, useRef } from "react";
 import { format, isSameDay, isToday } from "date-fns";
 
 import TimelineColumn from "@/components/my-calendar/TimelineColumn";
-import TimelineGutter from "@/components/my-calendar/TimelineGutter";
+import TimelineHourLabels from "@/components/my-calendar/TimelineHourLabels";
 import TimelineHourLines from "@/components/my-calendar/TimelineHourLines";
-import UntimedChip from "@/components/my-calendar/UntimedChip";
+import NoTimeItem from "@/components/my-calendar/NoTimeItem";
 import {
   TIMELINE_EDGE_PAD_PX,
   TIMELINE_HEIGHT_PX,
@@ -15,7 +15,7 @@ import {
 import { cn } from "@/lib/utils";
 import { serializeDateValue } from "@/utils/shared/dateValue";
 import { buildWeekDays } from "@/utils/my-calendar/calendarGrid";
-import { untimedItems } from "@/utils/my-calendar/calendarTimeline";
+import { itemsWithoutTime } from "@/utils/my-calendar/calendarTimeline";
 
 const COLUMNS = "grid-cols-[3.5rem_repeat(7,minmax(0,1fr))] sm:grid-cols-[4rem_repeat(7,minmax(0,1fr))]";
 
@@ -24,7 +24,7 @@ export default function CalendarWeekView({ cursor, selectedDate, itemsByDate, on
   const scrollerRef = useRef(null);
   const days = buildWeekDays(cursor);
   const itemsFor = (day) => itemsByDate.get(serializeDateValue(day)) ?? [];
-  const hasUntimed = days.some((day) => untimedItems(itemsFor(day)).length > 0);
+  const hasItemsWithoutTime = days.some((day) => itemsWithoutTime(itemsFor(day)).length > 0);
 
   // Start at the working hours instead of midnight
   useEffect(() => {
@@ -62,13 +62,13 @@ export default function CalendarWeekView({ cursor, selectedDate, itemsByDate, on
               );
             })}
           </div>
-          {hasUntimed && (
+          {hasItemsWithoutTime && (
             <div className={cn("grid border-t border-border py-1", COLUMNS)}>
               <div className="sticky left-0 bg-card pr-2 text-right text-[10px] text-muted-foreground sm:text-xs">No time</div>
               {days.map((day) => (
                 <div key={day.toISOString()} className="grid min-w-0 content-start gap-0.5 px-0.5">
-                  {untimedItems(itemsFor(day)).map((item) => (
-                    <UntimedChip key={item.key} item={item} onOpen={onOpenItem} />
+                  {itemsWithoutTime(itemsFor(day)).map((item) => (
+                    <NoTimeItem key={item.key} item={item} onOpen={onOpenItem} />
                   ))}
                 </div>
               ))}
@@ -76,7 +76,7 @@ export default function CalendarWeekView({ cursor, selectedDate, itemsByDate, on
           )}
         </div>
         <div className="flex" style={{ height: TIMELINE_HEIGHT_PX + TIMELINE_EDGE_PAD_PX * 2 }}>
-          <TimelineGutter />
+          <TimelineHourLabels />
           <div
             className="relative grid flex-1 grid-cols-7"
             style={{ marginTop: TIMELINE_EDGE_PAD_PX, marginBottom: TIMELINE_EDGE_PAD_PX, height: TIMELINE_HEIGHT_PX }}

@@ -8,8 +8,8 @@ import TodoFormDialog from "@/components/dashboard/TodoFormDialog";
 import TodoListItems from "@/components/dashboard/TodoListItems";
 import ErrorBanner from "@/components/shared/ErrorBanner";
 import PanelHeading from "@/components/shared/PanelHeading";
-import Phantom from "@/components/shared/Phantom";
-import Reveal from "@/components/shared/Reveal";
+import LoadingSkeleton from "@/components/shared/LoadingSkeleton";
+import FadeIn from "@/components/shared/FadeIn";
 import TableSkeleton from "@/components/shared/TableSkeleton";
 import { Button } from "@/components/ui/button";
 import { panelClassName } from "@/constants/shared/layoutStyles";
@@ -36,8 +36,8 @@ export default function DashboardTodoList() {
   };
 
   return (
-    <Phantom loading={todos.isPending}>
-      <Reveal as="section" className={cn(panelClassName, "flex h-full min-w-0 flex-col p-4 sm:p-5")}>
+    <LoadingSkeleton loading={todos.isPending}>
+      <FadeIn as="section" className={cn(panelClassName, "flex h-full min-w-0 flex-col p-4 sm:p-5")}>
         <PanelHeading
           icon={CircleCheck}
           title="Todo list"
@@ -70,7 +70,7 @@ export default function DashboardTodoList() {
         <AnimatePresence>
           {deleting && <DeleteTodoDialog key={deleting.id} todo={deleting} onClose={() => setDeleting(null)} />}
         </AnimatePresence>
-      </Reveal>
-    </Phantom>
+      </FadeIn>
+    </LoadingSkeleton>
   );
 }

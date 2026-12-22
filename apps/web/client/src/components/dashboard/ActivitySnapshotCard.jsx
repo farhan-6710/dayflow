@@ -3,8 +3,8 @@ import { Activity } from "lucide-react";
 
 import PanelHeading from "@/components/shared/PanelHeading";
 import PanelLink from "@/components/shared/PanelLink";
-import Phantom from "@/components/shared/Phantom";
-import Reveal from "@/components/shared/Reveal";
+import LoadingSkeleton from "@/components/shared/LoadingSkeleton";
+import FadeIn from "@/components/shared/FadeIn";
 import { WORKSPACE_CLIENTS_MANAGEMENT_PATH } from "@/constants/routes/workspaceRoutes";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -25,8 +25,8 @@ export default function ActivitySnapshotCard() {
   ];
 
   return (
-    <Phantom loading={counts.isPending}>
-      <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+    <LoadingSkeleton loading={counts.isPending}>
+      <FadeIn as="section" className={cn(panelClassName, "min-w-0 p-5")}>
         <PanelHeading
           icon={Activity}
           title="Activity snapshot"
@@ -45,7 +45,7 @@ export default function ActivitySnapshotCard() {
             ))}
           </dl>
         )}
-      </Reveal>
-    </Phantom>
+      </FadeIn>
+    </LoadingSkeleton>
   );
 }

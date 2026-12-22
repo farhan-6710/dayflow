@@ -1,5 +1,5 @@
 import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/widgets/page/banner_art.dart';
+import 'package:dayflow/widgets/page/banner_waves.dart';
 import 'package:dayflow/widgets/page/top_bar_content.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -54,7 +54,10 @@ class PageTopBar extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           // One more pixel, so no gap shows above the banner
-          Positioned.fill(bottom: -2, child: BannerArt(isVisible: isOnBanner)),
+          Positioned.fill(
+            bottom: -2,
+            child: BannerWaves(isVisible: isOnBanner),
+          ),
           SafeArea(
             bottom: false,
             child: TopBarContent(

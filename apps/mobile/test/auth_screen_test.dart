@@ -1,5 +1,5 @@
-import 'package:dayflow/app/app_opener.dart';
-import 'package:dayflow/app/opener_mark.dart';
+import 'package:dayflow/app/opening_animation.dart';
+import 'package:dayflow/app/animated_logo.dart';
 import 'package:dayflow/theme/app_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,14 +10,14 @@ import 'helpers.dart';
 void main() {
   setUpAll(loadFonts);
 
-  testWidgets('the opener covers the app, opens, and goes away', (
+  testWidgets('the opening animation covers the app, opens, and goes away', (
     tester,
   ) async {
     await tester.runAsync(() async {
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.light,
-          home: const AppOpener(child: Text('App')),
+          home: const OpeningAnimation(child: Text('App')),
         ),
       );
       // The logo is read from the disk, so wait for real until it is there
@@ -25,20 +25,20 @@ void main() {
         tester
             .widget<Image>(
               find.descendant(
-                of: find.byType(OpenerMark),
+                of: find.byType(AnimatedLogo),
                 matching: find.byType(Image),
               ),
             )
             .image,
-        tester.element(find.byType(OpenerMark)),
+        tester.element(find.byType(AnimatedLogo)),
       );
     });
     await tester.pump();
-    expect(find.byType(OpenerMark), findsOneWidget);
+    expect(find.byType(AnimatedLogo), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 900));
-    expect(find.byType(OpenerMark), findsOneWidget);
+    expect(find.byType(AnimatedLogo), findsOneWidget);
     await tester.pumpAndSettle();
-    expect(find.byType(OpenerMark), findsNothing);
+    expect(find.byType(AnimatedLogo), findsNothing);
     expect(find.text('App'), findsOneWidget);
   });
 

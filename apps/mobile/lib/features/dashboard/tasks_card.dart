@@ -8,7 +8,7 @@ import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/cards/section_card.dart';
 import 'package:dayflow/widgets/cards/section_empty.dart';
 import 'package:dayflow/widgets/forms/form_sheet.dart';
-import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:dayflow/widgets/tabs/tab_fade_in.dart';
 import 'package:dayflow/widgets/tabs/underline_tabs.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -85,7 +85,7 @@ class _TasksCardState extends State<TasksCard> {
           selected: _tab,
           onSelect: (tab) => setState(() => _tab = tab),
         ),
-        TabReveal(
+        TabFadeIn(
           tab: _tab,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

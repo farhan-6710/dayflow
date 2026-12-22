@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 
 import IconTile from "@/components/shared/IconTile";
-import Reveal from "@/components/shared/Reveal";
+import FadeIn from "@/components/shared/FadeIn";
 import StatCardTrend from "@/components/shared/StatCardTrend";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 /** Label and icon on top, then the value with its caption on one row, then the trend. */
 export default function StatCard({ card }) {
   return (
-    <Reveal className="h-full min-w-0">
+    <FadeIn className="h-full min-w-0">
       <article
         className={cn(
           panelClassName,
@@ -45,6 +45,6 @@ export default function StatCard({ card }) {
           </div>
         )}
       </article>
-    </Reveal>
+    </FadeIn>
   );
 }

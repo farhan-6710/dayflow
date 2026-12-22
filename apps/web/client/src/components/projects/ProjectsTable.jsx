@@ -4,7 +4,7 @@ import { Folder, Plus } from "lucide-react";
 
 import ProjectsTableRow from "@/components/projects/ProjectsTableRow";
 import ProjectsTableToolbar from "@/components/projects/ProjectsTableToolbar";
-import DirectoryTable from "@/components/shared/DirectoryTable";
+import DataTable from "@/components/shared/DataTable";
 import PanelHeading from "@/components/shared/PanelHeading";
 import SortableList from "@/components/shared/SortableList";
 import TablePagination from "@/components/shared/TablePagination";
@@ -13,7 +13,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePagination } from "@/hooks/shared/usePagination";
 import { reorderProjects } from "@/services/projects/projectsService";
 import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
-import { matchesListingSearch } from "@/utils/shared/listingSearch";
+import { matchesTableSearch } from "@/utils/shared/tableSearch";
 import { reorderItems } from "@/utils/shared/reorderItems";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -46,12 +46,12 @@ export default function ProjectsTable({ projects, isLoading, onCreate, onEdit, o
   const filteredProjects = filterByActiveStatus(projects, status)
     .filter((project) => type !== "client" || project.project_for)
     .filter((project) => type !== "personal" || !project.project_for)
-    .filter((project) => matchesListingSearch(search, [project.name, project.project_for_label]));
+    .filter((project) => matchesTableSearch(search, [project.name, project.project_for_label]));
   const isFiltered = status !== "all" || type !== "all" || search.trim() !== "";
   const pagination = usePagination(filteredProjects, `${status}|${type}|${search}`);
 
   return (
-    <DirectoryTable
+    <DataTable
       title={
         <>
           <PanelHeading icon={Folder} title="Your projects" />
@@ -98,6 +98,6 @@ export default function ProjectsTable({ projects, isLoading, onCreate, onEdit, o
           />
         ))}
       </SortableList>
-    </DirectoryTable>
+    </DataTable>
   );
 }

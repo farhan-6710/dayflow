@@ -5,7 +5,7 @@ import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/safe_link.dart';
-import 'package:dayflow/widgets/busy_area.dart';
+import 'package:dayflow/widgets/saving_row.dart';
 import 'package:dayflow/widgets/status_chip.dart';
 import 'package:dayflow/widgets/toast/app_toast.dart';
 import 'package:material_ui/material_ui.dart';
@@ -47,7 +47,7 @@ class ActivityRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     final joinLink = _joinLink;
-    return BusyArea(
+    return SavingRow(
       id: activity.id,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(

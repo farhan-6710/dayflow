@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { SITE_FEATURES_PATH } from "@/constants/routes/siteRoutes";
 import FeatureChapter from "@/components/site/home/FeatureChapter";
-import SlidingMark from "@/components/shared/SlidingMark";
+import SlidingTabIndicator from "@/components/shared/SlidingTabIndicator";
 import AccentTitle from "@/components/site/section/AccentTitle";
 import SiteLinkButton from "@/components/site/section/SiteLinkButton";
 import { FEATURE_CHAPTERS, FEATURES_BLOCK } from "@/constants/site/featuresContent";
@@ -58,7 +58,7 @@ export default function FeaturesScroll({ showCta = true }) {
                   active === index ? "text-foreground" : "text-muted-foreground hover:bg-card/70 hover:text-foreground",
                 )}
               >
-                {active === index && <SlidingMark id="feature" radius={16} className="bg-card shadow-sm" />}
+                {active === index && <SlidingTabIndicator id="feature" radius={16} className="bg-card shadow-sm" />}
                 <span className={cn("font-heading text-sm tabular-nums transition-colors", active === index ? "text-chart-1" : "opacity-50")}>
                   {String(index + 1).padStart(2, "0")}
                 </span>

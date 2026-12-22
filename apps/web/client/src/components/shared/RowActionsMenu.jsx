@@ -7,13 +7,13 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { stopDirectoryRowNav } from "@/utils/shared/directoryTableRow";
+import { stopRowClick } from "@/utils/shared/stopRowClick";
 
 // isPending: an action is being saved, so the menu shows a spinner
 /** Kebab menu for a list row. Clicks stay here (menu portals still bubble through React) so the row doesn't open. */
 export default function RowActionsMenu({ label, actions, isPending = false }) {
   return (
-    <div onClick={stopDirectoryRowNav} onKeyDown={(event) => event.stopPropagation()}>
+    <div onClick={stopRowClick} onKeyDown={(event) => event.stopPropagation()}>
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon-lg" className="text-muted-foreground" aria-label={label} disabled={isPending}>

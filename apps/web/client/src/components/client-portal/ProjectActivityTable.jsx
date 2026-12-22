@@ -1,6 +1,6 @@
 import EmptyState from "@/components/shared/EmptyState";
 import ProjectChip from "@/components/shared/ProjectChip";
-import Reveal from "@/components/shared/Reveal";
+import FadeIn from "@/components/shared/FadeIn";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
@@ -22,7 +22,7 @@ export default function ProjectActivityTable({ projects, activities }) {
   });
 
   return (
-    <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+    <FadeIn as="section" className={cn(panelClassName, "min-w-0 p-5")}>
       <h2 className="text-xl">By project</h2>
       {rows.length === 0 ? (
         <EmptyState bare className="py-6" image="icon-empty-projects" title="No projects yet" description="Shared projects are counted here." />
@@ -51,6 +51,6 @@ export default function ProjectActivityTable({ projects, activities }) {
           </tbody>
         </table>
       )}
-    </Reveal>
+    </FadeIn>
   );
 }

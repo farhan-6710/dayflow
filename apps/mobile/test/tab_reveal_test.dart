@@ -1,4 +1,4 @@
-import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:dayflow/widgets/tabs/tab_fade_in.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6,7 +6,7 @@ void main() {
   double shown(WidgetTester tester) => tester
       .widget<FadeTransition>(
         find.descendant(
-          of: find.byType(TabReveal),
+          of: find.byType(TabFadeIn),
           matching: find.byType(FadeTransition),
         ),
       )
@@ -18,7 +18,7 @@ void main() {
   ) async {
     Widget page(int tab) => MaterialApp(
       home: Material(
-        child: TabReveal(tab: tab, child: const TextField()),
+        child: TabFadeIn(tab: tab, child: const TextField()),
       ),
     );
     await tester.pumpWidget(page(0));
@@ -40,7 +40,7 @@ void main() {
     Widget page({required bool isActive}) => MaterialApp(
       home: ActivePage(
         isActive: isActive,
-        child: const TabReveal(child: Text('Projects')),
+        child: const TabFadeIn(child: Text('Projects')),
       ),
     );
     await tester.pumpWidget(page(isActive: true));

@@ -3,8 +3,8 @@ import { Navigate } from "react-router";
 
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import PublicRoute from "@/components/auth/PublicRoute";
-import AppLayout from "@/components/layout/AppLayout";
-import LoadingBoundary from "@/components/layout/LoadingBoundary";
+import WorkspaceLayout from "@/components/layout/WorkspaceLayout";
+import PageLoadingSpinner from "@/components/layout/PageLoadingSpinner";
 import { WORKSPACE_DASHBOARD_PATH, WORKSPACE_PREFIX } from "@/constants/routes/workspaceRoutes";
 import RouteErrorPage from "@/pages/RouteErrorPage";
 
@@ -22,20 +22,20 @@ const AnalyticsPage = lazy(() => import("@/pages/workspace/AnalyticsPage"));
 const AccountPage = lazy(() => import("@/pages/workspace/AccountPage"));
 const SettingsPage = lazy(() => import("@/pages/workspace/SettingsPage"));
 
-// The freelancer workspace under /workspace: sign-in, then every page inside AppLayout
+// The freelancer workspace under /workspace: sign-in, then every page inside WorkspaceLayout
 export const workspaceRoute = {
   path: WORKSPACE_PREFIX,
   errorElement: <RouteErrorPage />,
   children: [
     {
       element: <PublicRoute />,
-      children: [{ element: <LoadingBoundary />, children: [{ path: "auth", element: <AuthPage /> }] }],
+      children: [{ element: <PageLoadingSpinner />, children: [{ path: "auth", element: <AuthPage /> }] }],
     },
     {
       element: <ProtectedRoute />,
       children: [
         {
-          element: <AppLayout />,
+          element: <WorkspaceLayout />,
           children: [
             { index: true, element: <Navigate to="dashboard" replace /> },
             { path: "dashboard", element: <DashboardPage /> },

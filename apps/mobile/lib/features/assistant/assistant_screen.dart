@@ -1,6 +1,6 @@
 import 'package:dayflow/app/app_tab.dart';
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/features/assistant/assistant_art.dart';
+import 'package:dayflow/features/assistant/assistant_background.dart';
 import 'package:dayflow/features/assistant/assistant_composer.dart';
 import 'package:dayflow/features/assistant/assistant_header.dart';
 import 'package:dayflow/features/assistant/assistant_links.dart';
@@ -58,7 +58,7 @@ class AssistantScreen extends StatelessWidget {
       color: context.palette.background,
       child: Stack(
         children: [
-          const Positioned.fill(child: AssistantArt()),
+          const Positioned.fill(child: AssistantBackground()),
           Scaffold(
             backgroundColor: Colors.transparent,
             body: Column(

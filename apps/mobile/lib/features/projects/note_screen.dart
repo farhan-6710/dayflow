@@ -3,7 +3,7 @@ import 'package:dayflow/features/projects/note_menu.dart';
 import 'package:dayflow/features/projects/unsaved_changes_guard.dart';
 import 'package:dayflow/models/note.dart';
 import 'package:dayflow/services/note_service.dart';
-import 'package:dayflow/widgets/busy_label.dart';
+import 'package:dayflow/widgets/loading_button_label.dart';
 import 'package:dayflow/widgets/page/page_scaffold.dart';
 import 'package:dayflow/widgets/toast/save_with_toast.dart';
 import 'package:material_ui/material_ui.dart';
@@ -68,7 +68,7 @@ class _NoteScreenState extends State<NoteScreen> {
         await widget.onChanged();
       },
       done: 'Note saved',
-      busy: 'Saving note',
+      savingText: 'Saving note',
       item: note.title.isEmpty ? null : note.title,
     );
     if (!mounted) return;
@@ -91,7 +91,7 @@ class _NoteScreenState extends State<NoteScreen> {
           actions: [
             FilledButton(
               onPressed: _isSaving ? null : _save,
-              child: BusyLabel('Save', isBusy: _isSaving),
+              child: LoadingButtonLabel('Save', isLoading: _isSaving),
             ),
             if (!_isNew) NoteMenu(note: _saved, onChanged: widget.onChanged),
           ],

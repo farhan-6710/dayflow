@@ -3,7 +3,7 @@ import 'package:dayflow/features/menu/menu_today.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
-import 'package:dayflow/widgets/page/banner_art.dart';
+import 'package:dayflow/widgets/page/banner_waves.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The top of the menu, like the banner of a page: who is signed in, which
@@ -36,7 +36,7 @@ class MenuHeader extends StatelessWidget {
         type: MaterialType.transparency,
         child: Stack(
           children: [
-            const Positioned.fill(child: BannerArt()),
+            const Positioned.fill(child: BannerWaves()),
             SafeArea(
               left: false,
               bottom: false,

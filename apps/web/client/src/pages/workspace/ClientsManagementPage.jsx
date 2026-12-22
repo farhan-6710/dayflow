@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
 
 import ClientFormDialog from "@/components/clients/ClientFormDialog";
-import ClientStack from "@/components/clients/ClientStack";
+import ClientAvatars from "@/components/clients/ClientAvatars";
 import ClientsTable from "@/components/clients/ClientsTable";
 import DeleteClientDialog from "@/components/clients/DeleteClientDialog";
 import RecentClients from "@/components/clients/RecentClients";
@@ -45,7 +45,7 @@ export default function ClientsManagementPage() {
         heading="Clients Management"
         // A blank line until the clients are there, so nothing jumps
         description={clients.data ? `${activeCount} active, ${portalCount} with portal access` : "\u00a0"}
-        aside={<ClientStack clients={recentClients.slice(0, 4)} />}
+        aside={<ClientAvatars clients={recentClients.slice(0, 4)} />}
       />
       {clients.isError && (
         <div className="mb-4">

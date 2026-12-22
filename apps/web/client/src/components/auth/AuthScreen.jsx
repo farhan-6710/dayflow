@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router";
 
-import AuthShellLayout from "@/components/auth/AuthShellLayout";
+import AuthLayout from "@/components/auth/AuthLayout";
 import CheckInbox from "@/components/auth/CheckInbox";
 import ForgotPasswordForm from "@/components/auth/ForgotPasswordForm";
 import LoginForm from "@/components/auth/LoginForm";
@@ -58,7 +58,7 @@ export default function AuthScreen({ config }) {
   }
 
   return (
-    <AuthShellLayout config={config}>
+    <AuthLayout config={config}>
       {isInboxCheck && <CheckInbox email={inboxEmail} onChangeEmail={() => setInboxEmail(null)} />}
       {!isInboxCheck && (
         <header className="mb-6">
@@ -83,6 +83,6 @@ export default function AuthScreen({ config }) {
           </Link>
         </p>
       )}
-    </AuthShellLayout>
+    </AuthLayout>
   );
 }

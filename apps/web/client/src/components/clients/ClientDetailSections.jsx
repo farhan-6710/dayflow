@@ -1,8 +1,8 @@
-import ClientActivitiesBlock from "@/components/client-activities/ClientActivitiesBlock";
+import ActivitiesSection from "@/components/client-activities/ActivitiesSection";
 import ClientChat from "@/components/clients/ClientChat";
 import ClientProjectsSection from "@/components/clients/ClientProjectsSection";
 import ClientSummary from "@/components/clients/ClientSummary";
-import TabReveal from "@/components/shared/TabReveal";
+import TabFadeIn from "@/components/shared/TabFadeIn";
 import TasksSection from "@/components/tasks/TasksSection";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
@@ -14,7 +14,7 @@ export default function ClientDetailSections({ client, tab, projects, messages, 
   const isOverview = tab === "overview";
 
   return (
-    <TabReveal tab={tab} className={cn("grid min-w-0 items-start gap-4", isOverview && "xl:grid-cols-[minmax(0,1fr)_22rem]")}>
+    <TabFadeIn tab={tab} className={cn("grid min-w-0 items-start gap-4", isOverview && "xl:grid-cols-[minmax(0,1fr)_22rem]")}>
       <div className="grid min-w-0 grid-cols-1 gap-4">
         <div className={cn("min-w-0", !isOverview && tab !== "projects" && "hidden")}>
           <ClientProjectsSection client={client} projects={projects} />
@@ -28,7 +28,7 @@ export default function ClientDetailSections({ client, tab, projects, messages, 
           />
         </div>
         <div className={cn("min-w-0", !isOverview && tab !== "activities" && "hidden")}>
-          <ClientActivitiesBlock
+          <ActivitiesSection
             activities={activities}
             projects={projects.filter((project) => project.is_active)}
             canEdit={client.is_active}
@@ -41,6 +41,6 @@ export default function ClientDetailSections({ client, tab, projects, messages, 
       <div className={cn(isOverview ? "min-w-0 xl:sticky xl:top-4" : "hidden")}>
         <ClientSummary client={client} />
       </div>
-    </TabReveal>
+    </TabFadeIn>
   );
 }

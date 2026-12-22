@@ -1,7 +1,7 @@
 import { Filter } from "lucide-react";
 
 import ActiveStatusTabs from "@/components/shared/ActiveStatusTabs";
-import ListingSearchInput from "@/components/shared/ListingSearchInput";
+import TableSearchInput from "@/components/shared/TableSearchInput";
 import OptionDropdown from "@/components/shared/OptionDropdown";
 import { CLIENT_PORTAL_FILTERS } from "@/constants/clients/directory";
 
@@ -31,7 +31,7 @@ export default function ClientsTableToolbar({
       />
       <div className="flex min-w-0 flex-1 basis-72 items-center gap-2 lg:max-w-md">
         <div className="min-w-0 flex-1">
-          <ListingSearchInput value={search} onChange={onSearchChange} placeholder="Search clients…" />
+          <TableSearchInput value={search} onChange={onSearchChange} placeholder="Search clients…" />
         </div>
         <OptionDropdown
           label="Filter by portal access"

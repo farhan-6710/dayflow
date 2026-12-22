@@ -4,7 +4,7 @@ import { Link } from "react-router";
 
 import ClientChip from "@/components/clients/ClientChip";
 import PanelHeading from "@/components/shared/PanelHeading";
-import Reveal from "@/components/shared/Reveal";
+import FadeIn from "@/components/shared/FadeIn";
 import { buildClientPath } from "@/constants/routes/workspaceRoutes";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 // The clients that changed last, as a short way back to them
 export default function RecentClients({ clients }) {
   return (
-    <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+    <FadeIn as="section" className={cn(panelClassName, "min-w-0 p-5")}>
       <PanelHeading icon={Clock} title="Recently updated" />
       <ul className="mt-2">
         {clients.map((client) => (
@@ -32,6 +32,6 @@ export default function RecentClients({ clients }) {
           </li>
         ))}
       </ul>
-    </Reveal>
+    </FadeIn>
   );
 }

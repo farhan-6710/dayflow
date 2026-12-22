@@ -35,7 +35,7 @@ class _AssistantComposerState extends State<AssistantComposer> {
 
   void _send() {
     final question = _text.text.trim();
-    if (question.isEmpty || widget.chat.isBusy) return;
+    if (question.isEmpty || widget.chat.isAnswering) return;
     widget.onSend(question);
     _text.clear();
   }
@@ -54,8 +54,8 @@ class _AssistantComposerState extends State<AssistantComposer> {
       child: ListenableBuilder(
         listenable: Listenable.merge([widget.chat, _text, _focus]),
         builder: (context, _) {
-          final isBusy = widget.chat.isBusy;
-          final canSend = _text.text.trim().isNotEmpty && !isBusy;
+          final isAnswering = widget.chat.isAnswering;
+          final canSend = _text.text.trim().isNotEmpty && !isAnswering;
           return AnimatedContainer(
             duration: const Duration(milliseconds: 160),
             padding: const EdgeInsets.fromLTRB(AppSpace.lg, 5, 5, 5),
@@ -79,7 +79,7 @@ class _AssistantComposerState extends State<AssistantComposer> {
                   ),
                 ),
                 SendButton(
-                  isBusy: isBusy,
+                  isAnswering: isAnswering,
                   canSend: canSend,
                   onSend: _send,
                   onStop: widget.chat.stop,

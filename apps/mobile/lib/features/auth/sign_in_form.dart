@@ -1,8 +1,8 @@
 import 'package:dayflow/constants/demo_account.dart';
 import 'package:dayflow/features/auth/auth_error.dart';
-import 'package:dayflow/features/auth/auth_other_ways.dart';
-import 'package:dayflow/features/auth/auth_question.dart';
-import 'package:dayflow/features/auth/auth_submit.dart';
+import 'package:dayflow/features/auth/other_sign_in_options.dart';
+import 'package:dayflow/features/auth/auth_switch_link.dart';
+import 'package:dayflow/features/auth/auth_submit_button.dart';
 import 'package:dayflow/features/auth/forgot_password_link.dart';
 import 'package:dayflow/features/auth/password_field.dart';
 import 'package:dayflow/services/api_client.dart';
@@ -32,7 +32,7 @@ class SignInForm extends StatefulWidget {
 class _SignInFormState extends State<SignInForm> {
   final _formKey = GlobalKey<FormState>();
   final _password = TextEditingController();
-  bool _isBusy = false;
+  bool _isLoading = false;
   String? _error;
 
   @override
@@ -44,7 +44,7 @@ class _SignInFormState extends State<SignInForm> {
   /// Runs one sign-in with the buttons off, and says why it failed.
   Future<void> _run(Future<void> Function() signIn) async {
     setState(() {
-      _isBusy = true;
+      _isLoading = true;
       _error = null;
     });
     String? problem;
@@ -56,7 +56,7 @@ class _SignInFormState extends State<SignInForm> {
     }
     if (!mounted) return;
     setState(() {
-      _isBusy = false;
+      _isLoading = false;
       _error = problem;
     });
   }
@@ -96,15 +96,19 @@ class _SignInFormState extends State<SignInForm> {
               child: ForgotPasswordLink(),
             ),
             AuthError(_error),
-            AuthSubmit(label: 'Sign in', isBusy: _isBusy, onPressed: _signIn),
-            AuthOtherWays(
-              onGoogle: _isBusy ? null : () => _run(startGoogleLogin),
-              onDemo: _isBusy ? null : _openDemo,
+            AuthSubmitButton(
+              label: 'Sign in',
+              isLoading: _isLoading,
+              onPressed: _signIn,
             ),
-            AuthQuestion(
+            OtherSignInOptions(
+              onGoogle: _isLoading ? null : () => _run(startGoogleLogin),
+              onDemo: _isLoading ? null : _openDemo,
+            ),
+            AuthSwitchLink(
               question: 'New here?',
               answer: 'Create an account',
-              onTap: _isBusy ? null : widget.onCreateAccount,
+              onTap: _isLoading ? null : widget.onCreateAccount,
             ),
           ],
         ),

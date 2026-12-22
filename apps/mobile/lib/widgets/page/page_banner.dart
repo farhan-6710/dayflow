@@ -2,11 +2,11 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/theme/surfaces.dart';
-import 'package:dayflow/widgets/page/banner_art.dart';
-import 'package:dayflow/widgets/page/banner_thread.dart';
+import 'package:dayflow/widgets/page/banner_waves.dart';
+import 'package:dayflow/widgets/page/banner_glow_line.dart';
 import 'package:dayflow/widgets/page/page_scaffold.dart';
 import 'package:dayflow/widgets/page/page_top_bar.dart';
-import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:dayflow/widgets/tabs/tab_fade_in.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The top of a page, one piece with the bar above it: the colour of a card
@@ -37,9 +37,14 @@ class PageBanner extends StatelessWidget {
       child: Stack(
         children: [
           Positioned.fill(
-            child: BannerArt(from: BannerArt.statusBarOf(context) + bar),
+            child: BannerWaves(from: BannerWaves.statusBarOf(context) + bar),
           ),
-          const Positioned(left: 0, right: 0, bottom: 0, child: BannerThread()),
+          const Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: BannerGlowLine(),
+          ),
           Padding(
             padding: EdgeInsets.fromLTRB(side, AppSpace.sm, side, AppSpace.lg),
             child: SafeArea(
@@ -47,7 +52,7 @@ class PageBanner extends StatelessWidget {
               bottom: false,
               child: Material(
                 type: MaterialType.transparency,
-                child: TabReveal(child: child),
+                child: TabFadeIn(child: child),
               ),
             ),
           ),

@@ -6,7 +6,7 @@ import 'package:dayflow/services/task_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/widgets/busy_area.dart';
+import 'package:dayflow/widgets/saving_row.dart';
 import 'package:dayflow/widgets/forms/form_sheet.dart';
 import 'package:dayflow/widgets/soft_chip.dart';
 import 'package:dayflow/widgets/toast/save_with_toast.dart';
@@ -30,16 +30,16 @@ class HomeTaskRow extends StatelessWidget {
         await tasks.load();
       },
       done: 'Marked as done',
-      busy: 'Marking as done',
+      savingText: 'Marking as done',
       item: task.title,
-      busyId: task.id,
+      savingRowId: task.id,
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    return BusyArea(
+    return SavingRow(
       id: task.id,
       child: InkWell(
         onTap: () => showFormSheet(

@@ -1,6 +1,6 @@
 import 'package:dayflow/features/auth/auth_error.dart';
-import 'package:dayflow/features/auth/auth_question.dart';
-import 'package:dayflow/features/auth/auth_submit.dart';
+import 'package:dayflow/features/auth/auth_switch_link.dart';
+import 'package:dayflow/features/auth/auth_submit_button.dart';
 import 'package:dayflow/features/auth/password_field.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/services/auth_service.dart';
@@ -33,7 +33,7 @@ class _SignUpFormState extends State<SignUpForm> {
   final _formKey = GlobalKey<FormState>();
   final _name = TextEditingController();
   final _password = TextEditingController();
-  bool _isBusy = false;
+  bool _isLoading = false;
   String? _error;
 
   @override
@@ -46,7 +46,7 @@ class _SignUpFormState extends State<SignUpForm> {
   Future<void> _create() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() {
-      _isBusy = true;
+      _isLoading = true;
       _error = null;
     });
     try {
@@ -62,7 +62,7 @@ class _SignUpFormState extends State<SignUpForm> {
       debugPrint('Signing up failed: $e');
       if (mounted) setState(() => _error = errorMessage(e));
     }
-    if (mounted) setState(() => _isBusy = false);
+    if (mounted) setState(() => _isLoading = false);
   }
 
   @override
@@ -94,15 +94,15 @@ class _SignUpFormState extends State<SignUpForm> {
               onSubmitted: _create,
             ),
             AuthError(_error),
-            AuthSubmit(
+            AuthSubmitButton(
               label: 'Create account',
-              isBusy: _isBusy,
+              isLoading: _isLoading,
               onPressed: _create,
             ),
-            AuthQuestion(
+            AuthSwitchLink(
               question: 'Already have an account?',
               answer: 'Sign in',
-              onTap: _isBusy ? null : widget.onSignIn,
+              onTap: _isLoading ? null : widget.onSignIn,
             ),
           ],
         ),

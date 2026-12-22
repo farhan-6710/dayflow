@@ -1,4 +1,4 @@
-import 'package:dayflow/features/assistant/assistant_loop.dart';
+import 'package:dayflow/features/assistant/assistant_answer.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -23,11 +23,11 @@ class AssistantChat extends ChangeNotifier {
   int _run = 0;
   int _ids = 0;
 
-  bool get isBusy => status != AssistantStatus.idle;
+  bool get isAnswering => status != AssistantStatus.idle;
 
   Future<void> ask(String question, Json context) async {
     final text = question.trim();
-    if (text.isEmpty || isBusy) return;
+    if (text.isEmpty || isAnswering) return;
     _lastQuestion = text;
     messages = [...messages, (id: '${_ids++}', isUser: true, text: text)];
     await _answer(text, context);
@@ -36,7 +36,7 @@ class AssistantChat extends ChangeNotifier {
   /// Asks the last question again, after an error.
   Future<void> retry(Json context) async {
     final question = _lastQuestion;
-    if (question != null && !isBusy) await _answer(question, context);
+    if (question != null && !isAnswering) await _answer(question, context);
   }
 
   /// Stops listening. What has arrived stays on screen.

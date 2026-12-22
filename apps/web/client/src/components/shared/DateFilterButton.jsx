@@ -1,4 +1,4 @@
-import SlidingMark from "@/components/shared/SlidingMark";
+import SlidingTabIndicator from "@/components/shared/SlidingTabIndicator";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -22,7 +22,7 @@ export default function DateFilterButton({ label, active, onClick }) {
           : "hover:bg-accent",
       )}
     >
-      {active && <SlidingMark id={DATE_FILTER_MARK} className="bg-primary" />}
+      {active && <SlidingTabIndicator id={DATE_FILTER_MARK} className="bg-primary" />}
       {label}
     </Button>
   );

@@ -1,8 +1,8 @@
-import ClientActivitiesBlock from "@/components/client-activities/ClientActivitiesBlock";
+import ActivitiesSection from "@/components/client-activities/ActivitiesSection";
 import ProjectDetailsPanel from "@/components/projects/ProjectDetailsPanel";
 import ProjectNotesTable from "@/components/projects/ProjectNotesTable";
 import ReferenceLinksSection from "@/components/reference-links/ReferenceLinksSection";
-import TabReveal from "@/components/shared/TabReveal";
+import TabFadeIn from "@/components/shared/TabFadeIn";
 import TasksSection from "@/components/tasks/TasksSection";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
@@ -19,7 +19,7 @@ export default function ProjectDetailSections({ project, tab, notes, links, acti
   const isOverview = tab === "overview";
 
   return (
-    <TabReveal tab={tab} className={cn("grid min-w-0 items-start gap-4", isOverview && "xl:grid-cols-[minmax(0,1fr)_24rem]")}>
+    <TabFadeIn tab={tab} className={cn("grid min-w-0 items-start gap-4", isOverview && "xl:grid-cols-[minmax(0,1fr)_24rem]")}>
       <div className={cn("grid min-w-0 grid-cols-1 gap-4", !isOverview && tab !== "activities" && "hidden")}>
         <div className={cn("min-w-0", !isOverview && "hidden")}>
           <ProjectDetailsPanel project={project} notesCount={notes.length} linksCount={links.length} />
@@ -34,7 +34,7 @@ export default function ProjectDetailSections({ project, tab, notes, links, acti
         </div>
         {project.project_for && (
           <div className="min-w-0">
-            <ClientActivitiesBlock activities={activities} projectId={project.id} canEdit={project.is_active} />
+            <ActivitiesSection activities={activities} projectId={project.id} canEdit={project.is_active} />
           </div>
         )}
       </div>
@@ -54,6 +54,6 @@ export default function ProjectDetailSections({ project, tab, notes, links, acti
           />
         </div>
       </div>
-    </TabReveal>
+    </TabFadeIn>
   );
 }

@@ -78,7 +78,7 @@ class _ActivityChatState extends State<ActivityChat> {
     final deleted = await saveWithToast(
       context,
       () => deleteMessage(message.id),
-      busyId: message.id,
+      savingRowId: message.id,
     );
     if (!deleted || !mounted) return;
     _messages.hide(message.id);

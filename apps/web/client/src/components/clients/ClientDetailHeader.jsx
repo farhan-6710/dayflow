@@ -10,7 +10,7 @@ import DeleteClientDialog from "@/components/clients/DeleteClientDialog";
 import { WORKSPACE_CLIENTS_MANAGEMENT_PATH } from "@/constants/routes/workspaceRoutes";
 import PageHeader from "@/components/shared/PageHeader";
 import RowActionsMenu from "@/components/shared/RowActionsMenu";
-import StatusPill from "@/components/shared/StatusPill";
+import ActiveStatusBadge from "@/components/shared/ActiveStatusBadge";
 import { Button } from "@/components/ui/button";
 
 // The client's initial, name, status and contact, with Edit and Delete
@@ -32,7 +32,7 @@ export default function ClientDetailHeader({ client }) {
         heading={<span className="break-words">{client.company_name}</span>}
         description={
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-            <StatusPill active={client.is_active}>{client.is_active ? "Active" : "Inactive"}</StatusPill>
+            <ActiveStatusBadge active={client.is_active}>{client.is_active ? "Active" : "Inactive"}</ActiveStatusBadge>
             {client.client_name && <span>{client.client_name}</span>}
             <span>Updated {format(new Date(client.updated_at), "MMM d, yyyy")}</span>
           </span>

@@ -1,4 +1,4 @@
-import 'package:dayflow/features/auth/auth_question.dart';
+import 'package:dayflow/features/auth/auth_switch_link.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
@@ -74,7 +74,7 @@ class CheckInbox extends StatelessWidget {
             ),
             child: const Text('Use a different email'),
           ),
-          AuthQuestion(
+          AuthSwitchLink(
             question: 'Already confirmed?',
             answer: 'Sign in',
             onTap: onSignIn,

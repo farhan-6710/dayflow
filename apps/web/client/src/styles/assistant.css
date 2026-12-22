@@ -1,6 +1,6 @@
 /*
  * Assistant chat. Streamed words rise in with the same fade, lift and blur as page headings
- * (Reveal's hero preset), shorter so text keeps pace with the model.
+ * (FadeIn's hero preset), shorter so text keeps pace with the model.
  */
 @utility animate-stream-word {
   animation: stream-word 420ms cubic-bezier(0.22, 1, 0.36, 1) both;

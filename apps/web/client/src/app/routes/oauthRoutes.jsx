@@ -1,6 +1,6 @@
 import { lazy } from "react";
 
-import LoadingBoundary from "@/components/layout/LoadingBoundary";
+import PageLoadingSpinner from "@/components/layout/PageLoadingSpinner";
 import { DESKTOP_OAUTH_BRIDGE_PATH, OAUTH_CALLBACK_PATH } from "@/constants/routes/oauthRoutes";
 import RouteErrorPage from "@/pages/RouteErrorPage";
 
@@ -10,7 +10,7 @@ const DesktopOAuthBridgePage = lazy(() => import("@/pages/auth/DesktopOAuthBridg
 
 // Where Google sign-in returns to: the web popup, and the browser-to-desktop bridge
 export const oauthRoute = {
-  element: <LoadingBoundary />,
+  element: <PageLoadingSpinner />,
   errorElement: <RouteErrorPage />,
   children: [
     { path: OAUTH_CALLBACK_PATH, element: <OAuthCallbackPage /> },

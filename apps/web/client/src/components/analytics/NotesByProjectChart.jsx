@@ -1,7 +1,7 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import EmptyState from "@/components/shared/EmptyState";
-import Reveal from "@/components/shared/Reveal";
+import FadeIn from "@/components/shared/FadeIn";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
@@ -22,7 +22,7 @@ export default function NotesByProjectChart({ projects, notes }) {
   const data = [...projectRows, noProjectRow].filter((row) => row.count > 0);
 
   return (
-    <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+    <FadeIn as="section" className={cn(panelClassName, "min-w-0 p-5")}>
       <h2 className="text-xl">Notes per project</h2>
       {data.length === 0 ? (
         <EmptyState bare className="py-6" image="icon-empty-notes" title="No notes yet" description="Notes you add to projects are counted here." />
@@ -52,6 +52,6 @@ export default function NotesByProjectChart({ projects, notes }) {
           </ResponsiveContainer>
         </div>
       )}
-    </Reveal>
+    </FadeIn>
   );
 }

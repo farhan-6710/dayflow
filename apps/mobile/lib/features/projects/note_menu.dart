@@ -23,7 +23,7 @@ class NoteMenu extends StatelessWidget {
       await onChanged();
     },
     done: 'Note duplicated',
-    busy: 'Duplicating note',
+    savingText: 'Duplicating note',
     item: note.displayTitle,
   );
 
@@ -39,7 +39,7 @@ class NoteMenu extends StatelessWidget {
       context,
       () => deleteNote(note.id),
       done: 'Note deleted',
-      busy: 'Deleting note',
+      savingText: 'Deleting note',
       item: note.displayTitle,
     );
     if (!deleted) return;

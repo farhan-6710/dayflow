@@ -17,7 +17,7 @@ export const router = createBrowserRouter([
 ]);
 
 // Opening a page always loads its data again and shows the skeleton, never the data of an earlier visit.
-// Queries of the app shell, marked `keepOnNavigate`, stay
+// Queries of the page frame, marked `keepOnNavigate`, stay
 let openPath = window.location.pathname;
 router.subscribe(({ location }) => {
   if (location.pathname === openPath) return;

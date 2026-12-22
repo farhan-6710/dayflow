@@ -1,6 +1,6 @@
 import 'package:dayflow/features/menu/menu_header.dart';
 import 'package:dayflow/features/menu/menu_preferences.dart';
-import 'package:dayflow/features/menu/portal_row.dart';
+import 'package:dayflow/features/menu/switch_portal_row.dart';
 import 'package:dayflow/features/profile/profile_screen.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
@@ -44,7 +44,7 @@ class PortalMenu extends StatelessWidget {
               minimum: EdgeInsets.all(AppSpace.md),
               child: Column(
                 children: [
-                  PortalRow(),
+                  SwitchPortalRow(),
                   Divider(height: AppSpace.xxl),
                   Expanded(child: MenuPreferences()),
                 ],

@@ -1,4 +1,4 @@
-import Phantom from "@/components/shared/Phantom";
+import LoadingSkeleton from "@/components/shared/LoadingSkeleton";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
@@ -35,7 +35,7 @@ export default function TableSkeleton({ rows = 5, gridClass, columns, cells, flu
   );
 
   return (
-    <Phantom>
+    <LoadingSkeleton>
       {panel ? (
         <section className={cn(panelClassName, "min-w-0 p-5")}>
           {title && <h2 className="mb-2 text-xl">{title}</h2>}
@@ -44,6 +44,6 @@ export default function TableSkeleton({ rows = 5, gridClass, columns, cells, flu
       ) : (
         list
       )}
-    </Phantom>
+    </LoadingSkeleton>
   );
 }

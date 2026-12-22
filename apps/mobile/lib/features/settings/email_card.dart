@@ -4,7 +4,7 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
-import 'package:dayflow/widgets/busy_label.dart';
+import 'package:dayflow/widgets/loading_button_label.dart';
 import 'package:dayflow/widgets/cards/section_card.dart';
 import 'package:dayflow/widgets/forms/app_text_field.dart';
 import 'package:dayflow/widgets/forms/sheet_form.dart';
@@ -48,7 +48,7 @@ class _EmailCardState extends State<EmailCard> {
       context,
       () => updateEmail(email),
       done: 'Links sent. Check both inboxes',
-      busy: 'Sending links',
+      savingText: 'Sending links',
       item: email,
     );
     if (!mounted) return;
@@ -88,7 +88,7 @@ class _EmailCardState extends State<EmailCard> {
             ),
             OutlinedButton(
               onPressed: _isSaving ? null : _change,
-              child: BusyLabel('Change email', isBusy: _isSaving),
+              child: LoadingButtonLabel('Change email', isLoading: _isSaving),
             ),
           ],
         ),

@@ -1,21 +1,21 @@
 import { useQuery } from "@tanstack/react-query";
 import { CalendarDays, CircleCheck, Folder, Hourglass } from "lucide-react";
 
-import ClientActivitiesBlock from "@/components/client-activities/ClientActivitiesBlock";
+import ActivitiesSection from "@/components/client-activities/ActivitiesSection";
 import ErrorBanner from "@/components/shared/ErrorBanner";
 import PageHeader from "@/components/shared/PageHeader";
 import ResponsiveGreeting from "@/components/shared/ResponsiveGreeting";
 import StatsCards from "@/components/shared/StatsCards";
 import { CLIENT_PORTAL_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useUserDisplay } from "@/hooks/auth/useUserDisplay";
+import { useSignedInUser } from "@/hooks/auth/useSignedInUser";
 import { fetchPortalActivities, fetchPortalProjects } from "@/services/client-portal/clientPortalService";
 import { isActivityOpen } from "@/utils/client-activities/isActivityOpen";
 import { getProgress } from "@/utils/client-portal/getProgress";
 
 // Client portal home: numbers and activities of the shared projects
 export default function ClientDashboardPage() {
-  const { displayName } = useUserDisplay();
+  const { displayName } = useSignedInUser();
 
   // Fetch the projects shared with this client using the portal API
   const projects = useQuery({
@@ -88,7 +88,7 @@ export default function ClientDashboardPage() {
             ]}
           />
         )}
-        <ClientActivitiesBlock activities={activities} projects={projectOptions} raisedBy="client" />
+        <ActivitiesSection activities={activities} projects={projectOptions} raisedBy="client" />
       </div>
     </>
   );

@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 class SendButton extends StatelessWidget {
   const SendButton({
     super.key,
-    required this.isBusy,
+    required this.isAnswering,
     required this.canSend,
     required this.onSend,
     required this.onStop,
@@ -13,7 +13,7 @@ class SendButton extends StatelessWidget {
 
   static const double size = 42;
 
-  final bool isBusy;
+  final bool isAnswering;
   final bool canSend;
   final VoidCallback onSend;
   final VoidCallback onStop;
@@ -30,13 +30,13 @@ class SendButton extends StatelessWidget {
       ink = palette.onBrand;
       onPressed = onSend;
     }
-    if (isBusy) {
+    if (isAnswering) {
       fill = palette.foreground;
       ink = palette.background;
       onPressed = onStop;
     }
     return IconButton(
-      tooltip: isBusy ? 'Stop' : 'Send',
+      tooltip: isAnswering ? 'Stop' : 'Send',
       onPressed: onPressed,
       style: IconButton.styleFrom(
         fixedSize: const Size.square(size),
@@ -51,8 +51,8 @@ class SendButton extends StatelessWidget {
         transitionBuilder: (child, animation) =>
             ScaleTransition(scale: animation, child: child),
         child: Icon(
-          isBusy ? Icons.stop_rounded : Icons.arrow_upward_rounded,
-          key: ValueKey(isBusy),
+          isAnswering ? Icons.stop_rounded : Icons.arrow_upward_rounded,
+          key: ValueKey(isAnswering),
           color: ink,
         ),
       ),

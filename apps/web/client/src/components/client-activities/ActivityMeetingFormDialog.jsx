@@ -6,7 +6,7 @@ import ActivityMeetingFormFields from "@/components/client-activities/ActivityMe
 import MeetLink from "@/components/client-activities/MeetLink";
 import FormDialog from "@/components/shared/FormDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useUnsavedDialog } from "@/hooks/unsaved-changes/useUnsavedDialog";
+import { useCloseFormDialog } from "@/hooks/unsaved-changes/useCloseFormDialog";
 import { createActivityMeeting, updateActivityMeeting } from "@/services/client-activities/activitiesService";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -69,9 +69,9 @@ export default function ActivityMeetingFormDialog({
     onError: (error) => showToast("error", error.message),
   });
 
-  const close = useUnsavedDialog({
+  const close = useCloseFormDialog({
     id: "activity-meeting-dialog",
-    isDirty: JSON.stringify(form) !== JSON.stringify(savedForm),
+    hasUnsavedChanges: JSON.stringify(form) !== JSON.stringify(savedForm),
     isCreate: !meeting,
     onSave: saveMutation.mutateAsync,
     onClose,

@@ -4,7 +4,7 @@ import { Link } from "react-router";
 
 import PageHeader from "@/components/shared/PageHeader";
 import ProjectChip from "@/components/shared/ProjectChip";
-import StatusPill from "@/components/shared/StatusPill";
+import ActiveStatusBadge from "@/components/shared/ActiveStatusBadge";
 import { Button } from "@/components/ui/button";
 import { buildProjectNotePath } from "@/constants/routes/workspaceRoutes";
 
@@ -16,7 +16,7 @@ export default function NotePageHeader({ heading, project, note }) {
       heading={heading}
       description={
         <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-          <StatusPill active={project.is_active}>{project.is_active ? "Active" : "Inactive"}</StatusPill>
+          <ActiveStatusBadge active={project.is_active}>{project.is_active ? "Active" : "Inactive"}</ActiveStatusBadge>
           <span>in {project.project_for_label}</span>
           {note && <span>Last updated {format(new Date(note.updated_at), "MMM d, yyyy")}</span>}
         </span>

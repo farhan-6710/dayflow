@@ -16,7 +16,7 @@ From [theme.json](../../shared/brand/theme.json), used as classes such as `bg-ca
 | `brand-soft` | Only behind a small label (`SoftChip`) |
 | `muted`, `muted-foreground` | Quiet fills and small text |
 | `chart-1` | Orange in charts and on the website |
-| `bg-brand-gradient`, `text-brand-gradient` | Orange to amber. Only on large words and thin shapes: the greeting name, a running timer, the open tab, a switch that is on, the thread in the banner (`BannerThread`). Never behind small text |
+| `bg-brand-gradient`, `text-brand-gradient` | Orange to amber. Only on large words and thin shapes: the greeting name, a running timer, the open tab, a switch that is on, the thread in the banner (`BannerGlowLine`). Never behind small text |
 | `bg-brand-face` | The shading of the main button, flat: the chosen day and the unread count. No shadow, because it is not a button |
 | `--brand-glow` | Only on thin lines: the thread in the banner and the line of the main chart. Never around a filled orange shape |
 | `success` / `destructive` | Done or active / errors and deletes |
@@ -31,11 +31,11 @@ Keep small red text in the normal text colour with a red icon: red on paper is h
 - Rounded corners, soft shadows, 4px steps.
 
 ## Pages
-- **Behind every page** of both portals: one still drawing of soft waves (`PageArt`), the same shape as in the banner. Nothing moves there, so the text stays easy to read. The sidebar, the header and panels (`panelClassName`) are nearly solid cards over it, with the same gap between them. Their border catches a little light at two corners (`card-shine`) and they lift slightly off the page (`shadow-card`). Both modes share the classes: only the `shine` and `card` tokens differ.
-- `PageHeader`, then the content: the title on a card with faint waves (`BannerArt`). One main button (`variant="brand"`), at the top right. Other buttons are `default` or `outline`. All are slightly raised (`styles/buttons.css`), except `ghost` and `link`. `outline` and `secondary` are nearly flat, also when they open a menu (`btn-3d-popup`).
+- **Behind every page** of both portals: one still drawing of soft waves (`PageWaves`), the same shape as in the banner. Nothing moves there, so the text stays easy to read. The sidebar, the header and panels (`panelClassName`) are nearly solid cards over it, with the same gap between them. Their border catches a little light at two corners (`card-shine`) and they lift slightly off the page (`shadow-card`). Both modes share the classes: only the `shine` and `card` tokens differ.
+- `PageHeader`, then the content: the title on a card with faint waves (`BannerWaves`). One main button (`variant="brand"`), at the top right. Other buttons are `default` or `outline`. All are slightly raised (`styles/buttons.css`), except `ghost` and `link`. `outline` and `secondary` are nearly flat, also when they open a menu (`btn-3d-popup`).
 - **Icons on cards** sit in an `IconTile`, with a tone: neutral, `brand` or `success`. A project is a folder in a circle of its colour (`ProjectChip`).
-- **Drawings** (`components/shared/Art.jsx`, SVGs in `public/images/dayflow/art/`) are faint waves that take their colour from the theme: `PageArt` behind the page, `BannerArt` in the banner and the sidebar card, `BannerThread` along the bottom of the banner, `PanelWaves` along the bottom of tables and the calendar, `AssistantArt` behind the assistant. Other cards have no drawing.
-- **List:** `DirectoryTable` with search and filters, 20 rows a page. Row actions in `RowActionsMenu`.
+- **Drawings** (`components/shared/BackgroundArt.jsx`, SVGs in `public/images/dayflow/art/`) are faint waves that take their colour from the theme: `PageWaves` behind the page, `BannerWaves` in the banner and the sidebar card, `BannerGlowLine` along the bottom of the banner, `PanelWaves` along the bottom of tables and the calendar, `AssistantBackground` behind the assistant. Other cards have no drawing.
+- **List:** `DataTable` with search and filters, 20 rows a page. Row actions in `RowActionsMenu`.
 - **Projects and clients:** as on mobile. The banner sums them up beside a stack of their circles, then one card with tabs and two-line rows. On wide screens the ones that changed last stand beside it, so rows stay short. The project numbers are in Analytics.
 - **Detail:** header, `UnderlineTabs`, main column and a side column. A project has no header: its Project Details card holds the name, the actions and the facts.
 - **Form:** a dialog. Delete stands apart on the left.
@@ -48,9 +48,9 @@ Keep small red text in the normal text colour with a red icon: red on paper is h
 - An online meeting has a Google Meet link. Join opens it in a new tab.
 
 ## Motion
-- The window opener plays once, when a portal first opens, the same as on mobile: the logo springs in, a line runs across, an orange ring closes around it (`TransitionLogoMark`) and the shutters slide apart. Between pages it is off, unless someone turns on "Page transitions" in Settings.
-- **Switching tabs:** the mark of the selected tab slides to the new one (`SlidingMark`), everywhere at the same speed: 250 ms, as on mobile. What the tab shows then comes in softly (`TabReveal`, 400 ms).
-- `Reveal` for entrances, `BlurIn` on the website. Nothing moves when the device asks for reduced motion.
+- The window opener plays once, when a portal first opens, the same as on mobile: the logo springs in, a line runs across, an orange ring closes around it (`AnimatedLogo`) and the shutters slide apart. Between pages it is off, unless someone turns on "Page transitions" in Settings.
+- **Switching tabs:** the mark of the selected tab slides to the new one (`SlidingTabIndicator`), everywhere at the same speed: 250 ms, as on mobile. What the tab shows then comes in softly (`TabFadeIn`, 400 ms).
+- `FadeIn` for entrances, `BlurIn` on the website. Nothing moves when the device asks for reduced motion.
 
 ## Website
 - Page texts in `constants/site/`. No invented people, reviews or user counts.

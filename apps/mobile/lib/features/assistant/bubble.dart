@@ -1,4 +1,4 @@
-import 'package:dayflow/features/assistant/assistant_mark.dart';
+import 'package:dayflow/features/assistant/assistant_logo.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/toast/app_toast.dart';
 import 'package:flutter/services.dart';
@@ -64,6 +64,6 @@ class AssistantAvatar extends StatelessWidget {
       shape: BoxShape.circle,
       border: Border.all(color: context.palette.border),
     ),
-    child: AssistantMark(size: 17, color: context.palette.brandText),
+    child: AssistantLogo(size: 17, color: context.palette.brandText),
   );
 }

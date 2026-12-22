@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { FolderKanban, Hourglass } from "lucide-react";
 
 import ErrorBanner from "@/components/shared/ErrorBanner";
-import Phantom from "@/components/shared/Phantom";
+import LoadingSkeleton from "@/components/shared/LoadingSkeleton";
 import StatCard from "@/components/shared/StatCard";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchProjects } from "@/services/projects/projectsService";
@@ -44,13 +44,13 @@ export default function AccountStats() {
         <ErrorBanner message="Couldn't load account overview." onRetry={retry} />
       )}
       {!hasFailed && (
-        <Phantom loading={tasks.isPending || projects.isPending}>
+        <LoadingSkeleton loading={tasks.isPending || projects.isPending}>
           <div className="grid min-w-0 gap-4 sm:grid-cols-2">
             {items.map((item) => (
               <StatCard key={item.label} card={item} />
             ))}
           </div>
-        </Phantom>
+        </LoadingSkeleton>
       )}
     </div>
   );

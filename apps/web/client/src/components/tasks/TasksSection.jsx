@@ -8,7 +8,7 @@ import { Link } from "react-router";
 import EmptyState from "@/components/shared/EmptyState";
 import ErrorBanner from "@/components/shared/ErrorBanner";
 import PanelHeading from "@/components/shared/PanelHeading";
-import Reveal from "@/components/shared/Reveal";
+import FadeIn from "@/components/shared/FadeIn";
 import TableSkeleton from "@/components/shared/TableSkeleton";
 import TaskFormDialog from "@/components/tasks/TaskFormDialog";
 import TaskStatusBadge from "@/components/tasks/TaskStatusBadge";
@@ -49,7 +49,7 @@ export default function TasksSection({ queryKey, queryFn, match, defaultProjectI
   const rowClass = "-mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5";
 
   return (
-    <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+    <FadeIn as="section" className={cn(panelClassName, "min-w-0 p-5")}>
       <PanelHeading
         icon={CalendarClock}
         title="Tasks"
@@ -96,6 +96,6 @@ export default function TasksSection({ queryKey, queryFn, match, defaultProjectI
           <TaskFormDialog key="dialog" task={null} defaultDate="" defaultProjectId={defaultProjectId} onClose={() => setCreating(false)} />
         )}
       </AnimatePresence>
-    </Reveal>
+    </FadeIn>
   );
 }

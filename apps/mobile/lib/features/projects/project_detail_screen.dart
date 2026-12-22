@@ -1,7 +1,7 @@
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/projects/project_banner.dart';
-import 'package:dayflow/features/projects/project_tab.dart';
+import 'package:dayflow/features/projects/project_tab_content.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/services/activity_service.dart';
 import 'package:dayflow/services/link_service.dart';
@@ -10,7 +10,7 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/load_view.dart';
 import 'package:dayflow/widgets/page/page_scaffold.dart';
-import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:dayflow/widgets/tabs/tab_fade_in.dart';
 import 'package:dayflow/widgets/tabs/underline_tabs.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -97,9 +97,9 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen> {
           onSelect: (index) => setState(() => _tab = tabs[index]),
         ),
         const SizedBox(height: AppSpace.lg),
-        TabReveal(
+        TabFadeIn(
           tab: tab,
-          child: ProjectTab(
+          child: ProjectTabContent(
             tab: tab,
             project: project,
             notes: _notes,

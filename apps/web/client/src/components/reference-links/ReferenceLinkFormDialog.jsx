@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import FormDialog from "@/components/shared/FormDialog";
 import TextField from "@/components/shared/TextField";
-import { useUnsavedDialog } from "@/hooks/unsaved-changes/useUnsavedDialog";
+import { useCloseFormDialog } from "@/hooks/unsaved-changes/useCloseFormDialog";
 import { safeExternalHref } from "@/utils/shared/safeExternalHref";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -44,9 +44,9 @@ export default function ReferenceLinkFormDialog({
     onError: (error) => showToast("error", error.message),
   });
 
-  const close = useUnsavedDialog({
+  const close = useCloseFormDialog({
     id: "reference-link-dialog",
-    isDirty: JSON.stringify(form) !== JSON.stringify(savedForm),
+    hasUnsavedChanges: JSON.stringify(form) !== JSON.stringify(savedForm),
     isCreate: !link,
     onSave: saveMutation.mutateAsync,
     onClose,

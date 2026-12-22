@@ -26,9 +26,9 @@ const tabsListVariants = cva(
       variant: {
         /** Muted track with a raised active pill. */
         default: "rounded-lg bg-muted",
-        /** Text tabs. The active one holds a `SlidingMark` as its underline. */
+        /** Text tabs. The active one holds a `SlidingTabIndicator` as its underline. */
         line: "gap-1 rounded-none bg-transparent p-0",
-        /** A bar like the date filters. The active tab holds a `SlidingMark` as its pill. */
+        /** A bar like the date filters. The active tab holds a `SlidingTabIndicator` as its pill. */
         solid: "rounded-xl border border-border bg-card",
       },
       size: {

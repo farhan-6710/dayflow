@@ -1,35 +1,35 @@
 /**
- * Start times for every entrance animation, so the shell and the page cascade as one sequence.
+ * Start times for every entrance animation, so the frame and the page cascade as one sequence.
  *
  * Two lanes:
- * - shell: sidebar and header, staggered down each edge on mount.
+ * - frame: sidebar and header, staggered down each edge on mount.
  * - page: heading lines, then content, one queue in the order they appear. Groups overlap: each
  *   starts a fixed offset after the previous group's last start, never waiting for it to finish.
  */
 
-/** Gap between items in the same group (shell edge, heading lines, sibling cards). */
-const STAGGER_MS = { shell: 35, hero: 70, enter: 70 };
+/** Gap between items in the same group (frame edge, heading lines, sibling cards). */
+const STAGGER_MS = { frame: 35, hero: 70, enter: 70 };
 /** Offset from the previous group's last start to the next group's first start. */
 const GROUP_OFFSET_MS = { hero: 90, enter: 85 };
-/** Page content starts this long after the shell, so the frame leads. */
-const SHELL_LEAD_MS = 80;
-/** Shell items further apart than this belong to a new mount (signing in again, reopening the sheet). */
-const SHELL_BURST_MS = 1000;
+/** Page content starts this long after the frame, so the frame leads. */
+const FRAME_LEAD_MS = 80;
+/** Frame items further apart than this belong to a new mount (signing in again, reopening the sheet). */
+const FRAME_REMOUNT_MS = 1000;
 
-const shellLast = new Map();
-let shellBurstStart = -Infinity;
+const lastFrameStart = new Map();
+let frameMountedAt = -Infinity;
 let pageGate = 0;
 let lastPage = null;
 
-function shellStart(edge, now) {
-  if (now - shellBurstStart > SHELL_BURST_MS) {
-    shellBurstStart = now;
-    shellLast.clear();
-    pageGate = Math.max(pageGate, now + SHELL_LEAD_MS);
+function frameStart(edge, now) {
+  if (now - frameMountedAt > FRAME_REMOUNT_MS) {
+    frameMountedAt = now;
+    lastFrameStart.clear();
+    pageGate = Math.max(pageGate, now + FRAME_LEAD_MS);
   }
-  const previous = shellLast.get(edge);
-  const start = previous === undefined ? now : Math.max(now, previous + STAGGER_MS.shell);
-  shellLast.set(edge, start);
+  const previous = lastFrameStart.get(edge);
+  const start = previous === undefined ? now : Math.max(now, previous + STAGGER_MS.frame);
+  lastFrameStart.set(edge, start);
   return start;
 }
 
@@ -72,6 +72,6 @@ export function entrancesReleased() {
 /** Seconds this element should wait before it plays. */
 export function entranceDelay(kind, parent) {
   const now = performance.now();
-  const start = kind === "hero" || kind === "enter" ? pageStart(kind, parent, now) : shellStart(kind, now);
+  const start = kind === "hero" || kind === "enter" ? pageStart(kind, parent, now) : frameStart(kind, now);
   return (start - now) / 1000;
 }

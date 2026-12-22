@@ -1,7 +1,7 @@
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/services/profile_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/widgets/busy_label.dart';
+import 'package:dayflow/widgets/loading_button_label.dart';
 import 'package:dayflow/widgets/cards/section_card.dart';
 import 'package:dayflow/widgets/forms/app_text_field.dart';
 import 'package:dayflow/widgets/forms/sheet_form.dart';
@@ -38,7 +38,7 @@ class _ProfileEditCardState extends State<ProfileEditCard> {
       context,
       () => updateName(_name.text.trim()),
       done: 'Profile updated',
-      busy: 'Saving profile',
+      savingText: 'Saving profile',
     );
     if (saved) await profile.load();
     if (mounted) setState(() => _isSaving = false);
@@ -64,7 +64,7 @@ class _ProfileEditCardState extends State<ProfileEditCard> {
               ),
               FilledButton(
                 onPressed: _isSaving ? null : _save,
-                child: BusyLabel('Save profile', isBusy: _isSaving),
+                child: LoadingButtonLabel('Save profile', isLoading: _isSaving),
               ),
             ],
           ),

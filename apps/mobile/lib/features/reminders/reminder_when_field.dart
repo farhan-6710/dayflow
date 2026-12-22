@@ -6,7 +6,7 @@ import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/forms/app_dropdown_field.dart';
 import 'package:dayflow/widgets/forms/picker_fields.dart';
 import 'package:dayflow/widgets/forms/sheet_form.dart';
-import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:dayflow/widgets/tabs/tab_fade_in.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "Repeat", like in a calendar app, and under it what the choice needs: the
@@ -61,7 +61,7 @@ class _ReminderWhenFieldState extends State<ReminderWhenField> {
       AnimatedSize(
         duration: AppMotion.revealOf(context),
         curve: AppMotion.slideCurve,
-        child: TabReveal(
+        child: TabFadeIn(
           tab: widget.repeat,
           child: switch (widget.repeat) {
             ReminderRepeat.once => DateField(

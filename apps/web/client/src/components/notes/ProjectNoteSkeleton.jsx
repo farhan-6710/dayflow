@@ -1,5 +1,5 @@
 import PageHeader from "@/components/shared/PageHeader";
-import Phantom from "@/components/shared/Phantom";
+import LoadingSkeleton from "@/components/shared/LoadingSkeleton";
 import TableSkeleton from "@/components/shared/TableSkeleton";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 // The note page's shape while it loads
 export default function ProjectNoteSkeleton() {
   return (
-    <Phantom>
+    <LoadingSkeleton>
       <PageHeader
         leading={<div className="size-14 rounded-full" />}
         heading="A note title"
@@ -30,6 +30,6 @@ export default function ProjectNoteSkeleton() {
           <TableSkeleton rows={2} panel title="Reference Links" cells={[["A link label", "https://example.com/a-page"], "··"]} />
         </div>
       </div>
-    </Phantom>
+    </LoadingSkeleton>
   );
 }

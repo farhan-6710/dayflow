@@ -1,5 +1,5 @@
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/features/reminders/banner_line.dart';
+import 'package:dayflow/features/reminders/banner_info_row.dart';
 import 'package:dayflow/features/reminders/reminder_schedule.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/page/page_banner.dart';
@@ -31,7 +31,7 @@ class RemindersBanner extends StatelessWidget {
                 summary: hasLoaded ? _summary(today) : '',
               ),
               if (next != null)
-                BannerLine(
+                BannerInfoRow(
                   label: 'Next',
                   text: next.title,
                   time: nextReminderTime(next, now),

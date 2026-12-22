@@ -1,6 +1,6 @@
 import { NavLink } from "react-router";
 
-import SlidingMark from "@/components/shared/SlidingMark";
+import SlidingTabIndicator from "@/components/shared/SlidingTabIndicator";
 import { SITE_HOME_PATH } from "@/constants/routes/siteRoutes";
 import { SITE_NAV_LINKS } from "@/constants/site/siteNav";
 import { cn } from "@/lib/utils";
@@ -28,7 +28,7 @@ export default function HeaderNavLinks({ mobile = false, onNavigate }) {
               <>
                 {label}
                 {isActive && !mobile && (
-                  <SlidingMark id="site-nav" radius={999} className="top-auto -bottom-0.5 h-0.5 bg-brand-gradient" />
+                  <SlidingTabIndicator id="site-nav" radius={999} className="top-auto -bottom-0.5 h-0.5 bg-brand-gradient" />
                 )}
               </>
             )}

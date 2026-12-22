@@ -5,7 +5,7 @@ import FormDialog from "@/components/shared/FormDialog";
 import TextAreaField from "@/components/shared/TextAreaField";
 import TextField from "@/components/shared/TextField";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useUnsavedDialog } from "@/hooks/unsaved-changes/useUnsavedDialog";
+import { useCloseFormDialog } from "@/hooks/unsaved-changes/useCloseFormDialog";
 import { createTodo, updateTodo } from "@/services/dashboard/todosService";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -38,9 +38,9 @@ export default function TodoFormDialog({ todo, onClose, onDelete }) {
     onError: (error) => showToast("error", error.message),
   });
 
-  const close = useUnsavedDialog({
+  const close = useCloseFormDialog({
     id: "todo-form-dialog",
-    isDirty: JSON.stringify(form) !== JSON.stringify(savedForm),
+    hasUnsavedChanges: JSON.stringify(form) !== JSON.stringify(savedForm),
     isCreate: !todo,
     onSave: saveMutation.mutateAsync,
     onClose,

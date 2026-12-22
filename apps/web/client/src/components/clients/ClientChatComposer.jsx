@@ -5,7 +5,7 @@ import SubmitButton from "@/components/shared/SubmitButton";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useRegisterUnsavedChanges } from "@/hooks/unsaved-changes/useRegisterUnsavedChanges";
+import { useWarnBeforeLeaving } from "@/hooks/unsaved-changes/useWarnBeforeLeaving";
 import { createClientMessage, updateClientMessage } from "@/services/clients/clientMessagesService";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -36,9 +36,9 @@ export default function ClientChatComposer({ clientId, editing, onDone }) {
     onError: (error) => showToast("error", error.message),
   });
 
-  useRegisterUnsavedChanges({
+  useWarnBeforeLeaving({
     id: "client-chat-composer",
-    isDirty: draft.trim() !== "" && draft !== editing?.body,
+    hasUnsavedChanges: draft.trim() !== "" && draft !== editing?.body,
     onSave: sendMutation.mutateAsync,
   });
 

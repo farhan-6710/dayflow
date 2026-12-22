@@ -6,9 +6,9 @@ import { WORKSPACE_DASHBOARD_PATH } from "@/constants/routes/workspaceRoutes";
 import BlurIn from "@/components/site/motion/BlurIn";
 import SiteLinkButton from "@/components/site/section/SiteLinkButton";
 import { brandManifest } from "@/constants/brand/brandManifest";
-import SlidingMark from "@/components/shared/SlidingMark";
+import SlidingTabIndicator from "@/components/shared/SlidingTabIndicator";
 import DayflowImage from "@/components/shared/DayflowImage";
-import TabReveal from "@/components/shared/TabReveal";
+import TabFadeIn from "@/components/shared/TabFadeIn";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -40,7 +40,7 @@ export default function PortalTabs() {
               onClick={() => setActive(index)}
               className={cn("relative isolate", index === active && "text-primary-foreground")}
             >
-              {index === active && <SlidingMark id="portal" className="btn-3d -inset-px [--face:var(--primary)]" />}
+              {index === active && <SlidingTabIndicator id="portal" className="btn-3d -inset-px [--face:var(--primary)]" />}
               <TabIcon aria-hidden="true" />
               {brandManifest.portals[item.key].name}
             </Button>
@@ -49,7 +49,7 @@ export default function PortalTabs() {
       </BlurIn>
       <BlurIn delay={0.15} className="mt-8">
         <div role="tabpanel" className="rounded-xl border border-border bg-card p-6 md:p-8">
-          <TabReveal tab={active} className="grid gap-8 md:grid-cols-2 lg:gap-10">
+          <TabFadeIn tab={active} className="grid gap-8 md:grid-cols-2 lg:gap-10">
             <div className="flex flex-col gap-5">
               <div className="flex size-12 items-center justify-center rounded-full bg-chart-1/15 text-chart-1">
                 <Icon className="size-5" aria-hidden="true" />
@@ -71,7 +71,7 @@ export default function PortalTabs() {
             <div className="relative flex min-h-56 items-center justify-center overflow-hidden rounded-lg bg-background p-6 sm:min-h-72">
               <DayflowImage name={portal.art} className="h-full max-h-80 w-auto" />
             </div>
-          </TabReveal>
+          </TabFadeIn>
         </div>
       </BlurIn>
     </>

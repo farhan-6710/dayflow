@@ -3,8 +3,8 @@ import { Navigate } from "react-router";
 
 import ClientProtectedRoute from "@/components/auth/ClientProtectedRoute";
 import ClientPublicRoute from "@/components/auth/ClientPublicRoute";
-import ClientAppLayout from "@/components/layout/ClientAppLayout";
-import LoadingBoundary from "@/components/layout/LoadingBoundary";
+import ClientPortalLayout from "@/components/layout/ClientPortalLayout";
+import PageLoadingSpinner from "@/components/layout/PageLoadingSpinner";
 import { CLIENT_PORTAL_DASHBOARD_PATH, CLIENT_PORTAL_PREFIX } from "@/constants/routes/clientPortalRoutes";
 import RouteErrorPage from "@/pages/RouteErrorPage";
 
@@ -18,21 +18,21 @@ const ClientAnalyticsPage = lazy(() => import("@/pages/client/ClientAnalyticsPag
 const ClientAccountPage = lazy(() => import("@/pages/client/ClientAccountPage"));
 const ClientSettingsPage = lazy(() => import("@/pages/client/ClientSettingsPage"));
 
-// The client portal under /client-portal: sign-in, then every page inside ClientAppLayout
+// The client portal under /client-portal: sign-in, then every page inside ClientPortalLayout
 export const clientPortalRoute = {
   path: CLIENT_PORTAL_PREFIX,
   errorElement: <RouteErrorPage />,
   children: [
     {
       element: <ClientPublicRoute />,
-      children: [{ element: <LoadingBoundary />, children: [{ path: "auth", element: <ClientAuthPage /> }] }],
+      children: [{ element: <PageLoadingSpinner />, children: [{ path: "auth", element: <ClientAuthPage /> }] }],
     },
-    { element: <LoadingBoundary />, children: [{ path: "not-a-client", element: <NotAClientPage /> }] },
+    { element: <PageLoadingSpinner />, children: [{ path: "not-a-client", element: <NotAClientPage /> }] },
     {
       element: <ClientProtectedRoute />,
       children: [
         {
-          element: <ClientAppLayout />,
+          element: <ClientPortalLayout />,
           children: [
             { index: true, element: <Navigate to="dashboard" replace /> },
             { path: "dashboard", element: <ClientDashboardPage /> },

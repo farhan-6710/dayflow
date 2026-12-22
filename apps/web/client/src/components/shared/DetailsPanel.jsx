@@ -1,12 +1,12 @@
 import PanelHeading from "@/components/shared/PanelHeading";
-import Reveal from "@/components/shared/Reveal";
+import FadeIn from "@/components/shared/FadeIn";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
 /** Label and value rows in a details card. */
 export default function DetailsPanel({ icon, title, rows }) {
   return (
-    <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+    <FadeIn as="section" className={cn(panelClassName, "min-w-0 p-5")}>
       <PanelHeading icon={icon} title={title} />
       <dl className="mt-2 text-sm">
         {rows.map(({ icon: RowIcon, label, value }) => (
@@ -19,6 +19,6 @@ export default function DetailsPanel({ icon, title, rows }) {
           </div>
         ))}
       </dl>
-    </Reveal>
+    </FadeIn>
   );
 }

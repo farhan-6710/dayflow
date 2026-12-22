@@ -1,11 +1,11 @@
 import DayflowImage from "@/components/shared/DayflowImage";
-import Reveal from "@/components/shared/Reveal";
+import FadeIn from "@/components/shared/FadeIn";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
 // bare: drop the panel when the empty state already sits inside one.
 export default function EmptyState({ title, description, image, action, bare = false, className }) {
-  const Wrapper = bare ? "div" : Reveal;
+  const Wrapper = bare ? "div" : FadeIn;
 
   return (
     <Wrapper

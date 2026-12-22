@@ -6,7 +6,7 @@ import ClientChatComposer from "@/components/clients/ClientChatComposer";
 import ClientChatMessageRow from "@/components/clients/ClientChatMessageRow";
 import DeleteChatMessageDialog from "@/components/clients/DeleteChatMessageDialog";
 import PanelHeading from "@/components/shared/PanelHeading";
-import Reveal from "@/components/shared/Reveal";
+import FadeIn from "@/components/shared/FadeIn";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
@@ -24,7 +24,7 @@ export default function ClientChat({ client, messages }) {
   }, [messages.length]);
 
   return (
-    <Reveal as="section" className={cn(panelClassName, "flex min-w-0 flex-col p-5")}>
+    <FadeIn as="section" className={cn(panelClassName, "flex min-w-0 flex-col p-5")}>
       <PanelHeading icon={NotebookPen} title="Private notes" />
       {messages.length > 0 ? (
         <ul ref={listRef} className="mt-3 flex max-h-96 flex-col gap-2 overflow-y-auto pr-1">
@@ -61,6 +61,6 @@ export default function ClientChat({ client, messages }) {
           />
         )}
       </AnimatePresence>
-    </Reveal>
+    </FadeIn>
   );
 }

@@ -4,7 +4,7 @@ import { Link } from "react-router";
 
 import PanelHeading from "@/components/shared/PanelHeading";
 import ProjectChip from "@/components/shared/ProjectChip";
-import Reveal from "@/components/shared/Reveal";
+import FadeIn from "@/components/shared/FadeIn";
 import { buildProjectPath } from "@/constants/routes/workspaceRoutes";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 // The projects that changed last, as a short way back to them
 export default function RecentProjects({ projects }) {
   return (
-    <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+    <FadeIn as="section" className={cn(panelClassName, "min-w-0 p-5")}>
       <PanelHeading icon={Clock} title="Recently updated" />
       <ul className="mt-2">
         {projects.map((project) => (
@@ -32,6 +32,6 @@ export default function RecentProjects({ projects }) {
           </li>
         ))}
       </ul>
-    </Reveal>
+    </FadeIn>
   );
 }

@@ -22,9 +22,9 @@ class TaskMenu extends StatelessWidget {
         await tasks.load();
       },
       done: 'Task deleted',
-      busy: 'Deleting task',
+      savingText: 'Deleting task',
       item: task.title,
-      busyId: task.id,
+      savingRowId: task.id,
     );
   }
 

@@ -5,7 +5,7 @@ import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
-import 'package:dayflow/widgets/busy_area.dart';
+import 'package:dayflow/widgets/saving_row.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One chat message: own ones on the right, the other person's on the left,
@@ -34,7 +34,7 @@ class ChatMessageBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final isMine = message.isMine(side);
     final reactions = message.reactions.join(' ');
-    return BusyArea(
+    return SavingRow(
       id: message.id,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: AppSpace.xs),

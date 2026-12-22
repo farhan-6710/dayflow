@@ -1,19 +1,19 @@
 import { Mail, CalendarDays } from "lucide-react";
 import { format } from "date-fns";
 
-import Reveal from "@/components/shared/Reveal";
+import FadeIn from "@/components/shared/FadeIn";
 import UserAvatar from "@/components/shared/UserAvatar";
 import { panelClassName } from "@/constants/shared/layoutStyles";
-import { useUserDisplay } from "@/hooks/auth/useUserDisplay";
+import { useSignedInUser } from "@/hooks/auth/useSignedInUser";
 import { cn } from "@/lib/utils";
 
 // Name, picture, email and join date on the account page
 export default function AccountProfileSummary({ roleLabel, memberSince }) {
-  const { displayName, avatarUrl, initials, email } = useUserDisplay();
+  const { displayName, avatarUrl, initials, email } = useSignedInUser();
   const joined = memberSince ? format(new Date(memberSince), "MMM d, yyyy") : null;
 
   return (
-    <Reveal as="section" className={cn(panelClassName, "p-5")}>
+    <FadeIn as="section" className={cn(panelClassName, "p-5")}>
       <div className="flex items-center gap-3">
         <UserAvatar src={avatarUrl} initials={initials} alt="" className="size-14 text-base" />
         <div className="min-w-0">
@@ -33,6 +33,6 @@ export default function AccountProfileSummary({ roleLabel, memberSince }) {
           </p>
         )}
       </div>
-    </Reveal>
+    </FadeIn>
   );
 }

@@ -4,7 +4,7 @@ import { Check, Loader2, Send, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { useRegisterUnsavedChanges } from "@/hooks/unsaved-changes/useRegisterUnsavedChanges";
+import { useWarnBeforeLeaving } from "@/hooks/unsaved-changes/useWarnBeforeLeaving";
 import { createActivityMessage, updateActivityMessage } from "@/services/client-activities/activityMessagesService";
 import { showMessage } from "@/utils/client-activities/chatCache";
 import { showToast } from "@/utils/shared/showToast";
@@ -36,9 +36,9 @@ export default function ActivityChatComposer({ projectId, raisedBy, editing, onD
     onError: (error) => showToast("error", error.message),
   });
 
-  useRegisterUnsavedChanges({
+  useWarnBeforeLeaving({
     id: "activity-chat-composer",
-    isDirty: draft.trim() !== "" && draft !== editing?.body,
+    hasUnsavedChanges: draft.trim() !== "" && draft !== editing?.body,
     onSave: sendMutation.mutateAsync,
   });
 

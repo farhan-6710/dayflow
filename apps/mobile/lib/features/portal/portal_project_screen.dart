@@ -1,5 +1,5 @@
 import 'package:dayflow/data/query.dart';
-import 'package:dayflow/features/client_activities/activities_block.dart';
+import 'package:dayflow/features/client_activities/activities_section.dart';
 import 'package:dayflow/features/projects/project_icon.dart';
 import 'package:dayflow/features/projects/project_tasks.dart';
 import 'package:dayflow/models/activity_side.dart';
@@ -82,7 +82,7 @@ class _PortalProjectScreenState extends State<PortalProjectScreen> {
                           ],
                         ),
                       ),
-                      ActivitiesBlock(
+                      ActivitiesSection(
                         side: ActivitySide.client,
                         projectId: project.id,
                         summary: 'Your work with ${project.providerName}',

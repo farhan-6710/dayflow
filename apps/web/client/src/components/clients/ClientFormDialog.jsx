@@ -5,7 +5,7 @@ import ClientFormFields from "@/components/clients/ClientFormFields";
 import FormDialog from "@/components/shared/FormDialog";
 import { CHARCOAL } from "@/constants/shared/avatarColors";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useUnsavedDialog } from "@/hooks/unsaved-changes/useUnsavedDialog";
+import { useCloseFormDialog } from "@/hooks/unsaved-changes/useCloseFormDialog";
 import { createClient, updateClient } from "@/services/clients/clientsService";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -60,9 +60,9 @@ export default function ClientFormDialog({ client, onClose, onDelete }) {
   // A new email may be another person, so the database turns portal access off
   const losesAccess = client?.portal_enabled === true && form.email.trim().toLowerCase() !== client.email;
 
-  const close = useUnsavedDialog({
+  const close = useCloseFormDialog({
     id: "client-dialog",
-    isDirty: JSON.stringify(form) !== JSON.stringify(savedForm),
+    hasUnsavedChanges: JSON.stringify(form) !== JSON.stringify(savedForm),
     isCreate: !client,
     onSave: saveMutation.mutateAsync,
     onClose,

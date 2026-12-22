@@ -8,7 +8,7 @@ import ConfirmationModal from "@/components/shared/ConfirmationModal";
 import SubmitButton from "@/components/shared/SubmitButton";
 import TextField from "@/components/shared/TextField";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useRegisterUnsavedChanges } from "@/hooks/unsaved-changes/useRegisterUnsavedChanges";
+import { useWarnBeforeLeaving } from "@/hooks/unsaved-changes/useWarnBeforeLeaving";
 import { saveCodeVerifier } from "@/lib/session";
 import { updateEmail } from "@/services/account/accountService";
 import { showToast } from "@/utils/shared/showToast";
@@ -41,9 +41,9 @@ export default function EmailCard({ settingsPath }) {
       showToast("error", error.message || "Couldn't start the email change. Please try again."),
   });
 
-  useRegisterUnsavedChanges({
+  useWarnBeforeLeaving({
     id: "settings-email",
-    isDirty: isChanged,
+    hasUnsavedChanges: isChanged,
     onSave: saveMutation.mutateAsync,
   });
 

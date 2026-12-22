@@ -7,7 +7,7 @@ import ReferenceLinkFormDialog from "@/components/reference-links/ReferenceLinkF
 import ReferenceLinkRow from "@/components/reference-links/ReferenceLinkRow";
 import EmptyState from "@/components/shared/EmptyState";
 import PanelHeading from "@/components/shared/PanelHeading";
-import Reveal from "@/components/shared/Reveal";
+import FadeIn from "@/components/shared/FadeIn";
 import { Button } from "@/components/ui/button";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
@@ -34,7 +34,7 @@ export default function ReferenceLinksSection({
   };
 
   return (
-    <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+    <FadeIn as="section" className={cn(panelClassName, "min-w-0 p-5")}>
       <PanelHeading
         icon={Link2}
         title="Reference Links"
@@ -94,6 +94,6 @@ export default function ReferenceLinksSection({
           />
         )}
       </AnimatePresence>
-    </Reveal>
+    </FadeIn>
   );
 }

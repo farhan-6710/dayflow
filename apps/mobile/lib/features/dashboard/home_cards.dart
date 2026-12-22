@@ -1,6 +1,6 @@
 import 'package:dayflow/app/app_tab.dart';
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/features/dashboard/projects_strip.dart';
+import 'package:dayflow/features/dashboard/recent_projects.dart';
 import 'package:dayflow/features/dashboard/reminders_card.dart';
 import 'package:dayflow/features/dashboard/tasks_card.dart';
 import 'package:dayflow/features/dashboard/todos_card.dart';
@@ -38,7 +38,7 @@ class HomeCards extends StatelessWidget {
             right: Column(
               spacing: AppSpace.lg,
               children: [
-                ProjectsStrip(
+                RecentProjects(
                   projects: data.projects.data!,
                   onOpenAll: () => onOpenTab(AppTab.projects),
                 ),

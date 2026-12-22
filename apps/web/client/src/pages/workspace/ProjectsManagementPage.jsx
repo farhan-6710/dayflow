@@ -4,7 +4,7 @@ import { AnimatePresence } from "framer-motion";
 
 import DeleteProjectDialog from "@/components/projects/DeleteProjectDialog";
 import ProjectFormDialog from "@/components/projects/ProjectFormDialog";
-import ProjectStack from "@/components/projects/ProjectStack";
+import ProjectAvatars from "@/components/projects/ProjectAvatars";
 import ProjectsTable from "@/components/projects/ProjectsTable";
 import RecentProjects from "@/components/projects/RecentProjects";
 import ErrorBanner from "@/components/shared/ErrorBanner";
@@ -47,7 +47,7 @@ export default function ProjectsManagementPage() {
         description={
           projects.data ? `${activeProjects.length} active, for ${clientCount} ${clientCount === 1 ? "client" : "clients"}` : "\u00a0"
         }
-        aside={<ProjectStack projects={recentProjects.slice(0, 4)} />}
+        aside={<ProjectAvatars projects={recentProjects.slice(0, 4)} />}
       />
       {projects.isError && (
         <div className="mb-4">

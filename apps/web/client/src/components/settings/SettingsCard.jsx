@@ -1,12 +1,12 @@
 import IconTile from "@/components/shared/IconTile";
-import Reveal from "@/components/shared/Reveal";
+import FadeIn from "@/components/shared/FadeIn";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
 // The frame of every card on the settings page
 export default function SettingsCard({ title, description, icon, children }) {
   return (
-    <Reveal as="section" className={cn(panelClassName, "p-5")}>
+    <FadeIn as="section" className={cn(panelClassName, "p-5")}>
       <div className="flex items-start gap-3">
         <IconTile icon={icon} />
         <div className="min-w-0">
@@ -17,6 +17,6 @@ export default function SettingsCard({ title, description, icon, children }) {
         </div>
       </div>
       <div className="mt-4">{children}</div>
-    </Reveal>
+    </FadeIn>
   );
 }

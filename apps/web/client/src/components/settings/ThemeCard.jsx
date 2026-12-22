@@ -2,7 +2,7 @@ import { Moon, Palette, Sun } from "lucide-react";
 
 import { useThemeMode } from "@/hooks/layout/useThemeMode";
 import SettingsCard from "@/components/settings/SettingsCard";
-import UserSettingToggleRow from "@/components/settings/UserSettingToggleRow";
+import SettingToggleRow from "@/components/settings/SettingToggleRow";
 import { Switch } from "@/components/ui/switch";
 import { showToast } from "@/utils/shared/showToast";
 import { BRAND_NAME } from "@/constants/brand/brandManifest";
@@ -40,7 +40,7 @@ export default function ThemeCard() {
             <Moon className="size-4" aria-hidden="true" />
           </div>
         </div>
-        <UserSettingToggleRow settingKey="page_transitions" />
+        <SettingToggleRow settingKey="page_transitions" />
       </div>
     </SettingsCard>
   );

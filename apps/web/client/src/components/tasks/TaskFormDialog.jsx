@@ -5,7 +5,7 @@ import FormDialog from "@/components/shared/FormDialog";
 import TaskFormFields from "@/components/tasks/TaskFormFields";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { DEFAULT_TIME } from "@/constants/shared/times";
-import { useUnsavedDialog } from "@/hooks/unsaved-changes/useUnsavedDialog";
+import { useCloseFormDialog } from "@/hooks/unsaved-changes/useCloseFormDialog";
 import { createTask, updateTask } from "@/services/tasks/tasksService";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -59,9 +59,9 @@ export default function TaskFormDialog({
     onError: (error) => showToast("error", error.message),
   });
 
-  const close = useUnsavedDialog({
+  const close = useCloseFormDialog({
     id: "task-form-dialog",
-    isDirty: JSON.stringify(form) !== JSON.stringify(savedForm),
+    hasUnsavedChanges: JSON.stringify(form) !== JSON.stringify(savedForm),
     isCreate: !task,
     onSave: saveMutation.mutateAsync,
     onClose,

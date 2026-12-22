@@ -5,7 +5,7 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/safe_link.dart';
-import 'package:dayflow/widgets/busy_area.dart';
+import 'package:dayflow/widgets/saving_row.dart';
 import 'package:dayflow/widgets/forms/form_sheet.dart';
 import 'package:dayflow/widgets/menus/app_row_menu.dart';
 import 'package:dayflow/widgets/toast/app_toast.dart';
@@ -39,15 +39,15 @@ class ReferenceLinkRow extends StatelessWidget {
       await onChanged();
     },
     done: 'Link deleted',
-    busy: 'Deleting link',
+    savingText: 'Deleting link',
     item: link.displayName,
-    busyId: link.id,
+    savingRowId: link.id,
   );
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    return BusyArea(
+    return SavingRow(
       id: link.id,
       child: InkWell(
         onTap: () => _open(context),

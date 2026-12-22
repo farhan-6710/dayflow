@@ -1,26 +1,26 @@
 import 'package:dayflow/services/api_client.dart';
-import 'package:dayflow/widgets/busy_area.dart';
+import 'package:dayflow/widgets/saving_row.dart';
 import 'package:dayflow/widgets/toast/app_toast.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Runs one save, then toasts [done], or why it failed. Returns whether it
-/// worked. With [busy] a toast with a spinner says what is going on until
-/// then, with [item] under it. The row [busyId] fades meanwhile.
+/// worked. With [savingText] a toast with a spinner says what is going on until
+/// then, with [item] under it. The row [savingRowId] fades meanwhile.
 Future<bool> saveWithToast(
   BuildContext context,
   Future<void> Function() save, {
   String? done,
-  String? busy,
+  String? savingText,
   String? item,
-  String? busyId,
+  String? savingRowId,
 }) async {
   // Read first: a deleted row is gone from the screen before its toast
   final overlay = Overlay.of(context, rootOverlay: true);
-  final toast = busy == null
+  final toast = savingText == null
       ? null
-      : showLoadingToast(context, busy, description: item);
+      : showLoadingToast(context, savingText, description: item);
   try {
-    await whileBusy(busyId, save);
+    await showRowSaving(savingRowId, save);
     if (toast != null) {
       toast.done(done ?? 'Saved');
     } else if (done != null) {

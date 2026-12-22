@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
-import ClientActivitiesBlock from "@/components/client-activities/ClientActivitiesBlock";
-import ClientActivitiesSkeleton from "@/components/client-activities/ClientActivitiesSkeleton";
+import ActivitiesSection from "@/components/client-activities/ActivitiesSection";
+import ActivitiesSkeleton from "@/components/client-activities/ActivitiesSkeleton";
 import BackLink from "@/components/shared/BackLink";
 import EmptyState from "@/components/shared/EmptyState";
 import ErrorBanner from "@/components/shared/ErrorBanner";
 import PageHeader from "@/components/shared/PageHeader";
-import Phantom from "@/components/shared/Phantom";
+import LoadingSkeleton from "@/components/shared/LoadingSkeleton";
 import ProjectChip from "@/components/shared/ProjectChip";
 import TasksSection from "@/components/tasks/TasksSection";
 import { CLIENT_PORTAL_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
@@ -40,14 +40,14 @@ export default function ClientProjectDetailPage() {
   // While the data is loading, show the page's skeleton
   if (projects.isPending) {
     return (
-      <Phantom>
+      <LoadingSkeleton>
         <PageHeader
           leading={<div className="size-14 rounded-full" />}
           heading="A project name"
           description="Shared by a freelancer"
         />
-        <ClientActivitiesSkeleton title="Activities" />
-      </Phantom>
+        <ActivitiesSkeleton title="Activities" />
+      </LoadingSkeleton>
     );
   }
 
@@ -89,7 +89,7 @@ export default function ClientProjectDetailPage() {
           queryFn={fetchPortalTasks}
           match={(task) => task.project_id === project.id}
         />
-        <ClientActivitiesBlock activities={activities} projectId={project.id} raisedBy="client" />
+        <ActivitiesSection activities={activities} projectId={project.id} raisedBy="client" />
       </div>
     </>
   );

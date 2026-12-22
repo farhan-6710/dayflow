@@ -1,7 +1,7 @@
 import 'package:dayflow/features/assistant/assistant_bubbles.dart';
 import 'package:dayflow/features/assistant/assistant_chat.dart';
 import 'package:dayflow/features/assistant/error_note.dart';
-import 'package:dayflow/features/assistant/message_in.dart';
+import 'package:dayflow/features/assistant/message_fade_in.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:material_ui/material_ui.dart';
@@ -58,7 +58,7 @@ class _AssistantMessagesState extends State<AssistantMessages> {
     _count = messages.length;
     final rows = <Widget>[
       for (final message in messages)
-        MessageIn(
+        MessageFadeIn(
           key: ValueKey(message.id),
           child: message.isUser
               ? UserBubble(text: message.text)
@@ -69,9 +69,9 @@ class _AssistantMessagesState extends State<AssistantMessages> {
                 ),
         ),
       if (chat.status == AssistantStatus.thinking)
-        const MessageIn(key: ValueKey('thinking'), child: ThinkingBubble()),
+        const MessageFadeIn(key: ValueKey('thinking'), child: ThinkingBubble()),
       if (error != null)
-        MessageIn(
+        MessageFadeIn(
           key: ValueKey('error $error'),
           child: ErrorNote(message: error, onRetry: widget.onRetry),
         ),

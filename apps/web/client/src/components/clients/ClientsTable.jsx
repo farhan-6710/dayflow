@@ -3,14 +3,14 @@ import { Plus, Users } from "lucide-react";
 
 import ClientsTableRow from "@/components/clients/ClientsTableRow";
 import ClientsTableToolbar from "@/components/clients/ClientsTableToolbar";
-import DirectoryTable from "@/components/shared/DirectoryTable";
+import DataTable from "@/components/shared/DataTable";
 import PanelHeading from "@/components/shared/PanelHeading";
 import TablePagination from "@/components/shared/TablePagination";
 import { Button } from "@/components/ui/button";
 import { usePagination } from "@/hooks/shared/usePagination";
 import { getPortalStatus } from "@/utils/clients/getPortalStatus";
 import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
-import { matchesListingSearch } from "@/utils/shared/listingSearch";
+import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 // The list of clients, with its filters, pages and empty state
 export default function ClientsTable({ clients, isLoading, onCreate, onEdit, onDelete }) {
@@ -23,14 +23,14 @@ export default function ClientsTable({ clients, isLoading, onCreate, onEdit, onD
   const sortedClients = filterByActiveStatus(clients, status)
     .filter((client) => portal === "all" || getPortalStatus(client) === portal)
     .filter((client) =>
-      matchesListingSearch(search, [client.company_name, client.client_name, client.email, client.mobile_number]),
+      matchesTableSearch(search, [client.company_name, client.client_name, client.email, client.mobile_number]),
     )
     .sort((a, b) => a.company_name.localeCompare(b.company_name));
   const isFiltered = status !== "all" || portal !== "all" || search.trim() !== "";
   const pagination = usePagination(sortedClients, `${status}|${portal}|${search}`);
 
   return (
-    <DirectoryTable
+    <DataTable
       title={
         <>
           <PanelHeading icon={Users} title="Your clients" />
@@ -73,6 +73,6 @@ export default function ClientsTable({ clients, isLoading, onCreate, onEdit, onD
           onDelete={onDelete}
         />
       ))}
-    </DirectoryTable>
+    </DataTable>
   );
 }

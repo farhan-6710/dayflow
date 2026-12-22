@@ -1,6 +1,6 @@
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/widgets/busy_label.dart';
+import 'package:dayflow/widgets/loading_button_label.dart';
 import 'package:dayflow/widgets/forms/form_sheet.dart';
 import 'package:dayflow/widgets/toast/app_toast.dart';
 import 'package:material_ui/material_ui.dart';
@@ -37,13 +37,13 @@ class _SheetFormState extends State<SheetForm> {
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isSaving = true);
-    final busy = FormSheetTitle.busyOf(context);
-    final usualText = busy.startsWith('Adding')
+    final savingText = FormSheetTitle.savingTextOf(context);
+    final usualText = savingText.startsWith('Adding')
         ? 'It shows up in a moment'
         : 'Your changes are on their way';
     final toast = showLoadingToast(
       context,
-      busy,
+      savingText,
       description: widget.savingText ?? usualText,
     );
     try {
@@ -73,7 +73,7 @@ class _SheetFormState extends State<SheetForm> {
               style: FilledButton.styleFrom(
                 minimumSize: const Size.fromHeight(AppSizes.tapTarget),
               ),
-              child: BusyLabel(widget.saveLabel, isBusy: _isSaving),
+              child: LoadingButtonLabel(widget.saveLabel, isLoading: _isSaving),
             ),
           ],
         ),

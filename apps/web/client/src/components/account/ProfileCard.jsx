@@ -8,16 +8,16 @@ import TextField from "@/components/shared/TextField";
 import UserAvatar from "@/components/shared/UserAvatar";
 import { BRAND_NAME } from "@/constants/brand/brandManifest";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useUserDisplay } from "@/hooks/auth/useUserDisplay";
-import { useRegisterUnsavedChanges } from "@/hooks/unsaved-changes/useRegisterUnsavedChanges";
+import { useSignedInUser } from "@/hooks/auth/useSignedInUser";
+import { useWarnBeforeLeaving } from "@/hooks/unsaved-changes/useWarnBeforeLeaving";
 import { updateProfile } from "@/services/account/profilesService";
-import { getInitials } from "@/utils/auth/authUserDisplay";
+import { getInitials } from "@/utils/auth/userNameAndPicture";
 import { showToast } from "@/utils/shared/showToast";
 
 // The form to change the name and picture
 export default function ProfileCard() {
   const { profile, refreshUser } = useAuth();
-  const { displayName, avatarUrl } = useUserDisplay();
+  const { displayName, avatarUrl } = useSignedInUser();
 
   // The form starts from the saved profile
   const savedForm = {
@@ -25,7 +25,7 @@ export default function ProfileCard() {
     avatar: profile?.avatar_url ?? "",
   };
   const [form, setForm] = useState(savedForm);
-  const isDirty = form.name !== savedForm.name || form.avatar !== savedForm.avatar;
+  const hasUnsavedChanges = form.name !== savedForm.name || form.avatar !== savedForm.avatar;
 
   // The avatar and name above the fields follow what is typed
   const shownName = form.name.trim() || displayName;
@@ -40,9 +40,9 @@ export default function ProfileCard() {
     onError: (error) => showToast("error", error.message),
   });
 
-  useRegisterUnsavedChanges({
+  useWarnBeforeLeaving({
     id: "settings-profile",
-    isDirty,
+    hasUnsavedChanges,
     onSave: saveMutation.mutateAsync,
   });
 
@@ -81,7 +81,7 @@ export default function ProfileCard() {
           onChange={(avatar) => setForm({ ...form, avatar })}
           disabled={saveMutation.isPending}
         />
-        <SubmitButton loading={saveMutation.isPending} disabled={!isDirty}>
+        <SubmitButton loading={saveMutation.isPending} disabled={!hasUnsavedChanges}>
           Save profile
         </SubmitButton>
       </form>

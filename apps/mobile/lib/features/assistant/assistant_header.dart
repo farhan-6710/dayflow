@@ -1,7 +1,7 @@
 import 'package:dayflow/constants/brand_manifest.dart';
 import 'package:dayflow/features/assistant/assistant_chat.dart';
-import 'package:dayflow/features/assistant/assistant_mark.dart';
-import 'package:dayflow/features/assistant/live_dot.dart';
+import 'package:dayflow/features/assistant/assistant_logo.dart';
+import 'package:dayflow/features/assistant/online_dot.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
@@ -52,9 +52,9 @@ class AssistantHeader extends StatelessWidget {
                     borderRadius: BorderRadius.circular(AppRadius.control),
                     border: Border.all(color: palette.border),
                   ),
-                  child: AssistantMark(
+                  child: AssistantLogo(
                     color: palette.brandText,
-                    isActive: chat.isBusy,
+                    isActive: chat.isAnswering,
                   ),
                 ),
                 Expanded(
@@ -70,7 +70,7 @@ class AssistantHeader extends StatelessWidget {
                       Row(
                         spacing: 6,
                         children: [
-                          LiveDot(color: palette.success),
+                          OnlineDot(color: palette.success),
                           Semantics(
                             liveRegion: true,
                             child: Text(

@@ -1,7 +1,7 @@
 import { Filter } from "lucide-react";
 
 import ActiveStatusTabs from "@/components/shared/ActiveStatusTabs";
-import ListingSearchInput from "@/components/shared/ListingSearchInput";
+import TableSearchInput from "@/components/shared/TableSearchInput";
 import OptionDropdown from "@/components/shared/OptionDropdown";
 import { PROJECT_TYPE_FILTERS } from "@/constants/projects/directory";
 
@@ -31,7 +31,7 @@ export default function ProjectsTableToolbar({
       />
       <div className="flex min-w-0 flex-1 basis-72 items-center gap-2 lg:max-w-md">
         <div className="min-w-0 flex-1">
-          <ListingSearchInput value={search} onChange={onSearchChange} placeholder="Search projects…" />
+          <TableSearchInput value={search} onChange={onSearchChange} placeholder="Search projects…" />
         </div>
         <OptionDropdown
           label="Filter by project type"

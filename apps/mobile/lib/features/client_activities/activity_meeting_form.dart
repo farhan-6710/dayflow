@@ -1,4 +1,4 @@
-import 'package:dayflow/features/client_activities/meeting_end.dart';
+import 'package:dayflow/features/client_activities/meeting_end_rules.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/services/activity_service.dart';
 import 'package:dayflow/utils/date_formatters.dart';

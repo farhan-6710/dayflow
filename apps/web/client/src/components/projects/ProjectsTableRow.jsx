@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { CircleOff, Pencil, RotateCcw, Trash2 } from "lucide-react";
 
-import DirectoryTableRow from "@/components/shared/DirectoryTableRow";
+import DataTableRow from "@/components/shared/DataTableRow";
 import DragHandle from "@/components/shared/DragHandle";
 import ProjectChip from "@/components/shared/ProjectChip";
 import RowActionsMenu from "@/components/shared/RowActionsMenu";
-import StatusPill from "@/components/shared/StatusPill";
+import ActiveStatusBadge from "@/components/shared/ActiveStatusBadge";
 import { buildProjectPath } from "@/constants/routes/workspaceRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useSortableRow } from "@/hooks/shared/useSortableRow";
@@ -39,7 +39,7 @@ export default function ProjectsTableRow({ project, onEdit, onDelete }) {
     : [{ label: "Mark active", icon: RotateCcw, onSelect: () => statusMutation.mutate() }, deleteAction];
 
   return (
-    <DirectoryTableRow
+    <DataTableRow
       ref={setNodeRef}
       style={style}
       to={buildProjectPath(project.id)}
@@ -60,9 +60,9 @@ export default function ProjectsTableRow({ project, onEdit, onDelete }) {
         </p>
       </div>
       <div className="hidden sm:block">
-        <StatusPill active={project.is_active}>{project.is_active ? "Active" : "Inactive"}</StatusPill>
+        <ActiveStatusBadge active={project.is_active}>{project.is_active ? "Active" : "Inactive"}</ActiveStatusBadge>
       </div>
       <RowActionsMenu label={`Actions for ${project.name}`} actions={actions} isPending={statusMutation.isPending} />
-    </DirectoryTableRow>
+    </DataTableRow>
   );
 }

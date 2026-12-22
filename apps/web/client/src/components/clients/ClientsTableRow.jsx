@@ -1,9 +1,9 @@
 import { Pencil, Trash2 } from "lucide-react";
 
 import ClientChip from "@/components/clients/ClientChip";
-import DirectoryTableRow from "@/components/shared/DirectoryTableRow";
+import DataTableRow from "@/components/shared/DataTableRow";
 import RowActionsMenu from "@/components/shared/RowActionsMenu";
-import StatusPill from "@/components/shared/StatusPill";
+import ActiveStatusBadge from "@/components/shared/ActiveStatusBadge";
 import { buildClientPath } from "@/constants/routes/workspaceRoutes";
 
 // One client: its first letter, company, contact and status, with the row menu
@@ -15,7 +15,7 @@ export default function ClientsTableRow({ client, onEdit, onDelete }) {
   const contact = [client.client_name, client.email].filter(Boolean).join(" · ");
 
   return (
-    <DirectoryTableRow
+    <DataTableRow
       to={buildClientPath(client.id)}
       label={`Open ${client.company_name}`}
       className="flex items-center gap-3 px-1 md:py-2.5"
@@ -30,9 +30,9 @@ export default function ClientsTableRow({ client, onEdit, onDelete }) {
         </p>
       </div>
       <div className="hidden sm:block">
-        <StatusPill active={client.is_active}>{client.is_active ? "Active" : "Inactive"}</StatusPill>
+        <ActiveStatusBadge active={client.is_active}>{client.is_active ? "Active" : "Inactive"}</ActiveStatusBadge>
       </div>
       <RowActionsMenu label={`Actions for ${client.company_name}`} actions={actions} />
-    </DirectoryTableRow>
+    </DataTableRow>
   );
 }

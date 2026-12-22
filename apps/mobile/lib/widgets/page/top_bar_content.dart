@@ -1,5 +1,5 @@
-import 'package:dayflow/app/shell_tabs.dart';
-import 'package:dayflow/features/assistant/assistant_route.dart';
+import 'package:dayflow/app/workspace_tabs.dart';
+import 'package:dayflow/features/assistant/assistant_button.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
@@ -58,7 +58,7 @@ class TopBarContent extends StatelessWidget {
           ),
           ...actions,
           // Flowy belongs to the workspace, whose pages have no title
-          if (title == null && ShellTabs.of(context) != null)
+          if (title == null && WorkspaceTabs.of(context) != null)
             const AssistantButton(),
           if (title == null)
             AppIconButton(

@@ -26,9 +26,9 @@ class ProjectMenu extends StatelessWidget {
         await projects.load();
       },
       done: project.isActive ? 'Marked inactive' : 'Marked active',
-      busy: project.isActive ? 'Marking inactive' : 'Marking active',
+      savingText: project.isActive ? 'Marking inactive' : 'Marking active',
       item: project.name,
-      busyId: project.id,
+      savingRowId: project.id,
     );
   }
 
@@ -38,9 +38,9 @@ class ProjectMenu extends StatelessWidget {
       context,
       () => deleteProject(project.id),
       done: 'Project deleted',
-      busy: 'Deleting project',
+      savingText: 'Deleting project',
       item: project.name,
-      busyId: project.id,
+      savingRowId: project.id,
     );
     if (!deleted) return;
     onDeleted?.call();

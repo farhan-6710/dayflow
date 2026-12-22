@@ -54,7 +54,7 @@ class FormSheetTitle extends InheritedWidget {
   final String title;
 
   /// "New task" saves as "Adding task", "Edit task" as "Saving task".
-  static String busyOf(BuildContext context) {
+  static String savingTextOf(BuildContext context) {
     final sheet = context.dependOnInheritedWidgetOfExactType<FormSheetTitle>();
     final title = sheet?.title ?? '';
     if (title.startsWith('New ')) return 'Adding ${title.substring(4)}';

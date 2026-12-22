@@ -1,4 +1,4 @@
-import HeroSatellites from "@/components/site/faux/HeroSatellites";
+import HeroFloatingCards from "@/components/site/previews/HeroFloatingCards";
 import ScreenFrame from "@/components/site/section/ScreenFrame";
 import { TabsContent } from "@/components/ui/tabs";
 import { SITE_SCREEN_ORDER, SITE_SCREEN_SIZE, SITE_SCREENS } from "@/constants/site/siteScreens";
@@ -39,7 +39,7 @@ export default function HeroScreenWindow() {
       </ScreenFrame>
       {/* The window runs into the next section instead of ending on a hard edge. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-background to-transparent" />
-      <HeroSatellites />
+      <HeroFloatingCards />
     </div>
   );
 }

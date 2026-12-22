@@ -1,7 +1,7 @@
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
 import EmptyState from "@/components/shared/EmptyState";
-import Reveal from "@/components/shared/Reveal";
+import FadeIn from "@/components/shared/FadeIn";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { TASK_STATUS_OPTIONS } from "@/constants/tasks/taskStatus";
 import { cn } from "@/lib/utils";
@@ -30,7 +30,7 @@ export default function TaskStatusChart({ tasks }) {
   })).filter((row) => row.value > 0);
 
   return (
-    <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+    <FadeIn as="section" className={cn(panelClassName, "min-w-0 p-5")}>
       <h2 className="text-xl">Tasks by status</h2>
       {data.length === 0 ? (
         <EmptyState bare className="py-6" image="icon-empty-tasks" title="No tasks yet" description="Add tasks in the My Calendar to see this." />
@@ -63,6 +63,6 @@ export default function TaskStatusChart({ tasks }) {
           </ul>
         </>
       )}
-    </Reveal>
+    </FadeIn>
   );
 }

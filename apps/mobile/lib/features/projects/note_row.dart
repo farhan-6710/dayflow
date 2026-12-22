@@ -3,7 +3,7 @@ import 'package:dayflow/services/note_service.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
-import 'package:dayflow/widgets/busy_area.dart';
+import 'package:dayflow/widgets/saving_row.dart';
 import 'package:dayflow/widgets/toast/save_with_toast.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -39,16 +39,16 @@ class NoteRow extends StatelessWidget {
         await onDeleted();
       },
       done: 'Note deleted',
-      busy: 'Deleting note',
+      savingText: 'Deleting note',
       item: note.displayTitle,
-      busyId: note.id,
+      savingRowId: note.id,
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    return BusyArea(
+    return SavingRow(
       id: note.id,
       child: InkWell(
         onTap: onOpen,
@@ -87,9 +87,9 @@ class NoteRow extends StatelessWidget {
                 ],
               ),
             ),
-            // Its own context, inside the BusyArea, so it knows when it is busy
+            // Its own context, inside the SavingRow, so it knows when it is saving
             Builder(
-              builder: (inRow) => BusyArea.isBusyIn(inRow)
+              builder: (inRow) => SavingRow.isSavingIn(inRow)
                   ? const RowSpinner()
                   : IconButton(
                       tooltip: 'Delete ${note.displayTitle}',

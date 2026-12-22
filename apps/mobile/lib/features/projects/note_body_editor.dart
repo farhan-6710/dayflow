@@ -4,7 +4,7 @@ import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/safe_link.dart';
 import 'package:dayflow/widgets/cards/app_card.dart';
-import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:dayflow/widgets/tabs/tab_fade_in.dart';
 import 'package:dayflow/widgets/tabs/underline_tabs.dart';
 import 'package:dayflow/widgets/toast/app_toast.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
@@ -50,7 +50,7 @@ class _NoteBodyEditorState extends State<NoteBodyEditor> {
           selected: _tab,
           onSelect: (tab) => setState(() => _tab = tab),
         ),
-        TabReveal(
+        TabFadeIn(
           tab: _tab,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

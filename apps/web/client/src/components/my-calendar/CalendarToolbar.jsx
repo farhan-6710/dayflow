@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import SlidingMark from "@/components/shared/SlidingMark";
+import SlidingTabIndicator from "@/components/shared/SlidingTabIndicator";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CALENDAR_VIEWS } from "@/constants/my-calendar/calendar";
@@ -35,7 +35,7 @@ export default function CalendarToolbar({ title, view, onViewChange, onPrevious,
           {CALENDAR_VIEWS.map((item) => (
             // The views are not tab panels, so there is nothing to point at
             <TabsTrigger key={item.value} value={item.value} aria-controls={undefined}>
-              {item.value === view && <SlidingMark id="calendar-view" className="bg-primary" />}
+              {item.value === view && <SlidingTabIndicator id="calendar-view" className="bg-primary" />}
               {item.label}
             </TabsTrigger>
           ))}

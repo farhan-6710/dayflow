@@ -6,15 +6,15 @@ import { AnimatePresence } from "framer-motion";
 import DeleteNoteDialog from "@/components/notes/DeleteNoteDialog";
 import AddNoteButton from "@/components/projects/AddNoteButton";
 import ProjectNotesTableRow from "@/components/projects/ProjectNotesTableRow";
-import DirectoryTable from "@/components/shared/DirectoryTable";
-import ListingSearchInput from "@/components/shared/ListingSearchInput";
+import DataTable from "@/components/shared/DataTable";
+import TableSearchInput from "@/components/shared/TableSearchInput";
 import PanelHeading from "@/components/shared/PanelHeading";
 import SortableList from "@/components/shared/SortableList";
 import { noteCategoryLabel } from "@/constants/notes/noteCategories";
 import { NOTES_GRID_CLASS, notesColumns } from "@/constants/projects/directory";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { reorderNotes } from "@/services/notes/notesService";
-import { matchesListingSearch } from "@/utils/shared/listingSearch";
+import { matchesTableSearch } from "@/utils/shared/tableSearch";
 import { reorderItems } from "@/utils/shared/reorderItems";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -43,12 +43,12 @@ export default function ProjectNotesTable({ project, notes }) {
   // Get the notes that match the search
   const isFiltered = search.trim() !== "";
   const filteredNotes = notes.filter((note) =>
-    matchesListingSearch(search, [note.title, note.body, noteCategoryLabel(note.category)]),
+    matchesTableSearch(search, [note.title, note.body, noteCategoryLabel(note.category)]),
   );
 
   return (
     <>
-      <DirectoryTable
+      <DataTable
         title={<PanelHeading icon={FileText} title="Notes" />}
         gridClass={NOTES_GRID_CLASS}
         columns={notesColumns}
@@ -60,14 +60,14 @@ export default function ProjectNotesTable({ project, notes }) {
         }
         emptyAction={!isFiltered && project.is_active && <AddNoteButton projectId={project.id} />}
         action={project.is_active && <AddNoteButton projectId={project.id} />}
-        headerAside={<ListingSearchInput value={search} onChange={setSearch} placeholder="Search notes…" />}
+        headerAside={<TableSearchInput value={search} onChange={setSearch} placeholder="Search notes…" />}
       >
         <SortableList ids={filteredNotes.map((note) => note.id)} onReorder={reorder}>
           {filteredNotes.map((note) => (
             <ProjectNotesTableRow key={note.id} projectId={project.id} note={note} onDelete={setDeleting} />
           ))}
         </SortableList>
-      </DirectoryTable>
+      </DataTable>
       <AnimatePresence>
         {deleting && <DeleteNoteDialog key={deleting.id} note={deleting} onClose={() => setDeleting(null)} />}
       </AnimatePresence>

@@ -8,7 +8,7 @@ import TextField from "@/components/shared/TextField";
 import { MYSELF } from "@/constants/projects/projectFor";
 import { DEFAULT_PROJECT_COLOR } from "@/constants/shared/avatarColors";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useUnsavedDialog } from "@/hooks/unsaved-changes/useUnsavedDialog";
+import { useCloseFormDialog } from "@/hooks/unsaved-changes/useCloseFormDialog";
 import { createProject, updateProject } from "@/services/projects/projectsService";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -47,9 +47,9 @@ export default function ProjectFormDialog({ project, fixedClientId, onClose, onD
     onError: (error) => showToast("error", error.message),
   });
 
-  const close = useUnsavedDialog({
+  const close = useCloseFormDialog({
     id: "project-form-dialog",
-    isDirty: JSON.stringify(form) !== JSON.stringify(savedForm),
+    hasUnsavedChanges: JSON.stringify(form) !== JSON.stringify(savedForm),
     isCreate: !project,
     onSave: saveMutation.mutateAsync,
     onClose,

@@ -1,6 +1,6 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
-import Reveal from "@/components/shared/Reveal";
+import FadeIn from "@/components/shared/FadeIn";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
@@ -31,7 +31,7 @@ export default function ActivitiesByStatusChart({ activities }) {
     .join("; ");
 
   return (
-    <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+    <FadeIn as="section" className={cn(panelClassName, "min-w-0 p-5")}>
       <h2 className="text-xl">Activities by status</h2>
       <div className="mt-3 h-56" role="img" aria-label={summary}>
         <ResponsiveContainer width="100%" height="100%">
@@ -62,6 +62,6 @@ export default function ActivitiesByStatusChart({ activities }) {
           </li>
         ))}
       </ul>
-    </Reveal>
+    </FadeIn>
   );
 }

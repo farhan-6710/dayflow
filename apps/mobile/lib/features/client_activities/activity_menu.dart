@@ -48,9 +48,9 @@ class ActivityMenu extends StatelessWidget {
       await onChanged();
     },
     done: activity.isOpen ? 'Marked as completed' : 'Reopened',
-    busy: activity.isOpen ? 'Marking as completed' : 'Reopening',
+    savingText: activity.isOpen ? 'Marking as completed' : 'Reopening',
     item: activity.title,
-    busyId: activity.id,
+    savingRowId: activity.id,
   );
 
   Future<void> _delete(BuildContext context) => saveWithToast(
@@ -60,9 +60,9 @@ class ActivityMenu extends StatelessWidget {
       await onChanged();
     },
     done: activity is ActivityTask ? 'Task deleted' : 'Meeting deleted',
-    busy: activity is ActivityTask ? 'Deleting task' : 'Deleting meeting',
+    savingText: activity is ActivityTask ? 'Deleting task' : 'Deleting meeting',
     item: activity.title,
-    busyId: activity.id,
+    savingRowId: activity.id,
   );
 
   @override

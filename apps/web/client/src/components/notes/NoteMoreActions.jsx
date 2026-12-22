@@ -14,7 +14,7 @@ import { showToast } from "@/utils/shared/showToast";
 // The "..." menu of a saved note: duplicate and delete
 export default function NoteMoreActions({ note, project }) {
   const navigate = useNavigate();
-  const { confirmIfDirty, leaveWithoutPrompt } = useUnsavedChangesContext();
+  const { askBeforeLeaving, leaveWithoutAsking } = useUnsavedChangesContext();
   const [deleteOpen, setDeleteOpen] = useState(false);
 
   // Copy the saved note, then open the copy
@@ -35,7 +35,7 @@ export default function NoteMoreActions({ note, project }) {
 
   // Unsaved changes are not copied, so ask about them first
   const duplicate = () =>
-    confirmIfDirty({
+    askBeforeLeaving({
       proceed: async () => {
         await duplicateMutation.mutateAsync().catch(() => undefined);
       },
@@ -57,7 +57,7 @@ export default function NoteMoreActions({ note, project }) {
             key="dialog"
             note={note}
             onClose={() => setDeleteOpen(false)}
-            onDeleted={() => leaveWithoutPrompt(() => navigate(buildProjectPath(project.id)))}
+            onDeleted={() => leaveWithoutAsking(() => navigate(buildProjectPath(project.id)))}
           />
         )}
       </AnimatePresence>

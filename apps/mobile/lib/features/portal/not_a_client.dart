@@ -7,7 +7,7 @@ import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/widgets/busy_label.dart';
+import 'package:dayflow/widgets/loading_button_label.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The client portal for someone no freelancer has given access, as on web.
@@ -24,19 +24,19 @@ class _NotAClientState extends State<NotAClient> {
   static const _noMatch =
       'Still no access. Ask your freelancer to check your email address and '
       'turn on Portal access.';
-  bool _isBusy = false;
+  bool _isLoading = false;
   String? _problem;
 
   /// The portal opens by itself once there is access.
   Future<void> _retry() async {
     setState(() {
-      _isBusy = true;
+      _isLoading = true;
       _problem = null;
     });
     await widget.isClient.load();
     if (!mounted) return;
     setState(() {
-      _isBusy = false;
+      _isLoading = false;
       _problem = widget.isClient.error ?? _noMatch;
     });
   }
@@ -81,9 +81,12 @@ class _NotAClientState extends State<NotAClient> {
                   ),
                   AuthError(_problem),
                   FilledButton(
-                    onPressed: _isBusy ? null : _retry,
+                    onPressed: _isLoading ? null : _retry,
                     style: FilledButton.styleFrom(minimumSize: size),
-                    child: BusyLabel('Try again', isBusy: _isBusy),
+                    child: LoadingButtonLabel(
+                      'Try again',
+                      isLoading: _isLoading,
+                    ),
                   ),
                   OutlinedButton(
                     onPressed: () => portal.choose(AppPortal.workspace),

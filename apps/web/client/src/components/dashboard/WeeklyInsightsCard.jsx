@@ -2,8 +2,8 @@ import { CalendarRange } from "lucide-react";
 
 import PanelHeading from "@/components/shared/PanelHeading";
 import PanelLink from "@/components/shared/PanelLink";
-import Phantom from "@/components/shared/Phantom";
-import Reveal from "@/components/shared/Reveal";
+import LoadingSkeleton from "@/components/shared/LoadingSkeleton";
+import FadeIn from "@/components/shared/FadeIn";
 import { WORKSPACE_MY_CALENDAR_PATH } from "@/constants/routes/workspaceRoutes";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
@@ -21,8 +21,8 @@ export default function WeeklyInsightsCard({ isLoading, tasks }) {
   ];
 
   return (
-    <Phantom loading={isLoading}>
-      <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+    <LoadingSkeleton loading={isLoading}>
+      <FadeIn as="section" className={cn(panelClassName, "min-w-0 p-5")}>
         <PanelHeading
           icon={CalendarRange}
           title="Weekly insights"
@@ -36,7 +36,7 @@ export default function WeeklyInsightsCard({ isLoading, tasks }) {
             </div>
           ))}
         </dl>
-      </Reveal>
-    </Phantom>
+      </FadeIn>
+    </LoadingSkeleton>
   );
 }

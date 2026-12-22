@@ -1,7 +1,7 @@
 import 'package:dayflow/models/activity_message.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
-import 'package:dayflow/widgets/busy_area.dart';
+import 'package:dayflow/widgets/saving_row.dart';
 import 'package:dayflow/widgets/menus/app_menu_button.dart';
 import 'package:dayflow/widgets/menus/dropdown_row.dart';
 import 'package:dayflow/widgets/toast/app_toast.dart';
@@ -45,7 +45,7 @@ class ChatMessageMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (BusyArea.isBusyIn(context)) return const RowSpinner();
+    if (SavingRow.isSavingIn(context)) return const RowSpinner();
     return AppMenuButton(
       label: 'Message actions',
       color: context.palette.mutedForeground,

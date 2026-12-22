@@ -4,8 +4,8 @@ import { Plus } from "lucide-react";
 
 import CalendarActivityRow from "@/components/my-calendar/CalendarActivityRow";
 import EmptyState from "@/components/shared/EmptyState";
-import Phantom from "@/components/shared/Phantom";
-import Reveal from "@/components/shared/Reveal";
+import LoadingSkeleton from "@/components/shared/LoadingSkeleton";
+import FadeIn from "@/components/shared/FadeIn";
 import SortableList from "@/components/shared/SortableList";
 import TableSkeleton from "@/components/shared/TableSkeleton";
 import TaskRow from "@/components/tasks/TaskRow";
@@ -45,8 +45,8 @@ export default function CalendarDayPanel({ date, tasks, activities, isLoading, o
   if (isLoading) count = "Loading";
 
   return (
-    <Phantom loading={isLoading} className="min-h-0">
-      <Reveal as="section" className={cn(panelClassName, "flex h-[min(32rem,70dvh)] min-w-0 flex-col overflow-hidden p-4 sm:p-5 xl:h-full xl:min-h-0")}>
+    <LoadingSkeleton loading={isLoading} className="min-h-0">
+      <FadeIn as="section" className={cn(panelClassName, "flex h-[min(32rem,70dvh)] min-w-0 flex-col overflow-hidden p-4 sm:p-5 xl:h-full xl:min-h-0")}>
         <div className="flex shrink-0 items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 className="text-lg leading-tight sm:text-xl">{format(date, "EEEE, d MMM yyyy")}</h2>
@@ -87,7 +87,7 @@ export default function CalendarDayPanel({ date, tasks, activities, isLoading, o
             </ul>
           )}
         </div>
-      </Reveal>
-    </Phantom>
+      </FadeIn>
+    </LoadingSkeleton>
   );
 }

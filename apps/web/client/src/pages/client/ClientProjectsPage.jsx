@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import DirectoryTable from "@/components/shared/DirectoryTable";
-import DirectoryTableRow from "@/components/shared/DirectoryTableRow";
+import DataTable from "@/components/shared/DataTable";
+import DataTableRow from "@/components/shared/DataTableRow";
 import ErrorBanner from "@/components/shared/ErrorBanner";
-import ListingSearchInput from "@/components/shared/ListingSearchInput";
+import TableSearchInput from "@/components/shared/TableSearchInput";
 import PageHeader from "@/components/shared/PageHeader";
 import ProjectChip from "@/components/shared/ProjectChip";
 import TablePagination from "@/components/shared/TablePagination";
@@ -13,7 +13,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePagination } from "@/hooks/shared/usePagination";
 import { cn } from "@/lib/utils";
 import { fetchPortalProjects } from "@/services/client-portal/clientPortalService";
-import { matchesListingSearch } from "@/utils/shared/listingSearch";
+import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 const GRID_CLASS = "md:grid-cols-[minmax(0,1fr)_minmax(0,14rem)]";
 
@@ -30,7 +30,7 @@ export default function ClientProjectsPage() {
   // Get the projects that match the search, then one page of them
   const isFiltered = search.trim() !== "";
   const visibleProjects = (projects.data ?? []).filter((project) =>
-    matchesListingSearch(search, [project.name, project.provider_name]),
+    matchesTableSearch(search, [project.name, project.provider_name]),
   );
   const pagination = usePagination(visibleProjects, search);
 
@@ -44,7 +44,7 @@ export default function ClientProjectsPage() {
         </div>
       )}
       {!projects.isLoadingError && (
-        <DirectoryTable
+        <DataTable
           gridClass={GRID_CLASS}
           columns={[{ label: "Project" }, { label: "Freelancer" }]}
           isLoading={projects.isPending}
@@ -54,11 +54,11 @@ export default function ClientProjectsPage() {
           emptyDescription={
             isFiltered ? "Try a different search." : "Projects appear here once a freelancer shares them with you."
           }
-          headerAside={<ListingSearchInput value={search} onChange={setSearch} placeholder="Search projects…" />}
+          headerAside={<TableSearchInput value={search} onChange={setSearch} placeholder="Search projects…" />}
           footer={<TablePagination pagination={pagination} noun="projects" />}
         >
           {pagination.pageItems.map((project, index) => (
-            <DirectoryTableRow
+            <DataTableRow
               key={project.id}
               to={buildClientProjectPath(project.id)}
               label={`Open ${project.name}`}
@@ -71,9 +71,9 @@ export default function ClientProjectsPage() {
               </div>
               {/* On phones the name sits under the project's name, past the number and the chip */}
               <p className="truncate pl-21 text-sm text-muted-foreground md:pl-0">{project.provider_name}</p>
-            </DirectoryTableRow>
+            </DataTableRow>
           ))}
-        </DirectoryTable>
+        </DataTable>
       )}
     </>
   );

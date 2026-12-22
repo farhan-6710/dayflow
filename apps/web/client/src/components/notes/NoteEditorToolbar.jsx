@@ -16,17 +16,17 @@ export default function NoteEditorToolbar({
   note,
   project,
   saving,
-  isDirty,
+  hasUnsavedChanges,
   mode,
   onModeChange,
   category,
   onCategoryChange,
 }) {
   const navigate = useNavigate();
-  const { confirmIfDirty } = useUnsavedChangesContext();
+  const { askBeforeLeaving } = useUnsavedChangesContext();
 
   const cancelNewNote = () =>
-    confirmIfDirty({
+    askBeforeLeaving({
       proceed: () => navigate(buildProjectPath(project.id)),
       description: "This note hasn't been created yet. Create it, or close without saving.",
     });
@@ -51,7 +51,7 @@ export default function NoteEditorToolbar({
             Cancel
           </Button>
         )}
-        <SubmitButton loading={saving} disabled={!project.is_active || !isDirty}>
+        <SubmitButton loading={saving} disabled={!project.is_active || !hasUnsavedChanges}>
           {note ? "Save" : "Create note"}
         </SubmitButton>
       </div>

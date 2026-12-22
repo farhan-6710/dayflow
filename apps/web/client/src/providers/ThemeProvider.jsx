@@ -1,6 +1,6 @@
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 
-import ThemeEffects from "@/components/layout/ThemeEffects";
+import ThemeFavicon from "@/components/layout/ThemeFavicon";
 
 // Keeps the light or dark theme, for the whole app
 export default function ThemeProvider({ children }) {
@@ -14,7 +14,7 @@ export default function ThemeProvider({ children }) {
       // Client-rendered app: main.jsx applies the theme, so next-themes' inline script is inert.
       scriptProps={{ type: "application/json" }}
     >
-      <ThemeEffects />
+      <ThemeFavicon />
       {children}
     </NextThemesProvider>
   );

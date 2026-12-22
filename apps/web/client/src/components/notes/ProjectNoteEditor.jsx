@@ -3,15 +3,15 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 
 import NoteEditorToolbar from "@/components/notes/NoteEditorToolbar";
-import NoteMarkdownSource from "@/components/notes/NoteMarkdownSource";
-import NotePreviewEditor from "@/components/notes/NotePreviewEditor";
-import Reveal from "@/components/shared/Reveal";
-import TabReveal from "@/components/shared/TabReveal";
+import NoteMarkdownTab from "@/components/notes/NoteMarkdownTab";
+import NotePreviewTab from "@/components/notes/NotePreviewTab";
+import FadeIn from "@/components/shared/FadeIn";
+import TabFadeIn from "@/components/shared/TabFadeIn";
 import { DEFAULT_NOTE_MODE } from "@/constants/notes/noteEditor";
 import { buildProjectNotePath } from "@/constants/routes/workspaceRoutes";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useRegisterUnsavedChanges } from "@/hooks/unsaved-changes/useRegisterUnsavedChanges";
+import { useWarnBeforeLeaving } from "@/hooks/unsaved-changes/useWarnBeforeLeaving";
 import { cn } from "@/lib/utils";
 import { createNote, updateNote } from "@/services/notes/notesService";
 import { showToast } from "@/utils/shared/showToast";
@@ -29,7 +29,7 @@ export default function ProjectNoteEditor({ note, project }) {
   const [mode, setMode] = useState(DEFAULT_NOTE_MODE);
 
   // A new note always counts as unsaved
-  const isDirty =
+  const hasUnsavedChanges =
     !note || title !== note.title || body !== (note.body ?? "") || category !== note.category;
 
   // Check the title. Update the note, or create a new one. The page then shows the saved text
@@ -49,9 +49,9 @@ export default function ProjectNoteEditor({ note, project }) {
     onError: (error) => showToast("error", error.message),
   });
 
-  const { leaveWithoutPrompt } = useRegisterUnsavedChanges({
+  const { leaveWithoutAsking } = useWarnBeforeLeaving({
     id: "project-note-editor",
-    isDirty,
+    hasUnsavedChanges,
     isCreate: !note,
     onSave: saveMutation.mutateAsync,
   });
@@ -62,19 +62,19 @@ export default function ProjectNoteEditor({ note, project }) {
     saveMutation.mutate(undefined, {
       onSuccess: (saved) => {
         if (note) return;
-        leaveWithoutPrompt(() => navigate(buildProjectNotePath(project.id, saved.id), { replace: true }));
+        leaveWithoutAsking(() => navigate(buildProjectNotePath(project.id, saved.id), { replace: true }));
       },
     });
   };
 
   return (
-    <Reveal>
+    <FadeIn>
       <form onSubmit={onSubmit} className={cn(panelClassName, "flex min-h-[36rem] min-w-0 flex-col")}>
         <NoteEditorToolbar
           note={note}
           project={project}
           saving={saveMutation.isPending}
-          isDirty={isDirty}
+          hasUnsavedChanges={hasUnsavedChanges}
           mode={mode}
           onModeChange={setMode}
           category={category}
@@ -91,15 +91,15 @@ export default function ProjectNoteEditor({ note, project }) {
             className="w-full min-w-0 bg-transparent font-heading text-4xl leading-tight outline-none placeholder:text-muted-foreground/60"
           />
           {/* Only one view is open at a time. Both edit the same text */}
-          <TabReveal tab={mode} className="flex flex-1 flex-col">
+          <TabFadeIn tab={mode} className="flex flex-1 flex-col">
             {mode === "markdown" ? (
-              <NoteMarkdownSource value={body} editable={project.is_active} onChange={setBody} />
+              <NoteMarkdownTab value={body} editable={project.is_active} onChange={setBody} />
             ) : (
-              <NotePreviewEditor value={body} editable={project.is_active} onChange={setBody} />
+              <NotePreviewTab value={body} editable={project.is_active} onChange={setBody} />
             )}
-          </TabReveal>
+          </TabFadeIn>
         </div>
       </form>
-    </Reveal>
+    </FadeIn>
   );
 }

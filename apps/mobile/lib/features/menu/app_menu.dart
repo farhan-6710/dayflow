@@ -1,12 +1,12 @@
 import 'package:dayflow/app/app_tab.dart';
 import 'package:dayflow/constants/app_icons.dart';
 import 'package:dayflow/constants/brand_manifest.dart';
-import 'package:dayflow/features/assistant/assistant_route.dart';
+import 'package:dayflow/features/assistant/assistant_button.dart';
 import 'package:dayflow/features/menu/menu_header.dart';
 import 'package:dayflow/features/menu/menu_pages.dart';
 import 'package:dayflow/features/menu/menu_preferences.dart';
 import 'package:dayflow/features/menu/menu_row.dart';
-import 'package:dayflow/features/menu/portal_row.dart';
+import 'package:dayflow/features/menu/switch_portal_row.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:material_ui/material_ui.dart';
@@ -62,7 +62,7 @@ class AppMenu extends StatelessWidget {
                     },
                   ),
                   const Divider(height: AppSpace.xxl),
-                  const PortalRow(),
+                  const SwitchPortalRow(),
                   const Expanded(child: MenuPreferences()),
                 ],
               ),

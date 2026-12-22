@@ -1,5 +1,5 @@
 import EmptyState from "@/components/shared/EmptyState";
-import Reveal from "@/components/shared/Reveal";
+import FadeIn from "@/components/shared/FadeIn";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 import { newThisMonthLabel } from "@/utils/shared/newThisMonthLabel";
@@ -41,7 +41,7 @@ export default function ProjectsChart({ projects }) {
   const newLabel = newThisMonthLabel(projects);
 
   return (
-    <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+    <FadeIn as="section" className={cn(panelClassName, "min-w-0 p-5")}>
       <h2 className="text-xl">Projects</h2>
       {projects.length === 0 ? (
         <EmptyState bare className="py-6" image="icon-empty-projects" title="No projects yet" description="Projects you create are counted here." />
@@ -69,6 +69,6 @@ export default function ProjectsChart({ projects }) {
           </div>
         </>
       )}
-    </Reveal>
+    </FadeIn>
   );
 }

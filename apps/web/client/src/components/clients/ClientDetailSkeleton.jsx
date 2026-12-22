@@ -1,13 +1,13 @@
 import ActivitySummaryStats from "@/components/client-activities/ActivitySummaryStats";
-import ClientActivitiesSkeleton from "@/components/client-activities/ClientActivitiesSkeleton";
+import ActivitiesSkeleton from "@/components/client-activities/ActivitiesSkeleton";
 import PageHeader from "@/components/shared/PageHeader";
-import Phantom from "@/components/shared/Phantom";
+import LoadingSkeleton from "@/components/shared/LoadingSkeleton";
 import TableSkeleton from "@/components/shared/TableSkeleton";
 
 // The client page's shape while it loads
 export default function ClientDetailSkeleton() {
   return (
-    <Phantom>
+    <LoadingSkeleton>
       <PageHeader
         leading={<div className="size-14 rounded-full" />}
         heading="A company name"
@@ -20,11 +20,11 @@ export default function ClientDetailSkeleton() {
         <div className="grid min-w-0 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="grid min-w-0 gap-4">
             <TableSkeleton rows={2} panel title="Projects" cells={["A project name goes here", "Active"]} />
-            <ClientActivitiesSkeleton title="Client Activities" />
+            <ActivitiesSkeleton title="Client Activities" />
           </div>
           <TableSkeleton rows={6} panel title="Client Details" cells={["A label", "A value goes here"]} />
         </div>
       </div>
-    </Phantom>
+    </LoadingSkeleton>
   );
 }

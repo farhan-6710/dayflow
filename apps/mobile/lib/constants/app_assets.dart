@@ -10,12 +10,12 @@ abstract final class AppAssets {
   static String pictureFor(String name, Brightness brightness) =>
       'images/illustrations/$name-${brightness.name}.webp';
 
-  /// Behind the chat with Flowy, see `AssistantArt`.
+  /// Behind the chat with Flowy, see `AssistantBackground`.
   static const assistantDial = 'images/illustrations/assistant-dial.svg';
   static const assistantHills = 'images/illustrations/assistant-hills.svg';
   static const assistantThread = 'images/illustrations/assistant-thread.svg';
 
-  /// Faint waves behind the top of a page, see `BannerArt`.
+  /// Faint waves behind the top of a page, see `BannerWaves`.
   static const bannerWaves = 'images/illustrations/banner-waves.svg';
 
   /// The logo that reads on the current theme's background.

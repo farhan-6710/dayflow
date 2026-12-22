@@ -4,7 +4,7 @@ import { ListFilter } from "lucide-react";
 import DateFilterButton, { DATE_FILTER_MARK } from "@/components/shared/DateFilterButton";
 import DateRangePicker from "@/components/shared/DateRangePicker";
 import OptionDropdown from "@/components/shared/OptionDropdown";
-import Reveal from "@/components/shared/Reveal";
+import FadeIn from "@/components/shared/FadeIn";
 import { DATE_FILTER_PERIODS } from "@/constants/shared/dateFilters";
 import { useMediaQuery } from "@/hooks/shared/useMediaQuery";
 import { cn } from "@/lib/utils";
@@ -36,7 +36,7 @@ export default function DateFilters({ filter, onChange }) {
   // Phones: a period dropdown and the date range button, side by side
   if (isPhone) {
     return (
-      <Reveal
+      <FadeIn
         role="group"
         aria-label={`Date filter: ${label}`}
         className={cn("grid w-full gap-2", isRange ? "grid-cols-[minmax(0,1fr)_auto]" : "grid-cols-2")}
@@ -56,13 +56,13 @@ export default function DateFilters({ filter, onChange }) {
           filter={filter}
           onChange={onChange}
         />
-      </Reveal>
+      </FadeIn>
     );
   }
 
   // Wider screens: the buttons in a row
   return (
-    <Reveal
+    <FadeIn
       role="group"
       aria-label={`Date filter: ${label}`}
       className="flex w-fit max-w-full flex-wrap items-center gap-1.5 rounded-xl border border-border bg-card p-1.5"
@@ -81,6 +81,6 @@ export default function DateFilters({ filter, onChange }) {
       ))}
       <span aria-hidden="true" className="mx-1 hidden h-5 w-px bg-border sm:block" />
       <DateRangePicker markId={DATE_FILTER_MARK} label={isRange ? label : "Date range"} filter={filter} onChange={onChange} />
-    </Reveal>
+    </FadeIn>
   );
 }

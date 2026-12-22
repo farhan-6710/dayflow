@@ -3,7 +3,7 @@
 /** Reveals start once an element's top has risen a quarter of the screen. */
 export const REVEAL_MARGIN = "0px 0px -25% 0px";
 
-/** Same curve as DayFlow's `Reveal` entrances. */
+/** Same curve as DayFlow's `FadeIn` entrances. */
 export const REVEAL_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 /** Header bar ↔ floating pill. */

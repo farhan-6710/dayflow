@@ -5,7 +5,7 @@ import PasswordField from "@/components/shared/PasswordField";
 import SubmitButton from "@/components/shared/SubmitButton";
 import { MIN_PASSWORD_LENGTH } from "@/constants/auth/auth";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useRegisterUnsavedChanges } from "@/hooks/unsaved-changes/useRegisterUnsavedChanges";
+import { useWarnBeforeLeaving } from "@/hooks/unsaved-changes/useWarnBeforeLeaving";
 import { updatePassword } from "@/services/account/accountService";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -34,9 +34,9 @@ export default function SetPasswordForm() {
     onError: (error) => showToast("error", error.message),
   });
 
-  useRegisterUnsavedChanges({
+  useWarnBeforeLeaving({
     id: "settings-password",
-    isDirty: password !== "" || confirm !== "",
+    hasUnsavedChanges: password !== "" || confirm !== "",
     onSave: saveMutation.mutateAsync,
   });
 

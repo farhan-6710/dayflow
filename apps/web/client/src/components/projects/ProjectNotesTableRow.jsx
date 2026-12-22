@@ -1,6 +1,6 @@
 import { FileText, Trash2 } from "lucide-react";
 
-import DirectoryTableRow from "@/components/shared/DirectoryTableRow";
+import DataTableRow from "@/components/shared/DataTableRow";
 import DragHandle from "@/components/shared/DragHandle";
 import RowActionsMenu from "@/components/shared/RowActionsMenu";
 import { NOTES_GRID_CLASS } from "@/constants/projects/directory";
@@ -14,7 +14,7 @@ export default function ProjectNotesTableRow({ projectId, note, onDelete }) {
   const title = note.title.trim() || "Untitled note";
 
   return (
-    <DirectoryTableRow
+    <DataTableRow
       ref={setNodeRef}
       style={style}
       to={buildProjectNotePath(projectId, note.id)}
@@ -36,6 +36,6 @@ export default function ProjectNotesTableRow({ projectId, note, onDelete }) {
           actions={[{ label: "Delete", icon: Trash2, destructive: true, onSelect: () => onDelete(note) }]}
         />
       </div>
-    </DirectoryTableRow>
+    </DataTableRow>
   );
 }

@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { CalendarRange, X } from "lucide-react";
 
 import DateRangeCalendar from "@/components/shared/DateRangeCalendar";
-import SlidingMark from "@/components/shared/SlidingMark";
+import SlidingTabIndicator from "@/components/shared/SlidingTabIndicator";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
@@ -60,7 +60,7 @@ export default function DateRangePicker({ label, filter, onChange, fullWidth = f
       >
         {isActive && (
           <>
-            <SlidingMark id={markId} className="bg-primary" />
+            <SlidingTabIndicator id={markId} className="bg-primary" />
             <Button
               variant="ghost"
               size="icon"

@@ -1,4 +1,4 @@
-import { BannerArt } from "@/components/shared/Art";
+import { BannerWaves } from "@/components/shared/BackgroundArt";
 import DayflowImage from "@/components/shared/DayflowImage";
 import DayFlowLogo from "@/components/shared/DayFlowLogo";
 import { BRAND_DESCRIPTION, BRAND_NAME, BRAND_TAGLINE, brandManifest } from "@/constants/brand/brandManifest";
@@ -9,7 +9,7 @@ export default function AuthBrandPanel({ config }) {
 
   return (
     <aside className="relative isolate hidden flex-col overflow-hidden justify-between gap-8 border-r border-sidebar-border bg-sidebar p-10 text-sidebar-foreground lg:flex xl:p-14">
-      <BannerArt className="bottom-auto h-72 rounded-none" />
+      <BannerWaves className="bottom-auto h-72 rounded-none" />
       <div className="flex items-center gap-2.5">
         <DayFlowLogo className="size-10" />
         <span className="min-w-0 leading-none">

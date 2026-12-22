@@ -1,16 +1,16 @@
 import { FileText } from "lucide-react";
 
 import { NOTES_GRID_CLASS, notesColumns } from "@/constants/projects/directory";
-import DirectoryTable from "@/components/shared/DirectoryTable";
+import DataTable from "@/components/shared/DataTable";
 import PageHeader from "@/components/shared/PageHeader";
 import PanelHeading from "@/components/shared/PanelHeading";
-import Phantom from "@/components/shared/Phantom";
+import LoadingSkeleton from "@/components/shared/LoadingSkeleton";
 import TableSkeleton from "@/components/shared/TableSkeleton";
 
 // The project page's shape while it loads
 export default function ProjectDetailSkeleton() {
   return (
-    <Phantom>
+    <LoadingSkeleton>
       <div className="grid min-w-0 grid-cols-1 gap-4">
         <div className="border-b border-border pb-2">
           <div className="h-8 w-96 max-w-full rounded-md" />
@@ -23,7 +23,7 @@ export default function ProjectDetailSkeleton() {
             actions={<div className="h-10 w-40 rounded-lg" />}
           />
           <div className="grid min-w-0 gap-4">
-            <DirectoryTable
+            <DataTable
               title={<PanelHeading icon={FileText} title="Notes" />}
               gridClass={NOTES_GRID_CLASS}
               columns={notesColumns}
@@ -36,6 +36,6 @@ export default function ProjectDetailSkeleton() {
           </div>
         </div>
       </div>
-    </Phantom>
+    </LoadingSkeleton>
   );
 }

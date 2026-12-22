@@ -1,6 +1,6 @@
 import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/widgets/busy_label.dart';
+import 'package:dayflow/widgets/loading_button_label.dart';
 import 'package:dayflow/widgets/cards/section_card.dart';
 import 'package:dayflow/widgets/forms/app_text_field.dart';
 import 'package:dayflow/widgets/forms/sheet_form.dart';
@@ -35,7 +35,7 @@ class _PasswordCardState extends State<PasswordCard> {
       context,
       () => updatePassword(_password.text),
       done: 'Password changed',
-      busy: 'Changing password',
+      savingText: 'Changing password',
     );
     if (!mounted) return;
     if (saved) {
@@ -80,7 +80,10 @@ class _PasswordCardState extends State<PasswordCard> {
             ),
             OutlinedButton(
               onPressed: _isSaving ? null : _save,
-              child: BusyLabel('Change password', isBusy: _isSaving),
+              child: LoadingButtonLabel(
+                'Change password',
+                isLoading: _isSaving,
+              ),
             ),
           ],
         ),

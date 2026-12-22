@@ -39,7 +39,7 @@ function timelineStart(item) {
 }
 
 // Calendar items without a time, which the timeline shows on top
-export function untimedItems(items) {
+export function itemsWithoutTime(items) {
   return items.filter((item) => timelineStart(item) === null);
 }
 

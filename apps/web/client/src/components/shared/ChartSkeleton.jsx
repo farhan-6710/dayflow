@@ -1,4 +1,4 @@
-import Phantom from "@/components/shared/Phantom";
+import LoadingSkeleton from "@/components/shared/LoadingSkeleton";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
@@ -6,11 +6,11 @@ import { cn } from "@/lib/utils";
 // chartClassName: the real chart's height, so nothing moves when it loads.
 export default function ChartSkeleton({ title, chartClassName }) {
   return (
-    <Phantom>
+    <LoadingSkeleton>
       <section className={cn(panelClassName, "min-w-0 p-5")}>
         <h2 className="text-xl">{title}</h2>
         <div className={cn("mt-3 rounded-lg", chartClassName)} />
       </section>
-    </Phantom>
+    </LoadingSkeleton>
   );
 }

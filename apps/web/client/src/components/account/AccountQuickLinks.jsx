@@ -1,7 +1,7 @@
 import { CalendarClock, ChartColumn, FolderKanban, LayoutDashboard, Settings } from "lucide-react";
 import { Link } from "react-router";
 
-import Reveal from "@/components/shared/Reveal";
+import FadeIn from "@/components/shared/FadeIn";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +30,7 @@ export default function AccountQuickLinks({
   };
 
   return (
-    <Reveal as="section" className={cn(panelClassName, "p-5")}>
+    <FadeIn as="section" className={cn(panelClassName, "p-5")}>
       <h2 className="text-xl">Quick links</h2>
       <p className="mt-1 text-sm text-muted-foreground">Jump straight to a page.</p>
       <div className="mt-4 grid grid-cols-2 gap-2">
@@ -45,6 +45,6 @@ export default function AccountQuickLinks({
           </Link>
         ))}
       </div>
-    </Reveal>
+    </FadeIn>
   );
 }

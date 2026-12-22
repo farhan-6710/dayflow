@@ -6,7 +6,7 @@ import 'package:dayflow/services/todo_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/widgets/busy_area.dart';
+import 'package:dayflow/widgets/saving_row.dart';
 import 'package:dayflow/widgets/forms/form_sheet.dart';
 import 'package:dayflow/widgets/menus/app_row_menu.dart';
 import 'package:dayflow/widgets/soft_chip.dart';
@@ -31,9 +31,9 @@ class TodoRow extends StatelessWidget {
         await todos.load();
       },
       done: todo.isDone ? 'Marked as not done' : 'Marked as done',
-      busy: todo.isDone ? 'Marking as not done' : 'Marking as done',
+      savingText: todo.isDone ? 'Marking as not done' : 'Marking as done',
       item: todo.title,
-      busyId: todo.id,
+      savingRowId: todo.id,
     );
   }
 
@@ -46,9 +46,9 @@ class TodoRow extends StatelessWidget {
         await todos.load();
       },
       done: 'To-do deleted',
-      busy: 'Deleting to-do',
+      savingText: 'Deleting to-do',
       item: todo.title,
-      busyId: todo.id,
+      savingRowId: todo.id,
     );
   }
 
@@ -56,7 +56,7 @@ class TodoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     final dragIndex = this.dragIndex;
-    return BusyArea(
+    return SavingRow(
       id: todo.id,
       child: Row(
         children: [

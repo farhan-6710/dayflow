@@ -1,7 +1,7 @@
 import { m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
-import FeatureSatellite from "@/components/site/faux/FeatureSatellite";
+import FeatureFloatingCard from "@/components/site/previews/FeatureFloatingCard";
 import ScreenFrame from "@/components/site/section/ScreenFrame";
 import SiteLinkButton from "@/components/site/section/SiteLinkButton";
 import { WORKSPACE_DASHBOARD_PATH } from "@/constants/routes/workspaceRoutes";
@@ -39,7 +39,7 @@ export default function FeatureChapter({ feature, index }) {
             className="absolute inset-0 size-full object-cover object-top select-none"
           />
         </ScreenFrame>
-        <FeatureSatellite slug={feature.slug} />
+        <FeatureFloatingCard slug={feature.slug} />
       </m.div>
 
       <m.div

@@ -6,8 +6,8 @@ import { AnimatePresence } from "framer-motion";
 import EmptyState from "@/components/shared/EmptyState";
 import PanelHeading from "@/components/shared/PanelHeading";
 import ProjectChip from "@/components/shared/ProjectChip";
-import Reveal from "@/components/shared/Reveal";
-import StatusPill from "@/components/shared/StatusPill";
+import FadeIn from "@/components/shared/FadeIn";
+import ActiveStatusBadge from "@/components/shared/ActiveStatusBadge";
 import { Button } from "@/components/ui/button";
 import { buildProjectPath } from "@/constants/routes/workspaceRoutes";
 import { panelClassName } from "@/constants/shared/layoutStyles";
@@ -19,7 +19,7 @@ export default function ClientProjectsSection({ client, projects }) {
   const [creating, setCreating] = useState(false);
 
   return (
-    <Reveal as="section" className={cn(panelClassName, "min-w-0 p-5")}>
+    <FadeIn as="section" className={cn(panelClassName, "min-w-0 p-5")}>
       <PanelHeading
         icon={Folder}
         title="Projects"
@@ -50,7 +50,7 @@ export default function ClientProjectsSection({ client, projects }) {
               >
                 <ProjectChip color={project.color_hex} />
                 <span className="min-w-0 flex-1 truncate">{project.name}</span>
-                <StatusPill active={project.is_active}>{project.is_active ? "Active" : "Inactive"}</StatusPill>
+                <ActiveStatusBadge active={project.is_active}>{project.is_active ? "Active" : "Inactive"}</ActiveStatusBadge>
               </Link>
             </li>
           ))}
@@ -61,6 +61,6 @@ export default function ClientProjectsSection({ client, projects }) {
           <ProjectFormDialog key="dialog" project={null} fixedClientId={client.id} onClose={() => setCreating(false)} />
         )}
       </AnimatePresence>
-    </Reveal>
+    </FadeIn>
   );
 }

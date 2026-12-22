@@ -1,5 +1,5 @@
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:dayflow/widgets/tabs/tab_fade_in.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Keeps a page mounted while it fades in or out, so it holds its state between

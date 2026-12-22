@@ -46,7 +46,7 @@ Example: the user adds a task.
 4. If it failed, the form stays open with what was typed and the server's message.
 
 ## How it works
-- The app starts with an opening animation (`AppOpener`). Android shows only the page colour before it: `LaunchTheme` in `values`, `values-night`, and on Android 12+ `values-v31` and `values-night-v31`, which also set the start screen's colour. Without one of them Android picks a colour from its own theme or the icon, and the start flashes.
+- The app starts with an opening animation (`OpeningAnimation`). Android shows only the page colour before it: `LaunchTheme` in `values`, `values-night`, and on Android 12+ `values-v31` and `values-night-v31`, which also set the start screen's colour. Without one of them Android picks a colour from its own theme or the icon, and the start flashes.
 - Raise the build number in `pubspec.yaml` for every build you give out: some phones (vivo) keep the app's old notification icon until it changes.
 - The Android icon (`mipmap-anydpi-v26/ic_launcher.xml`, from `bun run icons:generate`) follows the phone's dark mode, not the app's theme: Android cannot change an icon from inside the app.
 - The start follows the theme picked in the app, not the phone's: `ThemeStore` tells Android the choice over the `dayflow/theme` channel (`MainActivity.kt`, `setApplicationNightMode`, Android 12+), and Android keeps it for the next start. Older Android shows the phone's theme until the first frame.
@@ -62,10 +62,10 @@ Example: the user adds a task.
 
 ## Flowy
 
-The assistant works as on web, through the same `POST /assistant`. The answer arrives as JSON lines (`assistant_service.dart`), and is always read to the end. When Gemini names a tool, the phone runs it with the user's own login (`features/assistant/tools/assistant_tools.dart`) and asks again (`assistant_loop.dart`), at most six rounds. Tool names match `server/assistant/tools.js`.
+The assistant works as on web, through the same `POST /assistant`. The answer arrives as JSON lines (`assistant_service.dart`), and is always read to the end. When Gemini names a tool, the phone runs it with the user's own login (`features/assistant/tools/assistant_tools.dart`) and asks again (`assistant_answer.dart`), at most six rounds. Tool names match `server/assistant/tools.js`.
 
 - Flowy writes web links. `openAssistantLink` opens the app's own page for them, and pages only the web has in the browser.
-- The chat (`AssistantChat` in `AppData`) lasts until sign-out or New chat. Only the workspace has Flowy (`ShellTabs`).
+- The chat (`AssistantChat` in `AppData`) lasts until sign-out or New chat. Only the workspace has Flowy (`WorkspaceTabs`).
 
 ## Reminder alerts
 

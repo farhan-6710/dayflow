@@ -1,11 +1,11 @@
 import 'package:dayflow/data/portal_store.dart';
-import 'package:dayflow/features/auth/auth_hero.dart';
+import 'package:dayflow/features/auth/auth_banner.dart';
 import 'package:dayflow/features/auth/auth_step_view.dart';
 import 'package:dayflow/features/auth/pill_switch.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/widgets/page/banner_art.dart';
-import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:dayflow/widgets/page/banner_waves.dart';
+import 'package:dayflow/widgets/tabs/tab_fade_in.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The first screen when signed out: sign in to the workspace or the client
@@ -48,7 +48,7 @@ class _SignInScreenState extends State<SignInScreen> {
               Container(
                 height: MediaQuery.paddingOf(context).top,
                 color: context.palette.card,
-                child: const BannerArt(),
+                child: const BannerWaves(),
               ),
               Expanded(
                 child: MediaQuery.removePadding(
@@ -57,7 +57,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   child: ListView(
                     padding: EdgeInsets.zero,
                     children: [
-                      AuthHero(portal: side),
+                      AuthBanner(portal: side),
                       _form(side),
                     ],
                   ),
@@ -89,7 +89,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 selected: side,
                 onSelect: portal.choose,
               ),
-            TabReveal(
+            TabFadeIn(
               tab: (_step, side),
               child: AuthStepView(
                 step: _step,
