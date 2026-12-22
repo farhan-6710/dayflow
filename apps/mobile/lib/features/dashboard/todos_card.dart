@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/app_icons.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/dashboard/empty_slot.dart';
@@ -9,9 +7,10 @@ import 'package:dayflow/models/todo.dart';
 import 'package:dayflow/services/todo_service.dart';
 import 'package:dayflow/utils/move_item.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
-import 'package:dayflow/widgets/save_with_toast.dart';
-import 'package:dayflow/widgets/section_card.dart';
+import 'package:dayflow/widgets/cards/section_card.dart';
+import 'package:dayflow/widgets/forms/form_sheet.dart';
+import 'package:dayflow/widgets/toast/save_with_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The to-do list: the open ones, in the order they were dragged into. The
 /// done ones show on request.
@@ -50,6 +49,10 @@ class _TodosCardState extends State<TodosCard> {
   Widget build(BuildContext context) {
     final open = _open;
     final done = _done;
+    String? footer;
+    if (done.isNotEmpty) {
+      footer = _showDone ? 'Hide done' : 'Show ${done.length} done';
+    }
     return SectionCard(
       title: 'To-do list',
       summary: open.isEmpty
@@ -58,11 +61,7 @@ class _TodosCardState extends State<TodosCard> {
       trailing: open.isEmpty
           ? null
           : AppAddButton(label: 'New todo', onPressed: _add),
-      footer: done.isEmpty
-          ? null
-          : _showDone
-          ? 'Hide done'
-          : 'Show ${done.length} done',
+      footer: footer,
       onFooter: () => setState(() => _showDone = !_showDone),
       children: [
         if (open.isEmpty)

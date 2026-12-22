@@ -1,9 +1,8 @@
+import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/widgets/menus/app_dropdown_panel.dart';
+import 'package:dayflow/widgets/menus/dropdown_layout.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/widgets/app_dropdown_panel.dart';
-import 'package:dayflow/widgets/dropdown_layout.dart';
 
 /// Opens [rows] (`DropdownRow`s) beside the widget of [context], and returns
 /// the value of the chosen one. Null when it was closed with a tap outside or

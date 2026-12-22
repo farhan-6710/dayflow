@@ -1,7 +1,5 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/dashboard/day_dial.dart';
 import 'package:dayflow/features/dashboard/up_next.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
@@ -10,7 +8,8 @@ import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
 import 'package:dayflow/widgets/brand_text.dart';
-import 'package:dayflow/widgets/page_banner.dart';
+import 'package:dayflow/widgets/page/page_banner.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The banner on top of Home: the time, the date, where the day
 /// stands, and what comes next.

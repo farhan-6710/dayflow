@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/projects/link_form.dart';
 import 'package:dayflow/models/reference_link.dart';
 import 'package:dayflow/services/link_service.dart';
@@ -7,11 +5,12 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/safe_link.dart';
-import 'package:dayflow/widgets/app_row_menu.dart';
-import 'package:dayflow/widgets/app_toast.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
-import 'package:dayflow/widgets/save_with_toast.dart';
 import 'package:dayflow/widgets/busy_area.dart';
+import 'package:dayflow/widgets/forms/form_sheet.dart';
+import 'package:dayflow/widgets/menus/app_row_menu.dart';
+import 'package:dayflow/widgets/toast/app_toast.dart';
+import 'package:dayflow/widgets/toast/save_with_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One link: tap opens it outside the app; the menu edits or deletes it.
 class ReferenceLinkRow extends StatelessWidget {

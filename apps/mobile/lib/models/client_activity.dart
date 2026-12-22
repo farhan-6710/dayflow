@@ -4,6 +4,7 @@ import 'package:dayflow/utils/date_formatters.dart';
 export 'package:dayflow/models/activity_options.dart';
 export 'package:dayflow/models/activity_side.dart';
 
+// A sealed class and its kinds must be one library, so the meeting is a part
 part 'activity_meeting.dart';
 
 /// What a client task and a meeting share. Times are text, such as "10:00 AM".
@@ -49,6 +50,7 @@ sealed class ClientActivity {
 
   /// The project's client, for the filter of My Calendar.
   final String? clientId;
+
   bool get isOpen => status != ActivityStatus.completed;
 
   Map<String, dynamic> toJson() => {

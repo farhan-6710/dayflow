@@ -1,9 +1,8 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/dashboard/day_dial.dart';
 import 'package:dayflow/features/dashboard/up_next_stack.dart';
 import 'package:dayflow/theme/app_theme.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'helpers.dart';
 

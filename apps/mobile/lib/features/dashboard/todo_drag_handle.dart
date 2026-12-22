@@ -1,6 +1,5 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The handle that drags a todo to another place in the list.
 class TodoDragHandle extends StatelessWidget {

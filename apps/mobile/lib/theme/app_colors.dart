@@ -1,9 +1,8 @@
 // Generated from shared/brand/theme.json by apps/web/client/scripts/generate-theme-dart.mjs. Do not edit.
 // dart format off
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The values of both themes. Edit shared/brand/theme.json, then run bun run theme:generate.
 abstract final class AppColors {

@@ -1,14 +1,13 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/services/task_service.dart';
 import 'package:dayflow/utils/date_formatters.dart';
-import 'package:dayflow/widgets/app_dropdown_field.dart';
-import 'package:dayflow/widgets/app_text_field.dart';
+import 'package:dayflow/widgets/forms/app_dropdown_field.dart';
+import 'package:dayflow/widgets/forms/app_text_field.dart';
+import 'package:dayflow/widgets/forms/picker_fields.dart';
+import 'package:dayflow/widgets/forms/sheet_form.dart';
 import 'package:dayflow/widgets/load_view.dart';
-import 'package:dayflow/widgets/picker_fields.dart';
-import 'package:dayflow/widgets/sheet_form.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Adds a task, or edits [task]: title, project, day, start time and status.
 /// A task lasts an hour, as on web, so there is no end time to set.
@@ -62,7 +61,11 @@ class _TaskFormState extends State<TaskForm> {
       priority: widget.task?.priority ?? 'medium',
       projectId: _projectId,
     );
-    await (isNew ? createTask(task) : updateTask(task));
+    if (isNew) {
+      await createTask(task);
+    } else {
+      await updateTask(task);
+    }
     await tasks.load();
     return isNew ? 'Task added' : 'Task updated';
   }

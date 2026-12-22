@@ -1,9 +1,8 @@
-import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/services/theme_store.dart';
+import 'package:dayflow/data/theme_store.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// "Theme": System, Light and Dark side by side, and a line on what the
 /// chosen one does.

@@ -1,8 +1,7 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The top of a `SectionCard`: the title, a line that sums the card up, and an
 /// optional button on the right.

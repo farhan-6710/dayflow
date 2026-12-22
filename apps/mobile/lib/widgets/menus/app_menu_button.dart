@@ -1,7 +1,6 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/widgets/app_dropdown.dart';
+import 'package:dayflow/widgets/menus/app_dropdown.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Three dots that open a menu. The value of each row is what it runs.
 class AppMenuButton extends StatelessWidget {

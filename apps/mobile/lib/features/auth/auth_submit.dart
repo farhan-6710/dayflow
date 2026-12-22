@@ -1,7 +1,6 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/busy_label.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The main button of a form on the sign-in screen.
 class AuthSubmit extends StatelessWidget {

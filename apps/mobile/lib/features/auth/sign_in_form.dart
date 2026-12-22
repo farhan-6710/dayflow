@@ -1,6 +1,3 @@
-import 'package:flutter/services.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/demo_account.dart';
 import 'package:dayflow/features/auth/auth_error.dart';
 import 'package:dayflow/features/auth/auth_other_ways.dart';
@@ -11,8 +8,10 @@ import 'package:dayflow/features/auth/password_field.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/widgets/app_text_field.dart';
-import 'package:dayflow/widgets/sheet_form.dart';
+import 'package:dayflow/widgets/forms/app_text_field.dart';
+import 'package:dayflow/widgets/forms/sheet_form.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Email and password, and the other ways in. The app opens by itself once
 /// someone is signed in.
@@ -71,6 +70,9 @@ class _SignInFormState extends State<SignInForm> {
     });
   }
 
+  void _openDemo() =>
+      _run(() => login(DemoAccount.email, DemoAccount.password));
+
   @override
   Widget build(BuildContext context) {
     return Form(
@@ -97,11 +99,7 @@ class _SignInFormState extends State<SignInForm> {
             AuthSubmit(label: 'Sign in', isBusy: _isBusy, onPressed: _signIn),
             AuthOtherWays(
               onGoogle: _isBusy ? null : () => _run(startGoogleLogin),
-              onDemo: _isBusy
-                  ? null
-                  : () => _run(
-                      () => login(DemoAccount.email, DemoAccount.password),
-                    ),
+              onDemo: _isBusy ? null : _openDemo,
             ),
             AuthQuestion(
               question: 'New here?',

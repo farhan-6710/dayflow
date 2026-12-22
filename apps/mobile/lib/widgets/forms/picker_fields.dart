@@ -1,8 +1,7 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
-import 'package:dayflow/widgets/app_text_field.dart';
+import 'package:dayflow/widgets/forms/app_text_field.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A read-only field that opens the date picker. [controller] shows the date
 /// (its owner sets the first text with `DateFormatters.fullDay`).

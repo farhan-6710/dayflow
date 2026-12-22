@@ -1,17 +1,17 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/theme/surfaces.dart';
-import 'package:dayflow/widgets/banner_art.dart';
-import 'package:dayflow/widgets/banner_thread.dart';
-import 'package:dayflow/widgets/page_scaffold.dart';
-import 'package:dayflow/widgets/page_top_bar.dart';
-import 'package:dayflow/widgets/tab_reveal.dart';
+import 'package:dayflow/widgets/page/banner_art.dart';
+import 'package:dayflow/widgets/page/banner_thread.dart';
+import 'package:dayflow/widgets/page/page_scaffold.dart';
+import 'package:dayflow/widgets/page/page_top_bar.dart';
+import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The top of a page, one piece with the bar above it: the colour of a card
-/// with waves and a glowing thread in it, and a thin border with round corners at the bottom.
+/// with waves and a glowing thread in it, and a thin border with round corners
+/// at the bottom.
 class PageBanner extends StatelessWidget {
   const PageBanner({super.key, this.isBelowBar = true, required this.child});
 
@@ -23,6 +23,7 @@ class PageBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final side = PageScaffold.sideOf(context);
     final palette = context.palette;
+    final bar = isBelowBar ? PageTopBar.height : 0.0;
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
@@ -36,11 +37,7 @@ class PageBanner extends StatelessWidget {
       child: Stack(
         children: [
           Positioned.fill(
-            child: BannerArt(
-              from:
-                  BannerArt.statusBarOf(context) +
-                  (isBelowBar ? PageTopBar.height : 0),
-            ),
+            child: BannerArt(from: BannerArt.statusBarOf(context) + bar),
           ),
           const Positioned(left: 0, right: 0, bottom: 0, child: BannerThread()),
           Padding(

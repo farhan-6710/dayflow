@@ -1,18 +1,16 @@
-import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/features/dashboard/home_queries.dart';
 import 'package:dayflow/features/dashboard/home_task_row.dart';
 import 'package:dayflow/features/dashboard/tasks_empty.dart';
-import 'package:dayflow/features/my_calendar/task_form.dart';
-import 'package:dayflow/features/my_calendar/task_queries.dart';
+import 'package:dayflow/features/tasks/task_form.dart';
+import 'package:dayflow/features/tasks/task_queries.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
-import 'package:dayflow/widgets/section_card.dart';
-import 'package:dayflow/widgets/section_empty.dart';
-import 'package:dayflow/widgets/tab_reveal.dart';
-import 'package:dayflow/widgets/underline_tabs.dart';
+import 'package:dayflow/widgets/cards/section_card.dart';
+import 'package:dayflow/widgets/cards/section_empty.dart';
+import 'package:dayflow/widgets/forms/form_sheet.dart';
+import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:dayflow/widgets/tabs/underline_tabs.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The open tasks: today's, the overdue and the upcoming ones, as tabs.
 class TasksCard extends StatefulWidget {
@@ -38,7 +36,7 @@ class _TasksCardState extends State<TasksCard> {
   void _add() => showFormSheet(
     context,
     title: 'New task',
-    form: TaskForm(day: DateFormatters.dayOf(DateTime.now())),
+    form: TaskForm(day: DateUtils.dateOnly(DateTime.now())),
   );
 
   static String _day(Task task) => DateFormatters.monthDay(task.date!);

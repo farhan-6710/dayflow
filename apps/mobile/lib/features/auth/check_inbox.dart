@@ -1,9 +1,8 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/auth/auth_question.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// After creating an account: the link in the email finishes it, and opens the
 /// app signed in.

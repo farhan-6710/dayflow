@@ -1,6 +1,5 @@
-import 'package:flutter/widgets.dart';
-
 import 'package:dayflow/theme/app_motion.dart';
+import 'package:flutter/widgets.dart';
 
 /// Tells the content of a main page whether that page is the open one.
 class ActivePage extends InheritedWidget {

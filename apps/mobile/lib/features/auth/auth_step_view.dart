@@ -1,9 +1,8 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/auth/auth_heading.dart';
 import 'package:dayflow/features/auth/check_inbox.dart';
 import 'package:dayflow/features/auth/sign_in_form.dart';
 import 'package:dayflow/features/auth/sign_up_form.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum AuthStep { signIn, signUp, inbox }
 

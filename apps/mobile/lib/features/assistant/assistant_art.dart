@@ -1,9 +1,8 @@
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/app_assets.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/surfaces.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Behind the chat with Flowy, as on web (`AssistantArt`): the day's dial
 /// rising over soft hills, with a thread flowing through it like Flowy's mark.

@@ -1,6 +1,5 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Orange arrow to send; a square to stop while Flowy answers.
 class SendButton extends StatelessWidget {
@@ -22,18 +21,29 @@ class SendButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final isOn = isBusy || canSend;
+    // Quiet and off, until there is something to send or to stop
+    var fill = palette.muted;
+    var ink = palette.mutedForeground;
+    VoidCallback? onPressed;
+    if (canSend) {
+      fill = palette.brand;
+      ink = palette.onBrand;
+      onPressed = onSend;
+    }
+    if (isBusy) {
+      fill = palette.foreground;
+      ink = palette.background;
+      onPressed = onStop;
+    }
     return IconButton(
       tooltip: isBusy ? 'Stop' : 'Send',
-      onPressed: isBusy ? onStop : (canSend ? onSend : null),
+      onPressed: onPressed,
       style: IconButton.styleFrom(
         fixedSize: const Size.square(size),
         // The box around it is the tap area, so no space is added outside
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         padding: EdgeInsets.zero,
-        backgroundColor: isBusy
-            ? palette.foreground
-            : (isOn ? palette.brand : palette.muted),
+        backgroundColor: fill,
         disabledBackgroundColor: palette.muted,
       ),
       icon: AnimatedSwitcher(
@@ -43,9 +53,7 @@ class SendButton extends StatelessWidget {
         child: Icon(
           isBusy ? Icons.stop_rounded : Icons.arrow_upward_rounded,
           key: ValueKey(isBusy),
-          color: isBusy
-              ? palette.background
-              : (isOn ? palette.onBrand : palette.mutedForeground),
+          color: ink,
         ),
       ),
     );

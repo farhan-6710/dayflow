@@ -1,8 +1,7 @@
+import 'package:dayflow/data/theme_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import 'package:dayflow/services/theme_store.dart';
 
 import 'helpers.dart';
 

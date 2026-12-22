@@ -1,9 +1,8 @@
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:timezone/timezone.dart' as tz;
-
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/services/local_zone.dart';
 import 'package:dayflow/services/reminder_channel.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 /// Hands reminder alerts to the phone's operating system, which fires them
 /// on time even when the app is closed. See docs/mobile/ARCHITECTURE.md.
@@ -85,12 +84,6 @@ class ReminderAlerts {
     await _plugin.cancelAllPendingNotifications();
     var id = 0;
     for (final reminder in reminders) {
-      // One with a date rings once, so it has no repeat
-      final repeat = reminder.remindOn != null
-          ? null
-          : reminder.days.contains(false)
-          ? DateTimeComponents.dayOfWeekAndTime
-          : DateTimeComponents.time;
       for (final first in reminder.firstAlerts(DateTime.now())) {
         await _plugin.zonedSchedule(
           id: id++,
@@ -101,11 +94,20 @@ class ReminderAlerts {
           body: reminder.description.isEmpty
               ? 'Reminder at ${reminder.time}'
               : reminder.description,
-          matchDateTimeComponents: repeat,
+          matchDateTimeComponents: _repeatOf(reminder),
         );
       }
     }
     _scheduledFor = plan;
+  }
+
+  /// One with a date rings once, so it has no repeat.
+  DateTimeComponents? _repeatOf(Reminder reminder) {
+    if (reminder.remindOn != null) return null;
+    final isEveryDay = !reminder.days.contains(false);
+    return isEveryDay
+        ? DateTimeComponents.time
+        : DateTimeComponents.dayOfWeekAndTime;
   }
 
   /// Cancels every scheduled alert, on sign-out.

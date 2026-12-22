@@ -1,7 +1,6 @@
+import 'package:dayflow/widgets/menus/app_dropdown_panel.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/widgets/app_dropdown_panel.dart';
 
 import 'helpers.dart';
 

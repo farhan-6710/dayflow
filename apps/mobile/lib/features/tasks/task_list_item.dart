@@ -1,14 +1,13 @@
-import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/features/my_calendar/task_menu.dart';
-import 'package:dayflow/features/my_calendar/task_status_color.dart';
+import 'package:dayflow/features/tasks/task_menu.dart';
+import 'package:dayflow/features/tasks/task_status_color.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/date_formatters.dart';
-import 'package:dayflow/widgets/status_chip.dart';
 import 'package:dayflow/widgets/busy_area.dart';
+import 'package:dayflow/widgets/status_chip.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One task: time range (an hour, as on web), title, status chip and
 /// the row menu.
@@ -32,6 +31,8 @@ class TaskListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final firstLine = showDay ? _day : task.start ?? 'No time';
+    final secondLine = showDay ? task.start : task.end;
     return BusyArea(
       id: task.id,
       child: Padding(
@@ -51,14 +52,14 @@ class TaskListItem extends StatelessWidget {
                 spacing: AppSpace.xs,
                 children: [
                   Text(
-                    showDay ? _day : task.start ?? 'No time',
+                    firstLine,
                     style: AppTextStyles.label.copyWith(
                       color: palette.foreground,
                     ),
                   ),
-                  if (showDay ? task.start : task.end case final second?)
+                  if (secondLine != null)
                     Text(
-                      second,
+                      secondLine,
                       style: AppTextStyles.label.copyWith(
                         color: palette.mutedForeground,
                       ),
@@ -92,8 +93,8 @@ class TaskListItem extends StatelessWidget {
     );
   }
 
-  String get _day => switch (task.date) {
-    final date? => DateFormatters.monthDay(date),
-    null => 'No date',
-  };
+  String get _day {
+    final date = task.date;
+    return date == null ? 'No date' : DateFormatters.monthDay(date);
+  }
 }

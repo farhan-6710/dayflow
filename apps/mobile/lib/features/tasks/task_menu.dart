@@ -1,12 +1,11 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/features/my_calendar/task_form.dart';
+import 'package:dayflow/features/tasks/task_form.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/services/task_service.dart';
-import 'package:dayflow/widgets/app_row_menu.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
-import 'package:dayflow/widgets/save_with_toast.dart';
+import 'package:dayflow/widgets/forms/form_sheet.dart';
+import 'package:dayflow/widgets/menus/app_row_menu.dart';
+import 'package:dayflow/widgets/toast/save_with_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The three dots of a task, on Home and on its own page: Edit and Delete.
 class TaskMenu extends StatelessWidget {

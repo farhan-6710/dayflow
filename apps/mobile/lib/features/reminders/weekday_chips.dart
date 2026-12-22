@@ -1,7 +1,6 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The seven repeat days, Monday first. Filled means the reminder repeats that day.
 /// With [onChanged] each chip toggles its day (in the reminder form).

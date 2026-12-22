@@ -1,10 +1,10 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/surfaces.dart';
+import 'package:material_ui/material_ui.dart';
 
-/// The card of an open dropdown, in the colour of the field that opens it. A long list scrolls inside it.
+/// The card of an open dropdown, in the colour of the field that opens it. A
+/// long list scrolls inside it.
 class AppDropdownPanel extends StatelessWidget {
   const AppDropdownPanel({super.key, required this.rows});
 

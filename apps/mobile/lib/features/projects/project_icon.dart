@@ -1,9 +1,8 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/app_icons.dart';
 import 'package:dayflow/constants/project_colors.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/app_icon.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A project's colour with the folder in it.
 class ProjectIcon extends StatelessWidget {

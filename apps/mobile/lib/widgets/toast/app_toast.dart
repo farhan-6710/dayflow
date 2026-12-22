@@ -1,12 +1,8 @@
+import 'package:dayflow/widgets/toast/toast_card.dart';
+import 'package:dayflow/widgets/toast/toast_host.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/widgets/toast_card.dart';
-import 'package:dayflow/widgets/toast_host.dart';
-
-export 'package:dayflow/widgets/toast_card.dart' show ToastKind;
-
-/// What the toast says.
-typedef ToastContent = ({ToastKind kind, String title, String? description});
+export 'package:dayflow/widgets/toast/toast_card.dart' show ToastKind;
 
 /// The one toast, at the top in the middle. A new one takes its place; a
 /// loading one changes into how it went.
@@ -68,14 +64,10 @@ class ToastHandle {
 }
 
 /// A short message.
-void showAppToast(BuildContext context, String message) => toastOn(
+void showAppToast(BuildContext context, String message) => Toast.show(
   Overlay.of(context, rootOverlay: true),
   (kind: ToastKind.info, title: message, description: null),
 );
-
-/// [showAppToast] for after an `await`, when the widget may be gone.
-void toastOn(OverlayState overlay, ToastContent content) =>
-    Toast.show(overlay, content);
 
 /// A toast with a spinner, for as long as something saves.
 ToastHandle showLoadingToast(

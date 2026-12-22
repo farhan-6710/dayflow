@@ -1,20 +1,22 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/theme/surfaces.dart';
-import 'package:dayflow/widgets/toast_mark.dart';
+import 'package:dayflow/widgets/toast/toast_mark.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// What a toast is about: something saving, done, failed, or a plain note.
 enum ToastKind { loading, done, failed, info }
+
+/// What the toast says.
+typedef ToastContent = ({ToastKind kind, String title, String? description});
 
 /// The toast itself: an icon on the left, which turns from a spinner into a
 /// tick or a warning, and the title with a line under it.
 class ToastCard extends StatelessWidget {
   const ToastCard({super.key, required this.content, this.onTap});
 
-  final ({ToastKind kind, String title, String? description}) content;
+  final ToastContent content;
   final VoidCallback? onTap;
 
   static const _maxWidth = 440.0;

@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/query.dart';
+import 'package:dayflow/data/session_store.dart';
+import 'package:dayflow/features/assistant/assistant_chat.dart';
 import 'package:dayflow/models/profile.dart';
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/services/api_client.dart';
@@ -13,10 +13,9 @@ import 'package:dayflow/services/profile_service.dart';
 import 'package:dayflow/services/project_service.dart';
 import 'package:dayflow/services/reminder_alerts.dart';
 import 'package:dayflow/services/reminder_service.dart';
-import 'package:dayflow/services/session_store.dart';
 import 'package:dayflow/services/task_service.dart';
 import 'package:dayflow/services/todo_service.dart';
-import 'package:dayflow/features/assistant/assistant_chat.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The data that several screens show. What only one page shows, such as a
 /// project's notes, is a [Query] in that page.
@@ -45,14 +44,19 @@ class AppData {
   late final reminders = Query(getReminders, onLoaded: _scheduleAlerts);
 
   late final List<Query<Object?>> _queries = [
-    ...[profile, pageTransitions, tasks, todos],
-    ...[projects, clients, reminders, isClient],
+    profile,
+    pageTransitions,
+    tasks,
+    todos,
+    projects,
+    clients,
+    reminders,
+    isClient,
   ];
 
   Timer? _reminderTimer;
 
-  /// On sign-in: shows who it is, loads everything, and keeps the reminders
-  /// fresh. A reminder added on web then gets its alert while the app is open.
+  /// On sign-in: shows the user, loads everything, keeps the reminders fresh.
   void start() {
     showLogin(api.session.value!);
     loadAll();

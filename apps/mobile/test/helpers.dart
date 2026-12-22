@@ -1,13 +1,12 @@
-import 'package:flutter/services.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-
 import 'package:dayflow/app/app.dart';
 import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/portal_store.dart';
+import 'package:dayflow/data/theme_store.dart';
 import 'package:dayflow/services/api_client.dart';
-import 'package:dayflow/services/portal_store.dart';
-import 'package:dayflow/services/theme_store.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_phone.dart';
 import 'fake_server.dart';

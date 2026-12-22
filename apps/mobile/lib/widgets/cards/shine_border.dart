@@ -1,7 +1,6 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The edge of a card: a thin line that catches a little light at the top left
 /// and the bottom right, as on web (`card-shine`).

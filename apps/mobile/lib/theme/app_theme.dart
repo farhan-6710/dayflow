@@ -1,11 +1,10 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_colors.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/theme/popup_themes.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/theme/popup_themes.dart';
 import 'package:dayflow/theme/surfaces.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The light and dark Material themes, built from the same palette tokens.
 /// Shared component looks (button shape, input borders) live here, so widgets

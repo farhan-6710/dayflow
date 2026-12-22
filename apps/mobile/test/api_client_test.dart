@@ -1,12 +1,11 @@
 import 'dart:convert';
 
+import 'package:dayflow/data/session_store.dart';
+import 'package:dayflow/services/api_client.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import 'package:dayflow/services/api_client.dart';
-import 'package:dayflow/services/session_store.dart';
 
 /// The login token: sent, renewed in time, kept on the phone and dropped.
 void main() {

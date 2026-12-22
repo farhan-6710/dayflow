@@ -1,12 +1,11 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/widgets/app_text_field.dart';
 import 'package:dayflow/widgets/busy_label.dart';
-import 'package:dayflow/widgets/save_with_toast.dart';
-import 'package:dayflow/widgets/section_card.dart';
-import 'package:dayflow/widgets/sheet_form.dart';
+import 'package:dayflow/widgets/cards/section_card.dart';
+import 'package:dayflow/widgets/forms/app_text_field.dart';
+import 'package:dayflow/widgets/forms/sheet_form.dart';
+import 'package:dayflow/widgets/toast/save_with_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Sets a new sign-in password, typed twice.
 class PasswordCard extends StatefulWidget {

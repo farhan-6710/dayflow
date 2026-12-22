@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/client_activities/activities_block.dart';
@@ -12,6 +10,7 @@ import 'package:dayflow/models/note.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/models/reference_link.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// What the open tab of a project shows. The Overview also lists its tasks.
 class ProjectTab extends StatelessWidget {

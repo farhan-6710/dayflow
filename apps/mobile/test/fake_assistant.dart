@@ -1,8 +1,7 @@
 import 'dart:convert';
 
-import 'package:http/http.dart' as http;
-
 import 'package:dayflow/services/api_client.dart';
+import 'package:http/http.dart' as http;
 
 /// The server's Flowy, without Gemini: it streams JSON lines as
 /// `assistantController.js` does. "pending" asks for a tool first, "fail"

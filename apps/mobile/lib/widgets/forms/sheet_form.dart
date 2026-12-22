@@ -1,10 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/widgets/app_toast.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
 import 'package:dayflow/widgets/busy_label.dart';
+import 'package:dayflow/widgets/forms/form_sheet.dart';
+import 'package:dayflow/widgets/toast/app_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The fields of a form and its Save button. It closes once the save worked.
 /// A toast at the top says what is saving, then how it went. If it fails, the
@@ -39,14 +38,13 @@ class _SheetFormState extends State<SheetForm> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isSaving = true);
     final busy = FormSheetTitle.busyOf(context);
+    final usualText = busy.startsWith('Adding')
+        ? 'It shows up in a moment'
+        : 'Your changes are on their way';
     final toast = showLoadingToast(
       context,
       busy,
-      description:
-          widget.savingText ??
-          (busy.startsWith('Adding')
-              ? 'It shows up in a moment'
-              : 'Your changes are on their way'),
+      description: widget.savingText ?? usualText,
     );
     try {
       toast.done(await widget.onSave());

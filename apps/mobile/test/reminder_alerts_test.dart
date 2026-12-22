@@ -1,9 +1,8 @@
+import 'package:dayflow/models/reminder.dart';
+import 'package:dayflow/services/reminder_alerts.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:dayflow/models/reminder.dart';
-import 'package:dayflow/services/reminder_alerts.dart';
 
 import 'dummy_data/dummy_reminders.dart';
 

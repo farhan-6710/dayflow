@@ -1,11 +1,10 @@
-import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/features/my_calendar/task_status_color.dart';
+import 'package:dayflow/features/tasks/task_status_color.dart';
 import 'package:dayflow/models/task.dart';
+import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/theme/surfaces.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One day: its number, then one dot per task (up to three), coloured by status.
 class CalendarDayCell extends StatelessWidget {
@@ -18,12 +17,12 @@ class CalendarDayCell extends StatelessWidget {
     required this.onTap,
   });
 
+  static const _maxDots = 3;
+
   final int day;
 
   /// The day's task statuses, in time order.
   final List<TaskStatus> statuses;
-
-  static const _maxDots = 3;
   final bool selected;
   final bool inMonth;
   final VoidCallback onTap;
@@ -31,11 +30,8 @@ class CalendarDayCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final numberColor = selected
-        ? palette.onBrand
-        : inMonth
-        ? palette.foreground
-        : palette.mutedForeground;
+    var numberColor = inMonth ? palette.foreground : palette.mutedForeground;
+    if (selected) numberColor = palette.onBrand;
     return Semantics(
       button: true,
       selected: selected,

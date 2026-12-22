@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/client_activities/chat_message_menu.dart';
 import 'package:dayflow/models/activity_message.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
@@ -8,6 +6,7 @@ import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
 import 'package:dayflow/widgets/busy_area.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One chat message: own ones on the right, the other person's on the left,
 /// with its reactions underneath and the three dots beside it.
@@ -33,14 +32,8 @@ class ChatMessageBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.palette;
     final isMine = message.isMine(side);
-    final ink = isMine ? palette.onBrand : palette.foreground;
-    final sent = message.sentAt;
-    final when =
-        '${message.isEdited ? 'Edited · ' : ''}'
-        '${DateFormatters.monthDay(sent)}, '
-        '${TimeText.format(TimeOfDay.fromDateTime(sent))}';
+    final reactions = message.reactions.join(' ');
     return BusyArea(
       id: message.id,
       child: Padding(
@@ -55,38 +48,9 @@ class ChatMessageBubble extends StatelessWidget {
                     : CrossAxisAlignment.start,
                 spacing: 2,
                 children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpace.md,
-                      vertical: AppSpace.sm,
-                    ),
-                    decoration: BoxDecoration(
-                      color: isMine ? palette.brand : palette.muted,
-                      borderRadius: BorderRadius.circular(AppRadius.control),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 2,
-                      children: [
-                        Text(
-                          message.body,
-                          semanticsLabel:
-                              '${isMine ? 'You' : 'The ${side.other}'}: ${message.body}',
-                          style: AppTextStyles.body.copyWith(color: ink),
-                        ),
-                        Text(
-                          when,
-                          style: AppTextStyles.caption.copyWith(color: ink),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (message.reactions.isNotEmpty)
-                    Text(
-                      message.reactions.join(' '),
-                      semanticsLabel:
-                          'Reactions: ${message.reactions.join(' ')}',
-                    ),
+                  _Words(side: side, message: message),
+                  if (reactions.isNotEmpty)
+                    Text(reactions, semanticsLabel: 'Reactions: $reactions'),
                 ],
               ),
             ),
@@ -100,6 +64,49 @@ class ChatMessageBubble extends StatelessWidget {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The text on its coloured background, and when it was sent.
+class _Words extends StatelessWidget {
+  const _Words({required this.side, required this.message});
+
+  final ActivitySide side;
+  final ActivityMessage message;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    final isMine = message.isMine(side);
+    final ink = isMine ? palette.onBrand : palette.foreground;
+    final writer = isMine ? 'You' : 'The ${side.other}';
+    final day = DateFormatters.monthDay(message.sentAt);
+    final time = TimeText.format(TimeOfDay.fromDateTime(message.sentAt));
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpace.md,
+        vertical: AppSpace.sm,
+      ),
+      decoration: BoxDecoration(
+        color: isMine ? palette.brand : palette.muted,
+        borderRadius: BorderRadius.circular(AppRadius.control),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 2,
+        children: [
+          Text(
+            message.body,
+            semanticsLabel: '$writer: ${message.body}',
+            style: AppTextStyles.body.copyWith(color: ink),
+          ),
+          Text(
+            message.isEdited ? 'Edited · $day, $time' : '$day, $time',
+            style: AppTextStyles.caption.copyWith(color: ink),
+          ),
+        ],
       ),
     );
   }

@@ -1,9 +1,8 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/app/app_opener.dart';
 import 'package:dayflow/app/opener_mark.dart';
 import 'package:dayflow/theme/app_theme.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'helpers.dart';
 

@@ -1,8 +1,7 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/app/opener_mark.dart';
 import 'package:dayflow/constants/app_assets.dart';
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The opening animation, as on web (`AppOpener`): closed shutters with the logo
 /// on them, which then slide apart over the app. The app loads behind them. It

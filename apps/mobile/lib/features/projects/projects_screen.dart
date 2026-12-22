@@ -1,13 +1,12 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/projects/project_form.dart';
 import 'package:dayflow/features/projects/project_list.dart';
 import 'package:dayflow/features/projects/projects_banner.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/forms/form_sheet.dart';
 import 'package:dayflow/widgets/load_view.dart';
-import 'package:dayflow/widgets/page_scaffold.dart';
+import 'package:dayflow/widgets/page/page_scaffold.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Projects: every project, with search and tabs for the status.
 class ProjectsScreen extends StatefulWidget {

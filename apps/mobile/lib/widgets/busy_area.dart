@@ -1,6 +1,5 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The ids of the rows being saved or deleted right now.
 final busyIds = ValueNotifier<Set<String>>(const {});

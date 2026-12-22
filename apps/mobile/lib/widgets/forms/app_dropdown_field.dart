@@ -1,10 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/widgets/app_dropdown.dart';
-import 'package:dayflow/widgets/dropdown_row.dart';
+import 'package:dayflow/widgets/menus/app_dropdown.dart';
+import 'package:dayflow/widgets/menus/dropdown_row.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A label above a dropdown, matching `AppTextField`. Each option is a
 /// value and its label. A null [onChanged] locks the choice.
@@ -47,14 +46,19 @@ class _AppDropdownFieldState<T> extends State<AppDropdownField<T>> {
     );
     if (!mounted) return;
     setState(() => _isOpen = false);
-    if (picked != null) widget.onChanged?.call(widget.options[picked].$1);
+    if (picked == null) return;
+    final (value, _) = widget.options[picked];
+    widget.onChanged?.call(value);
   }
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
     final isLocked = widget.onChanged == null;
-    final (_, text) = widget.options.firstWhere((o) => o.$1 == widget.value);
+    // `$1` is the first part of an option: its value
+    final (_, text) = widget.options.firstWhere(
+      (option) => option.$1 == widget.value,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 6,

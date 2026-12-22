@@ -1,13 +1,12 @@
-import 'package:material_ui/material_ui.dart';
-
+import 'package:dayflow/features/projects/note_fields.dart';
 import 'package:dayflow/features/projects/note_menu.dart';
 import 'package:dayflow/features/projects/unsaved_changes_guard.dart';
 import 'package:dayflow/models/note.dart';
 import 'package:dayflow/services/note_service.dart';
 import 'package:dayflow/widgets/busy_label.dart';
-import 'package:dayflow/widgets/page_scaffold.dart';
-import 'package:dayflow/widgets/save_with_toast.dart';
-import 'package:dayflow/features/projects/note_fields.dart';
+import 'package:dayflow/widgets/page/page_scaffold.dart';
+import 'package:dayflow/widgets/toast/save_with_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One note: title, category and the Markdown text, with Save. Leaving with
 /// unsaved changes asks first.
@@ -65,7 +64,7 @@ class _NoteScreenState extends State<NoteScreen> {
     final saved = await saveWithToast(
       context,
       () async {
-        _saved = await (_isNew ? createNote(note) : updateNote(note));
+        _saved = _isNew ? await createNote(note) : await updateNote(note);
         await widget.onChanged();
       },
       done: 'Note saved',

@@ -1,6 +1,5 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/app/app_tab.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Lets a page of the workspace open another tab, such as a link in Flowy's
 /// answer. Only the workspace has it, so only the workspace shows Flowy.

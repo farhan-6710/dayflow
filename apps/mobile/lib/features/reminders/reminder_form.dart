@@ -1,14 +1,13 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/reminders/reminder_off_field.dart';
+import 'package:dayflow/features/reminders/reminder_repeat.dart';
 import 'package:dayflow/features/reminders/reminder_when_field.dart';
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/services/reminder_service.dart';
-import 'package:dayflow/widgets/app_text_field.dart';
-import 'package:dayflow/widgets/picker_fields.dart';
-import 'package:dayflow/widgets/sheet_form.dart';
-import 'package:dayflow/features/reminders/reminder_repeat.dart';
+import 'package:dayflow/widgets/forms/app_text_field.dart';
+import 'package:dayflow/widgets/forms/picker_fields.dart';
+import 'package:dayflow/widgets/forms/sheet_form.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Adds a reminder, or edits [reminder]: when it rings, then how often. One
 /// that repeats can be turned off for now; one for a single date can't.
@@ -31,14 +30,19 @@ class _ReminderFormState extends State<ReminderForm> {
   );
   late DateTime? _date = widget.reminder?.remindOn;
   late ReminderRepeat _repeat = ReminderRepeat.of(widget.reminder);
+
   bool get _isOnce => _repeat == ReminderRepeat.once;
 
   /// The custom days. They start as the saved ones, or every day.
-  late List<bool> _days = widget.reminder?.days.contains(true) ?? false
-      ? widget.reminder!.days
-      : List.filled(7, true);
+  late List<bool> _days = _savedDays ?? List.filled(7, true);
   late bool _isOff = widget.reminder?.isDisabled ?? false;
   late DateTime? _offUntil = widget.reminder?.disabledUntil;
+
+  /// Null for a new reminder, or one that rings once and has no days.
+  List<bool>? get _savedDays {
+    final days = widget.reminder?.days;
+    return days != null && days.contains(true) ? days : null;
+  }
 
   @override
   void dispose() {
@@ -61,16 +65,21 @@ class _ReminderFormState extends State<ReminderForm> {
   );
 
   /// Only the phone knows the user's time, so the server can't check this.
-  String? _checkTime(String? _) =>
-      _isOnce && _date != null && _filled.firstAlerts(DateTime.now()).isEmpty
-      ? 'This time has already passed'
-      : null;
+  String? _checkTime(String? _) {
+    if (!_isOnce || _date == null) return null;
+    final hasPassed = _filled.firstAlerts(DateTime.now()).isEmpty;
+    return hasPassed ? 'This time has already passed' : null;
+  }
 
   Future<String> _save() async {
     final reminders = AppDataScope.of(context).reminders;
     final isNew = widget.reminder == null;
     final reminder = _filled;
-    await (isNew ? createReminder(reminder) : updateReminder(reminder));
+    if (isNew) {
+      await createReminder(reminder);
+    } else {
+      await updateReminder(reminder);
+    }
     await reminders.load();
     return isNew ? 'Reminder added' : 'Reminder updated';
   }

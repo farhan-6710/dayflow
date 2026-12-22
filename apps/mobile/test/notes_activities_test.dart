@@ -1,3 +1,4 @@
+import 'package:dayflow/widgets/busy_area.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,9 +8,13 @@ import 'helpers.dart';
 void main() {
   setUpAll(loadFonts);
 
-  Future<void> openProject(WidgetTester tester, String tab) async {
+  Future<void> openProject(
+    WidgetTester tester,
+    String tab, {
+    FakeServer? server,
+  }) async {
     useSize(tester, const Size(390, 844));
-    await enterApp(tester);
+    await enterApp(tester, server: server);
     await openTab(tester, 'Projects');
     await tester.tap(find.text('Eat Rite site upkeep').hitTestable());
     await tester.pumpAndSettle();
@@ -34,6 +39,24 @@ void main() {
     await tester.tap(find.text('Preview'));
     await tester.pumpAndSettle();
     expect(find.text('Renamed plan'), findsOneWidget);
+  });
+
+  testWidgets('a note that is being deleted shows a spinner', (tester) async {
+    final server = FakeServer();
+    await openProject(tester, 'Notes', server: server);
+    server.delay = const Duration(seconds: 1);
+    final bin = find.byTooltip('Delete Monthly upkeep checklist');
+    await tester.tap(bin);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(RowSpinner), findsOneWidget);
+    expect(bin, findsNothing);
+
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.text('Note deleted'), findsOneWidget);
+    expect(find.text('Monthly upkeep checklist'), findsNothing);
   });
 
   testWidgets('leaving a changed note asks first', (tester) async {

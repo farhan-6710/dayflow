@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/dashboard/projects_empty.dart';
 import 'package:dayflow/features/projects/project_detail_screen.dart';
 import 'package:dayflow/features/projects/project_icon.dart';
@@ -7,9 +5,9 @@ import 'package:dayflow/models/project.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/widgets/app_card.dart';
-import 'package:dayflow/widgets/app_section_header.dart';
-import 'package:dayflow/widgets/two_columns.dart';
+import 'package:dayflow/widgets/cards/app_card.dart';
+import 'package:dayflow/widgets/page/two_columns.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The active projects that changed last, side by side.
 class ProjectsStrip extends StatelessWidget {
@@ -34,12 +32,21 @@ class ProjectsStrip extends StatelessWidget {
     final isWide = MediaQuery.sizeOf(context).width >= TwoColumns.minWidth;
     return Column(
       children: [
-        AppSectionHeader(
-          title: 'Recent projects',
-          trailing: TextButton(
-            onPressed: onOpenAll,
-            child: const Text('See all', semanticsLabel: 'See all projects'),
-          ),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                'Recent projects',
+                style: AppTextStyles.sectionTitle.copyWith(
+                  color: context.palette.foreground,
+                ),
+              ),
+            ),
+            TextButton(
+              onPressed: onOpenAll,
+              child: const Text('See all', semanticsLabel: 'See all projects'),
+            ),
+          ],
         ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,

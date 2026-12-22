@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/projects/project_banner.dart';
@@ -11,9 +9,10 @@ import 'package:dayflow/services/note_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/load_view.dart';
-import 'package:dayflow/widgets/page_scaffold.dart';
-import 'package:dayflow/widgets/tab_reveal.dart';
-import 'package:dayflow/widgets/underline_tabs.dart';
+import 'package:dayflow/widgets/page/page_scaffold.dart';
+import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:dayflow/widgets/tabs/underline_tabs.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One project: its banner, then the tabs Overview, Notes, References and, for
 /// a client project, Activities.
@@ -83,7 +82,9 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen> {
   Widget _content(Project project) {
     final isForClient = project.clientId != null;
     final tabs = [
-      ...['Overview', 'Notes', 'References'],
+      'Overview',
+      'Notes',
+      'References',
       if (isForClient) 'Activities',
     ];
     // A project that became personal loses its Activities tab

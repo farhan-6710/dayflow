@@ -1,10 +1,9 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/app/app_bottom_nav.dart';
 import 'package:dayflow/app/app_tab.dart';
 import 'package:dayflow/theme/app_theme.dart';
-import 'package:dayflow/widgets/underline_tabs.dart';
+import 'package:dayflow/widgets/tabs/underline_tabs.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shows [build] with the value it last selected.
 Widget _app<T>(

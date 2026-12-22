@@ -1,8 +1,7 @@
-import 'package:flutter/gestures.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/assistant/typing_caret.dart';
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:flutter/gestures.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One line of Flowy's answer: its **bold** words and [links](...), a "- " at
 /// the start makes it a list item. [hasCaret] ends it with the typing caret.
@@ -30,7 +29,8 @@ class AssistantLine extends StatelessWidget {
     var at = 0;
     for (final match in _inline.allMatches(line)) {
       spans.add(TextSpan(text: line.substring(at, match.start)));
-      if (match[1] case final bold?) {
+      final bold = match[1];
+      if (bold != null) {
         spans.add(
           TextSpan(
             text: bold,

@@ -2,8 +2,10 @@ import 'package:dayflow/models/todo.dart';
 import 'package:dayflow/services/api_client.dart';
 
 /// Get all todos, in their saved order.
-Future<List<Todo>> getTodos() async =>
-    (await api.getList('/todos')).map(Todo.fromJson).toList();
+Future<List<Todo>> getTodos() async {
+  final rows = await api.getList('/todos');
+  return rows.map(Todo.fromJson).toList();
+}
 
 /// Add a todo, at the top of the list.
 Future<void> createTodo(Todo todo) => api.post('/todos', todo.toJson());

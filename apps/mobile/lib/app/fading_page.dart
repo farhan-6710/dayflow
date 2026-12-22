@@ -1,7 +1,6 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/widgets/tab_reveal.dart';
+import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Keeps a page mounted while it fades in or out, so it holds its state between
 /// tabs. Hidden pages ignore taps, stay out of screen readers and pause
@@ -18,12 +17,12 @@ class FadingPage extends StatelessWidget {
     return ListenableBuilder(
       listenable: pageTransitions,
       builder: (context, _) {
-        final isOff = !(pageTransitions.data ?? true);
+        final isOn =
+            (pageTransitions.data ?? true) &&
+            !MediaQuery.disableAnimationsOf(context);
         return AnimatedOpacity(
           opacity: active ? 1 : 0,
-          duration: isOff || MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : const Duration(milliseconds: 160),
+          duration: Duration(milliseconds: isOn ? 160 : 0),
           child: IgnorePointer(
             ignoring: !active,
             child: ExcludeSemantics(

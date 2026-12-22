@@ -1,6 +1,5 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Asks "Discard changes?" before leaving a page with unsaved edits, by the
 /// back arrow or the system back gesture, like the web's unsaved-changes guard.

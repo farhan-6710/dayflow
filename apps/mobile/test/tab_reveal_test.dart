@@ -1,7 +1,6 @@
+import 'package:dayflow/widgets/tabs/tab_reveal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/widgets/tab_reveal.dart';
 
 void main() {
   double shown(WidgetTester tester) => tester

@@ -1,5 +1,5 @@
-import 'package:dayflow/features/assistant/assistant_record_tools.dart';
-import 'package:dayflow/features/assistant/assistant_schedule_tools.dart';
+import 'package:dayflow/features/assistant/tools/assistant_record_tools.dart';
+import 'package:dayflow/features/assistant/tools/assistant_schedule_tools.dart';
 import 'package:dayflow/services/api_client.dart';
 
 /// The data tools Flowy can ask for. The phone runs them with the user's own

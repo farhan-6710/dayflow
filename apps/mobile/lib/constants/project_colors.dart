@@ -1,6 +1,5 @@
-import 'package:flutter/widgets.dart' show Color;
-
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:flutter/widgets.dart' show Color;
 
 /// A project's colour is stored as `color_hex`, as on web (`avatarColors.js`).
 abstract final class ProjectColors {

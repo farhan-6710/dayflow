@@ -1,7 +1,6 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The text in the middle of the dial. It shrinks to fit, because the dial
 /// cannot grow.

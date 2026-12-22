@@ -1,12 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/features/dashboard/home_queries.dart';
+import 'package:dayflow/features/reminders/banner_line.dart';
 import 'package:dayflow/features/reminders/reminder_schedule.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/utils/date_formatters.dart';
-import 'package:dayflow/widgets/banner_line.dart';
-import 'package:dayflow/widgets/page_banner.dart';
+import 'package:dayflow/widgets/page/page_banner.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The banner of Reminders: how many still alert today, and the next one.
 class RemindersBanner extends StatelessWidget {
@@ -20,22 +17,18 @@ class RemindersBanner extends StatelessWidget {
         listenable: reminders,
         builder: (context, _) {
           final now = DateTime.now();
-          final all = reminders.data;
-          final alerts = nextAlerts(all ?? const [], now);
+          final alerts = nextAlerts(reminders.data ?? const [], now);
           final today = alerts
-              .where((alert) => DateFormatters.sameDay(alert.$2, now))
+              .where((alert) => DateUtils.isSameDay(alert.time, now))
               .length;
-          final next = alerts.firstOrNull?.$1;
+          final next = alerts.firstOrNull?.reminder;
+          final hasLoaded = reminders.data != null;
           return Column(
             spacing: AppSpace.lg,
             children: [
               BannerTitle(
                 title: 'Reminders',
-                summary: all == null
-                    ? ''
-                    : today == 0
-                    ? 'No more alerts today'
-                    : '$today more ${today == 1 ? 'alert' : 'alerts'} today',
+                summary: hasLoaded ? _summary(today) : '',
               ),
               if (next != null)
                 BannerLine(
@@ -48,5 +41,12 @@ class RemindersBanner extends StatelessWidget {
         },
       ),
     );
+  }
+
+  /// How many alerts are left [today].
+  static String _summary(int today) {
+    if (today == 0) return 'No more alerts today';
+    if (today == 1) return '1 more alert today';
+    return '$today more alerts today';
   }
 }

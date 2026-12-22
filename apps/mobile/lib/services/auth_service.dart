@@ -1,9 +1,8 @@
+import 'package:dayflow/constants/app_urls.dart';
+import 'package:dayflow/data/session_store.dart';
+import 'package:dayflow/services/api_client.dart';
 import 'package:flutter/foundation.dart';
 import 'package:url_launcher/url_launcher.dart';
-
-import 'package:dayflow/constants/app_urls.dart';
-import 'package:dayflow/services/api_client.dart';
-import 'package:dayflow/services/session_store.dart';
 
 // Saving a session in `api.session` signs in, and clearing it signs out. The
 // app follows it.

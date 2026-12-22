@@ -1,6 +1,5 @@
-import 'package:flutter/foundation.dart';
-
 import 'package:dayflow/models/reminder.dart';
+import 'package:flutter/foundation.dart';
 
 /// How often a reminder rings, as the Repeat field offers it.
 enum ReminderRepeat {

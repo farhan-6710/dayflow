@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/projects/project_detail_screen.dart';
 import 'package:dayflow/features/projects/project_icon.dart';
 import 'package:dayflow/features/projects/project_menu.dart';
@@ -8,6 +6,7 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/busy_area.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One project row: colour circle, name, client and the row menu.
 /// Tapping it opens the project's page.

@@ -1,7 +1,6 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/surfaces.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The sun, or the moon at night, that goes round the dial.
 class DayDialMarker extends StatelessWidget {

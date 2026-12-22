@@ -1,7 +1,6 @@
-import 'package:material_ui/material_ui.dart' show TimeOfDay;
-
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
+import 'package:material_ui/material_ui.dart' show TimeOfDay;
 
 /// A task's state, with the same four values and labels as the web app.
 enum TaskStatus {
@@ -21,11 +20,7 @@ enum TaskStatus {
   bool get isOpen => this == todo || this == inProgress;
 }
 
-/// A calendar task. Times are display text ("2:00 PM"),
-/// as the database stores them. The app doesn't show [description] and
-/// [priority], but sends them back unchanged on every save.
-/// [projectId] is its project, or null for a personal task. The server adds
-/// the project's name and client, which are only read.
+/// A calendar task. Times are display text ("2:00 PM"), as in the database.
 class Task {
   const Task({
     required this.id,
@@ -72,8 +67,12 @@ class Task {
   /// When it starts, or null for no time.
   final String? start;
   final TaskStatus status;
+
+  /// The app doesn't show these two, but sends them back unchanged on a save.
   final String? description;
   final String priority;
+
+  /// Null for a personal task. The server adds the project's name and client.
   final String? projectId;
   final String? projectName;
   final String? clientId;

@@ -1,6 +1,3 @@
-import 'package:flutter/services.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/auth/auth_error.dart';
 import 'package:dayflow/features/auth/auth_question.dart';
 import 'package:dayflow/features/auth/auth_submit.dart';
@@ -8,8 +5,10 @@ import 'package:dayflow/features/auth/password_field.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/widgets/app_text_field.dart';
-import 'package:dayflow/widgets/sheet_form.dart';
+import 'package:dayflow/widgets/forms/app_text_field.dart';
+import 'package:dayflow/widgets/forms/sheet_form.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Create an account: name, email and password.
 class SignUpForm extends StatefulWidget {

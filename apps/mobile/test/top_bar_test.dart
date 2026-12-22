@@ -1,8 +1,7 @@
+import 'package:dayflow/theme/app_colors.dart';
+import 'package:dayflow/widgets/page/page_top_bar.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/theme/app_colors.dart';
-import 'package:dayflow/widgets/page_top_bar.dart';
 
 import 'helpers.dart';
 

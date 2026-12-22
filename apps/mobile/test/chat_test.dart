@@ -1,7 +1,6 @@
+import 'package:dayflow/features/client_activities/chat_message_bubble.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/features/client_activities/chat_message_bubble.dart';
 
 import 'helpers.dart';
 

@@ -1,11 +1,10 @@
 import 'dart:math' as math;
 
+import 'package:dayflow/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dayflow/theme/app_colors.dart';
-
-/// The lines of the day's dial, one for every 20 minutes: orange to amber once passed,
-/// longer from 6 to 18. Inside them a dot for everything still to come.
+/// The lines of the day's dial, one for every 20 minutes: orange to amber once
+/// passed, longer from 6 to 18. Inside them a dot for everything still to come.
 class DayDialPainter extends CustomPainter {
   const DayDialPainter({
     required this.passed,
@@ -44,18 +43,13 @@ class DayDialPainter extends CustomPainter {
     for (var i = 0; i < _lines; i++) {
       final part = i / _lines;
       final isDay = part >= 0.25 && part <= 0.75;
-      canvas.drawLine(
-        at(part, _outer),
-        at(part, _outer - (isDay ? 8 : 4)),
-        line
-          ..color = part <= passed
-              ? Color.lerp(
-                  brand,
-                  AppColors.amber,
-                  part / math.max(passed, 0.01),
-                )!
-              : track,
-      );
+      final length = isDay ? 8 : 4;
+      line.color = track;
+      if (part <= passed) {
+        final shade = part / math.max(passed, 0.01);
+        line.color = Color.lerp(brand, AppColors.amber, shade)!;
+      }
+      canvas.drawLine(at(part, _outer), at(part, _outer - length), line);
     }
     for (final dot in dots) {
       canvas.drawCircle(at(dot, _dotsRadius), 2, Paint()..color = brand);

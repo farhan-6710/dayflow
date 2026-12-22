@@ -1,8 +1,7 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Opens [form], built with a `SheetForm`, in a bottom sheet.
 Future<void> showFormSheet(
@@ -56,9 +55,8 @@ class FormSheetTitle extends InheritedWidget {
 
   /// "New task" saves as "Adding task", "Edit task" as "Saving task".
   static String busyOf(BuildContext context) {
-    final title =
-        context.dependOnInheritedWidgetOfExactType<FormSheetTitle>()?.title ??
-        '';
+    final sheet = context.dependOnInheritedWidgetOfExactType<FormSheetTitle>();
+    final title = sheet?.title ?? '';
     if (title.startsWith('New ')) return 'Adding ${title.substring(4)}';
     if (title.startsWith('Edit ')) return 'Saving ${title.substring(5)}';
     return 'Saving';

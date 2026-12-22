@@ -2,8 +2,10 @@ import 'package:dayflow/models/project.dart';
 import 'package:dayflow/services/api_client.dart';
 
 /// Get all projects.
-Future<List<Project>> getProjects() async =>
-    (await api.getList('/projects')).map(Project.fromJson).toList();
+Future<List<Project>> getProjects() async {
+  final rows = await api.getList('/projects');
+  return rows.map(Project.fromJson).toList();
+}
 
 /// Add a project. It starts active. A null [clientId] makes it personal.
 Future<Project> createProject({

@@ -1,10 +1,10 @@
-import 'package:flutter_test/flutter_test.dart';
-
-import 'package:dayflow/features/dashboard/home_queries.dart';
+import 'package:dayflow/features/dashboard/coming_today.dart';
 import 'package:dayflow/features/reminders/reminder_schedule.dart';
+import 'package:dayflow/features/tasks/task_queries.dart';
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/utils/time_text.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 /// What the banner and the cards of Home show.
 Task _task(
@@ -76,7 +76,7 @@ void main() {
       at('soon', '2:00 PM'),
       at('off', '1:30 PM', isDisabled: true),
     ];
-    expect(nextAlerts(reminders, now).map((alert) => alert.$1.id), [
+    expect(nextAlerts(reminders, now).map((alert) => alert.reminder.id), [
       'soon',
       'tonight',
       'tomorrow',

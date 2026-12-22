@@ -1,10 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/date_formatters.dart';
-import 'package:dayflow/widgets/app_text_field.dart';
+import 'package:dayflow/widgets/forms/app_text_field.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// "Turn off for now", and when on, an optional "Off until" date, as on web.
 /// No date means off until the user turns it back on.

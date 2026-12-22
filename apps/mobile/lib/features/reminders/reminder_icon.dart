@@ -1,9 +1,8 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/app_icons.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/app_icon.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The bell in a thin border, before a reminder.
 class ReminderIcon extends StatelessWidget {

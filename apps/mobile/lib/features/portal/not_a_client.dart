@@ -1,15 +1,14 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/app_assets.dart';
 import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/portal_store.dart';
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/auth/auth_error.dart';
 import 'package:dayflow/services/auth_service.dart';
-import 'package:dayflow/services/portal_store.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/busy_label.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The client portal for someone no freelancer has given access, as on web.
 class NotAClient extends StatefulWidget {

@@ -1,12 +1,11 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/models/note.dart';
 import 'package:dayflow/services/note_service.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
-import 'package:dayflow/widgets/save_with_toast.dart';
 import 'package:dayflow/widgets/busy_area.dart';
+import 'package:dayflow/widgets/toast/save_with_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One note: drag handle, title and category; tap opens it, the bin deletes it.
 class NoteRow extends StatelessWidget {
@@ -88,17 +87,19 @@ class NoteRow extends StatelessWidget {
                 ],
               ),
             ),
-            if (BusyArea.isBusyIn(context))
-              const RowSpinner()
-            else
-              IconButton(
-                tooltip: 'Delete ${note.displayTitle}',
-                onPressed: () => _delete(context),
-                icon: Icon(
-                  Icons.delete_outline_rounded,
-                  color: palette.foreground,
-                ),
-              ),
+            // Its own context, inside the BusyArea, so it knows when it is busy
+            Builder(
+              builder: (inRow) => BusyArea.isBusyIn(inRow)
+                  ? const RowSpinner()
+                  : IconButton(
+                      tooltip: 'Delete ${note.displayTitle}',
+                      onPressed: () => _delete(context),
+                      icon: Icon(
+                        Icons.delete_outline_rounded,
+                        color: palette.foreground,
+                      ),
+                    ),
+            ),
           ],
         ),
       ),

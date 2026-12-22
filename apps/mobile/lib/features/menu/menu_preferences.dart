@@ -1,11 +1,10 @@
-import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/app/menu_row.dart';
 import 'package:dayflow/constants/app_icons.dart';
+import 'package:dayflow/data/theme_store.dart';
+import 'package:dayflow/features/menu/menu_row.dart';
 import 'package:dayflow/features/settings/settings_screen.dart';
 import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/services/theme_store.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The lower part of both menus: dark mode, Settings and, at the bottom, Sign
 /// out.

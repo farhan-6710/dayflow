@@ -1,17 +1,16 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/features/reminders/alerts_hint.dart';
 import 'package:dayflow/features/reminders/reminder_form.dart';
 import 'package:dayflow/features/reminders/reminder_row.dart';
 import 'package:dayflow/features/reminders/reminder_schedule.dart';
 import 'package:dayflow/features/reminders/reminders_banner.dart';
-import 'package:dayflow/widgets/alerts_hint.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/cards/section_card.dart';
+import 'package:dayflow/widgets/cards/section_empty.dart';
+import 'package:dayflow/widgets/forms/form_sheet.dart';
 import 'package:dayflow/widgets/load_view.dart';
-import 'package:dayflow/widgets/page_scaffold.dart';
-import 'package:dayflow/widgets/section_card.dart';
-import 'package:dayflow/widgets/section_empty.dart';
+import 'package:dayflow/widgets/page/page_scaffold.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Reminders: every one of them, the next to ring first, as on web.
 class RemindersScreen extends StatelessWidget {

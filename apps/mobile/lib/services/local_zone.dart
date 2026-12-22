@@ -15,7 +15,8 @@ abstract final class LocalZone {
       tz_data.initializeTimeZones();
       _loaded = true;
     }
-    final name = (await FlutterTimezone.getLocalTimezone()).identifier;
+    final zone = await FlutterTimezone.getLocalTimezone();
+    final name = zone.identifier;
     tz.setLocalLocation(_locationOf(name));
     return name;
   }

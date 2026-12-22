@@ -1,13 +1,12 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/brand_manifest.dart';
 import 'package:dayflow/features/assistant/assistant_chat.dart';
 import 'package:dayflow/features/assistant/assistant_mark.dart';
+import 'package:dayflow/features/assistant/live_dot.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
-import 'package:dayflow/features/assistant/live_dot.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The top of the chat: close, Flowy with what it is doing now, and New chat.
 class AssistantHeader extends StatelessWidget {

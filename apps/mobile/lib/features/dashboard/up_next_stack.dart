@@ -1,11 +1,10 @@
 import 'dart:math' as math;
 
-import 'package:flutter/services.dart';
-import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/features/dashboard/home_queries.dart';
+import 'package:dayflow/features/dashboard/coming_today.dart';
 import 'package:dayflow/features/dashboard/stacked_card.dart';
 import 'package:dayflow/features/dashboard/up_next_item.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A stack of cards, the next thing in front. A tap or a swipe sends the front
 /// card away, the one behind it comes forward, and the first returns at the end.

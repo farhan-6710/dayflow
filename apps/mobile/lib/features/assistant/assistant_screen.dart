@@ -1,6 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
-
 import 'package:dayflow/app/app_tab.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/assistant/assistant_art.dart';
@@ -12,6 +9,8 @@ import 'package:dayflow/features/assistant/assistant_welcome.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/utils/date_formatters.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The chat with Flowy: the header, the conversation (or a welcome with
 /// questions to start with), and the box to type in, above the keyboard.
@@ -36,7 +35,8 @@ class AssistantScreen extends StatelessWidget {
     final data = AppDataScope.of(context);
     final chat = data.assistant;
     final name = data.profile.data?.name ?? '';
-    Json context0() {
+    // What Flowy should know with each question
+    Json whereAmI() {
       final now = DateTime.now();
       return {
         'userName': name,
@@ -49,7 +49,7 @@ class AssistantScreen extends StatelessWidget {
 
     void ask(String question) {
       HapticFeedback.selectionClick();
-      chat.ask(question, context0());
+      chat.ask(question, whereAmI());
     }
 
     // The drawing sits behind the whole screen, at its bottom: the keyboard
@@ -71,7 +71,7 @@ class AssistantScreen extends StatelessWidget {
                         ? AssistantWelcome(name: name, onAsk: ask)
                         : AssistantMessages(
                             chat: chat,
-                            onRetry: () => chat.retry(context0()),
+                            onRetry: () => chat.retry(whereAmI()),
                             onLink: (link) =>
                                 openAssistantLink(context, link, openTab),
                           ),

@@ -1,6 +1,5 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Two parts of a page: side by side on a wide screen, such as a phone in
 /// landscape, and below each other on a narrow one.

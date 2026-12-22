@@ -1,21 +1,17 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/reminders/weekday_chips.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:material_ui/material_ui.dart';
 
-/// "Repeat on" with the seven day chips. A form field, so "no day chosen"
+/// "On these days" with the seven day chips. A form field, so "no day chosen"
 /// fails Save like any other field.
 class RepeatDaysField extends StatelessWidget {
   const RepeatDaysField({
     super.key,
     required this.days,
     required this.onChanged,
-    this.label = 'Repeat on',
   });
-
-  final String label;
 
   /// Which days repeat, Monday first.
   final List<bool> days;
@@ -37,7 +33,7 @@ class RepeatDaysField extends StatelessWidget {
           spacing: AppSpace.sm,
           children: [
             Text(
-              label,
+              'On these days',
               style: AppTextStyles.label.copyWith(color: palette.foreground),
             ),
             WeekdayChips(

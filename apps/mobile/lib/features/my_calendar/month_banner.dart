@@ -1,10 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
-import 'package:dayflow/widgets/page_banner.dart';
+import 'package:dayflow/widgets/page/page_banner.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The banner of Tasks: the month that shows, how much of it is done, and
 /// arrows to the months around it.
@@ -22,10 +21,9 @@ class MonthBanner extends StatelessWidget {
       (task) =>
           task.date?.year == month.year && task.date?.month == month.month,
     );
+    if (ofMonth.isEmpty) return 'Nothing planned this month';
     final done = ofMonth.where((task) => task.status == TaskStatus.done).length;
-    return ofMonth.isEmpty
-        ? 'Nothing planned this month'
-        : '$done of ${ofMonth.length} tasks done';
+    return '$done of ${ofMonth.length} tasks done';
   }
 
   @override

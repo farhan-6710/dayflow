@@ -1,10 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_motion.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/widgets/underline_tab.dart';
+import 'package:dayflow/widgets/tabs/underline_tab.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Section tabs on a divider line, like the web's `UnderlineTabs`. The line of
 /// the selected tab slides along. The row scrolls sideways when the labels

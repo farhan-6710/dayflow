@@ -1,12 +1,11 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/profile/profile_banner.dart';
 import 'package:dayflow/features/profile/profile_edit_card.dart';
 import 'package:dayflow/features/profile/profile_links_card.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/load_view.dart';
-import 'package:dayflow/widgets/page_scaffold.dart';
+import 'package:dayflow/widgets/page/page_scaffold.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Who you are, your display name, Settings and Sign out.
 class ProfileScreen extends StatelessWidget {

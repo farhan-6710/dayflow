@@ -1,11 +1,10 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/app/app_tab.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_motion.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_icon.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One tab of the bottom bar: its icon and name. The tile behind it belongs to
 /// the bar.

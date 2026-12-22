@@ -1,9 +1,8 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/widgets/page_top_bar.dart';
-import 'package:dayflow/widgets/tab_reveal.dart';
+import 'package:dayflow/widgets/page/page_top_bar.dart';
+import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One page: a fixed top bar, an optional banner, then the content. On the
 /// banner the bar has its colour too. Once the banner has scrolled away, the bar
@@ -50,9 +49,8 @@ class _PageScaffoldState extends State<PageScaffold> {
   /// first pixel on a page without one.
   bool _onScroll(ScrollNotification notification) {
     if (notification.depth != 0) return false;
-    final banner = _bannerKey.currentContext?.size?.height;
-    final limit = banner ?? 0;
-    final isScrolled = notification.metrics.pixels > limit;
+    final bannerHeight = _bannerKey.currentContext?.size?.height ?? 0;
+    final isScrolled = notification.metrics.pixels > bannerHeight;
     if (isScrolled != _isScrolled) setState(() => _isScrolled = isScrolled);
     return false;
   }

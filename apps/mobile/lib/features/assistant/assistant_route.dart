@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/app/shell_tabs.dart';
 import 'package:dayflow/constants/brand_manifest.dart';
 import 'package:dayflow/data/app_data.dart';
@@ -7,6 +5,7 @@ import 'package:dayflow/features/assistant/assistant_mark.dart';
 import 'package:dayflow/features/assistant/assistant_screen.dart';
 import 'package:dayflow/theme/app_motion.dart';
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Opens the chat with Flowy over the page. It rises a little and fades in.
 void openAssistant(BuildContext context) {

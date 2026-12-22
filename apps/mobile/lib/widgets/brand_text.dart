@@ -1,6 +1,5 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A large word or number in the orange gradient: what the page is about now.
 class BrandText extends StatelessWidget {

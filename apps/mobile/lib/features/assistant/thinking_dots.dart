@@ -1,8 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Three dots that rise one after the other, as on web.
 class ThinkingDots extends StatefulWidget {
@@ -25,6 +24,12 @@ class _ThinkingDotsState extends State<ThinkingDots>
     super.dispose();
   }
 
+  /// How far up a dot is now. Each one is a sixth of a wave behind the last.
+  double _riseOf(int dot) {
+    final wave = math.sin((_wave.value - dot / 6) * 2 * math.pi);
+    return 4 * math.max(0, wave);
+  }
+
   @override
   Widget build(BuildContext context) {
     final color = context.palette.brand.withValues(alpha: 0.7);
@@ -39,17 +44,7 @@ class _ThinkingDotsState extends State<ThinkingDots>
           children: [
             for (var dot = 0; dot < 3; dot++)
               Transform.translate(
-                // Each dot is a third of the way behind the one before
-                offset: Offset(
-                  0,
-                  isStill
-                      ? 0
-                      : -4 *
-                            math.max(
-                              0,
-                              math.sin((_wave.value - dot / 6) * 2 * math.pi),
-                            ),
-                ),
+                offset: Offset(0, isStill ? 0 : -_riseOf(dot)),
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: color,

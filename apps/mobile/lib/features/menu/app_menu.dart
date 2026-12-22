@@ -1,16 +1,15 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/app/app_tab.dart';
-import 'package:dayflow/app/menu_header.dart';
-import 'package:dayflow/app/menu_pages.dart';
-import 'package:dayflow/app/menu_preferences.dart';
-import 'package:dayflow/app/portal_row.dart';
+import 'package:dayflow/constants/app_icons.dart';
+import 'package:dayflow/constants/brand_manifest.dart';
+import 'package:dayflow/features/assistant/assistant_route.dart';
+import 'package:dayflow/features/menu/menu_header.dart';
+import 'package:dayflow/features/menu/menu_pages.dart';
+import 'package:dayflow/features/menu/menu_preferences.dart';
+import 'package:dayflow/features/menu/menu_row.dart';
+import 'package:dayflow/features/menu/portal_row.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/features/assistant/assistant_route.dart';
-import 'package:dayflow/constants/brand_manifest.dart';
-import 'package:dayflow/constants/app_icons.dart';
-import 'package:dayflow/app/menu_row.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The menu that slides in from the right: who is signed in, the main pages
 /// with what is going on there, then the preferences and Sign out. In landscape

@@ -1,14 +1,13 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/projects/project_list_item.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
-import 'package:dayflow/widgets/app_search_field.dart';
-import 'package:dayflow/widgets/section_card.dart';
-import 'package:dayflow/widgets/section_empty.dart';
-import 'package:dayflow/widgets/tab_reveal.dart';
-import 'package:dayflow/widgets/underline_tabs.dart';
+import 'package:dayflow/widgets/cards/section_card.dart';
+import 'package:dayflow/widgets/cards/section_empty.dart';
+import 'package:dayflow/widgets/forms/app_search_field.dart';
+import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:dayflow/widgets/tabs/underline_tabs.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The projects in one card, with a search field on request and tabs for all,
 /// the active and the inactive ones.

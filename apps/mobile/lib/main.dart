@@ -1,13 +1,12 @@
 import 'package:app_links/app_links.dart';
-import 'package:flutter/services.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/app/app.dart';
 import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/portal_store.dart';
+import 'package:dayflow/data/theme_store.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/services/auth_service.dart';
-import 'package:dayflow/services/portal_store.dart';
-import 'package:dayflow/services/theme_store.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

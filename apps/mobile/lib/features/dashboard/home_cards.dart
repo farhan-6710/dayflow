@@ -1,15 +1,14 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/app/app_tab.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/dashboard/projects_strip.dart';
 import 'package:dayflow/features/dashboard/reminders_card.dart';
 import 'package:dayflow/features/dashboard/tasks_card.dart';
 import 'package:dayflow/features/dashboard/todos_card.dart';
+import 'package:dayflow/features/reminders/alerts_hint.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/widgets/alerts_hint.dart';
 import 'package:dayflow/widgets/load_view.dart';
-import 'package:dayflow/widgets/two_columns.dart';
+import 'package:dayflow/widgets/page/two_columns.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The cards under the banner: tasks, to-do list, recent projects, reminders.
 class HomeCards extends StatelessWidget {

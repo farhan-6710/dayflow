@@ -1,7 +1,7 @@
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/models/task.dart';
-import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
+import 'package:material_ui/material_ui.dart' show DateUtils;
 
 /// Start-time order; tasks with no time come first, as web's no-time row.
 int byStart(Task a, Task b) =>
@@ -13,9 +13,30 @@ List<Task> tasksOn(List<Task> tasks, DateTime day, {String search = ''}) {
   return tasks.where((task) {
     final date = task.date;
     return date != null &&
-        DateFormatters.sameDay(date, day) &&
+        DateUtils.isSameDay(date, day) &&
         task.title.toLowerCase().contains(text);
   }).toList()..sort(byStart);
+}
+
+/// The open tasks from before today, the latest first.
+List<Task> overdueTasks(List<Task> tasks, DateTime now) {
+  final today = DateUtils.dateOnly(now);
+  return tasks.where((task) {
+    final date = task.date;
+    return date != null && task.status.isOpen && date.isBefore(today);
+  }).toList()..sort((a, b) => b.date!.compareTo(a.date!));
+}
+
+/// The open tasks from tomorrow on, the nearest first.
+List<Task> upcomingTasks(List<Task> tasks, DateTime now) {
+  final tomorrow = DateUtils.addDaysToDate(now, 1);
+  return tasks.where((task) {
+    final date = task.date;
+    return date != null && task.status.isOpen && !date.isBefore(tomorrow);
+  }).toList()..sort((a, b) {
+    final byDay = a.date!.compareTo(b.date!);
+    return byDay == 0 ? byStart(a, b) : byDay;
+  });
 }
 
 /// One day's client tasks and meetings in start-time order.
@@ -23,7 +44,7 @@ List<ClientActivity> activitiesOn(
   List<ClientActivity> activities,
   DateTime day,
 ) =>
-    activities.where((a) => DateFormatters.sameDay(a.date, day)).toList()
+    activities.where((a) => DateUtils.isSameDay(a.date, day)).toList()
       ..sort((a, b) => TimeText.minutesOf(a.time) - TimeText.minutesOf(b.time));
 
 /// Every day's statuses for the calendar dots: its tasks in start-time order,
@@ -37,16 +58,15 @@ Map<DateTime, List<TaskStatus>> statusesByDay(
   for (final task in sorted) {
     final date = task.date;
     if (date == null) continue; // No day, so no calendar dot.
-    (byDay[DateFormatters.dayOf(date)] ??= []).add(task.status);
+    byDay.putIfAbsent(DateUtils.dateOnly(date), () => []).add(task.status);
   }
   for (final activity in activities) {
-    (byDay[DateFormatters.dayOf(activity.date)] ??= []).add(
-      switch (activity.status) {
-        ActivityStatus.pending => TaskStatus.todo,
-        ActivityStatus.inProgress => TaskStatus.inProgress,
-        ActivityStatus.completed => TaskStatus.done,
-      },
-    );
+    final status = switch (activity.status) {
+      ActivityStatus.pending => TaskStatus.todo,
+      ActivityStatus.inProgress => TaskStatus.inProgress,
+      ActivityStatus.completed => TaskStatus.done,
+    };
+    byDay.putIfAbsent(DateUtils.dateOnly(activity.date), () => []).add(status);
   }
   return byDay;
 }

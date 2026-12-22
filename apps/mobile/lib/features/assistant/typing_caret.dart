@@ -1,6 +1,5 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A soft blinking bar at the end of text that is still typing.
 class TypingCaret extends StatefulWidget {

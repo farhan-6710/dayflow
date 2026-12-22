@@ -1,12 +1,11 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/projects/project_form.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/services/project_service.dart';
-import 'package:dayflow/widgets/app_row_menu.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
-import 'package:dayflow/widgets/save_with_toast.dart';
+import 'package:dayflow/widgets/forms/form_sheet.dart';
+import 'package:dayflow/widgets/menus/app_row_menu.dart';
+import 'package:dayflow/widgets/toast/save_with_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The three dots of a project, in the list and on its page: Edit, Mark active
 /// or inactive, and Delete.

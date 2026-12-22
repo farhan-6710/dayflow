@@ -1,8 +1,7 @@
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/app_assets.dart';
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Faint waves behind the top of a page and of the menu, just visible on
 /// its colour. They start behind the status bar and fill the box they

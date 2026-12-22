@@ -1,9 +1,7 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:dayflow/widgets/error_banner.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// What every screen shows for its [queries]: a spinner while they load, why
 /// they failed with "Try again", and then the content. It rebuilds when their
@@ -30,9 +28,11 @@ class LoadView extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // Always a widget here, so the content below keeps its place and
+            // with it what was typed
             failed.isEmpty
                 ? const SizedBox.shrink()
-                : _ErrorBanner(
+                : ErrorBanner(
                     message: failed.first.error!,
                     onRetry: () {
                       for (final query in failed) {
@@ -44,41 +44,6 @@ class LoadView extends StatelessWidget {
           ],
         );
       },
-    );
-  }
-}
-
-/// Says why data did not load, with a "Try again" button.
-class _ErrorBanner extends StatelessWidget {
-  const _ErrorBanner({required this.message, required this.onRetry});
-
-  final String message;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.palette;
-    return Container(
-      margin: const EdgeInsets.only(bottom: AppSpace.md),
-      padding: const EdgeInsets.all(AppSpace.md),
-      decoration: BoxDecoration(
-        color: palette.destructive.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(AppRadius.control),
-        border: Border.all(color: palette.destructive.withValues(alpha: 0.4)),
-      ),
-      child: Row(
-        spacing: AppSpace.sm,
-        children: [
-          Icon(Icons.error_outline_rounded, color: palette.destructive),
-          Expanded(
-            child: Text(
-              message,
-              style: AppTextStyles.label.copyWith(color: palette.foreground),
-            ),
-          ),
-          OutlinedButton(onPressed: onRetry, child: const Text('Try again')),
-        ],
-      ),
     );
   }
 }

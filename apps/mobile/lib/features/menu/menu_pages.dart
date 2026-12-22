@@ -1,13 +1,11 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/app/app_tab.dart';
-import 'package:dayflow/app/menu_row.dart';
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/features/dashboard/home_queries.dart';
+import 'package:dayflow/features/menu/menu_row.dart';
 import 'package:dayflow/features/reminders/reminder_schedule.dart';
-import 'package:dayflow/features/my_calendar/task_queries.dart';
+import 'package:dayflow/features/tasks/task_queries.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/soft_chip.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The main pages, each with one line on what is going on there.
 class MenuPages extends StatelessWidget {
@@ -63,9 +61,8 @@ class MenuPages extends StatelessWidget {
         final reminders = data.reminders.data;
         if (reminders == null) return null;
         final next = nextAlerts(reminders, now).firstOrNull;
-        return next == null
-            ? 'No alerts set'
-            : 'Next: ${nextReminderTime(next.$1, now)}';
+        if (next == null) return 'No alerts set';
+        return 'Next: ${nextReminderTime(next.reminder, now)}';
       case AppTab.profile:
         return null;
     }

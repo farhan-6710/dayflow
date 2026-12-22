@@ -1,10 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/app/app_tab.dart';
 import 'package:dayflow/constants/app_urls.dart';
 import 'package:dayflow/features/projects/project_detail_screen.dart';
 import 'package:dayflow/features/settings/settings_screen.dart';
 import 'package:dayflow/utils/safe_link.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Opens a link from Flowy's answer. Flowy writes web addresses; the app opens
 /// its own page for them, and a page only the web has in the browser.

@@ -1,12 +1,11 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/services/activity_service.dart';
 import 'package:dayflow/utils/date_formatters.dart';
-import 'package:dayflow/widgets/app_dropdown_field.dart';
-import 'package:dayflow/widgets/app_text_field.dart';
-import 'package:dayflow/widgets/picker_fields.dart';
-import 'package:dayflow/widgets/sheet_form.dart';
+import 'package:dayflow/widgets/forms/app_dropdown_field.dart';
+import 'package:dayflow/widgets/forms/app_text_field.dart';
+import 'package:dayflow/widgets/forms/picker_fields.dart';
+import 'package:dayflow/widgets/forms/sheet_form.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Adds a client task to a project, or edits [task].
 class ActivityTaskForm extends StatefulWidget {
@@ -22,7 +21,6 @@ class ActivityTaskForm extends StatefulWidget {
 
   /// Who adds it.
   final ActivitySide side;
-
   final ActivityTask? task;
 
   /// Loads the activities again.
@@ -37,8 +35,7 @@ class _ActivityTaskFormState extends State<ActivityTaskForm> {
   late final _description = TextEditingController(
     text: widget.task?.description,
   );
-  late DateTime _date =
-      widget.task?.date ?? DateFormatters.dayOf(DateTime.now());
+  late DateTime _date = widget.task?.date ?? DateUtils.dateOnly(DateTime.now());
   late final _dateText = TextEditingController(
     text: DateFormatters.fullDay(_date),
   );
@@ -71,7 +68,11 @@ class _ActivityTaskFormState extends State<ActivityTaskForm> {
       time: _time.text,
       priority: _priority,
     );
-    await (isNew ? createActivity(task) : updateActivity(task));
+    if (isNew) {
+      await createActivity(task);
+    } else {
+      await updateActivity(task);
+    }
     await widget.onSaved();
     return isNew ? 'Task added' : 'Task updated';
   }

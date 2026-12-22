@@ -1,10 +1,9 @@
 import 'dart:async';
 
-import 'package:socket_io_client/socket_io_client.dart' as io;
-
 import 'package:dayflow/constants/app_urls.dart';
 import 'package:dayflow/models/activity_message.dart';
 import 'package:dayflow/services/api_client.dart';
+import 'package:socket_io_client/socket_io_client.dart' as io;
 
 const _path = '/activities/messages';
 

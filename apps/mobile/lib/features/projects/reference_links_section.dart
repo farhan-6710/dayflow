@@ -1,16 +1,16 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/projects/link_form.dart';
 import 'package:dayflow/features/projects/reference_link_row.dart';
 import 'package:dayflow/models/reference_link.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/cards/section_card.dart';
+import 'package:dayflow/widgets/cards/section_empty.dart';
+import 'package:dayflow/widgets/forms/form_sheet.dart';
 import 'package:dayflow/widgets/load_view.dart';
-import 'package:dayflow/widgets/section_card.dart';
-import 'package:dayflow/widgets/section_empty.dart';
+import 'package:material_ui/material_ui.dart';
 
-/// The References tab of a project: docs, tickets and articles kept with a project: add, open, edit, delete.
+/// The References tab of a project: its docs, tickets and articles, to open,
+/// add, edit and delete.
 class ReferenceLinksSection extends StatelessWidget {
   const ReferenceLinksSection({
     super.key,

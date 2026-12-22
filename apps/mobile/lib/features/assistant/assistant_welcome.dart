@@ -1,13 +1,12 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/brand_manifest.dart';
 import 'package:dayflow/features/assistant/assistant_mark.dart';
+import 'package:dayflow/features/assistant/assistant_suggestion.dart';
+import 'package:dayflow/features/assistant/staggered_in.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/brand_text.dart';
-import 'package:dayflow/features/assistant/assistant_suggestion.dart';
-import 'package:dayflow/widgets/staggered_in.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Before the first question: who Flowy is, and four questions it answers
 /// well, as on web. They come in one after the other (`StaggeredIn`).
@@ -31,9 +30,11 @@ class _AssistantWelcomeState extends State<AssistantWelcome>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    MediaQuery.disableAnimationsOf(context)
-        ? _enter.value = 1
-        : _enter.forward();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _enter.value = 1;
+    } else {
+      _enter.forward();
+    }
   }
 
   @override

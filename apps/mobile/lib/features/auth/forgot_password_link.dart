@@ -1,11 +1,10 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/app_urls.dart';
-import 'package:dayflow/services/portal_store.dart';
+import 'package:dayflow/data/portal_store.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/safe_link.dart';
-import 'package:dayflow/widgets/app_toast.dart';
+import 'package:dayflow/widgets/toast/app_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Opens the web's forgot-password form in the browser. The reset link it
 /// sends and the new password both stay in that browser, as on web.

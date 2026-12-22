@@ -1,8 +1,6 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/assistant/assistant_loop.dart';
 import 'package:dayflow/services/api_client.dart';
-import 'package:dayflow/features/assistant/assistant_history.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// What Flowy is doing: waiting, thinking (the model or a tool), or typing.
 enum AssistantStatus { idle, thinking, streaming }
@@ -58,53 +56,58 @@ class AssistantChat extends ChangeNotifier {
 
   Future<void> _answer(String question, Json context) async {
     final run = ++_run;
+    bool isStopped() => run != _run;
     final replyId = '${_ids++}';
     var shown = '';
     var isNewStep = false;
     // Each piece joins the reply; a step after a tool starts a new paragraph
     void show(String piece) {
-      if (run != _run) return;
-      shown = '$shown${isNewStep && shown.isNotEmpty ? '\n\n' : ''}$piece';
+      if (isStopped()) return;
+      final gap = isNewStep && shown.isNotEmpty ? '\n\n' : '';
+      shown = '$shown$gap$piece';
       isNewStep = false;
-      final reply = (id: replyId, isUser: false, text: shown);
-      final known = messages.any((m) => m.id == replyId);
-      messages = known
-          ? [for (final m in messages) m.id == replyId ? reply : m]
-          : [...messages, reply];
-      liveId = replyId;
-      status = AssistantStatus.streaming;
-      notifyListeners();
+      _showReply(replyId, shown);
     }
 
     error = null;
-    status = AssistantStatus.thinking;
-    notifyListeners();
-    final question0 = {
-      'role': 'user',
-      'parts': [
-        {'text': question},
-      ],
-    };
+    _think();
     try {
       final done = await answerQuestion(
-        trimHistory([..._history, question0]),
+        trimHistory([..._history, userTurn(question)]),
         context,
         onText: show,
-        isStopped: () => run != _run,
+        isStopped: isStopped,
         onTools: () {
           isNewStep = true;
-          status = AssistantStatus.thinking;
-          notifyListeners();
+          _think();
         },
       );
       if (done == null) return;
       _history = done;
       if (shown.isEmpty) show("I couldn't find an answer to that.");
     } catch (e) {
-      if (run == _run) error = errorMessage(e);
+      if (!isStopped()) error = errorMessage(e);
     } finally {
-      if (run == _run) _finish();
+      if (!isStopped()) _finish();
     }
+  }
+
+  void _think() {
+    status = AssistantStatus.thinking;
+    notifyListeners();
+  }
+
+  /// Starts the reply [id], or puts the longer [text] in it.
+  void _showReply(String id, String text) {
+    final reply = (id: id, isUser: false, text: text);
+    if (messages.any((message) => message.id == id)) {
+      messages = [for (final m in messages) m.id == id ? reply : m];
+    } else {
+      messages = [...messages, reply];
+    }
+    liveId = id;
+    status = AssistantStatus.streaming;
+    notifyListeners();
   }
 
   void _finish() {

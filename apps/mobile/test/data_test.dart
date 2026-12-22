@@ -1,10 +1,9 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/project_colors.dart';
 import 'package:dayflow/theme/app_colors.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   test('a project colour shows as stored, and charcoal follows the theme', () {
@@ -37,11 +36,6 @@ void main() {
       expect(DateFormatters.monthYear(date), 'November 2026');
       expect(DateFormatters.weekdayMonthDay(date), 'Thu, Nov 5');
       expect(DateFormatters.fullDay(date), 'Thu, 5 Nov 2026');
-    });
-
-    test('sameDay ignores the time of day', () {
-      expect(DateFormatters.sameDay(DateTime(2026, 11, 5, 9), date), isTrue);
-      expect(DateFormatters.sameDay(DateTime(2026, 11, 6), date), isFalse);
     });
   });
 }

@@ -1,10 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/app_icons.dart';
 import 'package:dayflow/features/dashboard/empty_slot.dart';
 import 'package:dayflow/features/projects/project_form.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
-import 'package:dayflow/widgets/section_card.dart';
+import 'package:dayflow/widgets/cards/section_card.dart';
+import 'package:dayflow/widgets/forms/form_sheet.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// In place of the recent projects when none is active.
 class ProjectsEmpty extends StatelessWidget {

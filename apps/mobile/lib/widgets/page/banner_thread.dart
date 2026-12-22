@@ -1,6 +1,5 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A thin glowing thread that rises to the right along the bottom of a banner,
 /// as on web (`BannerThread`).

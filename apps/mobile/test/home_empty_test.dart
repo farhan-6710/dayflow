@@ -1,7 +1,6 @@
+import 'package:dayflow/features/dashboard/empty_slot.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/features/dashboard/empty_slot.dart';
 
 import 'helpers.dart';
 

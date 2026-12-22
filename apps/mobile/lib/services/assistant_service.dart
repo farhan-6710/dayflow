@@ -1,10 +1,8 @@
 import 'dart:convert';
 
-import 'package:http/http.dart' as http;
-
 import 'package:dayflow/constants/app_urls.dart';
 import 'package:dayflow/services/api_client.dart';
-import 'package:dayflow/services/read_answer.dart';
+import 'package:http/http.dart' as http;
 
 const _unavailable = 'The assistant is unavailable right now.';
 

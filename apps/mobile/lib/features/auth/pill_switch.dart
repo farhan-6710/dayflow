@@ -1,10 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_motion.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/theme/surfaces.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A choice between two [options], each a value and its label. The pill slides to
 /// the chosen one, as the date filters do on web.
@@ -24,6 +23,7 @@ class PillSwitch<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     final duration = AppMotion.slideOf(context);
+    final (first, _) = options.first;
     return Container(
       height: AppSizes.tapTarget,
       padding: const EdgeInsets.all(AppSpace.xs),
@@ -37,7 +37,7 @@ class PillSwitch<T> extends StatelessWidget {
           AnimatedAlign(
             duration: duration,
             curve: AppMotion.slideCurve,
-            alignment: selected == options.first.$1
+            alignment: selected == first
                 ? Alignment.centerLeft
                 : Alignment.centerRight,
             child: FractionallySizedBox(

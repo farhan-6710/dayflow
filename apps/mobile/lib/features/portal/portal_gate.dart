@@ -1,11 +1,10 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/portal/not_a_client.dart';
 import 'package:dayflow/features/portal/portal_shell.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/load_view.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Opens the client portal only for someone's client, as on web
 /// (`ClientProtectedRoute`). `AppData` checks again each time the app comes back,

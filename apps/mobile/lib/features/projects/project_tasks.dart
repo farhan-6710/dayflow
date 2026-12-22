@@ -1,13 +1,11 @@
-import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/features/my_calendar/task_form.dart';
-import 'package:dayflow/features/my_calendar/task_list_item.dart';
+import 'package:dayflow/features/tasks/task_form.dart';
+import 'package:dayflow/features/tasks/task_list_item.dart';
 import 'package:dayflow/models/task.dart';
-import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
-import 'package:dayflow/widgets/section_card.dart';
-import 'package:dayflow/widgets/section_empty.dart';
+import 'package:dayflow/widgets/cards/section_card.dart';
+import 'package:dayflow/widgets/cards/section_empty.dart';
+import 'package:dayflow/widgets/forms/form_sheet.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The tasks of one project, by day. With [projectId] it adds and changes
 /// them; without it (the client portal) it only shows them.
@@ -32,7 +30,7 @@ class ProjectTasks extends StatelessWidget {
                 context,
                 title: 'New task',
                 form: TaskForm(
-                  day: DateFormatters.dayOf(DateTime.now()),
+                  day: DateUtils.dateOnly(DateTime.now()),
                   projectId: projectId,
                 ),
               ),

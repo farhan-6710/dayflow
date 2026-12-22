@@ -1,12 +1,11 @@
 import 'dart:math' as math;
 
-import 'package:flutter/gestures.dart';
-import 'package:flutter/scheduler.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/assistant/assistant_line.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Flowy's answer with its **bold** words, "- " lists and [links](...). While
 /// [isLive], it types out a few letters a frame, so text that arrives in big

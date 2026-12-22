@@ -30,10 +30,8 @@ class ThemeStore extends ValueNotifier<ThemeMode> {
   /// A choice that no longer exists, such as the old Auto, follows the phone.
   Future<void> load() async {
     final phone = await SharedPreferences.getInstance();
-    _show(
-      ThemeChoice.values.asNameMap()[phone.getString(_key)] ??
-          ThemeChoice.system,
-    );
+    final saved = ThemeChoice.values.asNameMap()[phone.getString(_key)];
+    _show(saved ?? ThemeChoice.system);
   }
 
   Future<void> choose(ThemeChoice next) async {

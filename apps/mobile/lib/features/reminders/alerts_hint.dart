@@ -1,14 +1,13 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/widgets/app_card.dart';
+import 'package:dayflow/widgets/cards/app_card.dart';
+import 'package:material_ui/material_ui.dart';
 
-/// Says why reminder alerts may not show on Home and Reminders: notifications
-/// are off, or Android may delay them. Hidden when both are fine. It checks
-/// again when the app comes back.
+/// On Home and Reminders: why alerts may not come. Notifications are off, or
+/// Android may delay them. Hidden when both are fine. It checks again when the
+/// app comes back.
 class AlertsHint extends StatefulWidget {
   const AlertsHint({super.key});
 

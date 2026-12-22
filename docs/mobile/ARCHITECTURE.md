@@ -12,10 +12,14 @@ The same API as web ([list](../web/ARCHITECTURE.md#api)).
 apps/mobile/lib/
   main.dart    reads the saved sign-in, then starts the app
   app/         Sign in or the app, and the bottom bar
-  features/    one folder per area, with its screens and widgets
+  features/    one folder per area, with its screens, forms and widgets
+    tasks/     the task form, row and menu, which several features show
+    menu/      the menu that slides in, for the workspace and the client portal
   widgets/     widgets that several features use
-  data/        Query (our useQuery) and AppData (the queries several screens share)
-  services/    the API calls, one function per endpoint
+    page/ cards/ tabs/ forms/ menus/ toast/
+  data/        Query (our useQuery), AppData (the queries several screens share),
+               and what stays on the phone: the login, the side and the theme
+  services/    the API calls, one function per endpoint, and the phone's alerts
   models/      data classes with fromJson and toJson
   theme/ constants/ utils/
 apps/mobile/test/   tests, with a server in memory (fake_server.dart)
@@ -28,9 +32,9 @@ apps/mobile/test/   tests, with a server in memory (fake_server.dart)
 | `useQuery` | `Query(getTasks)`: `data`, `error`, `load()` |
 | `invalidateQueries` | `query.load()` after a save |
 | `setQueryData` | `query.setData(…)` |
-| Skeleton and `ErrorBanner` | `LoadView(queries: …, builder: …)` |
+| Skeleton and `ErrorBanner` | `LoadView(queries: …, builder: …)`, which shows our `ErrorBanner` |
 | `useMutation` with a toast | `saveWithToast(…)`, or `SheetForm` in a form |
-| `lib/axios.js`, `lib/session.js` | `api_client.dart`, `session_store.dart` |
+| `lib/axios.js`, `lib/session.js` | `services/api_client.dart`, `data/session_store.dart` |
 
 ## From a tap to the database
 
@@ -58,7 +62,7 @@ Example: the user adds a task.
 
 ## Flowy
 
-The assistant works as on web, through the same `POST /assistant`. The answer arrives as JSON lines (`assistant_service.dart`), and is always read to the end. When Gemini names a tool, the phone runs it with the user's own login (`features/assistant/assistant_tools.dart`) and asks again (`assistant_loop.dart`), at most six rounds. Tool names match `server/assistant/tools.js`.
+The assistant works as on web, through the same `POST /assistant`. The answer arrives as JSON lines (`assistant_service.dart`), and is always read to the end. When Gemini names a tool, the phone runs it with the user's own login (`features/assistant/tools/assistant_tools.dart`) and asks again (`assistant_loop.dart`), at most six rounds. Tool names match `server/assistant/tools.js`.
 
 - Flowy writes web links. `openAssistantLink` opens the app's own page for them, and pages only the web has in the browser.
 - The chat (`AssistantChat` in `AppData`) lasts until sign-out or New chat. Only the workspace has Flowy (`ShellTabs`).

@@ -1,22 +1,20 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/data/query.dart';
-import 'package:dayflow/features/my_calendar/day_task_list.dart';
 import 'package:dayflow/features/my_calendar/calendar_client_filter.dart';
+import 'package:dayflow/features/my_calendar/day_task_list.dart';
 import 'package:dayflow/features/my_calendar/month_banner.dart';
 import 'package:dayflow/features/my_calendar/month_calendar_grid.dart';
-import 'package:dayflow/features/my_calendar/task_queries.dart';
+import 'package:dayflow/features/tasks/task_queries.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/services/activity_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/utils/date_formatters.dart';
-import 'package:dayflow/widgets/app_card.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
+import 'package:dayflow/widgets/cards/app_card.dart';
 import 'package:dayflow/widgets/load_view.dart';
-import 'package:dayflow/widgets/page_scaffold.dart';
-import 'package:dayflow/widgets/two_columns.dart';
+import 'package:dayflow/widgets/page/page_scaffold.dart';
+import 'package:dayflow/widgets/page/two_columns.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// My Calendar: the user's tasks and their projects' client tasks and meetings,
 /// as a month and then the selected day (today first). Filters by client.
@@ -29,7 +27,7 @@ class MyCalendarScreen extends StatefulWidget {
 
 class _MyCalendarScreenState extends State<MyCalendarScreen> {
   final _activities = Query(getAllActivities);
-  DateTime _selected = DateFormatters.dayOf(DateTime.now());
+  DateTime _selected = DateUtils.dateOnly(DateTime.now());
   late DateTime _month = DateTime(_selected.year, _selected.month);
   bool _isSearching = false;
   String _search = '';

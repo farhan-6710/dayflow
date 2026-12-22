@@ -1,13 +1,12 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/client_activities/meeting_end.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/services/activity_service.dart';
 import 'package:dayflow/utils/date_formatters.dart';
-import 'package:dayflow/widgets/app_dropdown_field.dart';
-import 'package:dayflow/widgets/app_text_field.dart';
-import 'package:dayflow/widgets/picker_fields.dart';
-import 'package:dayflow/widgets/sheet_form.dart';
+import 'package:dayflow/widgets/forms/app_dropdown_field.dart';
+import 'package:dayflow/widgets/forms/app_text_field.dart';
+import 'package:dayflow/widgets/forms/picker_fields.dart';
+import 'package:dayflow/widgets/forms/sheet_form.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Adds or edits a client meeting. An online one gets a Google Meet link.
 class ActivityMeetingForm extends StatefulWidget {
@@ -21,7 +20,6 @@ class ActivityMeetingForm extends StatefulWidget {
 
   final String projectId;
   final ActivitySide side;
-
   final ActivityMeeting? meeting;
   final Future<void> Function() onSaved;
 
@@ -33,7 +31,7 @@ class _ActivityMeetingFormState extends State<ActivityMeetingForm> {
   late final ActivityMeeting? _old = widget.meeting;
   late final _title = TextEditingController(text: _old?.title);
   late final _description = TextEditingController(text: _old?.description);
-  late DateTime _date = _old?.date ?? DateFormatters.dayOf(DateTime.now());
+  late DateTime _date = _old?.date ?? DateUtils.dateOnly(DateTime.now());
   late final _dateText = TextEditingController(
     text: DateFormatters.fullDay(_date),
   );
@@ -53,6 +51,7 @@ class _ActivityMeetingFormState extends State<ActivityMeetingForm> {
   }
 
   Future<String> _save() async {
+    final isNew = _old == null;
     final meeting = ActivityMeeting(
       id: _old?.id ?? '',
       projectId: widget.projectId,
@@ -66,9 +65,13 @@ class _ActivityMeetingFormState extends State<ActivityMeetingForm> {
       endTime: _end.text,
       venue: _venue,
     );
-    await (_old == null ? createActivity(meeting) : updateActivity(meeting));
+    if (isNew) {
+      await createActivity(meeting);
+    } else {
+      await updateActivity(meeting);
+    }
     await widget.onSaved();
-    return _old == null ? 'Meeting added' : 'Meeting updated';
+    return isNew ? 'Meeting added' : 'Meeting updated';
   }
 
   @override
@@ -101,11 +104,8 @@ class _ActivityMeetingFormState extends State<ActivityMeetingForm> {
         TimeField(
           label: 'End time',
           controller: _end,
-          validator: (end) => meetingEndProblem(
-            _start.text,
-            end ?? '',
-            isOneDay: _endDate == _date,
-          ),
+          validator: (end) =>
+              meetingEndProblem(_start.text, end, isOneDay: _endDate == _date),
         ),
         AppDropdownField<MeetingVenue>(
           label: 'Venue',

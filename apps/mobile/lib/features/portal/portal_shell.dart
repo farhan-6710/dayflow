@@ -1,9 +1,8 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/query.dart';
+import 'package:dayflow/features/menu/portal_menu.dart';
 import 'package:dayflow/features/portal/portal_home.dart';
-import 'package:dayflow/features/portal/portal_menu.dart';
 import 'package:dayflow/services/portal_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The client portal: its home page and the menu. It loads what is shared with
 /// this client, and again when the app comes back to the front.

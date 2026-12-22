@@ -1,9 +1,8 @@
-import 'package:flutter/services.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/assistant/assistant_mark.dart';
 import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/widgets/app_toast.dart';
+import 'package:dayflow/widgets/toast/app_toast.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A bubble. A long press copies its text.
 class Bubble extends StatelessWidget {

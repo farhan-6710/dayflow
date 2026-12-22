@@ -1,13 +1,12 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/features/dashboard/up_next.dart';
-import 'package:dayflow/features/my_calendar/task_queries.dart';
+import 'package:dayflow/features/tasks/task_queries.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/date_formatters.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The day in the top of the menu: the date, how many of today's tasks are
 /// done, and what is up next.
@@ -28,11 +27,9 @@ class MenuToday extends StatelessWidget {
           builder: (context, _) {
             final today = tasksOn(tasks.data ?? const [], now);
             final done = today.where((t) => t.status == TaskStatus.done).length;
-            final summary = tasks.data == null
-                ? ''
-                : today.isEmpty
-                ? 'No tasks today'
-                : '$done of ${today.length} done';
+            var summary = '$done of ${today.length} done';
+            if (today.isEmpty) summary = 'No tasks today';
+            if (tasks.data == null) summary = '';
             return Column(
               spacing: AppSpace.sm,
               children: [

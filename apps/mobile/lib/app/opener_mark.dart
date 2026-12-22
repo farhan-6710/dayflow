@@ -1,10 +1,9 @@
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/app_assets.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/surfaces.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The logo on the shutters, with the times of the web's opener: it springs in
 /// turning, a line runs across, and an orange ring closes around it like a day.

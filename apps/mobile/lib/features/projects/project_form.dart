@@ -1,15 +1,14 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/project_colors.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/services/project_service.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/widgets/app_dropdown_field.dart';
-import 'package:dayflow/widgets/app_text_field.dart';
+import 'package:dayflow/widgets/forms/app_dropdown_field.dart';
+import 'package:dayflow/widgets/forms/app_text_field.dart';
+import 'package:dayflow/widgets/forms/sheet_form.dart';
 import 'package:dayflow/widgets/load_view.dart';
-import 'package:dayflow/widgets/sheet_form.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Adds a project, or edits [project]: name, who it is for, and Active.
 class ProjectForm extends StatefulWidget {

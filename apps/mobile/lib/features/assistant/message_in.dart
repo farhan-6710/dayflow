@@ -20,7 +20,11 @@ class _MessageInState extends State<MessageIn>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    MediaQuery.disableAnimationsOf(context) ? _show.value = 1 : _show.forward();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _show.value = 1;
+    } else {
+      _show.forward();
+    }
   }
 
   @override

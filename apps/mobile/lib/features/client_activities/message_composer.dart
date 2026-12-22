@@ -1,9 +1,8 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/widgets/app_toast.dart';
+import 'package:dayflow/widgets/toast/app_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The text field of the chat with Send, or Save and Cancel while editing.
 class MessageComposer extends StatefulWidget {
@@ -29,7 +28,7 @@ class MessageComposer extends StatefulWidget {
 
 class _MessageComposerState extends State<MessageComposer> {
   late final _text = TextEditingController(text: widget.initialText);
-  bool _busy = false;
+  bool _isSending = false;
 
   /// The server's limit for one message.
   static const _maxLength = 4000;
@@ -46,11 +45,11 @@ class _MessageComposerState extends State<MessageComposer> {
       showAppToast(context, 'Write something first');
       return;
     }
-    setState(() => _busy = true);
+    setState(() => _isSending = true);
     final sent = await widget.onSend(text);
     if (!mounted) return;
     if (sent) _text.clear();
-    setState(() => _busy = false);
+    setState(() => _isSending = false);
   }
 
   @override
@@ -88,7 +87,7 @@ class _MessageComposerState extends State<MessageComposer> {
           ),
         IconButton.filled(
           tooltip: widget.isEditing ? 'Save' : 'Send',
-          onPressed: _busy ? null : _send,
+          onPressed: _isSending ? null : _send,
           icon: Icon(
             widget.isEditing ? Icons.check_rounded : Icons.send_rounded,
             color: palette.primaryForeground,

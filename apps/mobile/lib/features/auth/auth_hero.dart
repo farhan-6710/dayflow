@@ -1,11 +1,10 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/app_assets.dart';
-import 'package:dayflow/services/portal_store.dart';
+import 'package:dayflow/data/portal_store.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/widgets/brand_title.dart';
-import 'package:dayflow/widgets/page_banner.dart';
-import 'package:dayflow/widgets/tab_reveal.dart';
+import 'package:dayflow/widgets/page/brand_title.dart';
+import 'package:dayflow/widgets/page/page_banner.dart';
+import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The banner of the sign-in screen: the brand, and the picture of the side that
 /// is chosen.

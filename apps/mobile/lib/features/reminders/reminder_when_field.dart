@@ -1,14 +1,13 @@
-import 'package:material_ui/material_ui.dart';
-
+import 'package:dayflow/features/reminders/reminder_repeat.dart';
 import 'package:dayflow/features/reminders/repeat_days_field.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/utils/date_formatters.dart';
-import 'package:dayflow/widgets/picker_fields.dart';
-import 'package:dayflow/widgets/sheet_form.dart';
-import 'package:dayflow/widgets/tab_reveal.dart';
 import 'package:dayflow/theme/app_motion.dart';
-import 'package:dayflow/features/reminders/reminder_repeat.dart';
-import 'package:dayflow/widgets/app_dropdown_field.dart';
+import 'package:dayflow/utils/date_formatters.dart';
+import 'package:dayflow/widgets/forms/app_dropdown_field.dart';
+import 'package:dayflow/widgets/forms/picker_fields.dart';
+import 'package:dayflow/widgets/forms/sheet_form.dart';
+import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// "Repeat", like in a calendar app, and under it what the choice needs: the
 /// days, or a date. Switching keeps what was chosen in both.
@@ -69,12 +68,11 @@ class _ReminderWhenFieldState extends State<ReminderWhenField> {
               label: 'Date',
               date: widget.date,
               controller: _dateText,
-              firstDate: DateFormatters.dayOf(DateTime.now()),
+              firstDate: DateUtils.dateOnly(DateTime.now()),
               validator: requiredField('Date'),
               onChanged: widget.onDate,
             ),
             ReminderRepeat.custom => RepeatDaysField(
-              label: 'On these days',
               days: widget.days,
               onChanged: widget.onDays,
             ),

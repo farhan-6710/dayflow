@@ -1,12 +1,11 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/brand_manifest.dart';
 import 'package:dayflow/features/assistant/assistant_text.dart';
+import 'package:dayflow/features/assistant/bubble.dart';
 import 'package:dayflow/features/assistant/thinking_dots.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/features/assistant/bubble.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// What the user asked, on the right in orange.
 class UserBubble extends StatelessWidget {

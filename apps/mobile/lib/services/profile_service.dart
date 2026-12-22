@@ -16,8 +16,10 @@ Future<void> updateName(String name) async {
 }
 
 /// Get the "Page transitions" setting.
-Future<bool> getPageTransitions() async =>
-    (await api.get('/profile/settings'))['page_transitions'] as bool;
+Future<bool> getPageTransitions() async {
+  final settings = await api.get('/profile/settings');
+  return settings['page_transitions'] as bool;
+}
 
 /// Save the "Page transitions" setting, and keep the ones only web shows.
 Future<void> updatePageTransitions(bool isOn) async {

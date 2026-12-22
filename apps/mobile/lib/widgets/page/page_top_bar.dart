@@ -1,8 +1,7 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/widgets/banner_art.dart';
-import 'package:dayflow/widgets/top_bar_content.dart';
+import 'package:dayflow/widgets/page/banner_art.dart';
+import 'package:dayflow/widgets/page/top_bar_content.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The bar on top: the brand and the menu on the main pages, or a back arrow
 /// and the [title] on a page opened on top. A banner shows the title itself,

@@ -50,13 +50,6 @@ abstract final class DateFormatters {
   static String fullDay(DateTime date) =>
       '${weekdays[date.weekday % 7]}, ${date.day} ${_shortMonth(date)} ${date.year}';
 
-  static bool sameDay(DateTime a, DateTime b) =>
-      a.year == b.year && a.month == b.month && a.day == b.day;
-
-  /// The date at midnight, so days compare by value.
-  static DateTime dayOf(DateTime date) =>
-      DateTime(date.year, date.month, date.day);
-
   /// "2026-12-09": a `date` column's value.
   static String isoDate(DateTime date) =>
       '${date.year.toString().padLeft(4, '0')}-'

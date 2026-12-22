@@ -1,7 +1,6 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A reminder that repeats on weekdays, or rings once on a date.
 class Reminder {

@@ -1,14 +1,13 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/app_icons.dart';
-import 'package:dayflow/features/dashboard/home_queries.dart';
+import 'package:dayflow/features/dashboard/coming_today.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/time_text.dart';
-import 'package:dayflow/widgets/app_card.dart';
 import 'package:dayflow/widgets/app_icon.dart';
+import 'package:dayflow/widgets/cards/app_card.dart';
 import 'package:dayflow/widgets/soft_chip.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One card of `UpNextStack`: what it is, when, and how long until then. The ring
 /// around the icon fills in the last hour.

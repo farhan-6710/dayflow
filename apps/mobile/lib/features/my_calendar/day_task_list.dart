@@ -1,17 +1,16 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/client_activities/activity_row.dart';
-import 'package:dayflow/features/my_calendar/task_form.dart';
-import 'package:dayflow/features/my_calendar/task_list_item.dart';
+import 'package:dayflow/features/tasks/task_form.dart';
+import 'package:dayflow/features/tasks/task_list_item.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
-import 'package:dayflow/widgets/app_search_field.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
-import 'package:dayflow/widgets/section_card.dart';
-import 'package:dayflow/widgets/section_empty.dart';
+import 'package:dayflow/widgets/cards/section_card.dart';
+import 'package:dayflow/widgets/cards/section_empty.dart';
+import 'package:dayflow/widgets/forms/app_search_field.dart';
+import 'package:dayflow/widgets/forms/form_sheet.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The card of the selected day: how much is done, its tasks, then its client
 /// tasks and meetings, which can be changed here too.
@@ -42,7 +41,7 @@ class DayTaskList extends StatelessWidget {
         tasks.where((task) => task.status == TaskStatus.done).length +
         activities.where((activity) => !activity.isOpen).length;
     final total = tasks.length + activities.length;
-    final isToday = DateFormatters.sameDay(day, DateTime.now());
+    final isToday = DateUtils.isSameDay(day, DateTime.now());
     return SectionCard(
       title: isToday ? 'Today' : DateFormatters.longDay(day),
       summary: total == 0 ? 'Nothing planned' : '$done of $total done',

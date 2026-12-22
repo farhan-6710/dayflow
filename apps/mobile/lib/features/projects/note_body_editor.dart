@@ -1,15 +1,14 @@
-import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/projects/note_markdown_style.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/safe_link.dart';
-import 'package:dayflow/widgets/app_card.dart';
-import 'package:dayflow/widgets/app_toast.dart';
-import 'package:dayflow/widgets/tab_reveal.dart';
-import 'package:dayflow/widgets/underline_tabs.dart';
+import 'package:dayflow/widgets/cards/app_card.dart';
+import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:dayflow/widgets/tabs/underline_tabs.dart';
+import 'package:dayflow/widgets/toast/app_toast.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Preview (the rendered note) and Markdown (the source) over the same text,
 /// as on web. Editing happens in Markdown; Preview is read-only on mobile.

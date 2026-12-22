@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/client_activities/activity_menu.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
@@ -7,9 +5,10 @@ import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/safe_link.dart';
-import 'package:dayflow/widgets/app_toast.dart';
-import 'package:dayflow/widgets/status_chip.dart';
 import 'package:dayflow/widgets/busy_area.dart';
+import 'package:dayflow/widgets/status_chip.dart';
+import 'package:dayflow/widgets/toast/app_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One task or meeting: title, status and details, Join for an open meeting
 /// with a Google Meet link, and the three dots when it can be changed.
@@ -29,6 +28,13 @@ class ActivityRow extends StatelessWidget {
   /// Loads the activities again.
   final Future<void> Function() onChanged;
 
+  /// The Google Meet link of a meeting that is still open.
+  String? get _joinLink {
+    final activity = this.activity;
+    if (activity is! ActivityMeeting || !activity.isOpen) return null;
+    return activity.meetLink;
+  }
+
   /// Google Meet opens in its app or the browser.
   Future<void> _join(BuildContext context, String link) async {
     final opened = await SafeLink.open(link);
@@ -40,6 +46,7 @@ class ActivityRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final joinLink = _joinLink;
     return BusyArea(
       id: activity.id,
       child: Padding(
@@ -80,9 +87,9 @@ class ActivityRow extends StatelessWidget {
                 ],
               ),
             ),
-            if (activity case ActivityMeeting(:final meetLink?, isOpen: true))
+            if (joinLink != null)
               TextButton.icon(
-                onPressed: () => _join(context, meetLink),
+                onPressed: () => _join(context, joinLink),
                 icon: const Icon(Icons.videocam_outlined),
                 label: Text('Join', semanticsLabel: 'Join ${activity.title}'),
               ),
@@ -98,10 +105,10 @@ class ActivityRow extends StatelessWidget {
 String activityDetails(ClientActivity activity, ActivitySide side) {
   final day = DateFormatters.weekdayMonthDay(activity.date);
   final details = switch (activity) {
-    ActivityTask(:final time, :final priority) =>
-      'Due $day, $time · ${priority.label} priority',
-    ActivityMeeting(:final time, :final endTime, :final venue) =>
-      '$day, $time to $endTime · ${venue.label}',
+    ActivityTask() =>
+      'Due $day, ${activity.time} · ${activity.priority.label} priority',
+    ActivityMeeting() =>
+      '$day, ${activity.time} to ${activity.endTime} · ${activity.venue.label}',
   };
   return [
     // Only a list across projects names them

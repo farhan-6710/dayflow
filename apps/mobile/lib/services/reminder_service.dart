@@ -2,8 +2,10 @@ import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/services/api_client.dart';
 
 /// Get all reminders.
-Future<List<Reminder>> getReminders() async =>
-    (await api.getList('/reminders')).map(Reminder.fromJson).toList();
+Future<List<Reminder>> getReminders() async {
+  final rows = await api.getList('/reminders');
+  return rows.map(Reminder.fromJson).toList();
+}
 
 /// Add a reminder.
 Future<void> createReminder(Reminder reminder) =>

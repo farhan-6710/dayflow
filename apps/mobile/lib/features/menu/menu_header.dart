@@ -1,11 +1,10 @@
-import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/app/menu_person.dart';
-import 'package:dayflow/app/menu_today.dart';
+import 'package:dayflow/features/menu/menu_person.dart';
+import 'package:dayflow/features/menu/menu_today.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
-import 'package:dayflow/widgets/banner_art.dart';
+import 'package:dayflow/widgets/page/banner_art.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The top of the menu, like the banner of a page: who is signed in, which
 /// opens the profile, a button to close the menu, and how today is going.

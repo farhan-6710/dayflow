@@ -1,14 +1,13 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/client_activities/chat_message_list.dart';
+import 'package:dayflow/features/client_activities/chat_messages.dart';
 import 'package:dayflow/features/client_activities/message_composer.dart';
 import 'package:dayflow/models/activity_message.dart';
 import 'package:dayflow/services/chat_service.dart';
 import 'package:dayflow/widgets/load_view.dart';
-import 'package:dayflow/widgets/save_with_toast.dart';
-import 'package:dayflow/features/client_activities/chat_messages.dart';
+import 'package:dayflow/widgets/toast/save_with_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The live chat of a project between the freelancer and the client.
 class ActivityChat extends StatefulWidget {
@@ -58,11 +57,10 @@ class _ActivityChatState extends State<ActivityChat> {
   Future<bool> _send(String text) async {
     final editing = _editing;
     final sent = await saveWithToast(context, () async {
-      _messages.show(
-        await (editing == null
-            ? createMessage(widget.side, widget.projectId, text)
-            : updateMessage(editing.id, text)),
-      );
+      final saved = editing == null
+          ? await createMessage(widget.side, widget.projectId, text)
+          : await updateMessage(editing.id, text);
+      _messages.show(saved);
     });
     if (sent && mounted) setState(() => _editing = null);
     return sent;
@@ -71,7 +69,8 @@ class _ActivityChatState extends State<ActivityChat> {
   Future<void> _react(ActivityMessage message, String emoji) =>
       saveWithToast(context, () async {
         final next = message.myReaction(widget.side) == emoji ? null : emoji;
-        _messages.show(await reactToMessage(widget.side, message.id, next));
+        final saved = await reactToMessage(widget.side, message.id, next);
+        _messages.show(saved);
       });
 
   Future<void> _delete(ActivityMessage message) async {

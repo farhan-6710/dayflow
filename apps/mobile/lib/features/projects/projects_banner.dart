@@ -1,10 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/project_colors.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/widgets/page_banner.dart';
+import 'package:dayflow/widgets/page/page_banner.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The banner of Projects: how many are active, and for how many clients,
 /// beside the colours of the projects that changed last.
@@ -15,8 +14,8 @@ class ProjectsBanner extends StatelessWidget {
     if (projects == null) return '';
     final active = projects.where((project) => project.isActive);
     final clients = {for (final project in active) ?project.clientId}.length;
-    return '${active.length} active, for $clients '
-        '${clients == 1 ? 'client' : 'clients'}';
+    final noun = clients == 1 ? 'client' : 'clients';
+    return '${active.length} active, for $clients $noun';
   }
 
   @override
@@ -48,9 +47,9 @@ class _Colours extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final recent = ([
-      ...projects,
-    ]..sort((a, b) => b.updatedAt.compareTo(a.updatedAt))).take(_max).toList();
+    final sorted = [...projects]
+      ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    final recent = sorted.take(_max).toList();
     if (recent.isEmpty) return const SizedBox(height: _size);
     return ExcludeSemantics(
       child: SizedBox(

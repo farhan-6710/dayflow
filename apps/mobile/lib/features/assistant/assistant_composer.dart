@@ -1,10 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/assistant/assistant_chat.dart';
 import 'package:dayflow/features/assistant/assistant_field.dart';
+import 'package:dayflow/features/assistant/send_button.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/features/assistant/send_button.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The box to ask in. It grows to five lines; the keyboard's send key or the
 /// round button sends, and the keyboard stays up for the next question. While

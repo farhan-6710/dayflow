@@ -1,10 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/models/todo.dart';
 import 'package:dayflow/services/todo_service.dart';
-import 'package:dayflow/widgets/app_text_field.dart';
-import 'package:dayflow/widgets/sheet_form.dart';
+import 'package:dayflow/widgets/forms/app_text_field.dart';
+import 'package:dayflow/widgets/forms/sheet_form.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Adds a todo, or edits [todo].
 class TodoForm extends StatefulWidget {
@@ -35,7 +34,11 @@ class _TodoFormState extends State<TodoForm> {
       title: _title.text.trim(),
       details: _details.text.trim(),
     );
-    await (isNew ? createTodo(todo) : updateTodo(todo));
+    if (isNew) {
+      await createTodo(todo);
+    } else {
+      await updateTodo(todo);
+    }
     await todos.load();
     return isNew ? 'Todo added' : 'Todo updated';
   }

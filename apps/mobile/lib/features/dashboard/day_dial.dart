@@ -1,15 +1,14 @@
 import 'dart:math' as math;
 
-import 'package:flutter/services.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/features/dashboard/coming_today.dart';
 import 'package:dayflow/features/dashboard/day_dial_marker.dart';
 import 'package:dayflow/features/dashboard/day_dial_painter.dart';
 import 'package:dayflow/features/dashboard/day_dial_text.dart';
-import 'package:dayflow/features/dashboard/home_queries.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/utils/time_text.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The day as a 24-hour watch dial, with a dot for everything still to come.
 /// Tapping it turns the middle: the time left, the day so far, what is to come.

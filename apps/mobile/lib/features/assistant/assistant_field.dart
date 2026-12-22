@@ -1,9 +1,8 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/brand_manifest.dart';
 import 'package:dayflow/features/assistant/send_button.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Where the question is typed: up to five lines, as tall as the send button
 /// with its text in the middle. The keyboard's send key sends.

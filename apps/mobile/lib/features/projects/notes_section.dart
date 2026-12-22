@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/projects/note_row.dart';
 import 'package:dayflow/features/projects/note_screen.dart';
@@ -7,10 +5,11 @@ import 'package:dayflow/models/note.dart';
 import 'package:dayflow/services/note_service.dart';
 import 'package:dayflow/utils/move_item.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
+import 'package:dayflow/widgets/cards/section_card.dart';
+import 'package:dayflow/widgets/cards/section_empty.dart';
 import 'package:dayflow/widgets/load_view.dart';
-import 'package:dayflow/widgets/save_with_toast.dart';
-import 'package:dayflow/widgets/section_card.dart';
-import 'package:dayflow/widgets/section_empty.dart';
+import 'package:dayflow/widgets/toast/save_with_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The Notes tab of a project: open, add, delete, and drag to reorder.
 class NotesSection extends StatelessWidget {

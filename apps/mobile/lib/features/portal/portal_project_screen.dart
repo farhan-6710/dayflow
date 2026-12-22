@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/client_activities/activities_block.dart';
 import 'package:dayflow/features/projects/project_icon.dart';
@@ -11,8 +9,9 @@ import 'package:dayflow/services/portal_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/load_view.dart';
-import 'package:dayflow/widgets/page_banner.dart';
-import 'package:dayflow/widgets/page_scaffold.dart';
+import 'package:dayflow/widgets/page/page_banner.dart';
+import 'package:dayflow/widgets/page/page_scaffold.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One shared project: the freelancer's tasks (to read), then its client
 /// tasks, meetings and the chat with the freelancer.

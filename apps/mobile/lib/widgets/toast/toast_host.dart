@@ -1,9 +1,8 @@
 import 'dart:async';
 
+import 'package:dayflow/widgets/toast/app_toast.dart';
+import 'package:dayflow/widgets/toast/toast_card.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/widgets/app_toast.dart';
-import 'package:dayflow/widgets/toast_card.dart';
 
 /// Slides the toast in from the top and out again. It leaves by itself unless
 /// it is loading, or on a tap.
@@ -44,10 +43,14 @@ class _ToastHostState extends State<ToastHost>
       return;
     }
     setState(() => _shown = next);
-    _isStill ? _move.value = 1 : _move.forward();
+    if (_isStill) {
+      _move.value = 1;
+    } else {
+      _move.forward();
+    }
     if (next.kind == ToastKind.loading) return;
     final seconds = next.kind == ToastKind.failed ? 4 : 2;
-    _timer = Timer(Duration(seconds: seconds), () => _hide());
+    _timer = Timer(Duration(seconds: seconds), _hide);
   }
 
   /// No motion when the phone asks for less of it.

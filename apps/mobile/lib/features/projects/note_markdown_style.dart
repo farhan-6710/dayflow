@@ -1,9 +1,8 @@
-import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Every Markdown style the note preview uses, from DayFlow tokens. Set in
 /// full because the Markdown package can't read the `material_ui` theme.

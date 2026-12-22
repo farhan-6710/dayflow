@@ -1,17 +1,16 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/features/my_calendar/task_form.dart';
-import 'package:dayflow/features/my_calendar/task_menu.dart';
+import 'package:dayflow/features/tasks/task_form.dart';
+import 'package:dayflow/features/tasks/task_menu.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/services/task_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
-import 'package:dayflow/widgets/save_with_toast.dart';
-import 'package:dayflow/widgets/soft_chip.dart';
 import 'package:dayflow/widgets/busy_area.dart';
+import 'package:dayflow/widgets/forms/form_sheet.dart';
+import 'package:dayflow/widgets/soft_chip.dart';
+import 'package:dayflow/widgets/toast/save_with_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One open task on Home: tick it when it is done, or tap it to edit.
 class HomeTaskRow extends StatelessWidget {

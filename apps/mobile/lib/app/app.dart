@@ -1,21 +1,20 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/app/app_opener.dart';
 import 'package:dayflow/app/app_shell.dart';
 import 'package:dayflow/app/system_bars.dart';
 import 'package:dayflow/constants/brand_manifest.dart';
 import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/portal_store.dart';
+import 'package:dayflow/data/theme_store.dart';
 import 'package:dayflow/features/auth/sign_in_screen.dart';
 import 'package:dayflow/features/portal/portal_gate.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/services/auth_service.dart';
-import 'package:dayflow/services/portal_store.dart';
 import 'package:dayflow/theme/app_theme.dart';
-import 'package:dayflow/widgets/app_toast.dart';
-import 'package:dayflow/services/theme_store.dart';
+import 'package:dayflow/widgets/toast/app_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
-/// The root widget: shows Sign in, the workspace or the client portal, and loads or clears [data] when
-/// someone signs in or out.
+/// The root widget: shows Sign in, the workspace or the client portal, and loads
+/// or clears [data] when someone signs in or out.
 class DayFlowApp extends StatefulWidget {
   const DayFlowApp({super.key, required this.data});
 
@@ -35,7 +34,11 @@ class _DayFlowAppState extends State<DayFlowApp> {
   @override
   void initState() {
     super.initState();
-    _userId == null ? widget.data.clear() : widget.data.start();
+    if (_userId == null) {
+      widget.data.clear();
+    } else {
+      widget.data.start();
+    }
     api.session.addListener(_onSession);
     authLinkMessage.addListener(_showLinkMessage);
     portal.addListener(_closePages);
@@ -63,12 +66,13 @@ class _DayFlowAppState extends State<DayFlowApp> {
     final session = api.session.value;
     // The same person with a renewed login. Only the email can be new
     if (session != null && session.userId == _userId) {
-      return widget.data.showLogin(session);
+      widget.data.showLogin(session);
+      return;
     }
     setState(() => _userId = session?.userId);
     widget.data.clear();
-    if (session != null) return widget.data.start();
-    _closePages();
+    if (session == null) _closePages();
+    if (session != null) widget.data.start();
   }
 
   /// Signed out, or on the other side of the app: nothing stays on top.
@@ -86,11 +90,9 @@ class _DayFlowAppState extends State<DayFlowApp> {
 
   Widget _home() {
     if (_userId == null) return const SignInScreen();
-    return switch (portal.value) {
-      AppPortal.workspace => const AppShell(),
-      // A new key starts again when another person signs in
-      AppPortal.client => PortalGate(key: ValueKey(_userId)),
-    };
+    if (portal.value == AppPortal.workspace) return const AppShell();
+    // A new key starts again when another person signs in
+    return PortalGate(key: ValueKey(_userId));
   }
 
   @override

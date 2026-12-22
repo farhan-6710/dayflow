@@ -1,9 +1,8 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/surfaces.dart';
-import 'package:dayflow/widgets/shine_border.dart';
+import 'package:dayflow/widgets/cards/shine_border.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The standard raised surface: a thin border that
 /// catches the light, a soft shadow, 16 radius.

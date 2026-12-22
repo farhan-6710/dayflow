@@ -1,11 +1,10 @@
-import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/app/menu_header.dart';
-import 'package:dayflow/app/menu_preferences.dart';
-import 'package:dayflow/app/portal_row.dart';
+import 'package:dayflow/features/menu/menu_header.dart';
+import 'package:dayflow/features/menu/menu_preferences.dart';
+import 'package:dayflow/features/menu/portal_row.dart';
 import 'package:dayflow/features/profile/profile_screen.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The menu of the client portal: who is signed in, the way back to the own
 /// workspace, and the preferences.

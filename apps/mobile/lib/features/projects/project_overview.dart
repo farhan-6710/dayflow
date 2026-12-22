@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/constants/project_colors.dart';
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/projects/detail_row.dart';
@@ -8,8 +6,9 @@ import 'package:dayflow/models/project.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/utils/date_formatters.dart';
+import 'package:dayflow/widgets/cards/section_card.dart';
 import 'package:dayflow/widgets/load_view.dart';
-import 'package:dayflow/widgets/section_card.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The Overview tab: the project's details, with its open and completed
 /// activities when it is for a client.

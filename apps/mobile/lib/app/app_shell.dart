@@ -1,15 +1,14 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/app/app_bottom_nav.dart';
-import 'package:dayflow/app/app_menu.dart';
 import 'package:dayflow/app/app_tab.dart';
 import 'package:dayflow/app/fading_page.dart';
+import 'package:dayflow/app/shell_tabs.dart';
 import 'package:dayflow/features/dashboard/dashboard_screen.dart';
+import 'package:dayflow/features/menu/app_menu.dart';
+import 'package:dayflow/features/my_calendar/my_calendar_screen.dart';
 import 'package:dayflow/features/profile/profile_screen.dart';
 import 'package:dayflow/features/projects/projects_screen.dart';
 import 'package:dayflow/features/reminders/reminders_screen.dart';
-import 'package:dayflow/features/my_calendar/my_calendar_screen.dart';
-import 'package:dayflow/app/shell_tabs.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The signed-in app: five pages, the bottom bar and the menu. Every page stays
 /// mounted, so it keeps its filters, search text and selected day.

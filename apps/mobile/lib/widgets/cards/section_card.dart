@@ -1,8 +1,7 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/widgets/app_card.dart';
-import 'package:dayflow/widgets/card_heading.dart';
+import 'package:dayflow/widgets/cards/app_card.dart';
+import 'package:dayflow/widgets/cards/card_heading.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The card every page is built from: a heading with a line that sums it up,
 /// an optional button on the right, its content, and an optional text button at

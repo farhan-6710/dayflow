@@ -1,10 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/projects/note_body_editor.dart';
 import 'package:dayflow/models/note.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/widgets/app_dropdown_field.dart';
-import 'package:dayflow/widgets/app_text_field.dart';
+import 'package:dayflow/widgets/forms/app_dropdown_field.dart';
+import 'package:dayflow/widgets/forms/app_text_field.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// What a note holds: its title, category and Markdown text.
 class NoteFields extends StatelessWidget {

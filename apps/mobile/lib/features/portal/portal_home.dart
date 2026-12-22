@@ -1,17 +1,16 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/client_activities/activity_list.dart';
 import 'package:dayflow/features/portal/portal_projects_card.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/models/portal_project.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/widgets/cards/section_card.dart';
+import 'package:dayflow/widgets/cards/section_empty.dart';
 import 'package:dayflow/widgets/load_view.dart';
-import 'package:dayflow/widgets/page_banner.dart';
-import 'package:dayflow/widgets/page_scaffold.dart';
-import 'package:dayflow/widgets/section_card.dart';
-import 'package:dayflow/widgets/section_empty.dart';
-import 'package:dayflow/widgets/two_columns.dart';
+import 'package:dayflow/widgets/page/page_banner.dart';
+import 'package:dayflow/widgets/page/page_scaffold.dart';
+import 'package:dayflow/widgets/page/two_columns.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The home of the client portal: the projects freelancers share, and what is
 /// still open on them.
@@ -36,7 +35,8 @@ class PortalHome extends StatelessWidget {
     final shared = projects.data;
     if (shared == null || activities.data == null) return '';
     final count = shared.length;
-    return '$count ${count == 1 ? 'project' : 'projects'} shared with you, '
+    final noun = count == 1 ? 'project' : 'projects';
+    return '$count $noun shared with you, '
         '${_open.length} still open';
   }
 

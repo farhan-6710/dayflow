@@ -1,9 +1,8 @@
+import 'package:dayflow/features/assistant/assistant_screen.dart';
+import 'package:dayflow/features/assistant/tools/assistant_tools.dart';
+import 'package:dayflow/services/api_client.dart' show Json;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/features/assistant/assistant_screen.dart';
-import 'package:dayflow/features/assistant/assistant_tools.dart';
-import 'package:dayflow/services/api_client.dart' show Json;
 
 import 'helpers.dart';
 

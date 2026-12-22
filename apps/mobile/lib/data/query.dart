@@ -1,6 +1,5 @@
-import 'package:flutter/foundation.dart';
-
 import 'package:dayflow/services/api_client.dart';
+import 'package:flutter/foundation.dart';
 
 /// Data from the server with its error, like `useQuery` on web. Widgets listen
 /// to it (see `LoadView`). After a save, call [load] to refresh it.

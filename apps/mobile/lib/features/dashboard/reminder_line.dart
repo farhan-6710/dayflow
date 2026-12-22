@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/features/reminders/reminder_icon.dart';
 import 'package:dayflow/features/reminders/reminder_menu.dart';
 import 'package:dayflow/features/reminders/reminder_schedule.dart';
@@ -9,6 +7,7 @@ import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/busy_area.dart';
 import 'package:dayflow/widgets/soft_chip.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One reminder: its title and when it rings next, or, muted, why it won't.
 class ReminderLine extends StatelessWidget {

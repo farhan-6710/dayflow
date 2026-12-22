@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/client_activities/activity_chat.dart';
 import 'package:dayflow/features/client_activities/activity_list.dart';
@@ -8,11 +6,12 @@ import 'package:dayflow/features/client_activities/activity_task_form.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
-import 'package:dayflow/widgets/form_sheet.dart';
+import 'package:dayflow/widgets/cards/section_card.dart';
+import 'package:dayflow/widgets/forms/form_sheet.dart';
 import 'package:dayflow/widgets/load_view.dart';
-import 'package:dayflow/widgets/section_card.dart';
-import 'package:dayflow/widgets/tab_reveal.dart';
-import 'package:dayflow/widgets/underline_tabs.dart';
+import 'package:dayflow/widgets/tabs/tab_reveal.dart';
+import 'package:dayflow/widgets/tabs/underline_tabs.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The tasks, meetings and chat of a client project, for its freelancer or its
 /// client.
@@ -41,24 +40,25 @@ class ActivitiesBlock extends StatefulWidget {
 class _ActivitiesBlockState extends State<ActivitiesBlock> {
   static const _tabs = ['Tasks', 'Meetings', 'Chat'];
   String _tab = 'Tasks';
-  void _add() {
-    final projectId = widget.projectId;
-    showFormSheet(
-      context,
-      title: _tab == 'Tasks' ? 'New task' : 'New meeting',
-      form: _tab == 'Tasks'
-          ? ActivityTaskForm(
-              projectId: projectId,
-              side: widget.side,
-              onSaved: widget.activities.load,
-            )
-          : ActivityMeetingForm(
-              projectId: projectId,
-              side: widget.side,
-              onSaved: widget.activities.load,
-            ),
-    );
-  }
+
+  bool get _isTasks => _tab == 'Tasks';
+  String get _addLabel => _isTasks ? 'New task' : 'New meeting';
+
+  void _add() => showFormSheet(
+    context,
+    title: _addLabel,
+    form: _isTasks
+        ? ActivityTaskForm(
+            projectId: widget.projectId,
+            side: widget.side,
+            onSaved: widget.activities.load,
+          )
+        : ActivityMeetingForm(
+            projectId: widget.projectId,
+            side: widget.side,
+            onSaved: widget.activities.load,
+          ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -70,10 +70,7 @@ class _ActivitiesBlockState extends State<ActivitiesBlock> {
       trailing: SizedBox.square(
         dimension: AppSizes.tapTarget,
         child: canEdit && _tab != 'Chat'
-            ? AppAddButton(
-                label: _tab == 'Tasks' ? 'New task' : 'New meeting',
-                onPressed: _add,
-              )
+            ? AppAddButton(label: _addLabel, onPressed: _add)
             : null,
       ),
       children: [
@@ -102,7 +99,7 @@ class _ActivitiesBlockState extends State<ActivitiesBlock> {
                   queries: [widget.activities],
                   builder: (context) => ActivityList(
                     side: widget.side,
-                    activities: _tab == 'Tasks'
+                    activities: _isTasks
                         ? widget.activities.data!.whereType<ActivityTask>()
                         : widget.activities.data!.whereType<ActivityMeeting>(),
                     canEdit: canEdit,

@@ -1,10 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/profile_avatar.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Who is signed in: avatar, name and email. Tapping opens the profile.
 class MenuPerson extends StatelessWidget {

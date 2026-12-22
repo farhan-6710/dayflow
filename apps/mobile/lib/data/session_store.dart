@@ -1,10 +1,8 @@
 import 'dart:convert';
 
+import 'package:dayflow/services/api_answer.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-/// One row or answer of the API.
-typedef Json = Map<String, dynamic>;
 
 /// The login tokens and the signed-in user, as `/auth/login` answers them.
 class Session {
@@ -56,7 +54,8 @@ class SessionStore extends ValueNotifier<Session?> {
 
   /// The saved sign-in, at app start. One that can't be read counts as none.
   Future<void> load() async {
-    final saved = (await _phone).getString(_sessionKey);
+    final phone = await _phone;
+    final saved = phone.getString(_sessionKey);
     if (saved == null) {
       value = null;
       return;
@@ -70,20 +69,26 @@ class SessionStore extends ValueNotifier<Session?> {
   }
 
   Future<void> save(Session session) async {
-    await (await _phone).setString(_sessionKey, jsonEncode(session.toJson()));
+    final phone = await _phone;
+    await phone.setString(_sessionKey, jsonEncode(session.toJson()));
     value = session;
   }
 
   Future<void> clear() async {
-    await (await _phone).remove(_sessionKey);
+    final phone = await _phone;
+    await phone.remove(_sessionKey);
     value = null;
   }
 
   /// The secret that belongs to the last Google sign-in or email link. The
   /// link's code only works together with it.
-  Future<void> saveCodeVerifier(String code) async =>
-      (await _phone).setString(_codeKey, code);
+  Future<void> saveCodeVerifier(String code) async {
+    final phone = await _phone;
+    await phone.setString(_codeKey, code);
+  }
 
-  Future<String?> readCodeVerifier() async =>
-      (await _phone).getString(_codeKey);
+  Future<String?> readCodeVerifier() async {
+    final phone = await _phone;
+    return phone.getString(_codeKey);
+  }
 }

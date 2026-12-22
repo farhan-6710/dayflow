@@ -1,11 +1,10 @@
-import 'package:material_ui/material_ui.dart';
-
-import 'package:dayflow/app/menu_row.dart';
 import 'package:dayflow/constants/app_icons.dart';
+import 'package:dayflow/features/menu/menu_row.dart';
 import 'package:dayflow/features/settings/settings_screen.dart';
 import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/widgets/section_card.dart';
+import 'package:dayflow/widgets/cards/section_card.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Settings and Sign out.
 class ProfileLinksCard extends StatelessWidget {

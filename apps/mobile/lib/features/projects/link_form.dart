@@ -1,10 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/models/reference_link.dart';
 import 'package:dayflow/services/link_service.dart';
 import 'package:dayflow/utils/safe_link.dart';
-import 'package:dayflow/widgets/app_text_field.dart';
-import 'package:dayflow/widgets/sheet_form.dart';
+import 'package:dayflow/widgets/forms/app_text_field.dart';
+import 'package:dayflow/widgets/forms/sheet_form.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Adds a link to a project, or edits [link]: address and an optional name.
 class LinkForm extends StatefulWidget {
@@ -44,7 +43,11 @@ class _LinkFormState extends State<LinkForm> {
       url: _url.text.trim(),
       label: _label.text.trim(),
     );
-    await (isNew ? createLink(link) : updateLink(link));
+    if (isNew) {
+      await createLink(link);
+    } else {
+      await updateLink(link);
+    }
     await widget.onSaved();
     return isNew ? 'Link added' : 'Link updated';
   }

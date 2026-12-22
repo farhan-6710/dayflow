@@ -1,11 +1,10 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dayflow/models/note.dart';
 import 'package:dayflow/services/note_service.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
-import 'package:dayflow/widgets/app_menu_button.dart';
-import 'package:dayflow/widgets/dropdown_row.dart';
-import 'package:dayflow/widgets/save_with_toast.dart';
+import 'package:dayflow/widgets/menus/app_menu_button.dart';
+import 'package:dayflow/widgets/menus/dropdown_row.dart';
+import 'package:dayflow/widgets/toast/save_with_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The three dots on a note's page: Duplicate, and Delete after a
 /// confirmation. Both act on the saved note.
