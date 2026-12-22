@@ -20,7 +20,7 @@ void main() {
   final tasks = [
     _task('a', DateTime(2026, 12, 9), TaskStatus.todo, '2:00 PM'),
     _task('b', DateTime(2026, 12, 9), TaskStatus.done, '8:00 AM'),
-    _task('c', DateTime(2026, 12, 2), TaskStatus.todo),
+    _task('c', DateTime(2026, 12, 2), TaskStatus.inProgress),
     _task('d', DateTime(2026, 12, 3), TaskStatus.done),
     _task('e', DateTime(2026, 11, 3), TaskStatus.done),
     _task('f', DateTime(2026, 11, 4), TaskStatus.done),

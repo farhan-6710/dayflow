@@ -3,9 +3,10 @@ import 'package:material_ui/material_ui.dart' show TimeOfDay;
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
 
-/// A task's state, with the same three values and labels as the web app.
+/// A task's state, with the same four values and labels as the web app.
 enum TaskStatus {
   todo('To do', 'todo'),
+  inProgress('In progress', 'in_progress'),
   done('Completed', 'done'),
   missed('Missed', 'missed');
 
@@ -17,7 +18,7 @@ enum TaskStatus {
   final String value;
 
   /// Still waiting to be finished.
-  bool get isOpen => this == todo;
+  bool get isOpen => this == todo || this == inProgress;
 }
 
 /// A calendar task. Times are display text ("2:00 PM"),

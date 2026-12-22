@@ -4,6 +4,8 @@ import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 
+const _open = {'todo', 'in_progress'};
+
 /// Tasks by status, due dates and words in the title, by due date.
 Future<Json> getTasks(Json args) async {
   final status = textArg(args, 'status');
@@ -13,7 +15,9 @@ Future<Json> getTasks(Json args) async {
   final tasks =
       [
         for (final task in await api.getList('/tasks'))
-          if ((status == null || task['status'] == status) &&
+          if ((status == 'open'
+                  ? _open.contains(task['status'])
+                  : status == null || task['status'] == status) &&
               (from == null ||
                   '${task['due_date'] ?? ''}'.compareTo(from) >= 0) &&
               (to == null ||
@@ -49,7 +53,7 @@ Future<Json> getSchedule(Json args) async {
           (task) =>
               task['due_date'] != null &&
               '${task['due_date']}'.compareTo(date) < 0 &&
-              task['status'] == 'todo',
+              _open.contains(task['status']),
         )
         .length,
   };

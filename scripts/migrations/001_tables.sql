@@ -100,7 +100,7 @@ create table public.df_tasks (
   project_id uuid references public.df_projects (id) on delete set null,
   title text not null,
   description text,
-  status text not null default 'todo' check (status in ('todo', 'done', 'missed')),
+  status text not null default 'todo' check (status in ('todo', 'in_progress', 'done', 'missed')),
   priority text not null default 'medium' check (priority in ('low', 'medium', 'high')),
   due_date date,
   due_time text,

@@ -6,7 +6,7 @@ import { getWeekChange } from "@/utils/dashboard/weekChange";
 import { formatDateFilterLabel, isInDateFilter } from "@/utils/shared/dateFiltersUtils";
 import { serializeDateValue } from "@/utils/shared/dateValue";
 
-const isOpen = (task) => task.status === "todo";
+const isOpen = (task) => task.status === "todo" || task.status === "in_progress";
 
 const isOverdue = (task) =>
   isOpen(task) && task.due_date !== null && task.due_date < serializeDateValue(new Date());

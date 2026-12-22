@@ -12,14 +12,14 @@ void main() {
       'title': 'Ship it',
       'description': 'Before lunch',
       'priority': 'high',
-      'status': 'missed',
+      'status': 'in_progress',
       'due_date': '2026-12-09',
       'due_time': '2:00 PM',
       'project_id': 'p2',
     };
     final task = Task.fromJson({'id': 't1', ...json});
     expect(task.date, DateTime(2026, 12, 9));
-    expect(task.status, TaskStatus.missed);
+    expect(task.status, TaskStatus.inProgress);
     expect(task.end, '3:00 PM');
     expect(task.toJson(), json);
   });

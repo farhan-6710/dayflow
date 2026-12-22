@@ -21,6 +21,7 @@ export const BLOCK_MINUTES = 60;
 /** Pastel block with a left accent. Mixed with the card so hour lines don't show through. */
 export const CALENDAR_BLOCK_CLASS = {
   todo: "border-l-muted-foreground/60 bg-muted",
+  in_progress: "border-l-brand bg-[color-mix(in_oklab,var(--brand)_15%,var(--card))]",
   done: "border-l-success bg-[color-mix(in_oklab,var(--success)_15%,var(--card))]",
   missed: "border-l-destructive bg-[color-mix(in_oklab,var(--destructive)_10%,var(--card))]",
 };

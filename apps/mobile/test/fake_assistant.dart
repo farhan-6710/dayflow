@@ -40,7 +40,7 @@ http.Response fakeAssistant(Json body) {
       done({
         'functionCall': {
           'name': 'get_tasks',
-          'args': {'status': 'todo'},
+          'args': {'status': 'open'},
         },
       }),
     ]);

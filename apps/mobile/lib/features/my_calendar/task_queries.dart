@@ -43,7 +43,7 @@ Map<DateTime, List<TaskStatus>> statusesByDay(
     (byDay[DateFormatters.dayOf(activity.date)] ??= []).add(
       switch (activity.status) {
         ActivityStatus.pending => TaskStatus.todo,
-        ActivityStatus.inProgress => TaskStatus.todo,
+        ActivityStatus.inProgress => TaskStatus.inProgress,
         ActivityStatus.completed => TaskStatus.done,
       },
     );

@@ -7,6 +7,7 @@ import 'package:dayflow/theme/app_palette.dart';
 Color taskStatusColor(TaskStatus status, AppPalette palette) =>
     switch (status) {
       TaskStatus.todo => palette.mutedForeground,
+      TaskStatus.inProgress => palette.brand,
       TaskStatus.done => palette.successText,
       TaskStatus.missed => palette.destructive,
     };

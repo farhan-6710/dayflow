@@ -1,7 +1,7 @@
 import { TASK_PRIORITY_LABELS } from "@/constants/tasks/taskStatus";
 
 // Client activities use their own statuses. On the calendar they take the colour of the matching task status
-const ACTIVITY_STATUS = { pending: "todo", in_progress: "todo", completed: "done" };
+const ACTIVITY_STATUS = { pending: "todo", in_progress: "in_progress", completed: "done" };
 
 /**
  * Everything My Calendar shows, in one shape: the user's tasks, then the client tasks and meetings of their projects.

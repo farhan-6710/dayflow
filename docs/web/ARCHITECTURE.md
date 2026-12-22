@@ -80,7 +80,7 @@ A message is saved with a normal request. Then the server sends it through Socke
 
 ## My Calendar
 
-`/workspace/my-calendar` shows the user's tasks (`GET /tasks`) with the client tasks and meetings of their projects (`GET /activities`). `toCalendarItems` turns all three into one shape, so the month, week and day views and the day panel draw them the same way. A client activity takes the colour of the matching task status; one in progress shows as To do. Tasks open their details and can be dragged into order; a client task or meeting opens its project. Saving any of them refreshes `TASKS` or `ACTIVITIES`, so the calendar is up to date at once.
+`/workspace/my-calendar` shows the user's tasks (`GET /tasks`) with the client tasks and meetings of their projects (`GET /activities`). `toCalendarItems` turns all three into one shape, so the month, week and day views and the day panel draw them the same way. A client activity takes the colour of the matching task status. Tasks open their details and can be dragged into order; a client task or meeting opens its project. Saving any of them refreshes `TASKS` or `ACTIVITIES`, so the calendar is up to date at once.
 
 A task is personal or on a project (`project_id`). The server adds the project's name and client (`client_id`), which the calendar's client filter and the client page use.
 
