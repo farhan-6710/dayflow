@@ -104,3 +104,4 @@ These are on the Supabase allow list. Do not change them.
 - `constants/brand/brandManifest.js` and `vite.config.js` fill the page title, icons and share texts from `brand_manifest.js`. When the site address changes, also edit `VITE_APP_ORIGIN`, `public/robots.txt` and `public/sitemap.xml`.
 - `@floating-ui/dom` and `@tiptap/pm` are not imported by our code, but the note editor needs them. `serde_json` must stay in `Cargo.toml`.
 - The completion chart uses a task's `updated_at`, because no column says when it was completed.
+- A task or a project can be for a client. `server/isOwnClient.js` checks that the client is the user's own, else the answer is 404. The Tasks Calendar filters by client in the browser, and the client's page lists their tasks (`ClientTasksSection`).

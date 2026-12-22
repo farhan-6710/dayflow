@@ -1,5 +1,6 @@
 import { pool } from "../db";
 import { isFilled } from "../isFilled";
+import { isOwnClient } from "../isOwnClient";
 
 // Every project comes with its client's name. A personal project is for "Myself"
 const SELECT_PROJECTS = `
@@ -11,13 +12,6 @@ const SELECT_PROJECTS = `
 async function findProject(id, userId) {
   const { rows } = await pool.query(`${SELECT_PROJECTS} WHERE p.id = $1 AND p.user_id = $2`, [id, userId]);
   return rows[0];
-}
-
-// A project is personal (null) or for one of the user's own clients
-async function isOwnClient(clientId, userId) {
-  if (!clientId) return true;
-  const { rows } = await pool.query("SELECT 1 FROM df_clients WHERE id = $1 AND owner_user_id = $2", [clientId, userId]);
-  return rows.length > 0;
 }
 
 // Get all projects, or only those of one client with ?client_id=

@@ -24,6 +24,7 @@ enum TaskStatus {
 /// A calendar task. Times are display text ("2:00 PM"),
 /// as the database stores them. The app doesn't show [description] and
 /// [priority], but sends them back unchanged on every save.
+/// [clientId] is the client it is for, or null.
 class Task {
   const Task({
     required this.id,
@@ -33,6 +34,7 @@ class Task {
     this.status = TaskStatus.todo,
     this.description,
     this.priority = 'medium',
+    this.clientId,
   });
 
   factory Task.fromJson(Map<String, dynamic> json) {
@@ -48,6 +50,7 @@ class Task {
       ),
       description: json['description'] as String?,
       priority: json['priority'] as String,
+      clientId: json['client_id'] as String?,
     );
   }
 
@@ -66,6 +69,7 @@ class Task {
   final TaskStatus status;
   final String? description;
   final String priority;
+  final String? clientId;
 
   /// When it ends: [minutes] after [start].
   String? get end {
@@ -83,6 +87,7 @@ class Task {
     status: status,
     description: description,
     priority: priority,
+    clientId: clientId,
   );
 
   Map<String, dynamic> toJson() {
@@ -94,6 +99,7 @@ class Task {
       'status': status.value,
       'due_date': date == null ? null : DateFormatters.isoDate(date),
       'due_time': start,
+      'client_id': clientId,
     };
   }
 }

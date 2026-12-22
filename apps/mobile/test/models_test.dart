@@ -15,6 +15,7 @@ void main() {
       'status': 'in_progress',
       'due_date': '2026-12-09',
       'due_time': '2:00 PM',
+      'client_id': 'c2',
     };
     final task = Task.fromJson({'id': 't1', ...json});
     expect(task.date, DateTime(2026, 12, 9));
@@ -31,6 +32,7 @@ void main() {
       'status': 'todo',
       'due_date': null,
       'due_time': null,
+      'client_id': null,
     };
     final task = Task.fromJson({'id': 't2', ...json});
     expect(task.end, isNull);

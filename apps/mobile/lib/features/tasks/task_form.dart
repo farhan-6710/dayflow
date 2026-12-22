@@ -6,18 +6,22 @@ import 'package:dayflow/services/task_service.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/app_dropdown_field.dart';
 import 'package:dayflow/widgets/app_text_field.dart';
+import 'package:dayflow/widgets/load_view.dart';
 import 'package:dayflow/widgets/picker_fields.dart';
 import 'package:dayflow/widgets/sheet_form.dart';
 
-/// Adds a task, or edits [task]: title, day, start time and status. A task
-/// lasts an hour, as on web, so there is no end time to set.
+/// Adds a task, or edits [task]: title, client, day, start time and status.
+/// A task lasts an hour, as on web, so there is no end time to set.
 class TaskForm extends StatefulWidget {
-  const TaskForm({super.key, this.task, required this.day});
+  const TaskForm({super.key, this.task, required this.day, this.clientId});
 
   final Task? task;
 
   /// The day a new task starts on: the day selected in the calendar.
   final DateTime day;
+
+  /// The client of a new task: the one the calendar is filtered by.
+  final String? clientId;
 
   @override
   State<TaskForm> createState() => _TaskFormState();
@@ -33,6 +37,9 @@ class _TaskFormState extends State<TaskForm> {
     text: DateFormatters.fullDay(_date),
   );
   late TaskStatus _status = widget.task?.status ?? TaskStatus.todo;
+  late String? _clientId = widget.task == null
+      ? widget.clientId
+      : widget.task?.clientId;
 
   @override
   void dispose() {
@@ -53,6 +60,7 @@ class _TaskFormState extends State<TaskForm> {
       status: _status,
       description: widget.task?.description,
       priority: widget.task?.priority ?? 'medium',
+      clientId: _clientId,
     );
     await (isNew ? createTask(task) : updateTask(task));
     await tasks.load();
@@ -61,6 +69,7 @@ class _TaskFormState extends State<TaskForm> {
 
   @override
   Widget build(BuildContext context) {
+    final clients = AppDataScope.of(context).clients;
     return SheetForm(
       onSave: _save,
       fields: [
@@ -68,6 +77,21 @@ class _TaskFormState extends State<TaskForm> {
           label: 'Title',
           controller: _title,
           validator: requiredField('Title'),
+        ),
+        LoadView(
+          queries: [clients],
+          builder: (context) => AppDropdownField<String?>(
+            label: 'Client',
+            value: _clientId,
+            options: [
+              (null, 'No client'),
+              // Inactive clients take no new work, but a task keeps its own
+              for (final client in clients.data!)
+                if (client.isActive || client.id == _clientId)
+                  (client.id, client.company),
+            ],
+            onChanged: (clientId) => setState(() => _clientId = clientId),
+          ),
         ),
         DateField(
           label: 'Date',

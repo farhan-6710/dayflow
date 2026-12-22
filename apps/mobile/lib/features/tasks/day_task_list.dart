@@ -18,6 +18,7 @@ class DayTaskList extends StatelessWidget {
     required this.day,
     required this.tasks,
     required this.onSearch,
+    this.clientId,
   });
 
   final DateTime day;
@@ -25,6 +26,9 @@ class DayTaskList extends StatelessWidget {
 
   /// Null hides the search field.
   final ValueChanged<String>? onSearch;
+
+  /// The client the calendar is filtered by, for a new task.
+  final String? clientId;
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +43,7 @@ class DayTaskList extends StatelessWidget {
         onPressed: () => showFormSheet(
           context,
           title: 'New task',
-          form: TaskForm(day: day),
+          form: TaskForm(day: day, clientId: clientId),
         ),
       ),
       children: [

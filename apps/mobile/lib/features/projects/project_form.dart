@@ -2,9 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dayflow/constants/project_colors.dart';
 import 'package:dayflow/data/app_data.dart';
-import 'package:dayflow/data/query.dart';
 import 'package:dayflow/models/project.dart';
-import 'package:dayflow/services/client_service.dart';
 import 'package:dayflow/services/project_service.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
@@ -24,20 +22,12 @@ class ProjectForm extends StatefulWidget {
 }
 
 class _ProjectFormState extends State<ProjectForm> {
-  final _clients = Query(getClients);
   late final _name = TextEditingController(text: widget.project?.name);
   late String? _clientId = widget.project?.clientId;
   late bool _isActive = widget.project?.isActive ?? true;
 
   @override
-  void initState() {
-    super.initState();
-    _clients.load();
-  }
-
-  @override
   void dispose() {
-    _clients.dispose();
     _name.dispose();
     super.dispose();
   }
@@ -74,6 +64,7 @@ class _ProjectFormState extends State<ProjectForm> {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final clients = AppDataScope.of(context).clients;
     return SheetForm(
       onSave: _save,
       fields: [
@@ -83,14 +74,14 @@ class _ProjectFormState extends State<ProjectForm> {
           validator: requiredField('Project name'),
         ),
         LoadView(
-          queries: [_clients],
+          queries: [clients],
           builder: (context) => AppDropdownField<String?>(
             label: 'Project for',
             value: _clientId,
             options: [
               (null, 'Myself'),
               // Inactive clients take no new work, but a project keeps its own
-              for (final client in _clients.data!)
+              for (final client in clients.data!)
                 if (client.isActive || client.id == _clientId)
                   (client.id, client.company),
             ],

@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
 
 import DeleteTaskDialog from "@/components/tasks/DeleteTaskDialog";
+import TaskClientFilter from "@/components/tasks/TaskClientFilter";
 import TaskDetailsSheet from "@/components/tasks/TaskDetailsSheet";
 import TaskFormDialog from "@/components/tasks/TaskFormDialog";
 import TasksCalendar from "@/components/tasks/TasksCalendar";
@@ -20,7 +21,8 @@ export default function TasksCalendarPage() {
   // The selected day and the month, week or day on screen
   const calendar = useCalendarNavigation();
 
-  // The open dialogs, null when closed
+  // The client shown ("" for all), and the open dialogs (null when closed)
+  const [clientId, setClientId] = useState("");
   const [adding, setAdding] = useState(null);
   const [editing, setEditing] = useState(null);
   const [viewing, setViewing] = useState(null);
@@ -33,7 +35,7 @@ export default function TasksCalendarPage() {
   });
 
   const selectedKey = serializeDateValue(calendar.selectedDate);
-  const tasksByDate = groupTasksByDate(tasks.data ?? []);
+  const tasksByDate = groupTasksByDate((tasks.data ?? []).filter((task) => !clientId || task.client_id === clientId));
 
   // Add a task on a timeline hour, which also selects that day
   const addAt = (date, time) => {
@@ -66,7 +68,11 @@ export default function TasksCalendarPage() {
   // Render the tasks calendar page
   return (
     <>
-      <PageHeader heading="Tasks Calendar" description="View and manage your tasks by month, week or day." />
+      <PageHeader
+        heading="Tasks Calendar"
+        description="View and manage your tasks by month, week or day."
+        actions={<TaskClientFilter value={clientId} onChange={setClientId} />}
+      />
       {tasks.isError && (
         <div className="mb-4">
           <ErrorBanner message="Couldn't load your tasks." onRetry={() => tasks.refetch()} />
@@ -100,6 +106,7 @@ export default function TasksCalendarPage() {
             task={editing}
             defaultDate={adding?.date ?? ""}
             defaultTime={adding?.time}
+            defaultClientId={clientId}
             onClose={closeForm}
             onDelete={askToDelete}
           />

@@ -66,8 +66,10 @@ The phone schedules its own alerts (`flutter_local_notifications`), so they work
 
 - Every load of the reminders schedules them again: on sign-in, when the app opens, every minute while it is open, and after each change. Signing out cancels them.
 - A reminder repeats on weekdays, or rings once on its date (`remind_on`). One that has rung stays in the list as "Passed", so it can get a new date or be deleted.
-- A reminder changed on web reaches a closed phone only when the app opens next. A push message (Firebase) would solve that.
-- `USE_EXACT_ALARM` makes alerts fire on the minute on Android 13+. Google Play allows it only for apps about alarms or calendars, so the store page must say so.
+- A reminder changed on another phone reaches a closed phone only when the app opens next. A push message (Firebase) would solve that.
+- Alerts are set as alarm clocks (`AndroidScheduleMode.alarmClock`, Android's `setAlarmClock`), as alarm apps do. Doze and phone makers' battery savers hold back ordinary exact alerts for minutes, but not these. The status bar shows an alarm icon while one waits.
+- `USE_EXACT_ALARM` allows them on Android 13+ at install. Google Play allows it only for apps about alarms or calendars, so the store page must say so. Without the permission (Android 12 turned off), alerts are inexact and can come late.
+- An alert can still be lost only if the user restricts the app's battery use or force stops it (App info). The app cannot change that setting for the user.
 - A new alert sound needs a new channel id, because Android keeps the old one.
 - iOS keeps at most 64 alerts.
 
@@ -75,5 +77,6 @@ The phone schedules its own alerts (`flutter_local_notifications`), so they work
 - Material comes from the `material_ui` package. `flutter/material.dart` is deprecated.
 - `flutter_markdown_plus` cannot see our theme, so `note_markdown_style.dart` sets every style.
 - `PUT` replaces the whole row, so models also carry values the app does not show, such as a task's priority. A status change uses `PATCH`.
+- A task can be for a client (`client_id`), chosen in `TaskForm`. The mobile app has no client pages, so the filter on Tasks (`TaskClientFilter`) shows one client's tasks. The clients are in `AppData`, for the task and project forms.
 - `compileSdk` stays at 37: the notifications package needs it. `timezone` loads `latest_all.dart`, because phones report old names such as `Asia/Calcutta`.
 - Tests load the real fonts, and use `.hitTestable()` because hidden tabs stay mounted.

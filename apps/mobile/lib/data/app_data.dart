@@ -7,6 +7,7 @@ import 'package:dayflow/models/profile.dart';
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/services/chat_service.dart';
+import 'package:dayflow/services/client_service.dart';
 import 'package:dayflow/services/portal_service.dart';
 import 'package:dayflow/services/profile_service.dart';
 import 'package:dayflow/services/project_service.dart';
@@ -32,6 +33,7 @@ class AppData {
   final tasks = Query(getTasks);
   final todos = Query(getTodos);
   final projects = Query(getProjects);
+  final clients = Query(getClients);
 
   /// Whether this user is someone's client, so the client portal opens.
   final isClient = Query(linkPortalUser);
@@ -44,7 +46,7 @@ class AppData {
 
   late final List<Query<Object?>> _queries = [
     ...[profile, pageTransitions, tasks, todos],
-    ...[projects, reminders, isClient],
+    ...[projects, clients, reminders, isClient],
   ];
 
   Timer? _reminderTimer;

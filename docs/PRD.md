@@ -7,7 +7,7 @@
 - **Client** (`/client-portal`): follows shared projects, adds tasks and meetings, chats and joins video calls.
 
 ## Workspace
-- Dashboard with numbers, todo list and time tracker. Tasks calendar by month, week and day
+- Dashboard with numbers, todo list and time tracker. Tasks calendar by month, week and day. A task can be for a client: the calendar filters by client, and the client's page lists their tasks (web)
 - Projects with notes and links. Clients with private notes
 - Client activities: tasks, video meetings with screen sharing, and a live chat for each project
 - Notifications, analytics, account, settings and the Flowy assistant. Reminders are only in the mobile app, where the phone rings them

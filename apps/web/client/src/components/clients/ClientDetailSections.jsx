@@ -2,10 +2,11 @@ import ClientActivitiesBlock from "@/components/client-activities/ClientActiviti
 import ClientChat from "@/components/clients/ClientChat";
 import ClientProjectsSection from "@/components/clients/ClientProjectsSection";
 import ClientSummary from "@/components/clients/ClientSummary";
+import ClientTasksSection from "@/components/clients/ClientTasksSection";
 import TabReveal from "@/components/shared/TabReveal";
 import { cn } from "@/lib/utils";
 
-// Projects, activities and private notes, with the client's details beside them.
+// Projects, tasks, activities and private notes, with the client's details beside them.
 // Other tabs only hide the sections, so a draft is never lost.
 export default function ClientDetailSections({ client, tab, projects, messages, activities }) {
   const isOverview = tab === "overview";
@@ -15,6 +16,9 @@ export default function ClientDetailSections({ client, tab, projects, messages, 
       <div className="grid min-w-0 grid-cols-1 gap-4">
         <div className={cn("min-w-0", !isOverview && tab !== "projects" && "hidden")}>
           <ClientProjectsSection client={client} projects={projects} />
+        </div>
+        <div className={cn("min-w-0", !isOverview && tab !== "tasks" && "hidden")}>
+          <ClientTasksSection client={client} />
         </div>
         <div className={cn("min-w-0", !isOverview && tab !== "activities" && "hidden")}>
           <ClientActivitiesBlock

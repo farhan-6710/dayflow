@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Activity, Folder, LayoutGrid, NotebookPen } from "lucide-react";
+import { Activity, CalendarClock, Folder, LayoutGrid, NotebookPen } from "lucide-react";
 import { useParams } from "react-router";
 
 import ActivitySummaryStats from "@/components/client-activities/ActivitySummaryStats";
@@ -20,11 +20,12 @@ import { fetchProjectsByClientId } from "@/services/projects/projectsService";
 const TABS = [
   { value: "overview", label: "Overview", icon: LayoutGrid },
   { value: "projects", label: "Projects", icon: Folder },
+  { value: "tasks", label: "Tasks", icon: CalendarClock },
   { value: "activities", label: "Activities", icon: Activity },
   { value: "conversation", label: "Private notes", icon: NotebookPen },
 ];
 
-// One client: projects, activities and private notes
+// One client: projects, tasks, activities and private notes
 export default function ClientDetailPage() {
   const { user } = useAuth();
   const userId = user?.id ?? "";

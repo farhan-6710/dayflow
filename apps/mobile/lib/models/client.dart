@@ -1,4 +1,4 @@
-/// A client a project can be for.
+/// A client a project or a task can be for.
 class Client {
   const Client({
     required this.id,

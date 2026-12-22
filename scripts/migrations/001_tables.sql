@@ -92,9 +92,11 @@ create table public.df_note_links (
 
 -- 3. The freelancer's own work
 
+-- client_id: the client a task is for, or null. Deleting the client keeps the task.
 create table public.df_tasks (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.df_profiles (id) on delete cascade,
+  client_id uuid references public.df_clients (id) on delete set null,
   title text not null,
   description text,
   status text not null default 'todo' check (status in ('todo', 'in_progress', 'done', 'missed')),

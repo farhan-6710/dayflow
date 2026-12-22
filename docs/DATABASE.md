@@ -15,7 +15,7 @@ df_profiles            one row per user, with their settings
 │   ├── df_activity_tasks      tasks with the client
 │   ├── df_activity_meetings   video meetings
 │   └── df_activity_messages   the chat
-├── df_tasks           the tasks calendar
+├── df_tasks           the tasks calendar, each for a client or none
 ├── df_todos           the dashboard list
 ├── df_reminders
 └── df_notifications
@@ -25,6 +25,7 @@ df_profiles            one row per user, with their settings
 |--------|---------|
 | `user_id`, `owner_user_id` | The freelancer the row belongs to |
 | `project_for` | The client's id. Empty means a personal project |
+| `client_id` (tasks) | The client a task is for. Empty means no client. Deleting the client keeps the task |
 | `raised_by` | Who added an activity: `workspace` or `client` |
 | `portal_enabled` | The "Portal access" switch of a client |
 | `auth_user_id` | The client's own login, set on their first visit |
