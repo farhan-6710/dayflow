@@ -27,6 +27,7 @@ For every change, in every app. When two options work, take the simpler one.
 - Server data lives only in TanStack Query. Use `useState` for the rest. No copies of the same state.
 - Write a custom hook only for a browser API, an animation, or logic that several screens use.
 - Names: `PascalCase.jsx` components, `useThing.js` hooks, `thingsService.js` services, `kebab-case` folders.
+- Logic with edge cases (dates, counts, links, order) gets a small Vitest test in `test/`, named after what it covers. The test name says the rule in plain words.
 - Colours only from the theme. Every page works on phone and desktop, in light and dark.
 
 ## Loading, error and empty: the same everywhere

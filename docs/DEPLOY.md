@@ -52,7 +52,7 @@ Vite puts them in during the build, so deploy again after changing one.
 
 ## Desktop app
 
-Set the new version in `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`. Then, from `apps/web/client`, on the system you build for:
+First set the new version in `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and `src-tauri/Cargo.lock` (the package `app`). Then, from `apps/web/client`, on the system you build for:
 
 ```bash
 VITE_API_URL=https://dayflow-api-eo4x.onrender.com bun run tauri:build

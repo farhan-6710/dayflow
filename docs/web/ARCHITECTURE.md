@@ -16,6 +16,7 @@ apps/web/client/src/
   services/     the API calls, one function per endpoint
   constants/    API.js (addresses), query keys, options and texts
   hooks/ utils/ providers/ lib/
+apps/web/client/test/        Vitest tests of the logic with edge cases
 apps/web/client/src-tauri/   the desktop app
 apps/web/server/
   index.js          starts the server, lists the routes, turns errors into messages

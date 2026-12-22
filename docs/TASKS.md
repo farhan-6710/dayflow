@@ -7,7 +7,7 @@ The server and the web app are live. How to do the rest: [Deploy](./DEPLOY.md).
 
 - [ ] Vercel: remove the old `VITE_SUPABASE_…` values, if they are still there
 - [ ] UptimeRobot: ping the server
-- [ ] Build a new desktop release
+- [ ] Windows: build the `.exe` and add it to the latest release
 - [ ] Drop `df_activity_calls` from the live database. Nothing reads it any more
 - [ ] Supabase → Auth → Passwords: turn on leaked-password protection
 

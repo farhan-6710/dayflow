@@ -11,7 +11,7 @@ export function requestedPath(locationState, fallback) {
   return from?.pathname ? `${from.pathname}${from.search ?? ""}` : fallback;
 }
 
-/** Same-origin paths only, so a crafted `next` can't redirect off the site. */
+/** Paths of this site only, so a crafted `next` can't redirect to another one. Browsers read "/\" as "//". */
 export function safeNextPath(next, fallback) {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : fallback;
+  return /^\/(?![/\\])/.test(next ?? "") ? next : fallback;
 }

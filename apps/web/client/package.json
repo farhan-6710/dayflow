@@ -8,6 +8,7 @@
     "theme:generate": "node scripts/generate-theme.mjs && node scripts/generate-theme-dart.mjs",
     "build": "node scripts/generate-theme.mjs --check && bun scripts/generate-brand-dart.mjs --check && vite build",
     "lint": "eslint .",
+    "test": "vitest run",
     "preview": "vite preview",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",
@@ -63,6 +64,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17.14.0",
-    "vite": "^8.3.5"
+    "vite": "^8.3.5",
+    "vitest": "^5.1.2"
   }
 }
