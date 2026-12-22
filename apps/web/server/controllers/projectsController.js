@@ -1,6 +1,6 @@
-import { pool } from "../db";
-import { isFilled } from "../isFilled";
-import { isLastProjectOfClient, isOwnClient } from "../clientProjects";
+import { pool } from "../lib/db";
+import { isFilled } from "../lib/isFilled";
+import { isLastProjectOfClient, isOwnClient } from "../lib/clientProjects";
 
 const LAST_PROJECT = "Every client needs at least one project. Add another project for this client first.";
 

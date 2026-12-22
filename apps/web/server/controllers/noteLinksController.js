@@ -1,5 +1,5 @@
-import { pool } from "../db";
-import { isFilled } from "../isFilled";
+import { pool } from "../lib/db";
+import { isFilled } from "../lib/isFilled";
 
 const COLUMNS = "id, note_id, user_id, url, label, created_at";
 

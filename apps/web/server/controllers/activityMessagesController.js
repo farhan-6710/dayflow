@@ -1,7 +1,7 @@
-import { pool } from "../db";
-import { isFilled } from "../isFilled";
-import { canAddActivity, findProjectPeople, OWN_PROJECTS, SHARED_PROJECTS } from "../projectAccess";
-import { io } from "../socket";
+import { pool } from "../lib/db";
+import { isFilled } from "../lib/isFilled";
+import { canAddActivity, findProjectPeople, OWN_PROJECTS, SHARED_PROJECTS } from "../lib/projectAccess";
+import { io } from "../lib/socket";
 
 const MAX_LENGTH = 4000;
 const REACTIONS = ["👍", "❤️", "😂", "🎉", "👀", "🙏"];

@@ -1,5 +1,5 @@
-import { pool } from "../db";
-import { isFilled } from "../isFilled";
+import { pool } from "../lib/db";
+import { isFilled } from "../lib/isFilled";
 
 const COLUMNS =
   "id, user_id, title, description, reminder_time, days_of_week, remind_on, is_disabled, disabled_until, created_at";

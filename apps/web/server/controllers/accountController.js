@@ -1,5 +1,5 @@
-import { isFilled } from "../isFilled";
-import { callAuth, createCodeSecret, toUser } from "../supabaseAuth";
+import { isFilled } from "../lib/isFilled";
+import { callAuth, createCodeSecret, toUser } from "../lib/supabaseAuth";
 
 // Email a link to choose a new password
 export async function requestPasswordReset(req, res) {

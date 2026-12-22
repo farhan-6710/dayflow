@@ -1,8 +1,8 @@
 import cors from "cors";
 import express from "express";
 
-import { assistantLimit, loginLimit } from "./rateLimits";
-import { requireUser } from "./requireUser";
+import { assistantLimit, loginLimit } from "./lib/rateLimits";
+import { requireUser } from "./lib/requireUser";
 import activities from "./routes/activities";
 import activityMeetings from "./routes/activityMeetings";
 import activityMessages from "./routes/activityMessages";
@@ -22,7 +22,7 @@ import projects from "./routes/projects";
 import reminders from "./routes/reminders";
 import tasks from "./routes/tasks";
 import todos from "./routes/todos";
-import { io } from "./socket";
+import { io } from "./lib/socket";
 
 const app = express();
 const PORT = process.env.PORT || 4000;

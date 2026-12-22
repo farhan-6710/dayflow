@@ -1,5 +1,5 @@
-import { pool } from "../db";
-import { callSupabase } from "../supabase";
+import { pool } from "../lib/db";
+import { callSupabase } from "../lib/supabase";
 
 const COLUMNS = "id, display_name, avatar_url";
 const SETTINGS = "page_transitions, in_app_reminders, email_updates, desktop_alerts, weekly_digest";

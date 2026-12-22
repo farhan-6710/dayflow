@@ -1,6 +1,6 @@
-import { pool } from "../db";
-import { isFilled } from "../isFilled";
-import { canAddActivity, CAN_CHANGE_ACTIVITY } from "../projectAccess";
+import { pool } from "../lib/db";
+import { isFilled } from "../lib/isFilled";
+import { canAddActivity, CAN_CHANGE_ACTIVITY } from "../lib/projectAccess";
 
 // Create a task on a project
 export async function createActivityTask(req, res) {

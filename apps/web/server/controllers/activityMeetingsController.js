@@ -1,7 +1,7 @@
-import { pool } from "../db";
-import { createMeetLink } from "../googleMeet";
-import { isFilled } from "../isFilled";
-import { canAddActivity, CAN_CHANGE_ACTIVITY } from "../projectAccess";
+import { pool } from "../lib/db";
+import { createMeetLink } from "../lib/googleMeet";
+import { isFilled } from "../lib/isFilled";
+import { canAddActivity, CAN_CHANGE_ACTIVITY } from "../lib/projectAccess";
 
 // Online meetings get a Google Meet link. Answers the link, or the error to send when it failed
 async function meetLinkFor(meeting) {

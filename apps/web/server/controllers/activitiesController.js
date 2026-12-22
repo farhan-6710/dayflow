@@ -1,5 +1,5 @@
-import { pool } from "../db";
-import { OWN_PROJECTS, SHARED_PROJECTS } from "../projectAccess";
+import { pool } from "../lib/db";
+import { OWN_PROJECTS, SHARED_PROJECTS } from "../lib/projectAccess";
 
 // Get the tasks and meetings that match, each with its project's name and client.
 // `where` is always SQL written in our code, never text from the request

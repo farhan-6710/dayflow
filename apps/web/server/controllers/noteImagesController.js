@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import { callSupabase, SUPABASE_URL } from "../supabase";
+import { callSupabase, SUPABASE_URL } from "../lib/supabase";
 
 // The public Storage bucket from migration 006
 const BUCKET = "note-images";

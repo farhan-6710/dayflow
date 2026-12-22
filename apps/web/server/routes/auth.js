@@ -10,7 +10,7 @@ import {
   signup,
   startGoogleLogin,
 } from "../controllers/authController";
-import { requireUser } from "../requireUser";
+import { requireUser } from "../lib/requireUser";
 
 const router = Router();
 

@@ -1,5 +1,5 @@
-import { pool } from "../db";
-import { isFilled } from "../isFilled";
+import { pool } from "../lib/db";
+import { isFilled } from "../lib/isFilled";
 
 const COLUMNS = "id, client_id, body, created_at, updated_at";
 const OWN_CLIENTS = "SELECT id FROM df_clients WHERE owner_user_id = $1";

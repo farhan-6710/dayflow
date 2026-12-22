@@ -7,7 +7,7 @@ import {
   reactToActivityMessage,
   updateActivityMessage,
 } from "../controllers/activityMessagesController";
-import { messageLimit } from "../rateLimits";
+import { messageLimit } from "../lib/rateLimits";
 
 // Addresses for the chat of a project, under /activities/messages
 const router = Router();

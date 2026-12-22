@@ -1,5 +1,5 @@
-import { pool } from "../db";
-import { isFilled } from "../isFilled";
+import { pool } from "../lib/db";
+import { isFilled } from "../lib/isFilled";
 
 const COLUMNS = `id, owner_user_id, company_name, client_name, mobile_number, email, secondary_contact_name,
   secondary_contact_number, website_url, color_hex, is_active, portal_enabled, auth_user_id, created_at, updated_at`;

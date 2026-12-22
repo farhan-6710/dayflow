@@ -21,12 +21,15 @@ apps/web/server/
   index.js          starts the server, lists the routes, turns errors into messages
   routes/           addresses, one file per area
   controllers/      what each address does, with its SQL
-  requireUser.js    lets only signed-in users through
-  projectAccess.js  who may reach a project: its freelancer or its client
-  supabase.js       the only file that calls Supabase (supabaseAuth.js for logins)
-  socket.js         live chat messages
-  clientProjects.js a client's projects: whose client it is, and keeping its last project
-  googleMeet.js     gets a Google Meet link from our Apps Script (scripts/google-meet/)
+  lib/              what the controllers share:
+    db.js             the Postgres pool
+    requireUser.js    lets only signed-in users through (verifyLogin.js checks the token)
+    projectAccess.js  who may reach a project: its freelancer or its client
+    clientProjects.js a client's projects: whose client it is, and keeping its last project
+    supabase.js       the only file that calls Supabase (supabaseAuth.js for logins)
+    socket.js         live chat messages
+    googleMeet.js     gets a Google Meet link from our Apps Script (scripts/google-meet/)
+    rateLimits.js, isFilled.js
   assistant/        what the assistant is told, and the call to Gemini
 brand_manifest.js, shared/brand/theme.json   brand texts and design tokens
 ```
@@ -37,7 +40,7 @@ Example: the freelancer adds a client.
 
 1. `ClientFormDialog` runs its `useMutation`, which calls `createClient` in `services/clients/clientsService.js`.
 2. `lib/axios.js` adds the login token and sends `POST /clients`.
-3. `requireUser.js` checks the token. `createClient` in `clientsController.js` checks the values and saves the row.
+3. `lib/requireUser.js` checks the token. `createClient` in `clientsController.js` checks the values and saves the row.
 4. If something is wrong, such as the freelancer's own email, the answer is `{ error: "…" }` and the dialog shows it in a toast.
 5. If it worked, the dialog refreshes the clients with `invalidateQueries`, shows a toast and closes.
 
@@ -86,7 +89,7 @@ A task is personal or on a project (`project_id`). The server adds the project's
 
 ## Google Meet
 
-An online meeting gets a Google Meet link when it is created, or when it becomes online. The server asks our Apps Script (`googleMeet.js`, [setup](../DEPLOY.md#google-meet-links)) and saves the link with the meeting only once it has one, so a failed try saves nothing and can be tried again. It can take up to a minute: the meeting forms say "Your meeting link is being prepared…" with a spinner and save only once. Join opens the link in a new tab.
+An online meeting gets a Google Meet link when it is created, or when it becomes online. The server asks our Apps Script (`lib/googleMeet.js`, [setup](../DEPLOY.md#google-meet-links)) and saves the link with the meeting only once it has one, so a failed try saves nothing and can be tried again. It can take up to a minute: the meeting forms say "Your meeting link is being prepared…" with a spinner and save only once. Join opens the link in a new tab.
 
 ## Assistant
 

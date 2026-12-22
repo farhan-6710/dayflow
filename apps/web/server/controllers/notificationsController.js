@@ -1,4 +1,4 @@
-import { pool } from "../db";
+import { pool } from "../lib/db";
 
 const COLUMNS = "id, user_id, notification_type, title, message, status, related_id, created_at";
 

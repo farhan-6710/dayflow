@@ -1,6 +1,6 @@
-import { isFilled } from "../isFilled";
-import { callSupabase, SUPABASE_URL } from "../supabase";
-import { callAuth, createCodeSecret, toSession, toUser } from "../supabaseAuth";
+import { isFilled } from "../lib/isFilled";
+import { callSupabase, SUPABASE_URL } from "../lib/supabase";
+import { callAuth, createCodeSecret, toSession, toUser } from "../lib/supabaseAuth";
 
 // Sign in with email and password
 export async function login(req, res) {

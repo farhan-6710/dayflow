@@ -1,4 +1,4 @@
-import { pool } from "../db";
+import { pool } from "../lib/db";
 import { countsForMonth, MAX_TASKS_PER_DAY, MIN_TASKS_PER_DAY, shuffle, statusesForCount } from "./seed-tasks/dailyCounts";
 import { formatDate, resolveTargetMonth, timestampFromDue } from "./seed-tasks/monthDates";
 import { TASK_POOL, TASK_TIMES } from "./seed-tasks/taskPool";

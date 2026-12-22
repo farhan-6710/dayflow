@@ -1,5 +1,5 @@
-import { pool } from "../db";
-import { SHARED_PROJECTS } from "../projectAccess";
+import { pool } from "../lib/db";
+import { SHARED_PROJECTS } from "../lib/projectAccess";
 import { findActivities } from "./activitiesController";
 
 // Connect the user to every client that has their confirmed email and portal access on.

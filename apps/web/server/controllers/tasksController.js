@@ -1,5 +1,5 @@
-import { pool } from "../db";
-import { isFilled } from "../isFilled";
+import { pool } from "../lib/db";
+import { isFilled } from "../lib/isFilled";
 
 // Every task comes with its project's name and the project's client. A personal task has neither
 const SELECT_TASKS = `
