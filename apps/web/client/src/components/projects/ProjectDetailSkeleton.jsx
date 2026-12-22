@@ -1,6 +1,6 @@
 import { FileText } from "lucide-react";
 
-import { NOTES_GRID_CLASS, notesColumns } from "@/constants/projects/directory";
+import { NOTES_GRID_CLASS, notesColumns } from "@/constants/projects/projectsTable";
 import DataTable from "@/components/shared/DataTable";
 import PageHeader from "@/components/shared/PageHeader";
 import PanelHeading from "@/components/shared/PanelHeading";

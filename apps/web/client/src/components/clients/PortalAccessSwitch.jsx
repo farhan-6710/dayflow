@@ -4,7 +4,7 @@ import { AnimatePresence } from "framer-motion";
 
 import ConfirmationModal from "@/components/shared/ConfirmationModal";
 import { Switch } from "@/components/ui/switch";
-import { PORTAL_STATUS_LABELS } from "@/constants/clients/directory";
+import { PORTAL_STATUS_LABELS } from "@/constants/clients/clientsTable";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { givePortalAccess, removePortalAccess } from "@/services/clients/portalAccessService";
 import { getPortalStatus } from "@/utils/clients/getPortalStatus";

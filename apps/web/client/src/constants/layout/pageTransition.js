@@ -26,7 +26,7 @@ export const APP_OPENER_ANIMATION = {
 };
 
 /** Route change shutter: same timings as ShopNow's NavigationWindow. */
-export const ROUTE_TRANSITION_ANIMATION = {
+export const PAGE_TRANSITION_ANIMATION = {
   // Opening sequence
   SHUTTER_OPEN_DELAY_MS: 600,
   CLEANUP_DELAY_MS: 2000,

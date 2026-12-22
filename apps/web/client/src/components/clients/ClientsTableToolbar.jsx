@@ -3,7 +3,7 @@ import { Filter } from "lucide-react";
 import ActiveStatusTabs from "@/components/shared/ActiveStatusTabs";
 import TableSearchInput from "@/components/shared/TableSearchInput";
 import OptionDropdown from "@/components/shared/OptionDropdown";
-import { CLIENT_PORTAL_FILTERS } from "@/constants/clients/directory";
+import { CLIENT_PORTAL_FILTERS } from "@/constants/clients/clientsTable";
 
 // Status tabs, search and portal access above the clients table
 export default function ClientsTableToolbar({

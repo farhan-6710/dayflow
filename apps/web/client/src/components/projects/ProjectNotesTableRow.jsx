@@ -3,7 +3,7 @@ import { FileText, Trash2 } from "lucide-react";
 import DataTableRow from "@/components/shared/DataTableRow";
 import DragHandle from "@/components/shared/DragHandle";
 import RowActionsMenu from "@/components/shared/RowActionsMenu";
-import { NOTES_GRID_CLASS } from "@/constants/projects/directory";
+import { NOTES_GRID_CLASS } from "@/constants/projects/projectsTable";
 import { buildProjectNotePath } from "@/constants/routes/workspaceRoutes";
 import { useSortableRow } from "@/hooks/shared/useSortableRow";
 import { cn } from "@/lib/utils";

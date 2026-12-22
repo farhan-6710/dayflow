@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useLocation, useNavigate } from "react-router";
 
-import { ROUTE_TRANSITION_ANIMATION as ANIM } from "@/constants/layout/pageTransition";
+import { PAGE_TRANSITION_ANIMATION as ANIM } from "@/constants/layout/pageTransition";
 import { useUserSettings } from "@/hooks/settings/useUserSettings";
 import { useUnsavedChangesContext } from "@/providers/unsavedChangesContext";
 

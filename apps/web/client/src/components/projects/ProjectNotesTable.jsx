@@ -11,7 +11,7 @@ import TableSearchInput from "@/components/shared/TableSearchInput";
 import PanelHeading from "@/components/shared/PanelHeading";
 import SortableList from "@/components/shared/SortableList";
 import { noteCategoryLabel } from "@/constants/notes/noteCategories";
-import { NOTES_GRID_CLASS, notesColumns } from "@/constants/projects/directory";
+import { NOTES_GRID_CLASS, notesColumns } from "@/constants/projects/projectsTable";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { reorderNotes } from "@/services/notes/notesService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";

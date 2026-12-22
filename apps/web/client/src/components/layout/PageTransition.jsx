@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { m } from "framer-motion";
 
 import AnimatedLogo from "@/components/layout/AnimatedLogo";
-import { ROUTE_TRANSITION_ANIMATION as ANIM } from "@/constants/layout/pageTransition";
+import { PAGE_TRANSITION_ANIMATION as ANIM } from "@/constants/layout/pageTransition";
 import { usePageTransition } from "@/hooks/layout/usePageTransition";
 import { holdEntrances, releaseEntrances } from "@/lib/entranceMotion";
 

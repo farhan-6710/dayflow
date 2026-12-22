@@ -3,7 +3,7 @@ import { Filter } from "lucide-react";
 import ActiveStatusTabs from "@/components/shared/ActiveStatusTabs";
 import TableSearchInput from "@/components/shared/TableSearchInput";
 import OptionDropdown from "@/components/shared/OptionDropdown";
-import { PROJECT_TYPE_FILTERS } from "@/constants/projects/directory";
+import { PROJECT_TYPE_FILTERS } from "@/constants/projects/projectsTable";
 
 // Status tabs, search and type above the projects table
 export default function ProjectsTableToolbar({
