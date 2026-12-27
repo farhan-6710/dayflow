@@ -3,59 +3,45 @@ import 'package:dayflow/features/reminders/reminder_schedule.dart';
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/utils/date_formatters.dart';
+import 'package:material_ui/material_ui.dart' show DateUtils;
 
-/// A task without a day comes after every other one.
-String _dueOf(Json task) => task['due_date'] as String? ?? '9999';
-
-/// Not completed, with a due date before [day].
-bool _isOverdue(Json task, String day) =>
-    task['status'] != 'done' && _dueOf(task).compareTo(day) < 0;
-
-/// "open" and "overdue" are worked out, as on Home. The others are the saved
-/// status.
-bool _hasStatus(Json task, String? status) => switch (status) {
-  null => true,
-  'open' => task['status'] != 'done',
-  'overdue' => _isOverdue(task, DateFormatters.isoDate(DateTime.now())),
-  _ => task['status'] == status,
-};
-
-/// Tasks by status, due dates and words in the title, by due date.
+/// Tasks by status, due dates and words in the title, by due date. "open" is
+/// everything not done, "overdue" is open and due before today.
 Future<Json> getTasks(Json args) async {
-  final status = textArg(args, 'status');
-  final from = textArg(args, 'from');
-  final to = textArg(args, 'to');
-  final query = textArg(args, 'query');
-  final rows = await api.getList('/tasks');
-  final tasks = rows.where((task) {
-    final due = task['due_date'] as String?;
-    if (!_hasStatus(task, status)) return false;
-    if (from != null && (due ?? '').compareTo(from) < 0) return false;
-    if (to != null && _dueOf(task).compareTo(to) > 0) return false;
-    return matchesQuery('${task['title']}', query);
-  }).toList();
-  tasks.sort((a, b) => _dueOf(a).compareTo(_dueOf(b)));
+  final found = await api.get(
+    '/tasks/search',
+    query: {
+      'status': ?textArg(args, 'status'),
+      'from': ?textArg(args, 'from'),
+      'to': ?textArg(args, 'to'),
+      'query': ?textArg(args, 'query'),
+    },
+  );
+  final tasks = (found['tasks'] as List).cast<Json>();
   return {
-    'tasks': [for (final task in tasks.take(maxResults)) describeTask(task)],
-    'total': tasks.length,
+    'tasks': tasks.map(describeTask).toList(),
+    'total': found['total_tasks'],
   };
 }
 
-/// One day: its tasks, and how many open ones are overdue.
+/// One day: its tasks, and how many open ones are due before it.
 Future<Json> getSchedule(Json args) async {
   final day = DateTime.tryParse(textArg(args, 'date') ?? '') ?? DateTime.now();
   final date = DateFormatters.isoDate(day);
-  final tasks = await api.getList('/tasks');
-  final overdue = tasks.where((task) => _isOverdue(task, date));
+  // Overdue on that day, which can be another day than today
+  final dayBefore = DateUtils.addDaysToDate(day, -1);
+  final late = {'status': 'open', 'to': DateFormatters.isoDate(dayBefore)};
+  // Both at the same time
+  final (tasks, overdue) = await (
+    api.getList('/tasks', query: {'from': date, 'to': date}),
+    api.get('/tasks/search', query: late),
+  ).wait;
   return {
     'date': date,
     'weekday': DateFormatters.weekdayNames[day.weekday - 1],
     'calendar_link': calendarLink(date),
-    'tasks_due': [
-      for (final task in tasks)
-        if (task['due_date'] == date) describeTask(task),
-    ],
-    'overdue_open_tasks': overdue.length,
+    'tasks_due': tasks.map(describeTask).toList(),
+    'overdue_open_tasks': overdue['total_tasks'],
   };
 }
 

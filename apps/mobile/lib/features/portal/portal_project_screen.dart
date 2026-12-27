@@ -33,7 +33,7 @@ class PortalProjectScreen extends StatefulWidget {
 
 class _PortalProjectScreenState extends State<PortalProjectScreen> {
   late final _activities = Query(() => getActivities(widget.projectId));
-  final _tasks = Query(getPortalTasks);
+  late final _tasks = Query(() => getPortalTasks(widget.projectId));
 
   @override
   void initState() {
@@ -98,12 +98,7 @@ class _PortalProjectScreenState extends State<PortalProjectScreen> {
     children: [
       LoadView(
         queries: [_tasks],
-        builder: (context) => ProjectTasks(
-          tasks: [
-            for (final task in _tasks.data!)
-              if (task.projectId == project.id) task,
-          ],
-        ),
+        builder: (context) => ProjectTasks(tasks: _tasks.data!),
       ),
       ActivitiesSection(
         side: ActivitySide.client,

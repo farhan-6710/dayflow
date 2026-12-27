@@ -2,20 +2,29 @@
 // invalidating the short key (such as QUERY_KEYS.PROJECTS) refreshes every list and page that shows it.
 // Keys need no user id: AuthProvider clears everything when another person signs in.
 export const QUERY_KEYS = {
+  DASHBOARD_STATS: (period = {}) => ["dashboard-stats", period],
+  TASK_COMPLETION: ["task-completion"],
+  WEEKLY_INSIGHTS: ["weekly-insights"],
+  ACTIVITY_SNAPSHOT: ["activity-snapshot"],
+  ANALYTICS_STATS: ["analytics-stats"],
+
   TASKS: ["tasks"],
-  TASKS_OF_PORTAL: ["tasks", "portal"],
+  TASKS_OF_CALENDAR: ["tasks", "calendar"],
+  TASKS_OF_CALENDAR_DAYS: (from, to) => ["tasks", "calendar", from, to],
+  TASKS_OF_PROJECT: (projectId) => ["tasks", "project", projectId],
+  TASKS_OF_CLIENT: (clientId) => ["tasks", "client", clientId],
+  TASKS_OF_PORTAL_PROJECT: (projectId) => ["tasks", "portal", projectId],
 
   TODOS: ["todos"],
 
   NOTIFICATIONS: ["notifications"],
-  NOTIFICATIONS_COUNT: ["notifications", "count"],
+  UNREAD_NOTIFICATIONS: ["notifications", "unread"],
 
   PROJECTS: ["projects"],
   PROJECTS_OF_CLIENT: (clientId) => ["projects", "client", clientId],
   PROJECTS_OF_PORTAL: ["projects", "portal"],
   PROJECT: (projectId) => ["projects", "one", projectId],
 
-  NOTES: ["notes"],
   NOTES_OF_PROJECT: (projectId) => ["notes", "project", projectId],
   NOTE: (noteId) => ["notes", "one", noteId],
 
@@ -31,11 +40,10 @@ export const QUERY_KEYS = {
   PORTAL_MENU_LINK: ["portal-menu-link"],
 
   ACTIVITIES: ["activities"],
-  ACTIVITIES_ALL: ["activities", "all"],
+  ACTIVITIES_OF_CALENDAR_DAYS: (from, to) => ["activities", "calendar", from, to],
   ACTIVITIES_OF_PROJECT: (projectId) => ["activities", "project", projectId],
   ACTIVITIES_OF_CLIENT: (clientId) => ["activities", "client", clientId],
   ACTIVITIES_OF_PORTAL: ["activities", "portal"],
-  ACTIVITIES_OPEN_COUNT: ["activities", "open-count"],
 
   ACTIVITY_MESSAGES: (projectId) => ["activity-messages", projectId],
 

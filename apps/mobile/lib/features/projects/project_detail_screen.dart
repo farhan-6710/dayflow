@@ -6,6 +6,7 @@ import 'package:dayflow/models/project.dart';
 import 'package:dayflow/services/activity_service.dart';
 import 'package:dayflow/services/link_service.dart';
 import 'package:dayflow/services/note_service.dart';
+import 'package:dayflow/services/task_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:dayflow/widgets/load_view.dart';
@@ -26,32 +27,37 @@ class ProjectDetailScreen extends StatefulWidget {
 }
 
 class _ProjectDetailScreenState extends State<ProjectDetailScreen> {
+  late final _data = AppDataScope.of(context);
+  late final _tasks = Query(() => getProjectTasks(widget.projectId));
   late final _notes = Query(() => getNotes(widget.projectId));
   late final _links = Query(() => getLinks(widget.projectId));
   late final _activities = Query(() => getActivities(widget.projectId));
+  late final _queries = [_tasks, _notes, _links, _activities];
 
   String _tab = 'Overview';
 
   @override
   void initState() {
     super.initState();
+    _data.taskQueries.add(_tasks);
     _load();
   }
 
   @override
   void dispose() {
-    _notes.dispose();
-    _links.dispose();
-    _activities.dispose();
+    _data.taskQueries.remove(_tasks);
+    for (final query in _queries) {
+      query.dispose();
+    }
     super.dispose();
   }
 
   Future<void> _load() =>
-      Future.wait([_notes.load(), _links.load(), _activities.load()]);
+      Future.wait([for (final query in _queries) query.load()]);
 
   @override
   Widget build(BuildContext context) {
-    final projects = AppDataScope.of(context).projects;
+    final projects = _data.projects;
     return ListenableBuilder(
       listenable: projects,
       builder: (context, _) {
@@ -102,6 +108,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen> {
           child: ProjectTabContent(
             tab: tab,
             project: project,
+            tasks: _tasks,
             notes: _notes,
             links: _links,
             activities: _activities,

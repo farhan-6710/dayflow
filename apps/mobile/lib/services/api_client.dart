@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dayflow/constants/app_urls.dart';
 import 'package:dayflow/data/session_store.dart';
 import 'package:dayflow/services/api_answer.dart';
+import 'package:dayflow/services/local_zone.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
@@ -98,6 +99,8 @@ class ApiClient {
       address.replace(queryParameters: query),
     );
     request.headers['Content-Type'] = 'application/json';
+    // Tells the server when the user's day starts
+    request.headers['Timezone'] = await LocalZone.getName();
     if (token != null) request.headers['Authorization'] = 'Bearer $token';
     if (body != null) request.body = jsonEncode(body);
     try {

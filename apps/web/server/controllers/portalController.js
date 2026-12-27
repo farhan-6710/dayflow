@@ -4,7 +4,7 @@ import { findActivities } from "./activitiesController";
 
 // Connect the user to every client that has their confirmed email and portal access on.
 // Nobody becomes their own client. Answers if this user is someone's client
-export async function linkPortalUser(_req, res) {
+export async function checkPortalAccess(_req, res) {
   await pool.query(
     `UPDATE df_clients c SET auth_user_id = u.id
      FROM auth.users u
@@ -15,7 +15,7 @@ export async function linkPortalUser(_req, res) {
   const { rows } = await pool.query(
     `SELECT EXISTS (
        SELECT 1 FROM df_clients WHERE auth_user_id = $1 AND is_active AND portal_enabled
-     ) AS is_client`,
+     ) AS has_portal_access`,
     [res.locals.userId],
   );
   res.json(rows[0]);
@@ -37,14 +37,15 @@ export async function getPortalActivities(_req, res) {
   res.json(await findActivities(`a.project_id IN (${SHARED_PROJECTS})`, [res.locals.userId]));
 }
 
-// Get the freelancer's tasks on the shared projects. The client only reads them
-export async function getPortalTasks(_req, res) {
+// Get the freelancer's tasks on the shared projects, or on one of them (?project_id=). The client only reads them
+export async function getPortalTasks(req, res) {
   const { rows } = await pool.query(
     `SELECT t.id, t.project_id, t.title, t.description, t.status, t.priority, t.due_date, t.due_time,
        p.name AS project_name
      FROM df_tasks t JOIN df_projects p ON p.id = t.project_id
-     WHERE t.project_id IN (${SHARED_PROJECTS}) ORDER BY t.due_date NULLS LAST, t.sort_order`,
-    [res.locals.userId],
+     WHERE t.project_id IN (${SHARED_PROJECTS}) AND ($2::uuid IS NULL OR t.project_id = $2)
+     ORDER BY t.due_date NULLS LAST, t.sort_order`,
+    [res.locals.userId, req.query.project_id],
   );
   res.json(rows);
 }

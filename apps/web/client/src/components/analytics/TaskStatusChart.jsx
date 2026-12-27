@@ -21,11 +21,12 @@ const tooltipStyle = {
 };
 
 // Pie chart: how many tasks are in each status
-export default function TaskStatusChart({ tasks }) {
-  // Count the tasks per status. A status without tasks is left out
+// tasksByStatus: the number of tasks per status, such as { todo: 3, done: 12 }
+export default function TaskStatusChart({ tasksByStatus }) {
+  // A status without tasks is left out
   const data = TASK_STATUS_OPTIONS.map((status) => ({
     name: status.label,
-    value: tasks.filter((task) => task.status === status.value).length,
+    value: tasksByStatus[status.value],
     color: STATUS_COLORS[status.value],
   })).filter((row) => row.value > 0);
 

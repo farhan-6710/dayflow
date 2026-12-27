@@ -69,7 +69,7 @@ void main() {
   });
 
   testWidgets('a failed check is not "no access"', (tester) async {
-    final server = await openPortal(tester, failing: 'POST /portal/link');
+    final server = await openPortal(tester, failing: 'POST /portal-access');
     expect(find.text("This account isn't linked to a client"), findsNothing);
     server
       ..failing = null

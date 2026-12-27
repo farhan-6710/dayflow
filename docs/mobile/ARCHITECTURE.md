@@ -42,7 +42,7 @@ Example: the user adds a task.
 
 1. `TaskForm` calls `createTask` in `task_service.dart`.
 2. `api.post` adds the login token and sends `POST /tasks`.
-3. If it worked, the form loads `AppData.tasks` again, shows a toast and closes. Every screen that shows tasks rebuilds.
+3. If it worked, the form calls `AppData.loadTasks()`, which loads every task list again, also those of open pages. Then it shows a toast and closes.
 4. If it failed, the form stays open with what was typed and the server's message.
 
 ## How it works
@@ -52,9 +52,10 @@ Example: the user adds a task.
 - The start follows the theme picked in the app, not the phone's: `ThemeStore` tells Android the choice over the `dayflow/theme` channel (`MainActivity.kt`, `setApplicationNightMode`, Android 12+), and Android keeps it for the next start. Older Android shows the phone's theme until the first frame.
 - Known, and not ours to fix: started from the home-screen icon, vivo's launcher grows the icon (in the phone's theme) into the window before the app's start screen shows. So when the app's theme differs from the phone's, that start flashes the icon's colour for about 0.2 s. Started any other way (tested with a direct start), or with System picked, it does not.
 - `portal` (`portal_store.dart`) says which side opens: the workspace or the client portal. It is chosen on the sign-in screen or in the menu, and kept on the phone.
-- `PortalGate` opens the client portal only for someone's client. It asks `POST /portal/link` on sign-in and each time the app comes back. No access shows `NotAClient`, a failed check shows "Try again".
+- `PortalGate` opens the client portal only for someone's client. It asks `POST /portal-access` on sign-in and each time the app comes back. No access shows `NotAClient`, a failed check shows "Try again".
 - `ActivitySide` says who uses the tasks, meetings and chat. A client changes only what they raised.
 - Data of several screens is in `AppData`. It loads on sign-in and when the app comes back to the front. Data of one page, such as a project's notes, is a `Query` in that page.
+- `AppData.homeTasks` holds only the tasks that Home and the menu show, with their counts. A page with its own task list adds its `Query` to `AppData.taskQueries` and removes it when it closes.
 - `api` renews the login token and turns a failure into an error with the server's message. A `401` signs out. No connection never does.
 - The app follows `api.session`. When it ends, the pages on top close and Sign in shows.
 - Google and email links come back through the web page `/auth/desktop-oauth-bridge` to `dayflow://auth/callback`. Forgot password opens the web form.
@@ -62,7 +63,7 @@ Example: the user adds a task.
 
 ## Flowy
 
-The assistant works as on web, through the same `POST /assistant`. The answer arrives as JSON lines (`assistant_service.dart`), and is always read to the end. When Gemini names a tool, the phone runs it with the user's own login (`features/assistant/tools/assistant_tools.dart`) and asks again (`assistant_answer.dart`), at most six rounds. Tool names match `server/assistant/tools.js`.
+The assistant works as on web, through the same `POST /assistant`. The answer arrives as JSON lines (`assistant_service.dart`), and is always read to the end. When Gemini names a tool, the phone runs it with the user's own login (`features/assistant/tools/assistant_tools.dart`) and asks again (`assistant_answer.dart`), at most six rounds. Tool names match `server/assistant/tools.js`. The server searches the tasks and notes, so the phone never loads them all.
 
 - Flowy writes web links. `openAssistantLink` opens the app's own page for them, and pages only the web has in the browser.
 - The chat (`AssistantChat` in `AppData`) lasts until sign-out or New chat. Only the workspace has Flowy (`WorkspaceTabs`).
@@ -94,7 +95,7 @@ Android permissions. Only notifications asks the user:
 - Material comes from the `material_ui` package. `flutter/material.dart` is deprecated.
 - `flutter_markdown_plus` cannot see our theme, so `note_markdown_style.dart` sets every style.
 - `PUT` replaces the whole row, so models also carry values the app does not show, such as a task's priority. A status change uses `PATCH`.
-- My Calendar (`features/my_calendar/`) shows the tasks of `AppData` with the client tasks and meetings of the user's projects (`getAllActivities`, a `Query` of the page). They can be changed in the day's list.
+- My Calendar (`features/my_calendar/`) shows the tasks with the client tasks and meetings of the user's projects. `getCalendarMonth` loads the weeks of one month, and the selected day when that is in another month. They can be changed in the day's list.
 - A task is personal or on a project (`project_id`), chosen in `TaskForm`. A project's Overview lists its tasks (`ProjectTasks`), and the portal shows a shared project's tasks to read. The mobile app has no client pages, so My Calendar's filter (`CalendarClientFilter`) shows one client's work. The clients are in `AppData`, for that filter and the project form.
 - `compileSdk` stays at 37: the notifications package needs it. `timezone` loads `latest_all.dart`, because phones report old names such as `Asia/Calcutta`.
 - Tests load the real fonts, and use `.hitTestable()` because hidden tabs stay mounted.

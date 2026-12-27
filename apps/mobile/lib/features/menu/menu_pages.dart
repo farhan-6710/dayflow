@@ -18,10 +18,14 @@ class MenuPages extends StatelessWidget {
   Widget build(BuildContext context) {
     final data = AppDataScope.of(context);
     return ListenableBuilder(
-      listenable: Listenable.merge([data.tasks, data.projects, data.reminders]),
+      listenable: Listenable.merge([
+        data.homeTasks,
+        data.projects,
+        data.reminders,
+      ]),
       builder: (context, _) {
         final now = DateTime.now();
-        final overdue = overdueTasks(data.tasks.data ?? const [], now).length;
+        final overdue = data.homeTasks.data?.totalOverdue ?? 0;
         return Column(
           spacing: AppSpace.xs,
           children: [
@@ -49,9 +53,12 @@ class MenuPages extends StatelessWidget {
       case AppTab.home:
         return 'Your day at a glance';
       case AppTab.calendar:
-        final tasks = data.tasks.data;
+        final tasks = data.homeTasks.data;
         if (tasks == null) return null;
-        final left = tasksOn(tasks, now).where((t) => t.status.isOpen).length;
+        final left = tasksOn(
+          tasks.today,
+          now,
+        ).where((t) => t.status.isOpen).length;
         return left == 0 ? 'Nothing left today' : '$left left today';
       case AppTab.projects:
         final projects = data.projects.data;

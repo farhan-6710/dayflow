@@ -17,14 +17,14 @@ class UpNext extends StatelessWidget {
   Widget build(BuildContext context) {
     final data = AppDataScope.of(context);
     return ListenableBuilder(
-      listenable: Listenable.merge([data.tasks, data.reminders]),
+      listenable: Listenable.merge([data.homeTasks, data.reminders]),
       builder: (context, _) {
-        final tasks = data.tasks.data;
+        final tasks = data.homeTasks.data;
         final reminders = data.reminders.data;
         if (tasks == null || reminders == null) return const _UpNextEmpty('');
-        final items = comingToday(tasks, reminders, now);
+        final items = comingToday(tasks.today, reminders, now);
         if (items.isNotEmpty) return UpNextStack(items: items, now: now);
-        final isFirst = tasks.isEmpty && reminders.isEmpty;
+        final isFirst = tasks.total == 0 && reminders.isEmpty;
         return _UpNextEmpty(
           isFirst ? 'Your day shows up here' : 'Nothing more today',
         );

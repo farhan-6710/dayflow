@@ -7,17 +7,14 @@ import FadeIn from "@/components/shared/FadeIn";
 import { WORKSPACE_MY_CALENDAR_PATH } from "@/constants/routes/workspaceRoutes";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
-import { getWeeklyInsights } from "@/utils/dashboard/weeklyInsights";
 
 // This week compared with last week
-export default function WeeklyInsightsCard({ isLoading, tasks }) {
-  const insights = getWeeklyInsights(tasks);
-
+export default function WeeklyInsightsCard({ isLoading, insights }) {
   const rows = [
-    { label: "Completed this week", value: insights.completedThisWeek },
-    { label: "Completed last week", value: insights.completedLastWeek },
-    { label: "Due this week", value: insights.dueThisWeek },
-    { label: "Busiest day", value: insights.busiestDay ?? "None yet" },
+    { label: "Completed this week", value: insights?.completed_this_week ?? 0 },
+    { label: "Completed last week", value: insights?.completed_last_week ?? 0 },
+    { label: "Due this week", value: insights?.due_this_week ?? 0 },
+    { label: "Busiest day", value: insights?.busiest_day ?? "None yet" },
   ];
 
   return (

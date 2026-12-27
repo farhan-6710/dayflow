@@ -3,7 +3,7 @@ import axios from "axios";
 import { API_URL } from "@/constants/API";
 
 // Get the unread notifications
-export async function fetchUnreadNotifications() {
+export async function fetchNotifications() {
   const res = await axios({
     url: API_URL.GET_NOTIFICATIONS.url,
     method: API_URL.GET_NOTIFICATIONS.type,
@@ -11,11 +11,11 @@ export async function fetchUnreadNotifications() {
   return res.data;
 }
 
-// Count the unread notifications, for the bell
-export async function fetchUnreadNotificationsCount() {
+// Get how many notifications are unread, for the bell
+export async function fetchUnreadNotifications() {
   const res = await axios({
-    url: API_URL.GET_NOTIFICATIONS_COUNT.url,
-    method: API_URL.GET_NOTIFICATIONS_COUNT.type,
+    url: API_URL.GET_UNREAD_NOTIFICATIONS.url,
+    method: API_URL.GET_UNREAD_NOTIFICATIONS.type,
   });
   return res.data;
 }

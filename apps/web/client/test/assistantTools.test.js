@@ -1,18 +1,10 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-import { fetchTasks } from "@/services/tasks/tasksService";
+import { fetchTasksByDates, searchTasks } from "@/services/tasks/tasksService";
 import { trimHistory } from "@/utils/assistant/assistantSession";
 import { answerToolCalls } from "@/utils/assistant/assistantTools";
 
 vi.mock("@/services/tasks/tasksService");
-
-const tasks = [
-  { title: "Someday", status: "todo", due_date: null },
-  { title: "Late", status: "todo", due_date: "2026-12-20" },
-  { title: "Marked overdue", status: "overdue", due_date: "2026-12-21" },
-  { title: "Finished", status: "done", due_date: "2026-12-20" },
-  { title: "Today", status: "in_progress", due_date: "2026-12-22" },
-];
 
 // What Flowy gets back for one tool call
 async function answerOf(name, args) {
@@ -20,33 +12,31 @@ async function answerOf(name, args) {
   return parts[0].functionResponse.response;
 }
 
-const titlesOf = async (args) => (await answerOf("get_tasks", args)).tasks.map((task) => task.title);
-
 beforeEach(() => {
   vi.useFakeTimers();
   vi.setSystemTime(new Date(2026, 11, 22, 10));
-  vi.mocked(fetchTasks).mockResolvedValue(tasks);
+  vi.mocked(searchTasks).mockResolvedValue({ tasks: [{ title: "Late", status: "todo", due_date: "2026-12-20" }], total_tasks: 12 });
+  vi.mocked(fetchTasksByDates).mockResolvedValue([]);
 });
 afterEach(() => vi.useRealTimers());
 
-test("overdue is every late task that is not done", async () => {
-  expect(await titlesOf({ status: "overdue" })).toEqual(["Late", "Marked overdue"]);
+test("a task search says how many there are in all", async () => {
+  const answer = await answerOf("get_tasks", { status: "overdue" });
+
+  expect(searchTasks).toHaveBeenCalledWith(expect.objectContaining({ status: "overdue" }));
+  expect(answer).toMatchObject({ tasks: [{ title: "Late", link: "/workspace/my-calendar?date=2026-12-20" }], total: 12 });
 });
 
-test("open leaves out only what is done, without a date last", async () => {
-  expect(await titlesOf({ status: "open" })).toEqual(["Late", "Marked overdue", "Today", "Someday"]);
-});
+test("the schedule of another day measures overdue from that day", async () => {
+  const answer = await answerOf("get_schedule", { date: "2026-12-30" });
 
-test("a date range leaves out tasks without a date", async () => {
-  expect(await titlesOf({ from: "2026-12-21", to: "2026-12-22" })).toEqual(["Marked overdue", "Today"]);
-});
-
-test("the schedule counts the same overdue tasks", async () => {
-  expect(await answerOf("get_schedule")).toMatchObject({ date: "2026-12-22", overdue_open_tasks: 2 });
+  expect(fetchTasksByDates).toHaveBeenCalledWith("2026-12-30", "2026-12-30");
+  expect(searchTasks).toHaveBeenCalledWith({ status: "open", to: "2026-12-29" });
+  expect(answer).toMatchObject({ date: "2026-12-30", overdue_open_tasks: 12 });
 });
 
 test("a failure becomes an answer, so the chat goes on", async () => {
-  vi.mocked(fetchTasks).mockRejectedValue(new Error("Server is down."));
+  vi.mocked(searchTasks).mockRejectedValue(new Error("Server is down."));
 
   expect(await answerOf("get_tasks")).toEqual({ error: "Server is down." });
   expect(await answerOf("make_coffee")).toEqual({ error: "Unknown tool make_coffee." });

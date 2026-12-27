@@ -1,9 +1,28 @@
+import 'package:dayflow/models/home_tasks.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/services/api_client.dart';
+import 'package:dayflow/utils/date_formatters.dart';
+import 'package:material_ui/material_ui.dart' show DateUtils;
 
-/// Get all tasks.
-Future<List<Task>> getTasks() async {
-  final rows = await api.getList('/tasks');
+/// Get today's tasks, and the nearest overdue and upcoming ones.
+Future<HomeTasks> getHomeTasks() async {
+  final today = DateUtils.dateOnly(DateTime.now());
+  return HomeTasks.fromJson(today, await api.get('/home-tasks'));
+}
+
+/// Get the tasks due from [from] to [to], both included.
+Future<List<Task>> getTasksBetween(DateTime from, DateTime to) async {
+  final query = {
+    'from': DateFormatters.isoDate(from),
+    'to': DateFormatters.isoDate(to),
+  };
+  final rows = await api.getList('/tasks', query: query);
+  return rows.map(Task.fromJson).toList();
+}
+
+/// Get the tasks of a project.
+Future<List<Task>> getProjectTasks(String projectId) async {
+  final rows = await api.getList('/tasks', query: {'project_id': projectId});
   return rows.map(Task.fromJson).toList();
 }
 

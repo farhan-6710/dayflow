@@ -10,7 +10,7 @@ import { BRAND_NAME } from "@/constants/brand/brandManifest";
 import { CLIENT_PORTAL_AUTH_PATH, CLIENT_PORTAL_DASHBOARD_PATH } from "@/constants/routes/clientPortalRoutes";
 import { WORKSPACE_DASHBOARD_PATH } from "@/constants/routes/workspaceRoutes";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { linkPortalUser } from "@/services/client-portal/clientPortalService";
+import { checkPortalAccess } from "@/services/client-portal/clientPortalService";
 import { showToast } from "@/utils/shared/showToast";
 
 const NO_MATCH =
@@ -26,10 +26,10 @@ export default function NotAClientPage() {
   const retryMutation = useMutation({
     mutationFn: async () => {
       await refreshUser();
-      return linkPortalUser();
+      return checkPortalAccess();
     },
-    onSuccess: ({ is_client }) => {
-      if (is_client) navigate(CLIENT_PORTAL_DASHBOARD_PATH, { replace: true });
+    onSuccess: ({ has_portal_access }) => {
+      if (has_portal_access) navigate(CLIENT_PORTAL_DASHBOARD_PATH, { replace: true });
     },
   });
 
@@ -63,7 +63,7 @@ export default function NotAClientPage() {
       </div>
       <div className="w-full text-left empty:hidden">
         {retryMutation.isError && <ErrorBanner message={CHECK_FAILED} />}
-        {retryMutation.isSuccess && !retryMutation.data.is_client && <ErrorBanner message={NO_MATCH} />}
+        {retryMutation.isSuccess && !retryMutation.data.has_portal_access && <ErrorBanner message={NO_MATCH} />}
       </div>
       <div className="flex flex-wrap items-center justify-center gap-2">
         <Button size="lg" disabled={retryMutation.isPending} onClick={() => retryMutation.mutate()}>

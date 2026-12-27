@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, LoaderCircle } from "lucide-react";
 
 import SlidingTabIndicator from "@/components/shared/SlidingTabIndicator";
 import { Button } from "@/components/ui/button";
@@ -7,7 +7,7 @@ import { CALENDAR_VIEWS } from "@/constants/my-calendar/calendar";
 
 /** Title on its own row on phones, with the arrows and view tabs sharing the row below. */
 // onToday: left out when already showing today.
-export default function CalendarToolbar({ title, view, onViewChange, onPrevious, onNext, onToday }) {
+export default function CalendarToolbar({ title, isLoadingMonth, view, onViewChange, onPrevious, onNext, onToday }) {
   return (
     <div className="grid shrink-0 grid-cols-[1fr_auto] items-center gap-x-2 gap-y-3 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
       <div className="col-start-1 row-start-2 flex items-center gap-1 sm:row-start-1">
@@ -25,6 +25,7 @@ export default function CalendarToolbar({ title, view, onViewChange, onPrevious,
       </div>
       <h2 aria-live="polite" className="col-span-2 truncate text-center text-xl sm:col-span-1 sm:col-start-2 sm:text-2xl">
         {title}
+        {isLoadingMonth && <LoaderCircle aria-label="Loading" className="ml-2 inline size-4 animate-spin text-muted-foreground" />}
       </h2>
       <Tabs
         value={view}

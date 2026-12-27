@@ -1,4 +1,3 @@
-import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/client_activities/activities_section.dart';
 import 'package:dayflow/features/projects/notes_section.dart';
@@ -9,7 +8,9 @@ import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/models/note.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/models/reference_link.dart';
+import 'package:dayflow/models/task.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
+import 'package:dayflow/widgets/load_view.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the open tab of a project shows. The Overview also lists its tasks.
@@ -18,6 +19,7 @@ class ProjectTabContent extends StatelessWidget {
     super.key,
     required this.tab,
     required this.project,
+    required this.tasks,
     required this.notes,
     required this.links,
     required this.activities,
@@ -25,6 +27,7 @@ class ProjectTabContent extends StatelessWidget {
 
   final String tab;
   final Project project;
+  final Query<List<Task>> tasks;
   final Query<List<Note>> notes;
   final Query<List<ReferenceLink>> links;
   final Query<List<ClientActivity>> activities;
@@ -45,15 +48,10 @@ class ProjectTabContent extends StatelessWidget {
       spacing: AppSpace.lg,
       children: [
         ProjectOverview(project: project, activities: activities),
-        ListenableBuilder(
-          listenable: AppDataScope.of(context).tasks,
-          builder: (context, _) => ProjectTasks(
-            projectId: project.id,
-            tasks: [
-              for (final task in AppDataScope.of(context).tasks.data ?? [])
-                if (task.projectId == project.id) task,
-            ],
-          ),
+        LoadView(
+          queries: [tasks],
+          builder: (context) =>
+              ProjectTasks(projectId: project.id, tasks: tasks.data!),
         ),
       ],
     ),

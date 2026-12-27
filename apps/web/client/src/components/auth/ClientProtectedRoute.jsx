@@ -7,7 +7,7 @@ import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { CLIENT_PORTAL_AUTH_PATH, CLIENT_PORTAL_NOT_A_CLIENT_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { linkPortalUser } from "@/services/client-portal/clientPortalService";
+import { checkPortalAccess } from "@/services/client-portal/clientPortalService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 
 // Client portal pages: only for a signed-in user who is linked to a client
@@ -18,7 +18,7 @@ export default function ClientProtectedRoute() {
   // Ask the portal API if this user is someone's client. The first time, it also connects them
   const portalAccess = useQuery({
     queryKey: QUERY_KEYS.PORTAL_ACCESS,
-    queryFn: linkPortalUser,
+    queryFn: checkPortalAccess,
     enabled: Boolean(user) && !loading && !isPasswordRecovery,
     meta: { keepOnNavigate: true },
     gcTime: 0, // check again each time the portal opens
@@ -51,7 +51,7 @@ export default function ClientProtectedRoute() {
     );
   }
 
-  if (!portalAccess.data.is_client) {
+  if (!portalAccess.data.has_portal_access) {
     return <Navigate to={CLIENT_PORTAL_NOT_A_CLIENT_PATH} replace />;
   }
 

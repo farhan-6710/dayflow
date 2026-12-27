@@ -20,7 +20,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { linkPortalUser } from "@/services/client-portal/clientPortalService";
+import { checkPortalAccess } from "@/services/client-portal/clientPortalService";
 
 // The account menu behind the picture in the header
 export default function HeaderAccountMenu({
@@ -37,7 +37,7 @@ export default function HeaderAccountMenu({
   // In the workspace, ask the portal API if this user is also someone's client
   const portalAccess = useQuery({
     queryKey: QUERY_KEYS.PORTAL_MENU_LINK,
-    queryFn: linkPortalUser,
+    queryFn: checkPortalAccess,
     enabled: Boolean(user) && !isInClientPortal,
     meta: { keepOnNavigate: true },
   });
@@ -72,7 +72,7 @@ export default function HeaderAccountMenu({
               Settings
             </Link>
           </DropdownMenuItem>
-          {(isInClientPortal || portalAccess.data?.is_client) && (
+          {(isInClientPortal || portalAccess.data?.has_portal_access) && (
             <DropdownMenuItem asChild>
               <Link to={isInClientPortal ? WORKSPACE_DASHBOARD_PATH : CLIENT_PORTAL_DASHBOARD_PATH}>
                 <ArrowLeftRight aria-hidden="true" />

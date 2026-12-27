@@ -7,19 +7,13 @@ import { cn } from "@/lib/utils";
 
 const ROW_HEIGHT = 36;
 
-// Bar chart: how many notes each project has
-export default function NotesByProjectChart({ projects, notes }) {
-  // Count the notes per project, most notes first
-  const projectRows = projects
-    .map((project) => ({
-      name: project.name,
-      count: notes.filter((note) => note.project_id === project.id).length,
-    }))
-    .sort((a, b) => b.count - a.count);
-
-  // Notes without a project come last. A row without notes is left out
-  const noProjectRow = { name: "No project", count: notes.filter((note) => !note.project_id).length };
-  const data = [...projectRows, noProjectRow].filter((row) => row.count > 0);
+// Bar chart: how many notes each project has, most notes first
+// notesPerProject: such as { project_name: "Fitness", total_notes: 4 }. The notes without a project have no name
+export default function NotesByProjectChart({ notesPerProject }) {
+  const data = notesPerProject.map((project) => ({
+    name: project.project_name ?? "No project",
+    count: project.total_notes,
+  }));
 
   return (
     <FadeIn as="section" className={cn(panelClassName, "min-w-0 p-5")}>

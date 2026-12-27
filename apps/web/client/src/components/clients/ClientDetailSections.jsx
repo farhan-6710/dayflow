@@ -6,7 +6,7 @@ import TabFadeIn from "@/components/shared/TabFadeIn";
 import TasksSection from "@/components/tasks/TasksSection";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
-import { fetchTasks } from "@/services/tasks/tasksService";
+import { fetchTasksByClientId } from "@/services/tasks/tasksService";
 
 // Projects, tasks, activities and private notes, with the client's details beside them.
 // Other tabs only hide the sections, so a draft is never lost.
@@ -21,9 +21,8 @@ export default function ClientDetailSections({ client, tab, projects, messages, 
         </div>
         <div className={cn("min-w-0", !isOverview && tab !== "tasks" && "hidden")}>
           <TasksSection
-            queryKey={QUERY_KEYS.TASKS}
-            queryFn={fetchTasks}
-            match={(task) => task.client_id === client.id}
+            queryKey={QUERY_KEYS.TASKS_OF_CLIENT(client.id)}
+            queryFn={() => fetchTasksByClientId(client.id)}
             defaultProjectId={projects[0]?.id ?? ""}
           />
         </div>

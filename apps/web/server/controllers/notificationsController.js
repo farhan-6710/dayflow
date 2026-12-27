@@ -11,10 +11,10 @@ export async function getNotifications(_req, res) {
   res.json(rows);
 }
 
-// Count the unread notifications
-export async function getNotificationsCount(_req, res) {
+// Get how many notifications are unread, for the bell
+export async function getUnreadNotifications(_req, res) {
   const { rows } = await pool.query(
-    "SELECT count(*)::int AS count FROM df_notifications WHERE user_id = $1 AND status = 'unread'",
+    "SELECT count(*)::int AS unread_notifications FROM df_notifications WHERE user_id = $1 AND status = 'unread'",
     [res.locals.userId],
   );
   res.json(rows[0]);

@@ -1,49 +1,42 @@
-import { format } from "date-fns";
+import { format, subDays } from "date-fns";
 
 import { WORKSPACE_DASHBOARD_PATH } from "@/constants/routes/workspaceRoutes";
 import { fetchTodos } from "@/services/dashboard/todosService";
-import { fetchTasks } from "@/services/tasks/tasksService";
+import { fetchTasksByDates, searchTasks } from "@/services/tasks/tasksService";
 import {
   calendarLink,
   describeTask,
   MAX_RESULTS,
-  matchesQuery,
   textArg,
 } from "@/utils/assistant/assistantToolHelpers";
 import { parseDateValue, serializeDateValue } from "@/utils/shared/dateValue";
-import { isTaskOpen, isTaskOverdue } from "@/utils/tasks/openTasks";
 
-// "open" and "overdue" are worked out, as on the dashboard. The others are the saved status
-function hasStatus(task, status) {
-  if (!status) return true;
-  if (status === "open") return isTaskOpen(task);
-  if (status === "overdue") return isTaskOverdue(task, serializeDateValue(new Date()));
-  return task.status === status;
-}
-
+// "open" and "overdue" are worked out by the server, as on the dashboard. The others are the saved status
 export const getTasks = async (args) => {
-  const status = textArg(args, "status");
-  const from = textArg(args, "from");
-  const to = textArg(args, "to");
-  const query = textArg(args, "query");
-  const tasks = (await fetchTasks())
-    .filter((task) => hasStatus(task, status))
-    .filter((task) => (!from || (task.due_date ?? "") >= from) && (!to || (task.due_date ?? "9999") <= to))
-    .filter((task) => matchesQuery(task.title, query))
-    .sort((a, b) => (a.due_date ?? "9999").localeCompare(b.due_date ?? "9999"));
-  return { tasks: tasks.slice(0, MAX_RESULTS).map(describeTask), total: tasks.length };
+  const { tasks, total_tasks } = await searchTasks({
+    status: textArg(args, "status"),
+    from: textArg(args, "from"),
+    to: textArg(args, "to"),
+    query: textArg(args, "query"),
+  });
+  return { tasks: tasks.map(describeTask), total: total_tasks };
 };
 
 export const getSchedule = async (args) => {
   const day = parseDateValue(textArg(args, "date")) ?? new Date();
   const date = serializeDateValue(day);
-  const tasks = await fetchTasks();
+  const dayBefore = serializeDateValue(subDays(day, 1));
+  const [tasksDue, overdue] = await Promise.all([
+    fetchTasksByDates(date, date),
+    // Overdue on that day, which can be another day than today
+    searchTasks({ status: "open", to: dayBefore }),
+  ]);
   return {
     date,
     weekday: format(day, "EEEE"),
     calendar_link: calendarLink(date),
-    tasks_due: tasks.filter((task) => task.due_date === date).map(describeTask),
-    overdue_open_tasks: tasks.filter((task) => isTaskOverdue(task, date)).length,
+    tasks_due: tasksDue.map(describeTask),
+    overdue_open_tasks: overdue.total_tasks,
   };
 };
 

@@ -19,15 +19,13 @@ import { cn } from "@/lib/utils";
 import { parseDateValue } from "@/utils/shared/dateValue";
 
 // The tasks of a client or a project. It shows its own loading and error.
-// match: which tasks of the query to show. defaultProjectId: the project of a new task; without it (the portal)
-// the list is read-only
-export default function TasksSection({ queryKey, queryFn, match, defaultProjectId }) {
+// defaultProjectId: the project of a new task. Without it (the portal) the list is read-only
+export default function TasksSection({ queryKey, queryFn, defaultProjectId }) {
   const [creating, setCreating] = useState(false);
   const canEdit = defaultProjectId !== undefined;
 
-  // Fetch the tasks, then keep the matching ones
+  // Fetch the tasks of this client or project
   const tasks = useQuery({ queryKey, queryFn });
-  const shown = (tasks.data ?? []).filter(match);
 
   // The due day and time of a task, such as "18 Dec 2026 · 10:00 AM"
   const dueLabel = (task) => {
@@ -64,7 +62,7 @@ export default function TasksSection({ queryKey, queryFn, match, defaultProjectI
       />
       {tasks.isError && <ErrorBanner message="Couldn't load the tasks." onRetry={() => tasks.refetch()} />}
       {tasks.isPending && <TableSkeleton rows={3} flush cells={["A task title goes here", "Status"]} />}
-      {tasks.isSuccess && shown.length === 0 && (
+      {tasks.data?.length === 0 && (
         <EmptyState
           bare
           className="py-6"
@@ -73,9 +71,9 @@ export default function TasksSection({ queryKey, queryFn, match, defaultProjectI
           description={canEdit ? "Add a task here, or choose this project in a task's form." : "Tasks your freelancer plans appear here."}
         />
       )}
-      {shown.length > 0 && (
+      {tasks.data?.length > 0 && (
         <ul className="mt-2">
-          {shown.map((task) => (
+          {tasks.data.map((task) => (
             <li key={task.id} className="border-b border-border last:border-b-0">
               {canEdit ? (
                 <Link

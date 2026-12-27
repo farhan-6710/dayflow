@@ -2,11 +2,12 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
-// Get all notes
-export async function fetchNotes() {
+// Find notes for Flowy: the newest ones, and how many there are
+export async function searchNotes(query) {
   const res = await axios({
-    url: API_URL.GET_NOTES.url,
-    method: API_URL.GET_NOTES.type,
+    url: API_URL.SEARCH_NOTES.url,
+    method: API_URL.SEARCH_NOTES.type,
+    params: { query },
   });
   return res.data;
 }

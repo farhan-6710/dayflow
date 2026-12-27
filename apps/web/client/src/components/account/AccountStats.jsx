@@ -5,47 +5,28 @@ import ErrorBanner from "@/components/shared/ErrorBanner";
 import LoadingSkeleton from "@/components/shared/LoadingSkeleton";
 import StatCard from "@/components/shared/StatCard";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchProjects } from "@/services/projects/projectsService";
-import { fetchTasks } from "@/services/tasks/tasksService";
-import { isTaskOpen } from "@/utils/tasks/openTasks";
+import { fetchDashboardStats } from "@/services/dashboard/dashboardService";
 
 // Open tasks and projects on the account page
 export default function AccountStats() {
-  // Fetch the tasks using the tasks API
-  const tasks = useQuery({
-    queryKey: QUERY_KEYS.TASKS,
-    queryFn: fetchTasks,
+  // Fetch the numbers using the dashboard API
+  const stats = useQuery({
+    queryKey: QUERY_KEYS.DASHBOARD_STATS(),
+    queryFn: () => fetchDashboardStats(),
   });
 
-  // Fetch the projects using the projects API
-  const projects = useQuery({
-    queryKey: QUERY_KEYS.PROJECTS,
-    queryFn: fetchProjects,
-  });
-
-  // Without data there is nothing to count, so only the error message shows
-  const hasFailed = tasks.isLoadingError || projects.isLoadingError;
-
-  // Load everything again after an error
-  const retry = () => {
-    tasks.refetch();
-    projects.refetch();
-  };
-
-  const pendingTasks = (tasks.data ?? []).filter(isTaskOpen);
-
+  const pendingTasks = stats.data?.pending_tasks ?? 0;
+  const projects = stats.data?.total_projects ?? 0;
   const items = [
-    { label: "Pending tasks", value: pendingTasks.length, description: "Still open", icon: Hourglass, tone: "brand" },
-    { label: "Projects", value: projects.data?.length ?? 0, description: "In your workspace", icon: FolderKanban },
+    { label: "Pending tasks", value: pendingTasks, description: "Still open", icon: Hourglass, tone: "brand" },
+    { label: "Projects", value: projects, description: "In your workspace", icon: FolderKanban },
   ];
 
   return (
     <div className="grid min-w-0 gap-4">
-      {(tasks.isError || projects.isError) && (
-        <ErrorBanner message="Couldn't load account overview." onRetry={retry} />
-      )}
-      {!hasFailed && (
-        <LoadingSkeleton loading={tasks.isPending || projects.isPending}>
+      {stats.isError && <ErrorBanner message="Couldn't load account overview." onRetry={() => stats.refetch()} />}
+      {!stats.isLoadingError && (
+        <LoadingSkeleton loading={stats.isPending}>
           <div className="grid min-w-0 gap-4 sm:grid-cols-2">
             {items.map((item) => (
               <StatCard key={item.label} card={item} />

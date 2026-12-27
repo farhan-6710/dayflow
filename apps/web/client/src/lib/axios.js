@@ -32,8 +32,9 @@ export async function freshToken() {
   return getSession()?.access_token;
 }
 
-// Every request carries the login token
+// Every request carries the login token, and the time zone, so the server knows when the user's day starts
 axios.interceptors.request.use(async (config) => {
+  config.headers.Timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   if (config.url === API_URL.REFRESH_SESSION.url) return config;
 
   const token = await freshToken();

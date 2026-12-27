@@ -14,7 +14,7 @@ import { CLIENT_PORTAL_PROJECTS_PATH } from "@/constants/routes/clientPortalRout
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePageBreadcrumbs } from "@/hooks/layout/usePageBreadcrumbs";
 import { fetchActivitiesByProjectId } from "@/services/client-activities/activitiesService";
-import { fetchPortalProjects, fetchPortalTasks } from "@/services/client-portal/clientPortalService";
+import { fetchPortalProjects, fetchPortalTasksByProjectId } from "@/services/client-portal/clientPortalService";
 
 // One shared project with its tasks (to read) and its activities
 export default function ClientProjectDetailPage() {
@@ -85,9 +85,8 @@ export default function ClientProjectDetailPage() {
       />
       <div className="grid min-w-0 gap-4">
         <TasksSection
-          queryKey={QUERY_KEYS.TASKS_OF_PORTAL}
-          queryFn={fetchPortalTasks}
-          match={(task) => task.project_id === project.id}
+          queryKey={QUERY_KEYS.TASKS_OF_PORTAL_PROJECT(project.id)}
+          queryFn={() => fetchPortalTasksByProjectId(project.id)}
         />
         <ActivitiesSection activities={activities} projectId={project.id} raisedBy="client" />
       </div>

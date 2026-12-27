@@ -15,11 +15,14 @@ abstract final class LocalZone {
       tz_data.initializeTimeZones();
       _loaded = true;
     }
-    final zone = await FlutterTimezone.getLocalTimezone();
-    final name = zone.identifier;
+    final name = await getName();
     tz.setLocalLocation(_locationOf(name));
     return name;
   }
+
+  /// The name of the phone's zone, such as "Asia/Kolkata".
+  static Future<String> getName() async =>
+      (await FlutterTimezone.getLocalTimezone()).identifier;
 
   /// An unknown zone falls back to UTC: each alert still fires at the right
   /// moment, only shifting by an hour across a daylight-saving change.

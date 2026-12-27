@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router";
 
@@ -12,11 +11,8 @@ import DeleteTaskDialog from "@/components/tasks/DeleteTaskDialog";
 import TaskDetailsSheet from "@/components/tasks/TaskDetailsSheet";
 import TaskFormDialog from "@/components/tasks/TaskFormDialog";
 import { buildProjectPath } from "@/constants/routes/workspaceRoutes";
-import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useCalendarItems } from "@/hooks/my-calendar/useCalendarItems";
 import { useCalendarNavigation } from "@/hooks/my-calendar/useCalendarNavigation";
-import { fetchActivities } from "@/services/client-activities/activitiesService";
-import { fetchTasks } from "@/services/tasks/tasksService";
-import { groupByDate, toCalendarItems } from "@/utils/my-calendar/calendarItems";
 import { parseDateValue, serializeDateValue } from "@/utils/shared/dateValue";
 
 // My Calendar: the user's tasks, and the client tasks and meetings of their projects, with the selected day beside it
@@ -32,15 +28,11 @@ export default function MyCalendarPage() {
   const [viewing, setViewing] = useState(null);
   const [deleting, setDeleting] = useState(null);
 
-  // Fetch the tasks using the tasks API, and the client tasks and meetings using the activities API
-  const tasks = useQuery({ queryKey: QUERY_KEYS.TASKS, queryFn: fetchTasks });
-  const activities = useQuery({ queryKey: QUERY_KEYS.ACTIVITIES_ALL, queryFn: fetchActivities });
-
-  const items = toCalendarItems(tasks.data ?? [], activities.data ?? { tasks: [], meetings: [] });
-  const itemsByDate = groupByDate(items.filter((item) => !clientId || item.clientId === clientId));
+  // Fetch the month on screen and the month of the selected day. Usually they are the same, which is one request
+  const shown = useCalendarItems(calendar.view === "day" ? calendar.selectedDate : calendar.shownDate, clientId);
+  const selected = useCalendarItems(calendar.selectedDate, clientId);
   const selectedKey = serializeDateValue(calendar.selectedDate);
-  const dayItems = itemsByDate.get(selectedKey) ?? [];
-  const isLoading = tasks.isPending || activities.isPending;
+  const dayItems = selected.itemsByDate.get(selectedKey) ?? [];
 
   // Add a task on a timeline hour, which also selects that day
   const addAt = (date, time) => {
@@ -79,19 +71,26 @@ export default function MyCalendarPage() {
         description="Your tasks, client tasks and meetings by month, week or day."
         actions={<CalendarClientFilter value={clientId} onChange={setClientId} />}
       />
-      {(tasks.isError || activities.isError) && (
+      {(shown.isError || selected.isError) && (
         <div className="mb-4">
-          <ErrorBanner message="Couldn't load your calendar." onRetry={() => (tasks.refetch(), activities.refetch())} />
+          <ErrorBanner message="Couldn't load your calendar." onRetry={() => (shown.refetch(), selected.refetch())} />
         </div>
       )}
-      {!tasks.isLoadingError && !activities.isLoadingError && (
+      {!shown.isLoadingError && !selected.isLoadingError && (
         <div className="grid min-w-0 grid-cols-1 gap-4 xl:h-[calc(100dvh-17rem)] xl:min-h-[36rem] xl:grid-cols-[minmax(0,1.75fr)_minmax(20rem,1fr)]">
-          <MyCalendar isLoading={isLoading} calendar={calendar} itemsByDate={itemsByDate} onAddAt={addAt} onOpenItem={openItem} />
+          <MyCalendar
+            isLoading={shown.isPending}
+            isLoadingMonth={shown.isLoadingMonth}
+            calendar={calendar}
+            itemsByDate={shown.itemsByDate}
+            onAddAt={addAt}
+            onOpenItem={openItem}
+          />
           <CalendarDayPanel
             date={calendar.selectedDate}
             tasks={dayItems.filter((item) => item.kind === "task").map((item) => item.source)}
             activities={dayItems.filter((item) => item.kind !== "task")}
-            isLoading={isLoading}
+            isLoading={selected.isPending || selected.isLoadingMonth}
             onAdd={() => setAdding({ date: selectedKey })}
             onOpen={setViewing}
             onEdit={openEdit}

@@ -23,13 +23,13 @@ class HomeCards extends StatelessWidget {
       children: [
         const AlertsHint(),
         LoadView(
-          queries: [data.tasks, data.todos, data.projects, data.reminders],
+          queries: [data.homeTasks, data.todos, data.projects, data.reminders],
           builder: (context) => TwoColumns(
             left: Column(
               spacing: AppSpace.lg,
               children: [
                 TasksCard(
-                  tasks: data.tasks.data!,
+                  tasks: data.homeTasks.data!,
                   onOpenCalendar: () => onOpenTab(AppTab.calendar),
                 ),
                 TodosCard(todos: data.todos.data!),

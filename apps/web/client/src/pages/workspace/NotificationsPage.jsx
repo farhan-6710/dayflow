@@ -5,7 +5,7 @@ import ErrorBanner from "@/components/shared/ErrorBanner";
 import PageHeader from "@/components/shared/PageHeader";
 import TableSkeleton from "@/components/shared/TableSkeleton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchUnreadNotifications } from "@/services/notifications/notificationsService";
+import { fetchNotifications } from "@/services/notifications/notificationsService";
 
 /** Placeholder text shaped like one notification, for the loading skeleton. */
 const NOTIFICATION_SKELETON_CELLS = [
@@ -18,7 +18,7 @@ export default function NotificationsPage() {
   // Fetch the unread notifications using the notifications API
   const notifications = useQuery({
     queryKey: QUERY_KEYS.NOTIFICATIONS,
-    queryFn: fetchUnreadNotifications,
+    queryFn: fetchNotifications,
   });
 
   const unread = notifications.data ?? [];

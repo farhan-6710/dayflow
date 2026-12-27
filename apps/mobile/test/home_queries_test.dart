@@ -20,21 +20,7 @@ void main() {
   final tasks = [
     _task('a', DateTime(2026, 12, 9), TaskStatus.todo, '2:00 PM'),
     _task('b', DateTime(2026, 12, 9), TaskStatus.done, '8:00 AM'),
-    _task('c', DateTime(2026, 12, 2), TaskStatus.inProgress),
-    _task('d', DateTime(2026, 12, 3), TaskStatus.done),
-    _task('e', DateTime(2026, 11, 3), TaskStatus.done),
-    _task('f', DateTime(2026, 11, 4), TaskStatus.done),
-    _task('g', DateTime(2026, 12, 10), TaskStatus.overdue),
   ];
-
-  test('overdue tasks are the open ones before today, latest first', () {
-    final late = [
-      _task('h', DateTime(2026, 11, 20), TaskStatus.todo),
-      _task('i', DateTime(2026, 11, 19), TaskStatus.overdue),
-      ...tasks,
-    ];
-    expect(overdueTasks(late, now).map((task) => task.id), ['c', 'h', 'i']);
-  });
 
   test('what is still to come today, tasks and reminders, in order', () {
     Reminder at(String time) => Reminder(
@@ -53,14 +39,13 @@ void main() {
     expect(titles(const [], '7:00 AM'), isEmpty);
   });
 
-  test('upcoming tasks are the open ones from tomorrow on', () {
+  test('upcoming tasks come by day, and each day by time', () {
     final later = [
       _task('y', DateTime(2026, 12, 12), TaskStatus.todo),
-      _task('x', DateTime(2026, 12, 10), TaskStatus.todo),
-      ...tasks,
+      _task('late', DateTime(2026, 12, 10), TaskStatus.todo, '5:00 PM'),
+      _task('early', DateTime(2026, 12, 10), TaskStatus.todo, '8:00 AM'),
     ];
-    // Task g is marked Overdue but not done, so it still counts
-    expect(upcomingTasks(later, now).map((task) => task.id), ['x', 'g', 'y']);
+    expect(byDayAndStart(later).map((task) => task.id), ['early', 'late', 'y']);
   });
 
   test('reminders come in the order they alert', () {

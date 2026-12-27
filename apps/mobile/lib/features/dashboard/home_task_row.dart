@@ -22,12 +22,12 @@ class HomeTaskRow extends StatelessWidget {
   final String when;
 
   Future<void> _complete(BuildContext context) async {
-    final tasks = AppDataScope.of(context).tasks;
+    final data = AppDataScope.of(context);
     await saveWithToast(
       context,
       () async {
         await updateTask(task.withStatus(TaskStatus.done));
-        await tasks.load();
+        await data.loadTasks();
       },
       done: 'Marked as done',
       savingText: 'Marking as done',

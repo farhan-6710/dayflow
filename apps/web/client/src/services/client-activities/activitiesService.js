@@ -2,11 +2,12 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
-// Get the tasks and meetings of all the user's projects, for My Calendar
-export async function fetchActivities() {
+// Get the tasks and meetings of all the user's projects from one day to another, for My Calendar
+export async function fetchActivitiesByDates(from, to) {
   const res = await axios({
     url: API_URL.GET_ACTIVITIES.url,
     method: API_URL.GET_ACTIVITIES.type,
+    params: { from, to },
   });
   return res.data;
 }
@@ -27,15 +28,6 @@ export async function fetchActivitiesByClientId(clientId) {
     url: API_URL.GET_ACTIVITIES.url,
     method: API_URL.GET_ACTIVITIES.type,
     params: { client_id: clientId },
-  });
-  return res.data;
-}
-
-// Count the open tasks and meetings
-export async function fetchOpenActivitiesCount() {
-  const res = await axios({
-    url: API_URL.GET_OPEN_ACTIVITIES_COUNT.url,
-    method: API_URL.GET_OPEN_ACTIVITIES_COUNT.type,
   });
   return res.data;
 }

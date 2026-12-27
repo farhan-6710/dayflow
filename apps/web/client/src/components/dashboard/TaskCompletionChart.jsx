@@ -16,14 +16,15 @@ const MONTHS_BACK = 11;
 const MONTH_FORMAT = "yyyy-MM";
 
 // Completed tasks per day of one month, compared with another month
-export default function TaskCompletionChart({ isLoading, tasks }) {
+// days: how many tasks each day has, such as { date: "2026-12-18", completed_tasks: 3 }
+export default function TaskCompletionChart({ isLoading, days }) {
   const now = new Date();
 
   // The two months shown, such as "2026-12". Starts with this month against the last
   const [primaryMonth, setPrimaryMonth] = useState(format(now, MONTH_FORMAT));
   const [compareMonth, setCompareMonth] = useState(format(subMonths(now, 1), MONTH_FORMAT));
 
-  const chart = buildCompletionChart(tasks, primaryMonth, compareMonth);
+  const chart = buildCompletionChart(days, primaryMonth, compareMonth);
 
   // The last 12 months, newest first
   const monthOptions = eachMonthOfInterval({ start: subMonths(now, MONTHS_BACK), end: now })

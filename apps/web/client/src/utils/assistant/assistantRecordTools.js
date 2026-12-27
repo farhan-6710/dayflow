@@ -5,10 +5,8 @@ import {
   textArg,
 } from "@/utils/assistant/assistantToolHelpers";
 import { fetchClients } from "@/services/clients/clientsService";
-import { fetchNotes } from "@/services/notes/notesService";
+import { searchNotes as findNotes } from "@/services/notes/notesService";
 import { fetchProjects } from "@/services/projects/projectsService";
-
-const SNIPPET_LENGTH = 160;
 
 export const findProjects = async (args) => {
   const query = textArg(args, "query");
@@ -44,19 +42,14 @@ export const findClients = async (args) => {
 };
 
 export const searchNotes = async (args) => {
-  const query = textArg(args, "query");
-  const [notes, projects] = await Promise.all([fetchNotes(), fetchProjects()]);
-  const projectNames = new Map(projects.map((project) => [project.id, project.name]));
-  const found = notes
-    .filter((note) => matchesQuery(`${note.title} ${note.body ?? ""}`, query))
-    .sort((a, b) => b.updated_at.localeCompare(a.updated_at));
+  const { notes, total_notes } = await findNotes(textArg(args, "query"));
   return {
-    notes: found.slice(0, MAX_RESULTS).map((note) => ({
+    notes: notes.map((note) => ({
       title: note.title,
-      snippet: (note.body ?? "").slice(0, SNIPPET_LENGTH),
-      project: note.project_id ? projectNames.get(note.project_id) : null,
+      snippet: note.snippet ?? "",
+      project: note.project_name,
       link: note.project_id ? buildProjectNotePath(note.project_id, note.id) : null,
     })),
-    total: found.length,
+    total: total_notes,
   };
 };

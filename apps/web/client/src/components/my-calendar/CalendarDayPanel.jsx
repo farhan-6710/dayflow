@@ -38,8 +38,8 @@ export default function CalendarDayPanel({ date, tasks, activities, isLoading, o
   // Show the new order at once, then save it. Only this day's tasks change
   const reorder = (ids) => {
     const { items, orderedIds } = reorderItems(tasks, ids);
-    queryClient.setQueryData(QUERY_KEYS.TASKS, (allTasks) =>
-      allTasks?.map((task) => items.find((item) => item.id === task.id) ?? task),
+    queryClient.setQueriesData({ queryKey: QUERY_KEYS.TASKS_OF_CALENDAR }, (monthTasks) =>
+      monthTasks?.map((task) => items.find((item) => item.id === task.id) ?? task),
     );
     reorderMutation.mutate(orderedIds);
   };

@@ -2,7 +2,7 @@ import { pool } from "../lib/db";
 import { isFilled } from "../lib/isFilled";
 
 // Every task comes with its project's name and the project's client. A personal task has neither
-const SELECT_TASKS = `
+export const SELECT_TASKS = `
   SELECT t.id, t.user_id, t.project_id, t.title, t.description, t.status, t.priority, t.due_date, t.due_time,
     t.sort_order, t.created_at, t.updated_at, p.name AS project_name, p.project_for AS client_id
   FROM df_tasks t LEFT JOIN df_projects p ON p.id = t.project_id`;
@@ -20,11 +20,16 @@ async function findTask(id, userId) {
   return rows[0];
 }
 
-// Get all tasks
-export async function getTasks(_req, res) {
+// Get the tasks due from ?from= to ?to=, of one project (?project_id=) or of one client (?client_id=).
+// Without a filter it answers every task. Only older desktop apps still ask for that
+export async function getTasks(req, res) {
+  const { from, to, project_id, client_id } = req.query;
   const { rows } = await pool.query(
-    `${SELECT_TASKS} WHERE t.user_id = $1 ORDER BY t.due_date NULLS LAST, t.sort_order, t.created_at DESC`,
-    [res.locals.userId],
+    `${SELECT_TASKS} WHERE t.user_id = $1
+       AND ($2::date IS NULL OR t.due_date >= $2) AND ($3::date IS NULL OR t.due_date <= $3)
+       AND ($4::uuid IS NULL OR t.project_id = $4) AND ($5::uuid IS NULL OR p.project_for = $5)
+     ORDER BY t.due_date NULLS LAST, t.sort_order, t.created_at DESC`,
+    [res.locals.userId, from, to, project_id, client_id],
   );
   res.json(rows);
 }

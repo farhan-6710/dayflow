@@ -9,16 +9,15 @@ import ErrorBanner from "@/components/shared/ErrorBanner";
 import PageHeader from "@/components/shared/PageHeader";
 import StatsCards from "@/components/shared/StatsCards";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchNotes } from "@/services/notes/notesService";
+import { fetchAnalyticsStats } from "@/services/dashboard/dashboardService";
 import { fetchProjects } from "@/services/projects/projectsService";
-import { fetchTasks } from "@/services/tasks/tasksService";
 
 // Charts about tasks, projects and notes
 export default function AnalyticsPage() {
-  // Fetch the tasks using the tasks API
-  const tasks = useQuery({
-    queryKey: QUERY_KEYS.TASKS,
-    queryFn: fetchTasks,
+  // Fetch the numbers of the tasks and notes using the dashboard API
+  const stats = useQuery({
+    queryKey: QUERY_KEYS.ANALYTICS_STATS,
+    queryFn: fetchAnalyticsStats,
   });
 
   // Fetch the projects using the projects API
@@ -27,26 +26,20 @@ export default function AnalyticsPage() {
     queryFn: fetchProjects,
   });
 
-  // Fetch the notes using the notes API
-  const notes = useQuery({
-    queryKey: QUERY_KEYS.NOTES,
-    queryFn: fetchNotes,
-  });
-
-  const isLoading = tasks.isPending || projects.isPending || notes.isPending;
+  const isLoading = stats.isPending || projects.isPending;
 
   // Without data there is nothing to count, so only the error message shows
-  const hasFailed = tasks.isLoadingError || projects.isLoadingError || notes.isLoadingError;
+  const hasFailed = stats.isLoadingError || projects.isLoadingError;
 
   // Load everything again after an error
   const retry = () => {
-    tasks.refetch();
+    stats.refetch();
     projects.refetch();
-    notes.refetch();
   };
 
-  const totalTasks = tasks.data?.length ?? 0;
-  const completedTasks = (tasks.data ?? []).filter((task) => task.status === "done").length;
+  const totalTasks = stats.data?.total_tasks ?? 0;
+  const completedTasks = stats.data?.completed_tasks ?? 0;
+  const totalNotes = stats.data?.total_notes ?? 0;
   const completionRate = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
 
   // Render the analytics page
@@ -54,7 +47,7 @@ export default function AnalyticsPage() {
     <>
       <PageHeader heading="Analytics" description="How your tasks and projects are doing, and where your notes live." />
       <div className="grid min-w-0 gap-4">
-        {(tasks.isError || projects.isError || notes.isError) && (
+        {(stats.isError || projects.isError) && (
           <ErrorBanner message="Couldn't load your analytics." onRetry={retry} />
         )}
         {!hasFailed && (
@@ -80,7 +73,7 @@ export default function AnalyticsPage() {
               {
                 id: "notes",
                 label: "Total notes",
-                value: notes.data?.length ?? 0,
+                value: totalNotes,
                 icon: NotebookPen,
                 description: "Across all projects",
               },
@@ -97,13 +90,13 @@ export default function AnalyticsPage() {
               <ChartSkeleton title="Notes per project" chartClassName="h-[32rem]" />
             </>
           )}
-          {tasks.data && projects.data && notes.data && (
+          {stats.data && projects.data && (
             <>
               <div className="grid min-w-0 gap-4">
-                <TaskStatusChart tasks={tasks.data} />
+                <TaskStatusChart tasksByStatus={stats.data.tasks_by_status} />
                 <ProjectsChart projects={projects.data} />
               </div>
-              <NotesByProjectChart projects={projects.data} notes={notes.data} />
+              <NotesByProjectChart notesPerProject={stats.data.notes_per_project} />
             </>
           )}
         </div>

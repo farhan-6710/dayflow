@@ -16,7 +16,7 @@ class MenuToday extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final tasks = AppDataScope.of(context).tasks;
+    final tasks = AppDataScope.of(context).homeTasks;
     final now = DateTime.now();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -25,7 +25,7 @@ class MenuToday extends StatelessWidget {
         ListenableBuilder(
           listenable: tasks,
           builder: (context, _) {
-            final today = tasksOn(tasks.data ?? const [], now);
+            final today = tasksOn(tasks.data?.today ?? const [], now);
             final done = today.where((t) => t.status == TaskStatus.done).length;
             var summary = '$done of ${today.length} done';
             if (today.isEmpty) summary = 'No tasks today';

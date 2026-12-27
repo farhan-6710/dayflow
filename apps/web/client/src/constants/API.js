@@ -1,11 +1,5 @@
 // The HTTP methods used in constants/API.js
-const REQUEST_TYPE = {
-  GET: "get",
-  POST: "post",
-  PUT: "put",
-  PATCH: "patch",
-  DELETE: "delete",
-};
+const REQUEST_TYPE = { GET: "get", POST: "post", PUT: "put", PATCH: "patch", DELETE: "delete" };
 
 // Backend base URL comes from client/.env (see .env.example).
 export const BASE = import.meta.env.VITE_API_URL || "http://localhost:4000";
@@ -29,8 +23,17 @@ export const API_URL = {
   GET_SETTINGS: { url: `${BASE}/profile/settings`, type: REQUEST_TYPE.GET },
   UPDATE_SETTINGS: { url: `${BASE}/profile/settings`, type: REQUEST_TYPE.PUT },
 
+  // What the dashboard, the bell and Analytics show
+  GET_DASHBOARD_STATS: { url: `${BASE}/dashboard-stats`, type: REQUEST_TYPE.GET },
+  GET_TASK_COMPLETION: { url: `${BASE}/task-completion`, type: REQUEST_TYPE.GET },
+  GET_WEEKLY_INSIGHTS: { url: `${BASE}/weekly-insights`, type: REQUEST_TYPE.GET },
+  GET_ACTIVITY_SNAPSHOT: { url: `${BASE}/activity-snapshot`, type: REQUEST_TYPE.GET },
+  GET_UNREAD_NOTIFICATIONS: { url: `${BASE}/unread-notifications`, type: REQUEST_TYPE.GET },
+  GET_ANALYTICS_STATS: { url: `${BASE}/analytics-stats`, type: REQUEST_TYPE.GET },
+
   // Tasks
   GET_TASKS: { url: `${BASE}/tasks`, type: REQUEST_TYPE.GET },
+  SEARCH_TASKS: { url: `${BASE}/tasks/search`, type: REQUEST_TYPE.GET },
   CREATE_TASK: { url: `${BASE}/tasks`, type: REQUEST_TYPE.POST },
   UPDATE_TASK: { url: `${BASE}/tasks`, type: REQUEST_TYPE.PUT },
   REORDER_TASKS: { url: `${BASE}/tasks/order`, type: REQUEST_TYPE.PUT },
@@ -46,7 +49,6 @@ export const API_URL = {
 
   // Notifications
   GET_NOTIFICATIONS: { url: `${BASE}/notifications`, type: REQUEST_TYPE.GET },
-  GET_NOTIFICATIONS_COUNT: { url: `${BASE}/notifications/count`, type: REQUEST_TYPE.GET },
   MARK_NOTIFICATION_READ: { url: `${BASE}/notifications`, type: REQUEST_TYPE.PATCH },
 
   // Clients. Portal access is at /clients/:id/portal-access
@@ -79,6 +81,7 @@ export const API_URL = {
 
   // Notes, with their links and images
   GET_NOTES: { url: `${BASE}/notes`, type: REQUEST_TYPE.GET },
+  SEARCH_NOTES: { url: `${BASE}/notes/search`, type: REQUEST_TYPE.GET },
   GET_NOTE: { url: `${BASE}/notes`, type: REQUEST_TYPE.GET },
   CREATE_NOTE: { url: `${BASE}/notes`, type: REQUEST_TYPE.POST },
   UPDATE_NOTE: { url: `${BASE}/notes`, type: REQUEST_TYPE.PUT },
@@ -92,7 +95,6 @@ export const API_URL = {
 
   // Client activities. A status change or a delete adds /tasks or /meetings
   GET_ACTIVITIES: { url: `${BASE}/activities`, type: REQUEST_TYPE.GET },
-  GET_OPEN_ACTIVITIES_COUNT: { url: `${BASE}/activities/open-count`, type: REQUEST_TYPE.GET },
   CREATE_ACTIVITY_TASK: { url: `${BASE}/activities/tasks`, type: REQUEST_TYPE.POST },
   UPDATE_ACTIVITY_TASK: { url: `${BASE}/activities/tasks`, type: REQUEST_TYPE.PUT },
   CREATE_ACTIVITY_MEETING: { url: `${BASE}/activities/meetings`, type: REQUEST_TYPE.POST },
@@ -108,7 +110,7 @@ export const API_URL = {
   DELETE_ACTIVITY_MESSAGE: { url: `${BASE}/activities/messages`, type: REQUEST_TYPE.DELETE },
 
   // Client portal
-  LINK_PORTAL_USER: { url: `${BASE}/portal/link`, type: REQUEST_TYPE.POST },
+  CHECK_PORTAL_ACCESS: { url: `${BASE}/portal-access`, type: REQUEST_TYPE.POST },
   GET_PORTAL_PROJECTS: { url: `${BASE}/portal/projects`, type: REQUEST_TYPE.GET },
   GET_PORTAL_ACTIVITIES: { url: `${BASE}/portal/activities`, type: REQUEST_TYPE.GET },
   GET_PORTAL_TASKS: { url: `${BASE}/portal/tasks`, type: REQUEST_TYPE.GET },

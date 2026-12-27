@@ -3,10 +3,10 @@ import axios from "axios";
 import { API_URL } from "@/constants/API";
 
 // Check if the user is someone's client, and connect them the first time
-export async function linkPortalUser() {
+export async function checkPortalAccess() {
   const res = await axios({
-    url: API_URL.LINK_PORTAL_USER.url,
-    method: API_URL.LINK_PORTAL_USER.type,
+    url: API_URL.CHECK_PORTAL_ACCESS.url,
+    method: API_URL.CHECK_PORTAL_ACCESS.type,
   });
   return res.data;
 }
@@ -29,11 +29,12 @@ export async function fetchPortalActivities() {
   return res.data;
 }
 
-// Get the freelancer's tasks on those projects, to read
-export async function fetchPortalTasks() {
+// Get the freelancer's tasks on one of those projects, to read
+export async function fetchPortalTasksByProjectId(projectId) {
   const res = await axios({
     url: API_URL.GET_PORTAL_TASKS.url,
     method: API_URL.GET_PORTAL_TASKS.type,
+    params: { project_id: projectId },
   });
   return res.data;
 }

@@ -18,26 +18,12 @@ List<Task> tasksOn(List<Task> tasks, DateTime day, {String search = ''}) {
   }).toList()..sort(byStart);
 }
 
-/// The open tasks from before today, the latest first.
-List<Task> overdueTasks(List<Task> tasks, DateTime now) {
-  final today = DateUtils.dateOnly(now);
-  return tasks.where((task) {
-    final date = task.date;
-    return date != null && task.status.isOpen && date.isBefore(today);
-  }).toList()..sort((a, b) => b.date!.compareTo(a.date!));
-}
-
-/// The open tasks from tomorrow on, the nearest first.
-List<Task> upcomingTasks(List<Task> tasks, DateTime now) {
-  final tomorrow = DateUtils.addDaysToDate(now, 1);
-  return tasks.where((task) {
-    final date = task.date;
-    return date != null && task.status.isOpen && !date.isBefore(tomorrow);
-  }).toList()..sort((a, b) {
+/// The tasks by day, and each day in start-time order.
+List<Task> byDayAndStart(List<Task> tasks) => [...tasks]
+  ..sort((a, b) {
     final byDay = a.date!.compareTo(b.date!);
     return byDay == 0 ? byStart(a, b) : byDay;
   });
-}
 
 /// One day's client tasks and meetings in start-time order.
 List<ClientActivity> activitiesOn(

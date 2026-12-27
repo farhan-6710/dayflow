@@ -1,8 +1,6 @@
 import 'package:dayflow/features/assistant/tools/assistant_tool_helpers.dart';
 import 'package:dayflow/services/api_client.dart';
 
-const _snippetLength = 160;
-
 /// Projects by name or client.
 Future<Json> findProjects(Json args) async {
   final query = textArg(args, 'query');
@@ -52,33 +50,20 @@ Future<Json> findClients(Json args) async {
 
 /// Notes by title and text, the newest first.
 Future<Json> searchNotes(Json args) async {
-  final query = textArg(args, 'query');
-  // Both at the same time
-  final (notes, projects) = await (
-    api.getList('/notes'),
-    api.getList('/projects'),
-  ).wait;
-  final names = {for (final p in projects) p['id']: p['name']};
-  final found = notes.where((note) {
-    final text = '${note['title']} ${note['body'] ?? ''}';
-    return matchesQuery(text, query);
-  }).toList();
-  found.sort((a, b) => '${b['updated_at']}'.compareTo('${a['updated_at']}'));
+  final query = {'query': ?textArg(args, 'query')};
+  final found = await api.get('/notes/search', query: query);
   return {
     'notes': [
-      for (final note in found.take(maxResults))
+      for (final note in (found['notes'] as List).cast<Json>())
         {
           'title': note['title'],
-          'snippet': _snippet('${note['body'] ?? ''}'),
-          'project': names[note['project_id']],
+          'snippet': note['snippet'] ?? '',
+          'project': note['project_name'],
           'link': note['project_id'] == null
               ? null
               : '$projectsPath/${note['project_id']}/notes/${note['id']}',
         },
     ],
-    'total': found.length,
+    'total': found['total_notes'],
   };
 }
-
-String _snippet(String body) =>
-    body.length <= _snippetLength ? body : body.substring(0, _snippetLength);

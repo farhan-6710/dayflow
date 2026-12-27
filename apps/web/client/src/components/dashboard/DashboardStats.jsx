@@ -1,11 +1,8 @@
 import { CalendarClock, CircleCheck, Hourglass, Layers } from "lucide-react";
-import { differenceInCalendarDays } from "date-fns";
 
 import StatsCards from "@/components/shared/StatsCards";
 import { WORKSPACE_PROJECTS_MANAGEMENT_PATH, WORKSPACE_MY_CALENDAR_PATH } from "@/constants/routes/workspaceRoutes";
-import { formatDateFilterLabel, isInDateFilter } from "@/utils/shared/dateFilters";
-import { serializeDateValue } from "@/utils/shared/dateValue";
-import { isTaskOpen, isTaskOverdue } from "@/utils/tasks/openTasks";
+import { formatDateFilterLabel } from "@/utils/shared/dateFilters";
 
 // The "+2 vs last week" part of a card. Going up is good for some cards and bad for others
 const getTrend = (change, upIsGood) => ({
@@ -21,31 +18,23 @@ const getPeriodText = (filter) => {
   return filter.mode === "period" ? label.toLowerCase() : label;
 };
 
-// How many dates fall in the last 7 days, minus how many fall in the 7 days before that
-function getWeekChange(dates) {
-  const daysAgo = dates.map((date) => differenceInCalendarDays(new Date(), date));
-  const lastWeek = daysAgo.filter((days) => days >= 0 && days < 7).length;
-  const weekBefore = daysAgo.filter((days) => days >= 7 && days < 14).length;
-  return lastWeek - weekBefore;
-}
+// Shown under the skeleton while the numbers load
+const NO_STATS = {
+  total_tasks: 0,
+  pending_tasks: 0,
+  overdue_tasks: 0,
+  completed_tasks: 0,
+  total_projects: 0,
+  active_projects: 0,
+  pending_tasks_vs_last_week: 0,
+  overdue_tasks_vs_last_week: 0,
+  completed_tasks_vs_last_week: 0,
+  projects_vs_last_week: 0,
+};
 
 // The number cards on the dashboard, for the chosen period
-export default function DashboardStats({ isLoading, tasks, projects, filter }) {
-  // The numbers only count what was created in the chosen period
-  const periodTasks = tasks.filter((task) => isInDateFilter(task.created_at, filter));
-  const periodProjects = projects.filter((project) => isInDateFilter(project.created_at, filter));
+export default function DashboardStats({ isLoading, stats = NO_STATS, filter }) {
   const period = getPeriodText(filter);
-
-  const today = serializeDateValue(new Date());
-  const isOverdue = (task) => isTaskOverdue(task, today);
-
-  // The trends always compare the last two weeks, whatever the period
-  const pendingChange = getWeekChange(tasks.filter(isTaskOpen).map((task) => new Date(task.created_at)));
-  const overdueChange = getWeekChange(tasks.filter(isOverdue).map((task) => new Date(`${task.due_date}T00:00`)));
-  const projectsChange = getWeekChange(projects.map((project) => new Date(project.created_at)));
-  const completedChange = getWeekChange(
-    tasks.filter((task) => task.status === "done").map((task) => new Date(task.updated_at)),
-  );
 
   return (
     <StatsCards
@@ -55,40 +44,40 @@ export default function DashboardStats({ isLoading, tasks, projects, filter }) {
         {
           id: "pending",
           label: "Pending tasks",
-          value: `${periodTasks.filter(isTaskOpen).length}/${periodTasks.length}`,
+          value: `${stats.pending_tasks}/${stats.total_tasks}`,
           description: `Still to do, ${period}`,
           icon: Hourglass,
           href: WORKSPACE_MY_CALENDAR_PATH,
-          ...getTrend(pendingChange, false),
+          ...getTrend(stats.pending_tasks_vs_last_week, false),
         },
         {
           id: "overdue",
           label: "Overdue tasks",
-          value: `${periodTasks.filter(isOverdue).length}/${periodTasks.length}`,
+          value: `${stats.overdue_tasks}/${stats.total_tasks}`,
           description: `Past due, ${period}`,
           icon: CalendarClock,
           tone: "brand",
           href: WORKSPACE_MY_CALENDAR_PATH,
-          ...getTrend(overdueChange, false),
+          ...getTrend(stats.overdue_tasks_vs_last_week, false),
         },
         {
           id: "projects",
           label: "Active projects",
-          value: `${periodProjects.filter((project) => project.is_active).length}/${periodProjects.length}`,
+          value: `${stats.active_projects}/${stats.total_projects}`,
           description: filter.mode === "all" ? "Created so far" : `Created in ${period}`,
           icon: Layers,
           href: WORKSPACE_PROJECTS_MANAGEMENT_PATH,
-          ...getTrend(projectsChange, true),
+          ...getTrend(stats.projects_vs_last_week, true),
         },
         {
           id: "completed",
           label: "Completed tasks",
-          value: `${periodTasks.filter((task) => task.status === "done").length}/${periodTasks.length}`,
+          value: `${stats.completed_tasks}/${stats.total_tasks}`,
           description: `Finished, ${period}`,
           icon: CircleCheck,
           tone: "success",
           href: WORKSPACE_MY_CALENDAR_PATH,
-          ...getTrend(completedChange, true),
+          ...getTrend(stats.completed_tasks_vs_last_week, true),
         },
       ]}
     />

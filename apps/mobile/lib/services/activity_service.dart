@@ -1,5 +1,6 @@
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/services/api_client.dart';
+import 'package:dayflow/utils/date_formatters.dart';
 
 /// Tasks and meetings have their own addresses.
 String _path(ClientActivity activity) => switch (activity) {
@@ -7,9 +8,18 @@ String _path(ClientActivity activity) => switch (activity) {
   ActivityMeeting() => '/activities/meetings',
 };
 
-/// Get the tasks and meetings of all the user's projects, for My Calendar.
-Future<List<ClientActivity>> getAllActivities() async =>
-    activitiesFrom(await api.get('/activities'));
+/// Get the tasks and meetings of all the user's projects from [from] to [to],
+/// both included, for My Calendar.
+Future<List<ClientActivity>> getActivitiesBetween(
+  DateTime from,
+  DateTime to,
+) async {
+  final query = {
+    'from': DateFormatters.isoDate(from),
+    'to': DateFormatters.isoDate(to),
+  };
+  return activitiesFrom(await api.get('/activities', query: query));
+}
 
 /// Get the tasks and meetings of a project.
 Future<List<ClientActivity>> getActivities(String projectId) async {

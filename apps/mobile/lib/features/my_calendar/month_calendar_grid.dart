@@ -1,4 +1,5 @@
 import 'package:dayflow/features/my_calendar/calendar_day_cell.dart';
+import 'package:dayflow/features/my_calendar/calendar_month.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
@@ -24,21 +25,6 @@ class MonthCalendarGrid extends StatelessWidget {
   final DateTime selected;
   final ValueChanged<DateTime> onSelect;
 
-  /// Whole weeks covering the month, Sunday first.
-  List<List<DateTime>> _weeks() {
-    final days = DateUtils.getDaysInMonth(month.year, month.month);
-    // The days before the first one in its week. Sunday is 7, so 0 here
-    final before = DateTime(month.year, month.month).weekday % 7;
-    final count = ((before + days) / 7).ceil();
-    // Day 0 and below, and above the last one, are of the months around it
-    DateTime dayAt(int week, int weekday) =>
-        DateTime(month.year, month.month, 1 - before + week * 7 + weekday);
-    return [
-      for (var week = 0; week < count; week++)
-        [for (var weekday = 0; weekday < 7; weekday++) dayAt(week, weekday)],
-    ];
-  }
-
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
@@ -59,7 +45,7 @@ class MonthCalendarGrid extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpace.md),
-        for (final week in _weeks())
+        for (final week in weeksOf(month))
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpace.xs),
             child: Row(

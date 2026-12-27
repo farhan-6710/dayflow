@@ -39,10 +39,10 @@ class _DayDialState extends State<DayDial> {
     final minutes = now.hour * 60 + now.minute;
     final isStill = MediaQuery.disableAnimationsOf(context);
     return ListenableBuilder(
-      listenable: Listenable.merge([data.tasks, data.reminders]),
+      listenable: Listenable.merge([data.homeTasks, data.reminders]),
       builder: (context, _) {
         final coming = comingToday(
-          data.tasks.data ?? const [],
+          data.homeTasks.data?.today ?? const [],
           data.reminders.data ?? const [],
           now,
         );

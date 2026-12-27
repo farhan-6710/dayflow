@@ -18,6 +18,7 @@ class DayTaskList extends StatelessWidget {
   const DayTaskList({
     super.key,
     required this.day,
+    required this.isLoaded,
     required this.tasks,
     required this.activities,
     required this.onActivityChanged,
@@ -25,10 +26,13 @@ class DayTaskList extends StatelessWidget {
   });
 
   final DateTime day;
+
+  /// False while the day's month is loading, or when that failed.
+  final bool isLoaded;
   final List<Task> tasks;
   final List<ClientActivity> activities;
 
-  /// Loads the client tasks and meetings again.
+  /// Loads the month again.
   final Future<void> Function() onActivityChanged;
 
   /// Null hides the search field.
@@ -42,9 +46,11 @@ class DayTaskList extends StatelessWidget {
         activities.where((activity) => !activity.isOpen).length;
     final total = tasks.length + activities.length;
     final isToday = DateUtils.isSameDay(day, DateTime.now());
+    var summary = total == 0 ? 'Nothing planned' : '$done of $total done';
+    if (!isLoaded) summary = '';
     return SectionCard(
       title: isToday ? 'Today' : DateFormatters.longDay(day),
-      summary: total == 0 ? 'Nothing planned' : '$done of $total done',
+      summary: summary,
       trailing: AppAddButton(
         label: 'Add task',
         onPressed: () => showFormSheet(
@@ -68,7 +74,8 @@ class DayTaskList extends StatelessWidget {
             ),
           ),
         const Divider(),
-        if (total == 0)
+        if (!isLoaded) const SectionEmpty('This day has not loaded yet.'),
+        if (isLoaded && total == 0)
           SectionEmpty(
             onSearch == null
                 ? 'Nothing is planned for this day.'

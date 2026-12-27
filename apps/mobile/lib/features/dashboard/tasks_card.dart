@@ -2,6 +2,7 @@ import 'package:dayflow/features/dashboard/home_task_row.dart';
 import 'package:dayflow/features/dashboard/tasks_empty.dart';
 import 'package:dayflow/features/tasks/task_form.dart';
 import 'package:dayflow/features/tasks/task_queries.dart';
+import 'package:dayflow/models/home_tasks.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
@@ -20,7 +21,7 @@ class TasksCard extends StatefulWidget {
     required this.onOpenCalendar,
   });
 
-  final List<Task> tasks;
+  final HomeTasks tasks;
   final VoidCallback onOpenCalendar;
 
   @override
@@ -44,21 +45,25 @@ class _TasksCardState extends State<TasksCard> {
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
-    final all = tasksOn(widget.tasks, now);
+    final all = tasksOn(widget.tasks.today, now);
     final today = all.where((task) => task.status.isOpen).toList();
     final done = all.where((task) => task.status == TaskStatus.done).length;
-    final overdue = overdueTasks(widget.tasks, now);
-    final upcoming = upcomingTasks(widget.tasks, now);
-    final tasks = [today, overdue, upcoming][_tab];
+    final HomeTasks(:overdue, :upcoming) = widget.tasks;
+    final tasks = [today, overdue, byDayAndStart(upcoming)][_tab];
+    final counts = [
+      today.length,
+      widget.tasks.totalOverdue,
+      widget.tasks.totalUpcoming,
+    ];
     if (today.isEmpty && overdue.isEmpty && upcoming.isEmpty) {
       return TasksEmpty(
-        isFirst: widget.tasks.isEmpty,
+        isFirst: widget.tasks.total == 0,
         isAllDone: all.isNotEmpty,
         onAdd: _add,
         onOpenCalendar: widget.onOpenCalendar,
       );
     }
-    final hasMore = tasks.length > _maxRows;
+    final hasMore = counts[_tab] > _maxRows;
     final empty = [
       all.isEmpty ? 'Nothing planned for today.' : 'All done for today.',
       'Nothing is overdue.',
@@ -71,16 +76,16 @@ class _TasksCardState extends State<TasksCard> {
           : '$done of ${all.length} done today',
       trailing: AppAddButton(label: 'New task', onPressed: _add),
       footer: hasMore
-          ? 'To see all ${tasks.length} tasks, visit My Calendar'
+          ? 'To see all ${counts[_tab]} tasks, visit My Calendar'
           : 'Open My Calendar',
       onFooter: widget.onOpenCalendar,
       children: [
         const Divider(),
         UnderlineTabs(
           labels: [
-            'Today (${today.length})',
-            'Overdue (${overdue.length})',
-            'Upcoming (${upcoming.length})',
+            'Today (${counts[0]})',
+            'Overdue (${counts[1]})',
+            'Upcoming (${counts[2]})',
           ],
           selected: _tab,
           onSelect: (tab) => setState(() => _tab = tab),

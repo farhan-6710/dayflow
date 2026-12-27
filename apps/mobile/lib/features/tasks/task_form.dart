@@ -49,7 +49,7 @@ class _TaskFormState extends State<TaskForm> {
   }
 
   Future<String> _save() async {
-    final tasks = AppDataScope.of(context).tasks;
+    final data = AppDataScope.of(context);
     final isNew = widget.task == null;
     final task = Task(
       id: widget.task?.id ?? '',
@@ -66,7 +66,7 @@ class _TaskFormState extends State<TaskForm> {
     } else {
       await updateTask(task);
     }
-    await tasks.load();
+    await data.loadTasks();
     return isNew ? 'Task added' : 'Task updated';
   }
 

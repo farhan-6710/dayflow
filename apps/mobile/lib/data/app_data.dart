@@ -17,6 +17,8 @@ import 'package:dayflow/services/task_service.dart';
 import 'package:dayflow/services/todo_service.dart';
 import 'package:material_ui/material_ui.dart';
 
+export 'package:dayflow/data/app_data_scope.dart';
+
 /// The data that several screens show. What only one page shows, such as a
 /// project's notes, is a [Query] in that page.
 class AppData {
@@ -29,13 +31,13 @@ class AppData {
 
   final profile = Query(getProfile);
   final pageTransitions = Query(getPageTransitions);
-  final tasks = Query(getTasks);
+  final homeTasks = Query(getHomeTasks);
   final todos = Query(getTodos);
   final projects = Query(getProjects);
   final clients = Query(getClients);
 
   /// Whether this user is someone's client, so the client portal opens.
-  final isClient = Query(linkPortalUser);
+  final isClient = Query(checkPortalAccess);
 
   /// The chat with Flowy. It lasts until sign-out.
   final assistant = AssistantChat();
@@ -46,7 +48,7 @@ class AppData {
   late final List<Query<Object?>> _queries = [
     profile,
     pageTransitions,
-    tasks,
+    homeTasks,
     todos,
     projects,
     clients,
@@ -54,20 +56,32 @@ class AppData {
     isClient,
   ];
 
-  Timer? _reminderTimer;
+  /// Every list of tasks, also of open pages. [loadTasks] loads them again.
+  late final taskQueries = <Query<Object?>>{homeTasks};
+
+  Timer? _everyMinute;
 
   /// On sign-in: shows the user, loads everything, keeps the reminders fresh.
   void start() {
     showLogin(api.session.value!);
     loadAll();
-    _reminderTimer = Timer.periodic(const Duration(minutes: 1), (_) {
+    _everyMinute = Timer.periodic(const Duration(minutes: 1), (_) {
       final state = WidgetsBinding.instance.lifecycleState;
-      if (state == null || state == AppLifecycleState.resumed) reminders.load();
+      if (state != null && state != AppLifecycleState.resumed) return;
+      reminders.load();
+      // After midnight, "today" is another day
+      final now = DateTime.now();
+      final day = homeTasks.data?.day ?? now;
+      if (!DateUtils.isSameDay(day, now)) homeTasks.load();
     });
   }
 
-  Future<void> loadAll() =>
-      Future.wait([for (final query in _queries) query.load()]);
+  Future<void> loadAll() => Future.wait([
+    for (final query in {..._queries, ...taskQueries}) query.load(),
+  ]);
+
+  Future<void> loadTasks() =>
+      Future.wait([for (final query in taskQueries) query.load()]);
 
   /// The name and email of the login, until the saved profile has loaded.
   void showLogin(Session session) {
@@ -77,7 +91,7 @@ class AppData {
 
   /// On sign-out: forgets everything and stops every alert.
   void clear() {
-    _reminderTimer?.cancel();
+    _everyMinute?.cancel();
     assistant.reset();
     for (final query in _queries) {
       query.clear();
@@ -97,24 +111,10 @@ class AppData {
   }
 
   void dispose() {
-    _reminderTimer?.cancel();
+    _everyMinute?.cancel();
     assistant.dispose();
     for (final query in _queries) {
       query.dispose();
     }
   }
-}
-
-/// Makes the [AppData] reachable from any widget: `AppDataScope.of(context)`.
-class AppDataScope extends InheritedWidget {
-  const AppDataScope({super.key, required this.data, required super.child});
-
-  final AppData data;
-
-  static AppData of(BuildContext context) =>
-      context.getInheritedWidgetOfExactType<AppDataScope>()!.data;
-
-  // The AppData object never changes. Its queries tell their own listeners
-  @override
-  bool updateShouldNotify(AppDataScope oldWidget) => data != oldWidget.data;
 }

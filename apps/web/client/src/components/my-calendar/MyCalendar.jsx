@@ -28,7 +28,8 @@ function CalendarStatusLegend() {
 }
 
 // The big panel: toolbar, then the month, week or day view
-export default function MyCalendar({ isLoading, calendar, itemsByDate, onAddAt, onOpenItem }) {
+// isLoadingMonth: another month is on its way, while the calendar already shows its empty days
+export default function MyCalendar({ isLoading, isLoadingMonth, calendar, itemsByDate, onAddAt, onOpenItem }) {
   return (
     <LoadingSkeleton loading={isLoading} className="min-h-0">
       <FadeIn
@@ -41,6 +42,7 @@ export default function MyCalendar({ isLoading, calendar, itemsByDate, onAddAt, 
         <PanelWaves />
         <CalendarToolbar
           title={calendar.title}
+          isLoadingMonth={isLoadingMonth}
           view={calendar.view}
           onViewChange={calendar.setView}
           onPrevious={calendar.goPrevious}

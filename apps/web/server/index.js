@@ -20,6 +20,7 @@ import profile from "./routes/profile";
 import projectLinks from "./routes/projectLinks";
 import projects from "./routes/projects";
 import reminders from "./routes/reminders";
+import screens from "./routes/screens";
 import tasks from "./routes/tasks";
 import todos from "./routes/todos";
 import { io } from "./lib/socket";
@@ -38,7 +39,8 @@ app.get("/health", (_req, res) => {
 });
 
 // Browsers may call this API only from the client addresses. Bodies are JSON; long notes need the higher limit
-app.use(cors({ origin: CLIENT_ORIGINS }));
+// The browser asks before its first request to an address, and remembers the answer for two hours
+app.use(cors({ origin: CLIENT_ORIGINS, maxAge: 2 * 60 * 60 }));
 app.use(express.json({ limit: "5mb" }));
 
 // A request without a body gets an empty one, so every controller can read req.body
@@ -52,7 +54,14 @@ app.use("/auth", loginLimit, auth);
 // Every route below needs a signed-in user
 app.use(requireUser);
 
+// Every app sends the user's time zone, such as "Asia/Kolkata", with each request. It says when their day starts
+app.use((req, res, next) => {
+  res.locals.timezone = req.get("Timezone") || "UTC";
+  next();
+});
+
 // Each address goes to its route file, which picks the function in controllers/
+app.use(screens);
 app.use("/profile", profile);
 app.use("/tasks", tasks);
 app.use("/todos", todos);
@@ -79,6 +88,7 @@ const DB_ERRORS = {
   23514: { status: 400, error: "A value is not allowed." },
   "22P02": { status: 400, error: "A value is not valid." },
   "22007": { status: 400, error: "A date is not valid." },
+  "22023": { status: 400, error: "A time zone is not valid." },
   "22008": { status: 400, error: "A date is not valid." },
 };
 

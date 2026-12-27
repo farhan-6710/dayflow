@@ -44,6 +44,9 @@ class FakeServer {
   /// Each request as "METHOD /path", with its body.
   final requests = <String>[];
 
+  /// Each request as "METHOD /path?filters".
+  final addresses = <String>[];
+
   /// Like someone who just signed up: no rows anywhere.
   void clear() => _tables.clear();
 
@@ -54,6 +57,7 @@ class FakeServer {
     final path = request.url.path;
     final name = '${request.method} $path';
     if (delay > Duration.zero) await Future<void>.delayed(delay);
+    addresses.add('${request.method} ${request.url.path}?${request.url.query}');
     requests.add('$name ${request.body}'.trim());
     final body = request.body.isEmpty
         ? const <String, dynamic>{}
@@ -65,30 +69,22 @@ class FakeServer {
     if (hasEndedSession || request.headers['Authorization'] != 'Bearer token') {
       return jsonAnswer({'error': 'Sign in to continue.'}, 401);
     }
+    final filters = request.url.queryParameters;
+    final read = _tables.read(name, filters);
+    if (read != null) return jsonAnswer(read);
     return switch (name) {
       'GET /profile' => jsonAnswer(profile),
       'PUT /profile' => jsonAnswer(profile..addAll(body)),
       'GET /profile/settings' => jsonAnswer(settings),
       'PUT /profile/settings' => jsonAnswer(settings..addAll(body)),
       'POST /assistant' => fakeAssistant(body),
-      'POST /portal/link' => jsonAnswer({'is_client': isClient}),
-      'GET /portal/projects' => jsonAnswer(_tables.portalProjects()),
-      'GET /portal/activities' => jsonAnswer(_tables.activities('p2')),
-      'GET /portal/tasks' => jsonAnswer(_tables.portalTasks()),
-      'GET /activities' => jsonAnswer(
-        _tables.activities(request.url.queryParameters['project_id']),
-      ),
+      'POST /portal-access' => jsonAnswer({'has_portal_access': isClient}),
       _ when path.startsWith('/activities/messages/') => _tables.message(
         request.method,
         path.split('/')[3],
         body,
       ),
-      _ => _tables.answer(
-        request.method,
-        path,
-        request.url.queryParameters,
-        body,
-      ),
+      _ => _tables.answer(request.method, path, filters, body),
     };
   }
 

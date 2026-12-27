@@ -24,6 +24,7 @@ For every change, in every app. When two options work, take the simpler one.
 - Every service function is one `axios` call with an entry from `constants/API.js`, then `return res.data`.
 - A page reads in order: state, queries, small functions, loading and error, then one `return`.
 - The component that changes data owns its `useMutation`: `XFormDialog` saves, `DeleteXDialog` deletes.
+- **Ask only for what the screen shows.** Filter, count and limit in the database, never by loading a whole list first.
 - Server data lives only in TanStack Query. Use `useState` for the rest. No copies of the same state.
 - Write a custom hook only for a browser API, an animation, or logic that several screens use.
 - Names: `PascalCase.jsx` components, `useThing.js` hooks, `thingsService.js` services, `kebab-case` folders.
@@ -44,6 +45,7 @@ For every change, in every app. When two options work, take the simpler one.
 - **The server decides every rule** and answers `{ error: "clear message" }`. A form only checks that required fields are filled.
 - Every query is limited to the signed-in user (`res.locals.userId`). A row of someone else is a 404.
 - Values go in as `$1`, never inside the SQL text.
+- **Name an endpoint and its keys after the labels on the screen:** the Activity snapshot card has `/activity-snapshot` with `open_client_tasks`, not `/open-count` with `tasks`.
 - New endpoint: controller, route, `constants/API.js`, service. Web and mobile both use it, so keep both working.
 
 ## Database
@@ -53,7 +55,7 @@ For every change, in every app. When two options work, take the simpler one.
 ## Mobile
 - The flow is: screen → `Query` → function in `lib/services/` → our API. Every service function is one request to `api`.
 - Several screens show it: a `Query` in `AppData`. One page shows it: a `Query` in that page. Show it with `LoadView`.
-- After a save, call `load()` on the query. Forms save themselves in a `SheetForm`, everything else with `saveWithToast`.
+- After a save, call `load()` on the query. For tasks, call `AppData.loadTasks()`. Forms save themselves in a `SheetForm`, everything else with `saveWithToast`.
 - Keep `build` shallow: deeper parts go in a small `_part()` method. A title with a line under it is `TitleAndNote`.
 - Flutter built-ins before packages. `setState` and `Query` are enough. Open a screen with `Navigator.push`.
 - Data classes never change. They read and write their own JSON. Check `context.mounted` after `await`.

@@ -11,7 +11,7 @@ import {
   deleteProjectLink,
   updateProjectLink,
 } from "@/services/projects/projectLinksService";
-import { fetchTasks } from "@/services/tasks/tasksService";
+import { fetchTasksByProjectId } from "@/services/tasks/tasksService";
 
 // Details, tasks and activities in the main column, notes and links beside them.
 // Other tabs only hide the sections, so a search or an open dialog is never lost.
@@ -26,9 +26,8 @@ export default function ProjectDetailSections({ project, tab, notes, links, acti
         </div>
         <div className={cn("min-w-0", !isOverview && "hidden")}>
           <TasksSection
-            queryKey={QUERY_KEYS.TASKS}
-            queryFn={fetchTasks}
-            match={(task) => task.project_id === project.id}
+            queryKey={QUERY_KEYS.TASKS_OF_PROJECT(project.id)}
+            queryFn={() => fetchTasksByProjectId(project.id)}
             defaultProjectId={project.id}
           />
         </div>
