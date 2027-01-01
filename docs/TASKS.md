@@ -8,7 +8,6 @@ The server and the web app are live. How to do the rest: [Deploy](./DEPLOY.md).
 - [ ] Vercel: remove the old `VITE_SUPABASE_…` values, if they are still there
 - [ ] UptimeRobot: check that the monitor is set up and running
 - [ ] Windows: build the `.exe` and add it to the latest release
-- [ ] After the next release, on the live database: fill `completed_at` again for tasks saved by the old server. Then drop the tables `df_activity_calls` and `df_notifications`, and the columns `in_app_reminders`, `email_updates`, `desktop_alerts` and `weekly_digest` of `df_profiles`. Nothing uses them
 
 ## Try on the real project
 - [ ] Password reset and email change
