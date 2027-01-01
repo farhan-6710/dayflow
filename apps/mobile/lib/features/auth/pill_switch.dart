@@ -1,3 +1,4 @@
+import 'package:dayflow/data/portal_store.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_motion.dart';
 import 'package:dayflow/theme/app_palette.dart';
@@ -5,24 +6,17 @@ import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/theme/surfaces.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A choice between two [options], each a value and its label. The pill slides to
-/// the chosen one, as the date filters do on web.
-class PillSwitch<T> extends StatelessWidget {
-  const PillSwitch({
-    super.key,
-    required this.options,
-    required this.selected,
-    required this.onSelect,
-  });
+/// The choice between Workspace and Client portal. The pill slides to the chosen
+/// one, as the date filters do on web.
+class PillSwitch extends StatelessWidget {
+  const PillSwitch({super.key, required this.selected, required this.onSelect});
 
-  final List<(T, String)> options;
-  final T selected;
-  final ValueChanged<T> onSelect;
+  final AppPortal selected;
+  final ValueChanged<AppPortal> onSelect;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final (first, _) = options.first;
     return Container(
       height: AppSizes.tapTarget,
       padding: const EdgeInsets.all(AppSpace.xs),
@@ -36,7 +30,7 @@ class PillSwitch<T> extends StatelessWidget {
           AnimatedAlign(
             duration: AppMotion.slideOf(context),
             curve: AppMotion.slideCurve,
-            alignment: selected == first
+            alignment: selected == AppPortal.workspace
                 ? Alignment.centerLeft
                 : Alignment.centerRight,
             child: FractionallySizedBox(
@@ -52,8 +46,8 @@ class PillSwitch<T> extends StatelessWidget {
           ),
           Row(
             children: [
-              for (final (option, label) in options)
-                Expanded(child: _choice(context, option, label)),
+              for (final portal in AppPortal.values)
+                Expanded(child: _choice(context, portal)),
             ],
           ),
         ],
@@ -62,15 +56,15 @@ class PillSwitch<T> extends StatelessWidget {
   }
 
   /// One of the two choices, on top of the pill.
-  Widget _choice(BuildContext context, T option, String label) {
+  Widget _choice(BuildContext context, AppPortal portal) {
     final palette = context.palette;
-    final isSelected = option == selected;
+    final isSelected = portal == selected;
     return Semantics(
       button: true,
       selected: isSelected,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => onSelect(option),
+        onTap: () => onSelect(portal),
         child: Center(
           child: AnimatedDefaultTextStyle(
             duration: AppMotion.slideOf(context),
@@ -79,7 +73,11 @@ class PillSwitch<T> extends StatelessWidget {
                   ? palette.primaryForeground
                   : palette.foreground,
             ),
-            child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+            child: Text(
+              portal.label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ),
       ),

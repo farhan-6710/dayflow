@@ -1,5 +1,8 @@
+import 'package:dayflow/app/app_tab.dart';
+import 'package:dayflow/features/assistant/assistant_links.dart';
 import 'package:dayflow/features/assistant/assistant_screen.dart';
 import 'package:dayflow/features/assistant/tools/assistant_tools.dart';
+import 'package:dayflow/features/projects/project_detail_screen.dart';
 import 'package:dayflow/services/api_client.dart' show Json;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,11 +44,39 @@ void main() {
     expect(find.textContaining('open tasks'), findsOneWidget);
     expect(find.textContaining('Send invoice to Eat Rite'), findsOneWidget);
 
-    // The link leaves the chat for the Tasks page
+    // The link leaves the chat for My Calendar
     await tester.tapOnText(find.textRange.ofSubstring('the calendar'));
     await wait(tester);
     expect(find.byType(AssistantScreen), findsNothing);
     expect(find.text('Today').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('a web address opens the same page of the app', (tester) async {
+    const tabs = {
+      '/workspace/dashboard': AppTab.home,
+      '/workspace/my-calendar?date=2026-01-31': AppTab.calendar,
+      '/workspace/projects-management': AppTab.projects,
+      '/workspace/reminders': AppTab.reminders,
+      '/workspace/account': AppTab.profile,
+    };
+    await openFlowy(tester);
+    for (final MapEntry(key: link, value: tab) in tabs.entries) {
+      AppTab? opened;
+      final chat = tester.element(find.byType(AssistantScreen));
+      await openAssistantLink(chat, link, (tab) => opened = tab);
+      await wait(tester);
+      expect(opened, tab);
+      expect(find.byType(AssistantScreen), findsNothing);
+      await tester.tap(find.byTooltip('Ask Flowy').hitTestable());
+      await wait(tester);
+    }
+
+    // A link to one project opens that project, not the list
+    final chat = tester.element(find.byType(AssistantScreen));
+    const project = '/workspace/projects-management/p1/notes/n1';
+    await openAssistantLink(chat, project, (_) => fail('Opened a tab'));
+    await wait(tester);
+    expect(find.byType(ProjectDetailScreen), findsOneWidget);
   });
 
   testWidgets('the keyboard sends, an error offers Try again', (tester) async {

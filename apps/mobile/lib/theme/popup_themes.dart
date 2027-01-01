@@ -16,7 +16,7 @@ DialogThemeData dialogThemeOf(AppPalette p) => DialogThemeData(
   shape: _shape(p, AppRadius.card),
 );
 
-/// The chosen day is orange, as in the calendar of Tasks.
+/// The chosen day is orange, as in My Calendar.
 DatePickerThemeData datePickerThemeOf(AppPalette p) => DatePickerThemeData(
   dayBackgroundColor: whenOn(p.brand),
   dayForegroundColor: whenOn(p.onBrand),

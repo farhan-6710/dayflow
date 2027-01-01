@@ -17,6 +17,11 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
+/// For a request that got no answer at all.
+const serverNotReached = ApiException(
+  "Couldn't reach the server. Check your connection and try again.",
+);
+
 /// What to show for a failed call: the server's own message when there is one.
 String errorMessage(Object error) =>
     error is ApiException ? error.message : _somethingWentWrong;

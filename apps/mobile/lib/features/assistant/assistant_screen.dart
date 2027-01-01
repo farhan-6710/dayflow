@@ -21,15 +21,6 @@ class AssistantScreen extends StatelessWidget {
   final AppTab page;
   final ValueChanged<AppTab> openTab;
 
-  /// The web address of the same page, which the server knows.
-  static const _paths = {
-    AppTab.home: '/workspace/dashboard',
-    AppTab.calendar: '/workspace/my-calendar',
-    AppTab.projects: '/workspace/projects-management',
-    AppTab.reminders: '/workspace/reminders',
-    AppTab.profile: '/workspace/account',
-  };
-
   @override
   Widget build(BuildContext context) {
     final data = AppDataScope.of(context);
@@ -43,7 +34,7 @@ class AssistantScreen extends StatelessWidget {
         'today':
             '${DateFormatters.weekdays[now.weekday % 7]} '
             '${DateFormatters.monthDay(now)} ${now.year}',
-        'currentPath': _paths[page],
+        'currentPath': page.webPath,
       };
     }
 

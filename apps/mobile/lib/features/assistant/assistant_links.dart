@@ -18,36 +18,26 @@ Future<void> openAssistantLink(
     await SafeLink.open(link);
     return;
   }
+  // The page is the second part: /workspace/projects-management/…
   final parts = uri.pathSegments;
-  final page = parts.length > 1 ? parts[1] : '';
+  final page = '/workspace/${parts.length > 1 ? parts[1] : ''}';
+  final tab = AppTab.values.where((tab) => tab.webPath == page).firstOrNull;
   final navigator = Navigator.of(context);
-  void leaveFor(AppTab tab) {
+
+  if (tab == AppTab.projects && parts.length > 2) {
+    navigator.pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => ProjectDetailScreen(projectId: parts[2]),
+      ),
+    );
+  } else if (tab != null) {
     navigator.pop();
     openTab(tab);
-  }
-
-  switch (page) {
-    case 'projects-management' when parts.length > 2:
-      navigator.pushReplacement(
-        MaterialPageRoute<void>(
-          builder: (_) => ProjectDetailScreen(projectId: parts[2]),
-        ),
-      );
-    case 'projects-management':
-      leaveFor(AppTab.projects);
-    case 'my-calendar':
-      leaveFor(AppTab.calendar);
-    case 'dashboard':
-      leaveFor(AppTab.home);
-    case 'reminders':
-      leaveFor(AppTab.reminders);
-    case 'account':
-      leaveFor(AppTab.profile);
-    case 'settings':
-      navigator.pushReplacement(
-        MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
-      );
-    default:
-      await SafeLink.open('${AppUrls.web}$uri');
+  } else if (page == '/workspace/settings') {
+    navigator.pushReplacement(
+      MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+    );
+  } else {
+    await SafeLink.open('${AppUrls.web}$uri');
   }
 }

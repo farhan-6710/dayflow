@@ -82,13 +82,7 @@ class _SignInScreenState extends State<SignInScreen> {
           spacing: AppSpace.xl,
           children: [
             if (_step != AuthStep.inbox)
-              PillSwitch(
-                options: [
-                  for (final portal in AppPortal.values) (portal, portal.label),
-                ],
-                selected: side,
-                onSelect: portal.choose,
-              ),
+              PillSwitch(selected: side, onSelect: portal.choose),
             TabFadeIn(
               tab: (_step, side),
               child: AuthStepView(

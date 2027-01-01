@@ -108,9 +108,7 @@ class ApiClient {
       return await http.Response.fromStream(answer).timeout(_timeout);
     } catch (e) {
       debugPrint('$method $path: $e');
-      throw const ApiException(
-        "Couldn't reach the server. Check your connection and try again.",
-      );
+      throw serverNotReached;
     }
   }
 }

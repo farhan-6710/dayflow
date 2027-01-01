@@ -1,3 +1,4 @@
+import 'package:dayflow/app/app_tab.dart';
 import 'package:dayflow/features/assistant/tools/assistant_tool_helpers.dart';
 import 'package:dayflow/services/api_client.dart';
 
@@ -18,7 +19,7 @@ Future<Json> findProjects(Json args) async {
           'name': project['name'],
           'client': project['project_for_label'],
           'active': project['is_active'],
-          'link': '$projectsPath/${project['id']}',
+          'link': '${AppTab.projects.webPath}/${project['id']}',
         },
     ],
     'total': projects.length,
@@ -61,7 +62,7 @@ Future<Json> searchNotes(Json args) async {
           'project': note['project_name'],
           'link': note['project_id'] == null
               ? null
-              : '$projectsPath/${note['project_id']}/notes/${note['id']}',
+              : '${AppTab.projects.webPath}/${note['project_id']}/notes/${note['id']}',
         },
     ],
     'total': found['total_notes'],

@@ -25,9 +25,7 @@ Future<Json?> askAssistant(
   try {
     answer = await api.client.send(request);
   } catch (_) {
-    throw const ApiException(
-      "Couldn't reach the server. Check your connection and try again.",
-    );
+    throw serverNotReached;
   }
   // A refused question answers with plain JSON
   if (answer.statusCode >= 400) {

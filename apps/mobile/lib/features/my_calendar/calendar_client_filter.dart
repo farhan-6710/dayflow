@@ -5,7 +5,7 @@ import 'package:dayflow/widgets/menus/app_dropdown.dart';
 import 'package:dayflow/widgets/menus/dropdown_row.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The filter button of the tasks calendar: shows only one client's tasks.
+/// The filter button of My Calendar: shows only one client's tasks.
 /// [clientId] is the chosen client, or null for every task.
 class CalendarClientFilter extends StatelessWidget {
   const CalendarClientFilter({
