@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 
 /**
  * Flowy's mark: a day-dial ring with a running arc, and a flowing wave across the middle. Line art

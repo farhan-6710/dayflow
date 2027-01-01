@@ -8,7 +8,7 @@ import { pauseEntrances, resumeEntrances } from "@/lib/entranceMotion";
 /** The opening animation plays once per visit. Moving between the website and the portals never plays it again. */
 let hasPlayed = false;
 
-/** First load (ShopNow's WindowOpener): closed shutters with the logo mark, then they open on the app. */
+/** First load: closed shutters with the logo mark, then they open on the app. */
 export default function OpeningAnimation({ children }) {
   const reducedMotion = useReducedMotion();
   // Decided once. The "Page transitions" setting is only about moving between pages
