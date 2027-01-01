@@ -36,11 +36,7 @@ class _DayFlowAppState extends State<DayFlowApp> {
   @override
   void initState() {
     super.initState();
-    if (_userId == null) {
-      widget.data.clear();
-    } else {
-      widget.data.start();
-    }
+    _userId == null ? widget.data.clear() : widget.data.start();
     api.session.addListener(_onSession);
     authLinkMessage.addListener(_showLinkMessage);
     portal.addListener(_closePages);
