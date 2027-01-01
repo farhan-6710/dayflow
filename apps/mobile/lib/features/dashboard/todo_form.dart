@@ -46,6 +46,8 @@ class _TodoFormState extends State<TodoForm> {
   @override
   Widget build(BuildContext context) {
     return SheetForm(
+      itemName: 'todo',
+      isNew: widget.todo == null,
       onSave: _save,
       fields: [
         AppTextField(

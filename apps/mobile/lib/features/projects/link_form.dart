@@ -55,6 +55,8 @@ class _LinkFormState extends State<LinkForm> {
   @override
   Widget build(BuildContext context) {
     return SheetForm(
+      itemName: 'link',
+      isNew: widget.link == null,
       onSave: _save,
       fields: [
         AppTextField(

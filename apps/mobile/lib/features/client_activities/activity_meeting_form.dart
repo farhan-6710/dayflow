@@ -1,11 +1,11 @@
 import 'package:dayflow/features/client_activities/meeting_end_rules.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/services/activity_service.dart';
-import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/forms/app_dropdown_field.dart';
 import 'package:dayflow/widgets/forms/app_text_field.dart';
-import 'package:dayflow/widgets/forms/picker_fields.dart';
+import 'package:dayflow/widgets/forms/date_field.dart';
 import 'package:dayflow/widgets/forms/sheet_form.dart';
+import 'package:dayflow/widgets/forms/time_field.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Adds or edits a client meeting. An online one gets a Google Meet link.
@@ -32,9 +32,6 @@ class _ActivityMeetingFormState extends State<ActivityMeetingForm> {
   late final _title = TextEditingController(text: _old?.title);
   late final _description = TextEditingController(text: _old?.description);
   late DateTime _date = _old?.date ?? DateUtils.dateOnly(DateTime.now());
-  late final _dateText = TextEditingController(
-    text: DateFormatters.fullDay(_date),
-  );
   late final _start = TextEditingController(text: _old?.time ?? '10:00 AM');
   late final _end = TextEditingController(text: _old?.endTime ?? '11:00 AM');
   late ActivityStatus _status = _old?.status ?? ActivityStatus.pending;
@@ -44,7 +41,7 @@ class _ActivityMeetingFormState extends State<ActivityMeetingForm> {
 
   @override
   void dispose() {
-    for (final field in [_title, _description, _dateText, _start, _end]) {
+    for (final field in [_title, _description, _start, _end]) {
       field.dispose();
     }
     super.dispose();
@@ -79,8 +76,10 @@ class _ActivityMeetingFormState extends State<ActivityMeetingForm> {
     final link = _old?.meetLink;
     final makesLink = _venue == MeetingVenue.online && link == null;
     return SheetForm(
+      itemName: 'meeting',
+      isNew: _old == null,
       onSave: _save,
-      savingText: makesLink ? meetLinkWait : null,
+      savingNote: makesLink ? meetLinkWait : null,
       fields: [
         AppTextField(
           label: 'Title',
@@ -97,8 +96,7 @@ class _ActivityMeetingFormState extends State<ActivityMeetingForm> {
         DateField(
           label: 'Date',
           date: _date,
-          controller: _dateText,
-          onChanged: (date) => _date = date,
+          onChanged: (date) => setState(() => _date = date),
         ),
         TimeField(label: 'Start time', controller: _start),
         TimeField(

@@ -1,10 +1,10 @@
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/services/activity_service.dart';
-import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/forms/app_dropdown_field.dart';
 import 'package:dayflow/widgets/forms/app_text_field.dart';
-import 'package:dayflow/widgets/forms/picker_fields.dart';
+import 'package:dayflow/widgets/forms/date_field.dart';
 import 'package:dayflow/widgets/forms/sheet_form.dart';
+import 'package:dayflow/widgets/forms/time_field.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Adds a client task to a project, or edits [task].
@@ -36,9 +36,6 @@ class _ActivityTaskFormState extends State<ActivityTaskForm> {
     text: widget.task?.description,
   );
   late DateTime _date = widget.task?.date ?? DateUtils.dateOnly(DateTime.now());
-  late final _dateText = TextEditingController(
-    text: DateFormatters.fullDay(_date),
-  );
   late final _time = TextEditingController(
     text: widget.task?.time ?? '10:00 AM',
   );
@@ -50,7 +47,6 @@ class _ActivityTaskFormState extends State<ActivityTaskForm> {
   void dispose() {
     _title.dispose();
     _description.dispose();
-    _dateText.dispose();
     _time.dispose();
     super.dispose();
   }
@@ -80,6 +76,8 @@ class _ActivityTaskFormState extends State<ActivityTaskForm> {
   @override
   Widget build(BuildContext context) {
     return SheetForm(
+      itemName: 'task',
+      isNew: widget.task == null,
       onSave: _save,
       fields: [
         AppTextField(
@@ -97,8 +95,7 @@ class _ActivityTaskFormState extends State<ActivityTaskForm> {
         DateField(
           label: 'Due date',
           date: _date,
-          controller: _dateText,
-          onChanged: (date) => _date = date,
+          onChanged: (date) => setState(() => _date = date),
         ),
         TimeField(label: 'Due time', controller: _time),
         AppDropdownField<ActivityPriority>(

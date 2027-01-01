@@ -1,11 +1,11 @@
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/services/task_service.dart';
-import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/forms/app_dropdown_field.dart';
 import 'package:dayflow/widgets/forms/app_text_field.dart';
-import 'package:dayflow/widgets/forms/picker_fields.dart';
+import 'package:dayflow/widgets/forms/date_field.dart';
 import 'package:dayflow/widgets/forms/sheet_form.dart';
+import 'package:dayflow/widgets/forms/time_field.dart';
 import 'package:dayflow/widgets/load_view.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -32,9 +32,6 @@ class _TaskFormState extends State<TaskForm> {
     text: widget.task == null ? '9:00 AM' : widget.task?.start,
   );
   late DateTime _date = widget.task?.date ?? widget.day;
-  late final _dateText = TextEditingController(
-    text: DateFormatters.fullDay(_date),
-  );
   late TaskStatus _status = widget.task?.status ?? TaskStatus.todo;
   late String? _projectId = widget.task == null
       ? widget.projectId
@@ -44,7 +41,6 @@ class _TaskFormState extends State<TaskForm> {
   void dispose() {
     _title.dispose();
     _start.dispose();
-    _dateText.dispose();
     super.dispose();
   }
 
@@ -73,7 +69,10 @@ class _TaskFormState extends State<TaskForm> {
   @override
   Widget build(BuildContext context) {
     final projects = AppDataScope.of(context).projects;
+    final task = widget.task;
     return SheetForm(
+      itemName: 'task',
+      isNew: task == null,
       onSave: _save,
       fields: [
         AppTextField(
@@ -92,6 +91,10 @@ class _TaskFormState extends State<TaskForm> {
               for (final project in projects.data!)
                 if (project.isActive || project.id == _projectId)
                   (project.id, '${project.name} · ${project.clientName}'),
+              // Made on the web after the app loaded its projects
+              if (task?.projectId case final id?
+                  when projects.data!.every((project) => project.id != id))
+                (id, task!.projectName!),
             ],
             onChanged: (id) => setState(() => _projectId = id),
           ),
@@ -99,8 +102,7 @@ class _TaskFormState extends State<TaskForm> {
         DateField(
           label: 'Date',
           date: _date,
-          controller: _dateText,
-          onChanged: (date) => _date = date,
+          onChanged: (date) => setState(() => _date = date),
         ),
         TimeField(label: 'Time', controller: _start),
         AppDropdownField<TaskStatus>(

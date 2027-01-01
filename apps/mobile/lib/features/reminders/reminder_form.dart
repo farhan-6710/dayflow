@@ -5,8 +5,8 @@ import 'package:dayflow/features/reminders/reminder_when_field.dart';
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/services/reminder_service.dart';
 import 'package:dayflow/widgets/forms/app_text_field.dart';
-import 'package:dayflow/widgets/forms/picker_fields.dart';
 import 'package:dayflow/widgets/forms/sheet_form.dart';
+import 'package:dayflow/widgets/forms/time_field.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Adds a reminder, or edits [reminder]: when it rings, then how often. One
@@ -85,35 +85,35 @@ class _ReminderFormState extends State<ReminderForm> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return SheetForm(
-      onSave: _save,
-      fields: [
-        AppTextField(
-          label: 'Title',
-          controller: _title,
-          validator: requiredField('Title'),
+  Widget build(BuildContext context) => SheetForm(
+    itemName: 'reminder',
+    isNew: widget.reminder == null,
+    onSave: _save,
+    fields: [
+      AppTextField(
+        label: 'Title',
+        controller: _title,
+        validator: requiredField('Title'),
+      ),
+      AppTextField(label: 'Description (optional)', controller: _description),
+      TimeField(label: 'Time', controller: _time, validator: _checkTime),
+      ReminderWhenField(
+        repeat: _repeat,
+        date: _date,
+        days: _days,
+        onRepeat: (repeat) => setState(() => _repeat = repeat),
+        onDate: (date) => setState(() => _date = date),
+        onDays: (days) => setState(() => _days = days),
+      ),
+      if (!_isOnce)
+        ReminderOffField(
+          isOff: _isOff,
+          until: _offUntil,
+          onChanged: (isOff, until) => setState(() {
+            _isOff = isOff;
+            _offUntil = until;
+          }),
         ),
-        AppTextField(label: 'Description (optional)', controller: _description),
-        TimeField(label: 'Time', controller: _time, validator: _checkTime),
-        ReminderWhenField(
-          repeat: _repeat,
-          date: _date,
-          days: _days,
-          onRepeat: (repeat) => setState(() => _repeat = repeat),
-          onDate: (date) => _date = date,
-          onDays: (days) => setState(() => _days = days),
-        ),
-        if (!_isOnce)
-          ReminderOffField(
-            isOff: _isOff,
-            until: _offUntil,
-            onChanged: (isOff, until) => setState(() {
-              _isOff = isOff;
-              _offUntil = until;
-            }),
-          ),
-      ],
-    );
-  }
+    ],
+  );
 }
