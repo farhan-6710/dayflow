@@ -12,7 +12,7 @@ class MenuHeader extends StatelessWidget {
   const MenuHeader({
     super.key,
     required this.onOpenProfile,
-    this.hasToday = true,
+    required this.hasToday,
   });
 
   final VoidCallback onOpenProfile;
