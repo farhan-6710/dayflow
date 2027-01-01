@@ -76,8 +76,10 @@ class _ActivityMeetingFormState extends State<ActivityMeetingForm> {
     final link = _old?.meetLink;
     final makesLink = _venue == MeetingVenue.online && link == null;
     return SheetForm(
+      itemName: 'meeting',
+      isNew: _old == null,
       onSave: _save,
-      savingText: makesLink ? meetLinkWait : null,
+      savingNote: makesLink ? meetLinkWait : null,
       fields: [
         AppTextField(
           label: 'Title',

@@ -85,35 +85,35 @@ class _ReminderFormState extends State<ReminderForm> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return SheetForm(
-      onSave: _save,
-      fields: [
-        AppTextField(
-          label: 'Title',
-          controller: _title,
-          validator: requiredField('Title'),
+  Widget build(BuildContext context) => SheetForm(
+    itemName: 'reminder',
+    isNew: widget.reminder == null,
+    onSave: _save,
+    fields: [
+      AppTextField(
+        label: 'Title',
+        controller: _title,
+        validator: requiredField('Title'),
+      ),
+      AppTextField(label: 'Description (optional)', controller: _description),
+      TimeField(label: 'Time', controller: _time, validator: _checkTime),
+      ReminderWhenField(
+        repeat: _repeat,
+        date: _date,
+        days: _days,
+        onRepeat: (repeat) => setState(() => _repeat = repeat),
+        onDate: (date) => setState(() => _date = date),
+        onDays: (days) => setState(() => _days = days),
+      ),
+      if (!_isOnce)
+        ReminderOffField(
+          isOff: _isOff,
+          until: _offUntil,
+          onChanged: (isOff, until) => setState(() {
+            _isOff = isOff;
+            _offUntil = until;
+          }),
         ),
-        AppTextField(label: 'Description (optional)', controller: _description),
-        TimeField(label: 'Time', controller: _time, validator: _checkTime),
-        ReminderWhenField(
-          repeat: _repeat,
-          date: _date,
-          days: _days,
-          onRepeat: (repeat) => setState(() => _repeat = repeat),
-          onDate: (date) => setState(() => _date = date),
-          onDays: (days) => setState(() => _days = days),
-        ),
-        if (!_isOnce)
-          ReminderOffField(
-            isOff: _isOff,
-            until: _offUntil,
-            onChanged: (isOff, until) => setState(() {
-              _isOff = isOff;
-              _offUntil = until;
-            }),
-          ),
-      ],
-    );
-  }
+    ],
+  );
 }

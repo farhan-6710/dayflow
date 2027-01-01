@@ -66,6 +66,8 @@ class _ProjectFormState extends State<ProjectForm> {
     final clients = AppDataScope.of(context).clients;
     final project = widget.project;
     return SheetForm(
+      itemName: 'project',
+      isNew: project == null,
       onSave: _save,
       fields: [
         AppTextField(

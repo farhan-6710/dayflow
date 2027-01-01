@@ -76,6 +76,8 @@ class _ActivityTaskFormState extends State<ActivityTaskForm> {
   @override
   Widget build(BuildContext context) {
     return SheetForm(
+      itemName: 'task',
+      isNew: widget.task == null,
       onSave: _save,
       fields: [
         AppTextField(

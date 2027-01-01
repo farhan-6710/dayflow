@@ -71,6 +71,8 @@ class _TaskFormState extends State<TaskForm> {
     final projects = AppDataScope.of(context).projects;
     final task = widget.task;
     return SheetForm(
+      itemName: 'task',
+      isNew: task == null,
       onSave: _save,
       fields: [
         AppTextField(
