@@ -64,6 +64,7 @@ class _ProjectFormState extends State<ProjectForm> {
   Widget build(BuildContext context) {
     final palette = context.palette;
     final clients = AppDataScope.of(context).clients;
+    final project = widget.project;
     return SheetForm(
       onSave: _save,
       fields: [
@@ -83,6 +84,10 @@ class _ProjectFormState extends State<ProjectForm> {
               for (final client in clients.data!)
                 if (client.isActive || client.id == _clientId)
                   (client.id, client.company),
+              // Made on the web after the app loaded its clients
+              if (project?.clientId case final id?
+                  when clients.data!.every((client) => client.id != id))
+                (id, project!.clientName),
             ],
             onChanged: (clientId) => setState(() => _clientId = clientId),
           ),

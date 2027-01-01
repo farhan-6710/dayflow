@@ -73,6 +73,7 @@ class _TaskFormState extends State<TaskForm> {
   @override
   Widget build(BuildContext context) {
     final projects = AppDataScope.of(context).projects;
+    final task = widget.task;
     return SheetForm(
       onSave: _save,
       fields: [
@@ -92,6 +93,10 @@ class _TaskFormState extends State<TaskForm> {
               for (final project in projects.data!)
                 if (project.isActive || project.id == _projectId)
                   (project.id, '${project.name} · ${project.clientName}'),
+              // Made on the web after the app loaded its projects
+              if (task?.projectId case final id?
+                  when projects.data!.every((project) => project.id != id))
+                (id, task!.projectName!),
             ],
             onChanged: (id) => setState(() => _projectId = id),
           ),
