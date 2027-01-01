@@ -1,12 +1,8 @@
 import { Area, AreaChart, CartesianGrid, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
+import { CHART_TOOLTIP_STYLE } from "@/constants/shared/chartStyles";
+
 const TICK = { fill: "var(--muted-foreground)", fontSize: 12 };
-const TOOLTIP_STYLE = {
-  background: "var(--popover)",
-  color: "var(--popover-foreground)",
-  border: "1px solid var(--border)",
-  borderRadius: "var(--radius)",
-};
 
 /** Tasks completed per day: the chosen month as a filled area, the compare month as a dashed line. */
 export default function CompletionAreaChart({ chart }) {
@@ -32,7 +28,7 @@ export default function CompletionAreaChart({ chart }) {
           tick={TICK}
         />
         <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={TICK} />
-        <Tooltip contentStyle={TOOLTIP_STYLE} labelFormatter={(day) => `Day ${day}`} />
+        <Tooltip contentStyle={CHART_TOOLTIP_STYLE} labelFormatter={(day) => `Day ${day}`} />
         <Area
           type="monotone"
           dataKey="primary"
