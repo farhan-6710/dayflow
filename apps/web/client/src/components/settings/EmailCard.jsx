@@ -11,6 +11,7 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { useWarnBeforeLeaving } from "@/hooks/unsaved-changes/useWarnBeforeLeaving";
 import { saveCodeVerifier } from "@/lib/session";
 import { updateEmail } from "@/services/account/accountService";
+import { isDemoAccount } from "@/utils/auth/isDemoAccount";
 import { showToast } from "@/utils/shared/showToast";
 
 // settingsPath: this portal's settings page, where the confirmation link opens
@@ -54,7 +55,7 @@ export default function EmailCard({ settingsPath }) {
   };
 
   return (
-    <SettingsCard title="Email" description="The address you sign in with." icon={Mail}>
+    <SettingsCard title="Email" description="The address you sign in with." icon={Mail} isDemoAccount={isDemoAccount(user)}>
       <form onSubmit={onSubmit} className="space-y-4">
         <TextField
           id="settings-current-email"

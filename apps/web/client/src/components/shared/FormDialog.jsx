@@ -15,11 +15,13 @@ import { cn } from "@/lib/utils";
 
 // Render it only while it should be open, inside <AnimatePresence> so it can fade out when it closes
 // onDelete: set when editing: shows a Delete button, bottom left
+// submitVariant: "destructive" when the form deletes something
 // className: changes the width, such as "sm:max-w-md"
 export default function FormDialog({
   title,
   description,
   submitLabel,
+  submitVariant,
   saving,
   onClose,
   onSubmit,
@@ -50,7 +52,7 @@ export default function FormDialog({
               <Button type="button" variant="outline" size="lg" disabled={saving} onClick={onClose}>
                 Cancel
               </Button>
-              <SubmitButton loading={saving}>{submitLabel}</SubmitButton>
+              <SubmitButton loading={saving} variant={submitVariant}>{submitLabel}</SubmitButton>
             </div>
           </DialogFooter>
         </form>

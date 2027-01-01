@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useSearchParams } from "react-router";
 
+import DeleteAccountCard from "@/components/settings/DeleteAccountCard";
 import EmailCard from "@/components/settings/EmailCard";
 import PasswordCard from "@/components/settings/PasswordCard";
 import ThemeCard from "@/components/settings/ThemeCard";
@@ -14,7 +15,7 @@ import { showToast } from "@/utils/shared/showToast";
 const CALLBACK_PARAMS = ["email-change", "code", "type"];
 
 // settingsPath: this portal's settings route; the email-change link returns here.
-// authPath: this portal's auth route; the password-reset link returns here.
+// authPath: this portal's auth route; the password-reset link returns here, and a deleted account too.
 export default function SettingsView({ settingsPath, authPath }) {
   const { isError, refetch } = useUserSettings();
   const { refreshUser } = useAuth();
@@ -69,6 +70,7 @@ export default function SettingsView({ settingsPath, authPath }) {
         <div className="grid min-w-0 gap-4">
           <EmailCard settingsPath={settingsPath} />
           <PasswordCard authPath={authPath} />
+          <DeleteAccountCard authPath={authPath} />
         </div>
       </div>
     </>
