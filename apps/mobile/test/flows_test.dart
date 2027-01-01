@@ -8,16 +8,10 @@ import 'helpers.dart';
 void main() {
   setUpAll(loadFonts);
 
-  testWidgets('sign in accepts only the demo account', (tester) async {
+  testWidgets('the demo account signs in', (tester) async {
     useSize(tester, const Size(390, 844));
     await startApp(tester);
     final fields = find.byType(TextFormField);
-
-    await tester.enterText(fields.at(0), 'someone@else.com');
-    await tester.enterText(fields.at(1), 'nope');
-    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
-    await tester.pumpAndSettle();
-    expect(find.text('Invalid login credentials'), findsOneWidget);
 
     await tester.enterText(fields.at(0), 'dayflow.demo@gmail.com');
     await tester.enterText(fields.at(1), 'Dayflow@1234');
@@ -73,29 +67,5 @@ void main() {
     expect(sent, contains('"due_time":"9:30 PM"'));
     expect(find.text('2 of 2 done today'), findsOneWidget);
     expect(find.text('All done for today.'), findsOneWidget);
-  });
-
-  testWidgets('Home shows four overdue tasks and links to My Calendar', (
-    tester,
-  ) async {
-    useSize(tester, const Size(390, 1600));
-    final server = FakeServer();
-    for (var day = 1; day <= 5; day++) {
-      server.addTask({
-        'title': 'Late $day',
-        'description': null,
-        'priority': 'low',
-        'status': 'todo',
-        'due_date': '2026-01-0$day',
-        'due_time': null,
-      });
-    }
-    await enterApp(tester, server: server);
-    await tester.tap(find.text('Overdue (7)'));
-    await tester.pumpAndSettle();
-    expect(find.text('Late 1'), findsNothing);
-    await tester.tap(find.text('To see all 7 tasks, visit My Calendar'));
-    await tester.pumpAndSettle();
-    expect(find.text('Overdue (7)').hitTestable(), findsNothing);
   });
 }

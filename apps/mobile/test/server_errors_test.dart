@@ -51,7 +51,9 @@ void main() {
     expect(find.text('Draft'), findsOneWidget);
   });
 
-  testWidgets('signing out leaves nothing of the account', (tester) async {
+  testWidgets('signing out tells the server and returns to sign in', (
+    tester,
+  ) async {
     useSize(tester, const Size(390, 844));
     final server = FakeServer();
     await enterApp(tester, server: server);

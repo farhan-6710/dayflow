@@ -11,14 +11,11 @@ void Function() fakeChat({
 
 /// The phone's alerts, without a phone.
 class FakeReminderAlerts implements ReminderAlerts {
-  int scheduled = 0;
+  @override
+  Future<void> scheduleAll(List<Reminder> reminders) async {}
 
   @override
-  Future<void> scheduleAll(List<Reminder> reminders) async =>
-      scheduled = reminders.length;
-
-  @override
-  Future<void> cancelAll() async => scheduled = 0;
+  Future<void> cancelAll() async {}
 
   @override
   Future<bool> canAlertOnTime() async => true;

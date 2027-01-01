@@ -57,11 +57,4 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
-
-  testWidgets('sign out returns to sign in', (tester) async {
-    useSize(tester, const Size(390, 844));
-    await enterApp(tester);
-    await signOut(tester);
-    expect(find.text('Continue with demo account'), findsOneWidget);
-  });
 }

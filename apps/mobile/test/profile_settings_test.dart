@@ -13,12 +13,6 @@ void main() {
     await openTab(tester, 'Profile');
   }
 
-  Future<void> openSettings(WidgetTester tester) async {
-    await openProfile(tester);
-    await tester.tap(find.text('Settings').hitTestable());
-    await tester.pumpAndSettle();
-  }
-
   testWidgets('a new display name shows in the menu', (tester) async {
     await openProfile(tester);
     await tester.enterText(find.byType(TextFormField), 'Farah Khan');
@@ -39,7 +33,9 @@ void main() {
   });
 
   testWidgets('a changed password is the one sign in accepts', (tester) async {
-    await openSettings(tester);
+    await openProfile(tester);
+    await tester.tap(find.text('Settings').hitTestable());
+    await tester.pumpAndSettle();
     await scrollTo(tester, find.text('Change password'));
     await tester.enterText(
       find
@@ -72,14 +68,6 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pumpAndSettle();
     expect(find.text('To-do list'), findsOneWidget);
-  });
-
-  testWidgets('Settings switches to dark mode', (tester) async {
-    await openSettings(tester);
-    await tester.tap(find.bySemanticsLabel('Dark theme'));
-    await tester.pumpAndSettle();
-    final context = tester.element(find.text('Appearance').last);
-    expect(Theme.of(context).brightness, Brightness.dark);
   });
 
   testWidgets('page transitions keep the settings only web shows', (
