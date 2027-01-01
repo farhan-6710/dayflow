@@ -71,11 +71,11 @@ class _DayFlowAppState extends State<DayFlowApp> {
     }
     setState(() => _userId = session?.userId);
     widget.data.clear();
-    if (session == null) _closePages();
+    _closePages();
     if (session != null) widget.data.start();
   }
 
-  /// Signed out, or on the other side of the app: nothing stays on top.
+  /// Someone else, nobody, or the other side of the app: nothing stays on top.
   void _closePages() =>
       _navigator.currentState?.popUntil((route) => route.isFirst);
 
