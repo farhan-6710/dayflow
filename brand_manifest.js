@@ -1,5 +1,5 @@
 // Brand manifest: the single source of truth for brand values.
-// Plain data only: no logic and no secrets. Unknown values are "TBD".
+// Plain data only: no logic and no secrets.
 // Colours and fonts live in shared/brand/theme.json. The Flutter app reads a generated copy of this file:
 // run `bun run brand:generate` in apps/web/client after editing it.
 
@@ -7,8 +7,6 @@ export const BRAND = {
   name: "DayFlow",
   tagline: "Organize your day. Elevate your flow.",
   description: "A workspace built for freelancers to manage clients, projects, tasks, meetings, notes, reminders, and more — all in one place.",
-  shortDescription: "A freelancer workspace for clients, projects, tasks, and day-to-day work.",
-  positioning: "freelancer-workspace",
   assistant: {
     name: "Flowy",
   },
@@ -31,13 +29,10 @@ export const BRAND = {
   },
   portals: {
     workspace: {
-      id: "workspace-portal",
-      key: "workspace-portal",
       name: "Workspace",
       label: "Workspace Portal",
       subtitle: "Workspace",
       description: "Your owner workspace to run client work, personal tasks, and daily operations.",
-      routeBase: "/workspace",
       features: [
         {
           name: "Clients",
@@ -66,13 +61,10 @@ export const BRAND = {
       ],
     },
     client: {
-      id: "client-portal",
-      key: "client-portal",
       name: "Client Portal",
       label: "Client Portal",
       subtitle: "Client Portal",
       description: "A focused portal for clients to follow shared work and raise activities.",
-      routeBase: "/client-portal",
       features: [
         {
           name: "Shared projects",
@@ -93,13 +85,4 @@ export const BRAND = {
       ],
     },
   },
-  audience: "Freelancers managing clients, projects and their day, plus their clients through the client portal",
-  voice: {
-    use: "TBD",
-    avoid: "TBD",
-  },
-  contact: {
-    email: "TBD",
-  },
-  socials: "TBD",
 };
