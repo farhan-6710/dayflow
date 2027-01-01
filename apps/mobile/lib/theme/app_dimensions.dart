@@ -1,3 +1,5 @@
+import 'package:material_ui/material_ui.dart';
+
 /// Spacing scale and shapes used across the app.
 abstract final class AppSpace {
   static const double xs = 4;
@@ -7,6 +9,16 @@ abstract final class AppSpace {
   static const double xl = 20;
   static const double xxl = 24;
   static const double page = 16;
+
+  /// The widest the content of a page gets.
+  static const double _maxContent = 960;
+
+  /// The space beside the content of a page. On a tablet it grows, so the
+  /// content stays readable instead of running edge to edge.
+  static double sideOf(BuildContext context) {
+    final spare = MediaQuery.sizeOf(context).width - _maxContent;
+    return spare > page * 2 ? spare / 2 : page;
+  }
 }
 
 abstract final class AppRadius {

@@ -1,4 +1,5 @@
 import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/features/assistant/assistant_button.dart';
 import 'package:dayflow/features/projects/project_form.dart';
 import 'package:dayflow/features/projects/project_list.dart';
 import 'package:dayflow/features/projects/projects_banner.dart';
@@ -31,6 +32,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
           label: 'Search projects',
           onPressed: () => setState(() => _isSearching = !_isSearching),
         ),
+        const AssistantButton(),
       ],
       children: [
         LoadView(
