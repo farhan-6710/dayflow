@@ -1,3 +1,4 @@
+import 'package:dayflow/app/app_tab.dart';
 import 'package:dayflow/services/api_client.dart';
 
 // Each tool gets the model's arguments and returns plain data, as on web
@@ -6,9 +7,6 @@ import 'package:dayflow/services/api_client.dart';
 
 /// Most rows a tool returns. `total` still counts them all.
 const maxResults = 10;
-
-const projectsPath = '/workspace/projects-management';
-const tasksPath = '/workspace/my-calendar';
 
 /// A trimmed text argument, or null when it is missing or blank.
 String? textArg(Json args, String key) {
@@ -27,8 +25,10 @@ bool matchesQuery(String text, String? query) {
       .every(lower.contains);
 }
 
-String calendarLink(String? date) =>
-    date == null ? tasksPath : '$tasksPath?date=$date';
+String calendarLink(String? date) {
+  final calendar = AppTab.calendar.webPath;
+  return date == null ? calendar : '$calendar?date=$date';
+}
 
 /// What the model needs of a task, with a link to its day.
 Json describeTask(Json task) {

@@ -1,3 +1,4 @@
+import 'package:dayflow/app/app_tab.dart';
 import 'package:dayflow/features/assistant/tools/assistant_tool_helpers.dart';
 import 'package:dayflow/features/reminders/reminder_schedule.dart';
 import 'package:dayflow/models/reminder.dart';
@@ -58,7 +59,7 @@ Future<Json> getTodos(Json args) async {
         {'title': todo['title'], 'status': todo['status']},
     ],
     'total': todos.length,
-    'link': '/workspace/dashboard',
+    'link': AppTab.home.webPath,
   };
 }
 
@@ -73,7 +74,7 @@ Future<Json> getReminders(Json _) async {
         _describeReminder(reminder, now),
     ],
     'total': reminders.length,
-    'link': '/workspace/reminders',
+    'link': AppTab.reminders.webPath,
   };
 }
 
