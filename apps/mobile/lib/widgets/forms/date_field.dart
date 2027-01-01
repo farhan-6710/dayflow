@@ -27,7 +27,8 @@ class DateField extends StatefulWidget {
   final VoidCallback? onClear;
   final String hint;
 
-  /// The first day that can be chosen. Without it, a year back.
+  /// The first day that can be chosen. Without it, a year before the
+  /// date or today.
   final DateTime? firstDate;
   final FormFieldValidator<String>? validator;
 
@@ -49,13 +50,13 @@ class _DateFieldState extends State<DateField> {
   Future<void> _pick() async {
     final today = DateTime.now();
     final start = widget.date ?? today;
-    final first = widget.firstDate ?? DateTime(start.year - 1);
+    // A date years away can still move to today
+    final first = widget.firstDate ?? DateTime(min(start.year, today.year) - 1);
     final picked = await showDatePicker(
       context: context,
       // A date already past can't start the picker.
       initialDate: start.isBefore(first) ? first : start,
       firstDate: first,
-      // An old date can still move to today and later
       lastDate: DateTime(max(start.year, today.year) + 2),
     );
     if (picked == null || !mounted) return;

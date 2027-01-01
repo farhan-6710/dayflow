@@ -58,6 +58,17 @@ void main() {
     expect(find.text(DateFormatters.fullDay(today)), findsOneWidget);
   });
 
+  testWidgets('a task years ahead can move to today', (tester) async {
+    final farAhead = DateTime(today.year + 3, 6, 15);
+    final task = Task(id: 'x', title: 'Far', date: farAhead, start: null);
+    await open(tester, 'Edit task', TaskForm(task: task, day: farAhead));
+    await tester.tap(find.text(DateFormatters.fullDay(farAhead)));
+    await tester.pumpAndSettle();
+    await typeDay(tester, today);
+    expect(find.byType(DatePickerDialog), findsNothing);
+    expect(find.text(DateFormatters.fullDay(today)), findsOneWidget);
+  });
+
   testWidgets('a one-time reminder from years ago can get a new date', (
     tester,
   ) async {
