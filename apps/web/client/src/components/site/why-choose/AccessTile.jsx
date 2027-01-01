@@ -5,7 +5,6 @@ import PreviewTextLine from "@/components/site/previews/PreviewTextLine";
 import PreviewBadge from "@/components/site/previews/PreviewBadge";
 import { PREVIEW_EASE } from "@/constants/site/previewMotion";
 import { usePreviewSteps } from "@/hooks/site/usePreviewSteps";
-import { cn } from "@/lib/utils";
 
 /** Beats: your projects, then the client's portal resolves to only what is shared with them. */
 const HOLDS = [700];
@@ -20,9 +19,9 @@ const PROJECTS = [
 
 const LOCKED_WIDTHS = ["58%", "44%"];
 
-function AccessTilePane({ title, children, className }) {
+function AccessTilePane({ title, children }) {
   return (
-    <div className={cn("min-w-0 rounded-xl border border-border bg-card p-3 shadow-sm", className)}>
+    <div className="min-w-0 rounded-xl border border-border bg-card p-3 shadow-sm">
       <div className="px-1 pb-2 text-[11px] tracking-wide text-muted-foreground uppercase">{title}</div>
       <div className="grid gap-1">{children}</div>
     </div>

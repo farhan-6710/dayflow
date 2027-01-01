@@ -17,10 +17,6 @@ import { HERO_BEAMS } from "@/constants/site/heroBeams";
 import { SITE_SCREEN_ORDER } from "@/constants/site/siteScreens";
 import { TAGLINE } from "@/constants/site/homeContent";
 
-function isScreenId(value) {
-  return (SITE_SCREEN_ORDER).includes(value);
-}
-
 /** The tagline with its last word in the accent and a hand-drawn underline that draws itself in. */
 function HeroHeadline() {
   return (
@@ -44,7 +40,7 @@ export default function Hero() {
       <GridBackground cellSize={HERO_BEAMS.cellSize} />
       <GridBeams config={HERO_BEAMS} />
 
-      <Tabs value={screen} onValueChange={(value) => isScreenId(value) && setScreen(value)} className="relative block">
+      <Tabs value={screen} onValueChange={setScreen} className="relative block">
         <div className="site-container relative flex flex-col items-center text-center">
           <BlurIn immediate>
             <HeroBadge />

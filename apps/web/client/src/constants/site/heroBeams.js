@@ -1,6 +1,6 @@
 /**
  * Hero grid beams: orange light that runs along the grid lines and zigzags at the crossings.
- * Tune the effect here; `GridBeams` and `utils/gridBeams.js` read nothing else.
+ * Tune the effect here; `GridBeams` and `utils/site/gridBeams.js` read nothing else.
  */
 
 export const HERO_BEAMS = {

@@ -10,31 +10,26 @@ function screenImages(id) {
 /** The five workspace pages shown on the site: the hero tabs and the "Our features" chapters use the same captures. */
 export const SITE_SCREENS = {
   dashboard: {
-    id: "dashboard",
     label: "Dashboard",
     alt: `The ${BRAND_NAME} dashboard with stat cards, a task completion chart and a todo list`,
     ...screenImages("dashboard"),
   },
   clients: {
-    id: "clients",
     label: "Clients",
     alt: `A client record in ${BRAND_NAME} with stats, projects, activities and contact details`,
     ...screenImages("clients"),
   },
   projects: {
-    id: "projects",
     label: "Projects",
     alt: `The ${BRAND_NAME} projects table with each project's client and status`,
     ...screenImages("projects"),
   },
   calendar: {
-    id: "calendar",
     label: "Calendar",
     alt: `The ${BRAND_NAME} My Calendar in month view beside the selected day's tasks and meetings`,
     ...screenImages("calendar"),
   },
   reminders: {
-    id: "reminders",
     label: "Reminders",
     alt: `${BRAND_NAME} reminders, each with its next time and repeat days. In the app they ring on your phone`,
     ...screenImages("reminders"),

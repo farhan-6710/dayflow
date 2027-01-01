@@ -59,7 +59,7 @@ function startBeam(grid, config) {
 /** At a crossing: carry on, or turn, preferring the opposite turn to the last one for a zigzag. */
 function chooseDirection(grid, config, at, dir, lastTurn) {
   const valid = (next) => isInsideGrid(grid, nextCrossing(at, next));
-  const turns = (["left", "right"]).filter((turn) => valid(turnDirection(dir, turn)));
+  const turns = ["left", "right"].filter((turn) => valid(turnDirection(dir, turn)));
   const straight = valid(dir);
 
   if (turns.length && (!straight || Math.random() < config.turnChance)) {
