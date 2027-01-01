@@ -80,8 +80,12 @@ Future<void> fillSheetAndSave(WidgetTester tester, List<String> values) async {
   await tester.pumpAndSettle();
 }
 
-/// Opens a row's menu and picks Edit or Delete (confirming the delete).
-Future<void> rowAction(WidgetTester tester, String item, String action) async {
+/// Opens a row's menu and picks Edit or Delete.
+Future<void> pickFromRowMenu(
+  WidgetTester tester,
+  String item,
+  String action,
+) async {
   // Rows sort by time, so scroll the row into view when it is off screen.
   if (find.byTooltip('Actions for $item').hitTestable().evaluate().isEmpty) {
     await tester.ensureVisible(find.byTooltip('Actions for $item'));
@@ -91,6 +95,11 @@ Future<void> rowAction(WidgetTester tester, String item, String action) async {
   await tester.pumpAndSettle();
   await tester.tap(find.text(action).last);
   await tester.pumpAndSettle();
+}
+
+/// Picks Edit or Delete from a row's menu, and confirms the delete.
+Future<void> rowAction(WidgetTester tester, String item, String action) async {
+  await pickFromRowMenu(tester, item, action);
   if (action == 'Delete') {
     await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
     await tester.pumpAndSettle();

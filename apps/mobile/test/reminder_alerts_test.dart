@@ -11,7 +11,6 @@ void main() {
   final messenger =
       TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
   const alerts = MethodChannel('dexterous.com/flutter/local_notifications');
-  const zone = MethodChannel('flutter_timezone');
   final calls = <String>[];
   final repeats = <Object?>[];
 
@@ -27,10 +26,6 @@ void main() {
       }
       return true;
     });
-    messenger.setMockMethodCallHandler(
-      zone,
-      (_) async => {'identifier': 'Asia/Calcutta'},
-    );
   });
 
   int count(String method) => calls.where((call) => call == method).length;

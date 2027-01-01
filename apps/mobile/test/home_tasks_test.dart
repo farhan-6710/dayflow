@@ -27,7 +27,9 @@ void main() {
     return server;
   }
 
-  testWidgets('a tab shows four tasks and counts them all', (tester) async {
+  testWidgets('a tab shows four tasks, counts all and links to My Calendar', (
+    tester,
+  ) async {
     useSize(tester, const Size(390, 844));
     final server = lateServer();
     await enterApp(tester, server: server);
@@ -36,8 +38,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Late 4'), findsOneWidget);
     expect(find.text('Late 5'), findsNothing);
-    expect(find.text('To see all 6 tasks, visit My Calendar'), findsOneWidget);
     expect(server.addresses, isNot(contains('GET /tasks?')));
+
+    final link = find.text('To see all 6 tasks, visit My Calendar');
+    await scrollTo(tester, link);
+    await tester.tap(link);
+    await tester.pumpAndSettle();
+    expect(find.text('Overdue (6)').hitTestable(), findsNothing);
+    expect(find.bySemanticsLabel('Add task').hitTestable(), findsOneWidget);
   });
 
   testWidgets('the schedule tool counts the open tasks due before the day', (

@@ -62,12 +62,36 @@ void main() {
     );
   });
 
-  test('the card says when a reminder is off', () {
-    final until = DateTime(2026, 12, 20);
-    expect(
-      nextReminderLabel(reminder(isDisabled: true, until: until), now),
-      'Off until Dec 20, 9:00 AM',
-    );
+  group('nextReminderLabel', () {
+    test('is today when the time is still to come', () {
+      expect(
+        nextReminderLabel(reminder(time: '6:00 PM'), now),
+        'Next: Today, 6:00 PM',
+      );
+    });
+
+    test('is tomorrow when today has passed', () {
+      expect(
+        nextReminderLabel(reminder(time: '7:00 AM'), now),
+        'Next: Tomorrow, 7:00 AM',
+      );
+    });
+
+    test('names the weekday further ahead', () {
+      const mondays = [true, false, false, false, false, false, false];
+      expect(
+        nextReminderLabel(reminder(time: '7:00 AM', days: mondays), now),
+        'Next: Monday, 7:00 AM',
+      );
+    });
+
+    test('says when a reminder is off', () {
+      final until = DateTime(2026, 12, 20);
+      expect(
+        nextReminderLabel(reminder(isDisabled: true, until: until), now),
+        'Off until Dec 20, 9:00 AM',
+      );
+    });
   });
 
   test('a row round-trips in the shape web stores', () {

@@ -21,18 +21,7 @@ void main() {
     tester,
   ) async {
     await openReminders(tester);
-    if (find
-        .byTooltip('Actions for Lunch Time')
-        .hitTestable()
-        .evaluate()
-        .isEmpty) {
-      await tester.ensureVisible(find.byTooltip('Actions for Lunch Time'));
-      await tester.pumpAndSettle();
-    }
-    await tester.tap(find.byTooltip('Actions for Lunch Time').hitTestable());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Delete').last);
-    await tester.pumpAndSettle();
+    await pickFromRowMenu(tester, 'Lunch Time', 'Delete');
     await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
     await tester.pump(const Duration(milliseconds: 300));
 

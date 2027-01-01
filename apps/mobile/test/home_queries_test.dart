@@ -6,20 +6,15 @@ import 'package:dayflow/models/task.dart';
 import 'package:dayflow/utils/time_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// What the banner and the cards of Home show.
-Task _task(
-  String id,
-  DateTime date,
-  TaskStatus status, [
-  String start = '9:00 AM',
-]) => Task(id: id, title: 'Task $id', date: date, start: start, status: status);
+import 'sample_task.dart';
 
+/// What the banner and the cards of Home show.
 void main() {
   // Wednesday 9 December 2026, 1 PM.
   final now = DateTime(2026, 12, 9, 13);
   final tasks = [
-    _task('a', DateTime(2026, 12, 9), TaskStatus.todo, '2:00 PM'),
-    _task('b', DateTime(2026, 12, 9), TaskStatus.done, '8:00 AM'),
+    sampleTask('a', DateTime(2026, 12, 9), TaskStatus.todo, '2:00 PM'),
+    sampleTask('b', DateTime(2026, 12, 9), TaskStatus.done, '8:00 AM'),
   ];
 
   test('what is still to come today, tasks and reminders, in order', () {
@@ -41,9 +36,9 @@ void main() {
 
   test('upcoming tasks come by day, and each day by time', () {
     final later = [
-      _task('y', DateTime(2026, 12, 12), TaskStatus.todo),
-      _task('late', DateTime(2026, 12, 10), TaskStatus.todo, '5:00 PM'),
-      _task('early', DateTime(2026, 12, 10), TaskStatus.todo, '8:00 AM'),
+      sampleTask('y', DateTime(2026, 12, 12), TaskStatus.todo),
+      sampleTask('late', DateTime(2026, 12, 10), TaskStatus.todo, '5:00 PM'),
+      sampleTask('early', DateTime(2026, 12, 10), TaskStatus.todo, '8:00 AM'),
     ];
     expect(byDayAndStart(later).map((task) => task.id), ['early', 'late', 'y']);
   });
