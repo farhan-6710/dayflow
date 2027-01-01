@@ -8,7 +8,6 @@ import ProjectDetailSkeleton from "@/components/projects/ProjectDetailSkeleton";
 import ProjectUnavailable from "@/components/projects/ProjectUnavailable";
 import UnderlineTabs from "@/components/shared/UnderlineTabs";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { usePageBreadcrumbs } from "@/hooks/layout/usePageBreadcrumbs";
 import { fetchActivitiesByProjectId } from "@/services/client-activities/activitiesService";
 import { fetchNotesByProjectId } from "@/services/notes/notesService";
@@ -24,8 +23,6 @@ const ACTIVITIES_TAB = { value: "activities", label: "Activities", icon: Activit
 
 // One project: notes, links and client activities
 export default function ProjectDetailPage() {
-  const { user } = useAuth();
-
   // Get the project id from the URL
   const { id: projectId = "" } = useParams();
 
@@ -37,8 +34,8 @@ export default function ProjectDetailPage() {
     queryFn: () => fetchProjectById(projectId),
   });
 
-  // Only the owner opens a project here
-  const project = projectQuery.data?.user_id === user?.id ? projectQuery.data : null;
+  // Null when the user has no such project
+  const project = projectQuery.data;
 
   // Fetch the project's notes using the notes API
   const notes = useQuery({

@@ -9,7 +9,6 @@ import ProjectNoteSkeleton from "@/components/notes/ProjectNoteSkeleton";
 import ReferenceLinksSection from "@/components/reference-links/ReferenceLinksSection";
 import { buildProjectPath } from "@/constants/routes/workspaceRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { usePageBreadcrumbs } from "@/hooks/layout/usePageBreadcrumbs";
 import { cn } from "@/lib/utils";
 import {
@@ -23,8 +22,6 @@ import { fetchProjectById } from "@/services/projects/projectsService";
 
 // One note with its editor and links. Also used for a new note
 export default function ProjectNotePage() {
-  const { user } = useAuth();
-
   // Get the project and note ids from the URL. The note id "new" opens an empty note
   const { id: projectId = "", noteId = "new" } = useParams();
   const isNew = noteId === "new";
@@ -49,8 +46,8 @@ export default function ProjectNotePage() {
     enabled: !isNew,
   });
 
-  // Only the owner opens a project here, and the note has to be in that project
-  const project = projectQuery.data?.user_id === user?.id ? projectQuery.data : null;
+  // Null when the user has no such project. The note has to be in that project
+  const project = projectQuery.data;
   const note = noteQuery.data?.project_id === projectId ? noteQuery.data : null;
 
   const heading = isNew ? "New note" : note?.title.trim() || "Note";
@@ -75,7 +72,7 @@ export default function ProjectNotePage() {
 
   // If the project or the note does not exist, say so
   if (!project || (!note && !isNew)) {
-    return <NoteUnavailable error={null} onRetry={retry} projectId={projectId} project={project ?? null} />;
+    return <NoteUnavailable error={null} onRetry={retry} projectId={projectId} project={project} />;
   }
 
   // Render the note page

@@ -10,7 +10,6 @@ import ClientDetailSkeleton from "@/components/clients/ClientDetailSkeleton";
 import ClientUnavailable from "@/components/clients/ClientUnavailable";
 import UnderlineTabs from "@/components/shared/UnderlineTabs";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useAuth } from "@/hooks/auth/useAuth";
 import { usePageBreadcrumbs } from "@/hooks/layout/usePageBreadcrumbs";
 import { fetchActivitiesByClientId } from "@/services/client-activities/activitiesService";
 import { fetchClientMessages } from "@/services/clients/clientMessagesService";
@@ -27,9 +26,6 @@ const TABS = [
 
 // One client: projects, tasks, activities and private notes
 export default function ClientDetailPage() {
-  const { user } = useAuth();
-  const userId = user?.id ?? "";
-
   // Get the client id from the URL
   const { id: clientId = "" } = useParams();
 
@@ -59,8 +55,8 @@ export default function ClientDetailPage() {
     queryFn: () => fetchActivitiesByClientId(clientId),
   });
 
-  // Only the owner opens a client here
-  const client = clientQuery.data?.owner_user_id === userId ? clientQuery.data : null;
+  // Null when the user has no such client
+  const client = clientQuery.data;
 
   usePageBreadcrumbs(client ? [{ label: client.company_name }] : []);
 
