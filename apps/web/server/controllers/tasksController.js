@@ -42,8 +42,9 @@ export async function createTask(req, res) {
   if (!(await isOwnProject(project_id, userId))) return res.status(404).json({ error: "Project not found." });
 
   const { rows } = await pool.query(
-    `INSERT INTO df_tasks (user_id, title, description, status, priority, due_date, due_time, project_id, sort_order)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8,
+    `INSERT INTO df_tasks (user_id, title, description, status, priority, due_date, due_time, project_id, completed_at,
+       sort_order)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, CASE WHEN $4 = 'done' THEN now() END,
        COALESCE((SELECT min(sort_order) FROM df_tasks
                  WHERE user_id = $1 AND due_date IS NOT DISTINCT FROM $6::date), 1) - 1)
      RETURNING id`,
@@ -63,7 +64,7 @@ export async function reorderTasks(req, res) {
   res.json({ success: true });
 }
 
-// Update a task
+// Update a task. It keeps the time it was completed while it stays done, and loses it when it is opened again
 export async function updateTask(req, res) {
   const { title, description, status, priority, due_date, due_time, project_id } = req.body;
   const userId = res.locals.userId;
@@ -72,7 +73,8 @@ export async function updateTask(req, res) {
 
   await pool.query(
     `UPDATE df_tasks
-     SET title = $1, description = $2, status = $3, priority = $4, due_date = $5, due_time = $6, project_id = $7
+     SET title = $1, description = $2, status = $3, priority = $4, due_date = $5, due_time = $6, project_id = $7,
+       completed_at = CASE WHEN $3 = 'done' THEN COALESCE(completed_at, now()) END
      WHERE id = $8 AND user_id = $9`,
     [title.trim(), description, status, priority, due_date, due_time, project_id || null, req.params.id, userId],
   );

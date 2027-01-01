@@ -1,6 +1,5 @@
 import {
   BarChart3,
-  Bell,
   FolderKanban,
   LayoutDashboard,
   ListTodo,
@@ -14,7 +13,6 @@ export const sidebarIcons = {
   tasks: ListTodo,
   projects: FolderKanban,
   clients: Users,
-  notifications: Bell,
   analytics: BarChart3,
   account: UserRound,
   settings: Settings,

@@ -16,7 +16,6 @@ import UnsavedChangesProvider from "@/providers/UnsavedChangesProvider";
 export default function SidebarLayout({
   sidebarConfig,
   signOutRedirect,
-  headerActions,
   mobileNavDescription,
 }) {
   const { collapsed, toggle } = useSidebarCollapsed();
@@ -48,7 +47,6 @@ export default function SidebarLayout({
                   <AppHeader
                     sidebarConfig={sidebarConfig}
                     signOutRedirect={signOutRedirect}
-                    headerActions={headerActions}
                     onOpenMobileNav={() => setIsMobileNavOpen(true)}
                   />
                 </div>

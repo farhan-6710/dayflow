@@ -32,8 +32,9 @@ async function replaceTasks(userId, monthStart, monthEnd, tasks) {
     );
     for (const task of tasks) {
       await client.query(
-        `INSERT INTO df_tasks (user_id, title, description, status, priority, due_date, due_time, sort_order, created_at, updated_at)
-         VALUES ($1, $2, $3, $4, 'medium', $5, $6, $7, $8, $8)`,
+        `INSERT INTO df_tasks (user_id, title, description, status, priority, due_date, due_time, sort_order,
+           created_at, updated_at, completed_at)
+         VALUES ($1, $2, $3, $4, 'medium', $5, $6, $7, $8, $8, CASE WHEN $4 = 'done' THEN $8::timestamptz END)`,
         [userId, task.title, task.description, task.status, task.dueDate, task.dueTime, task.sortOrder,
           timestampFromDue(task.dueDate, task.dueTime)],
       );

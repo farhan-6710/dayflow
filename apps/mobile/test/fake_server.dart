@@ -19,13 +19,7 @@ class FakeServer {
     'display_name': 'Demo User',
     'avatar_url': 'https://example.com/me.png',
   };
-  final settings = <String, dynamic>{
-    'page_transitions': true,
-    'in_app_reminders': true,
-    'email_updates': false,
-    'desktop_alerts': true,
-    'weekly_digest': false,
-  };
+  final settings = <String, dynamic>{'page_transitions': true};
 
   String password = DemoAccount.password;
 

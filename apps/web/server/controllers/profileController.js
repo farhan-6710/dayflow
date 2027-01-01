@@ -2,7 +2,6 @@ import { pool } from "../lib/db";
 import { callSupabase } from "../lib/supabase";
 
 const COLUMNS = "id, display_name, avatar_url";
-const SETTINGS = "page_transitions, in_app_reminders, email_updates, desktop_alerts, weekly_digest";
 
 // Get the signed-in user's profile
 export async function getProfile(_req, res) {
@@ -28,21 +27,18 @@ export async function updateProfile(req, res) {
   res.json(rows[0]);
 }
 
-// Get the on/off settings
+// Get the page transitions setting
 export async function getSettings(_req, res) {
-  const { rows } = await pool.query(`SELECT ${SETTINGS} FROM df_profiles WHERE id = $1`, [res.locals.userId]);
+  const { rows } = await pool.query("SELECT page_transitions FROM df_profiles WHERE id = $1", [res.locals.userId]);
   if (!rows.length) return res.status(404).json({ error: "Profile not found." });
   res.json(rows[0]);
 }
 
-// Update the on/off settings
+// Turn page transitions on or off
 export async function updateSettings(req, res) {
-  const { page_transitions, in_app_reminders, email_updates, desktop_alerts, weekly_digest } = req.body;
   const { rows } = await pool.query(
-    `UPDATE df_profiles
-     SET page_transitions = $1, in_app_reminders = $2, email_updates = $3, desktop_alerts = $4, weekly_digest = $5
-     WHERE id = $6 RETURNING ${SETTINGS}`,
-    [page_transitions, in_app_reminders, email_updates, desktop_alerts, weekly_digest, res.locals.userId],
+    "UPDATE df_profiles SET page_transitions = $1 WHERE id = $2 RETURNING page_transitions",
+    [req.body.page_transitions, res.locals.userId],
   );
   if (!rows.length) return res.status(404).json({ error: "Profile not found." });
   res.json(rows[0]);

@@ -13,7 +13,6 @@ import { cn } from "@/lib/utils";
 export default function AppHeader({
   sidebarConfig,
   signOutRedirect,
-  headerActions,
   onOpenMobileNav,
 }) {
   return (
@@ -34,7 +33,6 @@ export default function AppHeader({
 
       <div className="flex shrink-0 items-center gap-1 sm:gap-2">
         <ThemeToggle />
-        {headerActions}
         <HeaderAccountMenu
           accountPath={sidebarConfig.profilePath}
           settingsPath={sidebarConfig.settingsPath}

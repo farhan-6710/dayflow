@@ -71,9 +71,7 @@ void main() {
     expect(find.text('To-do list'), findsOneWidget);
   });
 
-  testWidgets('page transitions keep the settings only web shows', (
-    tester,
-  ) async {
+  testWidgets('page transitions are saved to the account', (tester) async {
     useSize(tester, const Size(390, 844));
     final server = FakeServer();
     await enterApp(tester, server: server);
@@ -82,12 +80,6 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Page transitions'));
     await tester.pumpAndSettle();
-    expect(server.settings, {
-      'page_transitions': false,
-      'in_app_reminders': true,
-      'email_updates': false,
-      'desktop_alerts': true,
-      'weekly_digest': false,
-    });
+    expect(server.settings, {'page_transitions': false});
   });
 }

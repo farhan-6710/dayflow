@@ -17,8 +17,7 @@ df_profiles            one row per user, with their settings
 │   └── df_activity_messages   the chat
 ├── df_tasks           My Calendar's tasks, each on a project or personal
 ├── df_todos           the dashboard list
-├── df_reminders
-└── df_notifications
+└── df_reminders
 ```
 
 | Column | Meaning |
@@ -27,6 +26,7 @@ df_profiles            one row per user, with their settings
 | `project_for` | The client's id. Empty means a personal project. Every client has at least one: the server adds the first with the client and refuses to delete or move the last |
 | `project_id` (tasks) | The project a task is on, which also gives its client. Empty means a personal task. Deleting the project keeps the task |
 | `status` (tasks) | `todo`, `in_progress`, `done` or `overdue`, chosen by the user. A task is open until it is `done`. The Overdue counts show every open task with a due date before today, whatever its status says |
+| `completed_at` (tasks) | When the task was completed. Empty while it is open |
 | `meet_link` | The Google Meet link of an online meeting, made by the server ([Deploy](./DEPLOY.md#google-meet-links)) |
 | `raised_by` | Who added an activity: `workspace` or `client` |
 | `portal_enabled` | The "Portal access" switch of a client |

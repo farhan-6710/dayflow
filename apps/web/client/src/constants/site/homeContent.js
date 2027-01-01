@@ -27,7 +27,7 @@ export const SPOTLIGHT = {
 
 export const SPOTLIGHT_STATS = [
   { value: "2 portals", label: "A workspace for you, a portal for each client" },
-  { value: "8 areas", label: "Dashboard to analytics, in one sidebar" },
+  { value: "7 areas", label: "Dashboard to analytics, in one sidebar" },
   { value: "Light & dark", label: "Follows your device, or your choice" },
   { value: "Web & desktop", label: "In the browser, or as a desktop app" },
 ];
@@ -39,7 +39,6 @@ export const MARQUEE = [
   "My Calendar",
   "Google Meet & chat",
   "Reminders on your phone",
-  "Notifications",
   "Analytics",
   "Client portal",
 ];

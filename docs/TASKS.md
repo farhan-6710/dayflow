@@ -8,7 +8,7 @@ The server and the web app are live. How to do the rest: [Deploy](./DEPLOY.md).
 - [ ] Vercel: remove the old `VITE_SUPABASE_…` values, if they are still there
 - [ ] UptimeRobot: check that the monitor is set up and running
 - [ ] Windows: build the `.exe` and add it to the latest release
-- [ ] Drop `df_activity_calls` from the live database. Nothing uses it
+- [ ] After the next release, on the live database: fill `completed_at` again for tasks saved by the old server. Then drop the tables `df_activity_calls` and `df_notifications`, and the columns `in_app_reminders`, `email_updates`, `desktop_alerts` and `weekly_digest` of `df_profiles`. Nothing uses them
 
 ## Try on the real project
 - [ ] Password reset and email change
@@ -21,6 +21,3 @@ The server and the web app are live. How to do the rest: [Deploy](./DEPLOY.md).
 - [ ] Build with the server's `https` address in `API_URL`
 - [ ] Sign the Android build with our own key. It uses the debug key of this computer now
 - [ ] Choose the app id. It is `com.dayflow.dayflow` now and hard to change after a release
-
-## Decide
-- [ ] Three settings are saved but do nothing: email updates, desktop notifications, weekly digest. Build or remove them. The same for the Notifications page on web: nothing creates a notification

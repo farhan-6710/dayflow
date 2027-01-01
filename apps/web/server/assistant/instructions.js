@@ -4,7 +4,6 @@ const PAGES = [
   ["My Calendar: tasks, client tasks and meetings (add ?date=YYYY-MM-DD for a day)", "/workspace/my-calendar"],
   ["Projects", "/workspace/projects-management"],
   ["Clients", "/workspace/clients-management"],
-  ["Notifications", "/workspace/notifications"],
   ["Analytics", "/workspace/analytics"],
   ["Account", "/workspace/account"],
   ["Settings", "/workspace/settings"],

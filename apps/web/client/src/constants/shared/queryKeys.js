@@ -17,9 +17,6 @@ export const QUERY_KEYS = {
 
   TODOS: ["todos"],
 
-  NOTIFICATIONS: ["notifications"],
-  UNREAD_NOTIFICATIONS: ["notifications", "unread"],
-
   PROJECTS: ["projects"],
   PROJECTS_OF_CLIENT: (clientId) => ["projects", "client", clientId],
   PROJECTS_OF_PORTAL: ["projects", "portal"],

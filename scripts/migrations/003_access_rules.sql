@@ -11,7 +11,6 @@ alter table public.df_note_links enable row level security;
 alter table public.df_tasks enable row level security;
 alter table public.df_todos enable row level security;
 alter table public.df_reminders enable row level security;
-alter table public.df_notifications enable row level security;
 alter table public.df_activity_tasks enable row level security;
 alter table public.df_activity_meetings enable row level security;
 alter table public.df_activity_messages enable row level security; -- no policies on purpose: only the server uses it
@@ -26,7 +25,6 @@ create policy "Own rows" on public.df_note_links to authenticated using (user_id
 create policy "Own rows" on public.df_tasks to authenticated using (user_id = (select auth.uid()));
 create policy "Own rows" on public.df_todos to authenticated using (user_id = (select auth.uid()));
 create policy "Own rows" on public.df_reminders to authenticated using (user_id = (select auth.uid()));
-create policy "Own rows" on public.df_notifications to authenticated using (user_id = (select auth.uid()));
 
 -- Messages and activities belong to whoever owns the client or the project.
 create policy "Own clients" on public.df_client_messages to authenticated

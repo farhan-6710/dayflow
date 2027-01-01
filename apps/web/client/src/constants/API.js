@@ -23,12 +23,11 @@ export const API_URL = {
   GET_SETTINGS: { url: `${BASE}/profile/settings`, type: REQUEST_TYPE.GET },
   UPDATE_SETTINGS: { url: `${BASE}/profile/settings`, type: REQUEST_TYPE.PUT },
 
-  // What the dashboard, the bell and Analytics show
+  // What the dashboard and Analytics show
   GET_DASHBOARD_STATS: { url: `${BASE}/dashboard-stats`, type: REQUEST_TYPE.GET },
   GET_TASK_COMPLETION: { url: `${BASE}/task-completion`, type: REQUEST_TYPE.GET },
   GET_WEEKLY_INSIGHTS: { url: `${BASE}/weekly-insights`, type: REQUEST_TYPE.GET },
   GET_ACTIVITY_SNAPSHOT: { url: `${BASE}/activity-snapshot`, type: REQUEST_TYPE.GET },
-  GET_UNREAD_NOTIFICATIONS: { url: `${BASE}/unread-notifications`, type: REQUEST_TYPE.GET },
   GET_ANALYTICS_STATS: { url: `${BASE}/analytics-stats`, type: REQUEST_TYPE.GET },
 
   // Tasks
@@ -46,10 +45,6 @@ export const API_URL = {
   UPDATE_TODO_STATUS: { url: `${BASE}/todos`, type: REQUEST_TYPE.PATCH },
   REORDER_TODOS: { url: `${BASE}/todos/order`, type: REQUEST_TYPE.PUT },
   DELETE_TODO: { url: `${BASE}/todos`, type: REQUEST_TYPE.DELETE },
-
-  // Notifications
-  GET_NOTIFICATIONS: { url: `${BASE}/notifications`, type: REQUEST_TYPE.GET },
-  MARK_NOTIFICATION_READ: { url: `${BASE}/notifications`, type: REQUEST_TYPE.PATCH },
 
   // Clients. Portal access is at /clients/:id/portal-access
   GET_CLIENTS: { url: `${BASE}/clients`, type: REQUEST_TYPE.GET },

@@ -21,8 +21,6 @@ Future<bool> getPageTransitions() async {
   return settings['page_transitions'] as bool;
 }
 
-/// Save the "Page transitions" setting, and keep the ones only web shows.
-Future<void> updatePageTransitions(bool isOn) async {
-  final saved = await api.get('/profile/settings');
-  await api.put('/profile/settings', {...saved, 'page_transitions': isOn});
-}
+/// Save the "Page transitions" setting.
+Future<void> updatePageTransitions(bool isOn) =>
+    api.put('/profile/settings', {'page_transitions': isOn});

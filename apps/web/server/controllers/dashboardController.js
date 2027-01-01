@@ -19,10 +19,11 @@ export async function getDashboardStats(req, res) {
     pool.query(
       `WITH dated AS (
          SELECT status, due_date, (created_at AT TIME ZONE $2)::date AS created_on,
-           (updated_at AT TIME ZONE $2)::date AS updated_on, (now() AT TIME ZONE $2)::date AS today
+           (completed_at AT TIME ZONE $2)::date AS completed_on, (now() AT TIME ZONE $2)::date AS today
          FROM df_tasks WHERE user_id = $1
        ), tasks AS (
-         SELECT *, ${inPeriod} AS in_period, status = 'done' AS is_completed, status <> 'done' AS is_pending,
+         SELECT due_date, created_on, completed_on, today, ${inPeriod} AS in_period,
+           status = 'done' AS is_completed, status <> 'done' AS is_pending,
            (status <> 'done' AND due_date < today) IS TRUE AS is_overdue
          FROM dated
        )
@@ -33,7 +34,7 @@ export async function getDashboardStats(req, res) {
          count(*) FILTER (WHERE in_period AND is_completed)::int AS completed_tasks,
          ${vsLastWeek("is_pending", "created_on")} AS pending_tasks_vs_last_week,
          ${vsLastWeek("is_overdue", "due_date")} AS overdue_tasks_vs_last_week,
-         ${vsLastWeek("is_completed", "updated_on")} AS completed_tasks_vs_last_week
+         ${vsLastWeek("is_completed", "completed_on")} AS completed_tasks_vs_last_week
        FROM tasks`,
       params,
     ),
@@ -53,13 +54,12 @@ export async function getDashboardStats(req, res) {
   res.json({ ...tasks.rows[0], ...projects.rows[0] });
 }
 
-// Get how many tasks were completed on each day of the last 12 months, for the Task completion chart.
-// A task counts on the day it last changed, as no column says when it was completed
+// Get how many tasks were completed on each day of the last 12 months, for the Task completion chart
 export async function getTaskCompletion(_req, res) {
   const { rows } = await pool.query(
-    `SELECT (updated_at AT TIME ZONE $2)::date AS date, count(*)::int AS completed_tasks FROM df_tasks
-     WHERE user_id = $1 AND status = 'done'
-       AND updated_at AT TIME ZONE $2 >= date_trunc('month', now() AT TIME ZONE $2) - interval '11 months'
+    `SELECT (completed_at AT TIME ZONE $2)::date AS date, count(*)::int AS completed_tasks FROM df_tasks
+     WHERE user_id = $1
+       AND completed_at AT TIME ZONE $2 >= date_trunc('month', now() AT TIME ZONE $2) - interval '11 months'
      GROUP BY 1 ORDER BY 1`,
     [res.locals.userId, res.locals.timezone],
   );
@@ -71,13 +71,13 @@ export async function getTaskCompletion(_req, res) {
 export async function getWeeklyInsights(_req, res) {
   const { rows } = await pool.query(
     `WITH tasks AS (
-       SELECT due_date, status = 'done' AS is_completed, (updated_at AT TIME ZONE $2)::date AS updated_on,
+       SELECT due_date, (completed_at AT TIME ZONE $2)::date AS completed_on,
          date_trunc('week', now() AT TIME ZONE $2)::date AS monday
        FROM df_tasks WHERE user_id = $1
      )
      SELECT
-       count(*) FILTER (WHERE is_completed AND updated_on >= monday)::int AS completed_this_week,
-       count(*) FILTER (WHERE is_completed AND monday - updated_on BETWEEN 1 AND 7)::int AS completed_last_week,
+       count(*) FILTER (WHERE completed_on >= monday)::int AS completed_this_week,
+       count(*) FILTER (WHERE monday - completed_on BETWEEN 1 AND 7)::int AS completed_last_week,
        count(*) FILTER (WHERE due_date - monday BETWEEN 0 AND 6)::int AS due_this_week,
        (SELECT to_char(due_date, 'FMDay') FROM tasks WHERE due_date - monday BETWEEN 0 AND 6
         GROUP BY due_date ORDER BY count(*) DESC, due_date LIMIT 1) AS busiest_day

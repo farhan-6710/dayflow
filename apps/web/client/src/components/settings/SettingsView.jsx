@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { useSearchParams } from "react-router";
 
 import EmailCard from "@/components/settings/EmailCard";
-import NotificationsPreferencesCard from "@/components/settings/NotificationsPreferencesCard";
 import PasswordCard from "@/components/settings/PasswordCard";
 import ThemeCard from "@/components/settings/ThemeCard";
 import ErrorBanner from "@/components/shared/ErrorBanner";
@@ -66,10 +65,7 @@ export default function SettingsView({ settingsPath, authPath }) {
             />
           </div>
         )}
-        <div className="grid min-w-0 gap-4">
-          <NotificationsPreferencesCard />
-          <ThemeCard />
-        </div>
+        <ThemeCard />
         <div className="grid min-w-0 gap-4">
           <EmailCard settingsPath={settingsPath} />
           <PasswordCard authPath={authPath} />

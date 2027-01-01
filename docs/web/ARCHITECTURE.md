@@ -70,7 +70,6 @@ Every address needs `Authorization: Bearer <token>`, except the first two rows.
 | `GET /dashboard-stats` | The numbers on the dashboard's cards and the account page. `?from=&to=` counts only what was created on those days |
 | `GET /task-completion` | How many tasks were completed on each day of the last 12 months, for the Task completion chart |
 | `GET /weekly-insights`, `/activity-snapshot` | The numbers of the cards with these names |
-| `GET /unread-notifications` | The number on the bell |
 | `POST /portal-access` | Whether the user may open the client portal. The first time, it connects them to their freelancer |
 | `GET /analytics-stats` | The Analytics page: tasks by the status the user chose, and the notes of each project |
 | `GET /home-tasks` (only the mobile app) | Home: today's tasks, and the nearest overdue and upcoming ones with their totals |
@@ -78,7 +77,6 @@ Every address needs `Authorization: Bearer <token>`, except the first two rows.
 | `/reminders` (only the mobile app) | `GET`, `POST`, `PUT /:id`, `DELETE /:id` |
 | `/project-links`, `/note-links`, `/client-messages` | `GET`, `POST`, `PUT /:id`, `DELETE /:id` |
 | `/clients` | The same, plus `GET /:id` and `PUT` / `DELETE /:id/portal-access` |
-| `/notifications` | `GET` unread, `PATCH /:id` read |
 | `/activities` | `GET ?project_id=` or `?client_id=`, or without either all of the user's own projects. With `?from=&to=` only those days (My Calendar) |
 | `/activities/tasks`, `/activities/meetings` | `POST`, `PUT /:id`, `PATCH /:id` status, `DELETE /:id` |
 | `/activities/messages` | `GET ?project_id=`, `POST`, `PUT /:id`, `PUT /:id/reaction`, `DELETE /:id` |
@@ -121,5 +119,4 @@ These are on the Supabase allow list. Do not change them.
 - `constants/brand/brandManifest.js` and `vite.config.js` fill the page title, icons and share texts from `brand_manifest.js`. When the site address changes, also edit `VITE_APP_ORIGIN`, `public/robots.txt` and `public/sitemap.xml`.
 - `@floating-ui/dom` and `@tiptap/pm` are not imported by our code, but the note editor needs them. `serde_json` must stay in `Cargo.toml`.
 - The web and mobile apps never load all tasks. `GET /tasks`, `/notes` and `/activities` without a filter still answer everything, because older desktop and mobile versions ask for that.
-- The completion chart uses a task's `updated_at`, because no column says when it was completed.
 - `TasksSection` lists the tasks of a client, a project, or (read-only) a shared project in the client portal.

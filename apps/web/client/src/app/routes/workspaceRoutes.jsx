@@ -17,7 +17,6 @@ const ProjectDetailPage = lazy(() => import("@/pages/workspace/ProjectDetailPage
 const ProjectNotePage = lazy(() => import("@/pages/workspace/ProjectNotePage"));
 const ClientsManagementPage = lazy(() => import("@/pages/workspace/ClientsManagementPage"));
 const ClientDetailPage = lazy(() => import("@/pages/workspace/ClientDetailPage"));
-const NotificationsPage = lazy(() => import("@/pages/workspace/NotificationsPage"));
 const AnalyticsPage = lazy(() => import("@/pages/workspace/AnalyticsPage"));
 const AccountPage = lazy(() => import("@/pages/workspace/AccountPage"));
 const SettingsPage = lazy(() => import("@/pages/workspace/SettingsPage"));
@@ -45,7 +44,6 @@ export const workspaceRoute = {
             { path: "projects-management/:id/notes/:noteId", element: <ProjectNotePage /> },
             { path: "clients-management", element: <ClientsManagementPage /> },
             { path: "clients-management/:id", element: <ClientDetailPage /> },
-            { path: "notifications", element: <NotificationsPage /> },
             { path: "analytics", element: <AnalyticsPage /> },
             { path: "account", element: <AccountPage /> },
             { path: "settings", element: <SettingsPage /> },

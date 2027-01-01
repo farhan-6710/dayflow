@@ -8,11 +8,7 @@ create table public.df_profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   display_name text,
   avatar_url text,
-  page_transitions boolean not null default false,
-  in_app_reminders boolean not null default true,
-  email_updates boolean not null default true,
-  desktop_alerts boolean not null default true,
-  weekly_digest boolean not null default false
+  page_transitions boolean not null default false
 );
 
 -- A freelancer's client. portal_enabled is the "Portal access" switch.
@@ -94,6 +90,7 @@ create table public.df_note_links (
 -- 3. The freelancer's own work
 
 -- project_id gives the task's client. Null for a personal task, also after its project is deleted.
+-- completed_at is set while the status is 'done'.
 create table public.df_tasks (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.df_profiles (id) on delete cascade,
@@ -104,6 +101,7 @@ create table public.df_tasks (
   priority text not null default 'medium' check (priority in ('low', 'medium', 'high')),
   due_date date,
   due_time text,
+  completed_at timestamptz,
   sort_order integer not null default 0,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -130,18 +128,6 @@ create table public.df_reminders (
   remind_on date,
   is_disabled boolean not null default false,
   disabled_until date,
-  created_at timestamptz not null default now()
-);
-
--- related_id is the reminder it came from, so one reminder alerts only once a day.
-create table public.df_notifications (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references public.df_profiles (id) on delete cascade,
-  notification_type text not null check (notification_type in ('reminder', 'task')),
-  title text not null,
-  message text not null,
-  status text not null default 'unread' check (status in ('unread', 'read')),
-  related_id uuid,
   created_at timestamptz not null default now()
 );
 
@@ -203,7 +189,6 @@ create index on public.df_note_links (note_id);
 create index on public.df_tasks (user_id, due_date);
 create index on public.df_todos (user_id);
 create index on public.df_reminders (user_id);
-create index on public.df_notifications (user_id);
 create index on public.df_activity_tasks (project_id);
 create index on public.df_activity_meetings (project_id);
 create index on public.df_activity_messages (project_id, created_at);
