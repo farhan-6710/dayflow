@@ -52,7 +52,7 @@ Supabase signs its database certificate itself, so the server needs Supabase's c
 
 ## Vercel
 
-Root Directory is `apps/web`. `vercel.json` there holds the rest.
+Root Directory is `apps/web`. `vercel.json` there holds the rest, also the security headers of the website. When the server's address changes, also change it in the `Content-Security-Policy` there.
 
 | Value | |
 |-------|---|

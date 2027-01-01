@@ -2,10 +2,10 @@
 
 ## Login
 - Supabase Auth: email and password, or Google. Apps reach it only through the server's `/auth` routes.
-- The login tokens are in `localStorage` on web and in private app storage on mobile. They are renewed before they run out.
+- The login tokens are in `localStorage` on web and in the phone's secure storage on mobile (Keychain or Keystore). They are renewed before they run out. On mobile they are in no backup, and a new install starts signed out.
 - A link from an email or Google works only in the browser or app that asked for it (PKCE).
 - Email links and Google return only to a page on an address in `CLIENT_ORIGIN`, or to the mobile app.
-- Changing the password needs the old one. It is not needed without a password (Google only), or within an hour after opening a password reset link: the login token says so (`amr`).
+- Changing the password needs the old one. It is not needed without a password (Google only), or within an hour after opening a password reset link: the login token says so (`amr`). The web form for a new password opens only from such a link.
 - Deleting the account needs the password, if there is one. It deletes the login, all rows of the user and their note images. When a client deletes their login, the freelancer keeps the client and the projects.
 - Signing out ends the session on that device only.
 - "Confirm email" in Supabase must stay on: portal access trusts confirmed emails.

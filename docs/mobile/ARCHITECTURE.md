@@ -57,7 +57,7 @@ Example: the user adds a task.
 - Data of several screens is in `AppData`. It loads on sign-in and when the app comes back to the front. Data of one page, such as a project's notes, is a `Query` in that page.
 - `AppData.homeTasks` holds only the tasks that Home and the menu show, with their counts. A page with its own task list adds its `Query` to `AppData.taskQueries` and removes it when it closes.
 - `api` renews the login token and turns a failure into an error with the server's message. A `401` signs out. No connection never does.
-- The app follows `api.session`. When it ends, the pages on top close and Sign in shows.
+- The app follows `api.session`. When it ends, the pages on top close and Sign in shows. The login is in the phone's secure storage (`session_store.dart`).
 - Google and email links come back through a [web page](../web/ARCHITECTURE.md#login-addresses) to `dayflow://auth/callback`. Forgot password opens the web form.
 - Join opens an online meeting's Google Meet link in the Meet app or the browser. While the server makes a link, the form's toast says so (`meetLinkWait`).
 
@@ -72,7 +72,7 @@ It works [as on web](../web/ARCHITECTURE.md#assistant). The answer arrives as JS
 
 The phone schedules its own alerts (`flutter_local_notifications`), so they work offline and with the app closed.
 
-- Every load of the reminders schedules them again: on sign-in, when the app opens, every minute while it is open, and after each change. Signing out cancels them.
+- Every load of the reminders schedules them again: on sign-in, when the app opens, every minute while it is open, and after each change. Signing out or deleting the account cancels them.
 - A reminder repeats on weekdays, or rings once on its date (`remind_on`). One that has rung stays in the list as "Passed", so it can get a new date or be deleted.
 - A reminder changed on another phone reaches a closed phone only when the app opens next. A push message (Firebase) would solve that.
 - Alerts are alarm clocks (`AndroidScheduleMode.alarmClock`), because battery savers delay ordinary exact alerts by minutes. The status bar shows an alarm icon while one waits.

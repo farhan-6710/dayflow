@@ -41,4 +41,5 @@ The same paper, charcoal and orange look as [web](../web/DESIGN.md), in a phone 
 
 ## Every screen
 - Works from 310 wide to tablets, in light and dark, with large text. Status is never shown by colour alone. States: [RULES](../RULES.md#loading-error-and-empty-the-same-everywhere).
+- What the demo account can't change is off, and says why (`DemoAccountNote`).
 - **While a change saves,** one toast at the top says what is going on, with a spinner, and then how it went (`showLoadingToast`, through `saveWithToast` and `SheetForm`). The row being changed fades and shows a spinner in place of its three dots (`SavingRow`). Quick changes that show at once (a reaction, a new order, a switch) only toast if they fail.
