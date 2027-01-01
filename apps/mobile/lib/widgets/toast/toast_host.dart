@@ -1,14 +1,15 @@
 import 'dart:async';
 
-import 'package:dayflow/widgets/toast/app_toast.dart';
 import 'package:dayflow/widgets/toast/toast_card.dart';
+import 'package:dayflow/widgets/toast/toast_content.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Slides the toast in from the top and out again. It leaves by itself unless
 /// it is loading, or on a tap.
 class ToastHost extends StatefulWidget {
-  const ToastHost({super.key, required this.onGone});
+  const ToastHost({super.key, required this.content, required this.onGone});
 
+  final ValueNotifier<ToastContent?> content;
   final VoidCallback onGone;
 
   @override
@@ -23,12 +24,12 @@ class _ToastHostState extends State<ToastHost>
     reverseDuration: const Duration(milliseconds: 200),
   );
   Timer? _timer;
-  ToastContent? _shown = Toast.content.value;
+  late ToastContent? _shown = widget.content.value;
 
   @override
   void initState() {
     super.initState();
-    Toast.content.addListener(_changed);
+    widget.content.addListener(_changed);
     // MediaQuery is ready after the first frame
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _changed();
@@ -36,7 +37,7 @@ class _ToastHostState extends State<ToastHost>
   }
 
   void _changed() {
-    final next = Toast.content.value;
+    final next = widget.content.value;
     _timer?.cancel();
     if (next == null) {
       _hide();
@@ -73,7 +74,7 @@ class _ToastHostState extends State<ToastHost>
   @override
   void dispose() {
     _timer?.cancel();
-    Toast.content.removeListener(_changed);
+    widget.content.removeListener(_changed);
     _move.dispose();
     super.dispose();
   }

@@ -1,8 +1,8 @@
-import 'package:dayflow/widgets/toast/toast_card.dart';
+import 'package:dayflow/widgets/toast/toast_content.dart';
 import 'package:dayflow/widgets/toast/toast_host.dart';
 import 'package:material_ui/material_ui.dart';
 
-export 'package:dayflow/widgets/toast/toast_card.dart' show ToastKind;
+export 'package:dayflow/widgets/toast/toast_content.dart' show ToastKind;
 
 /// The one toast, at the top in the middle. A new one takes its place; a
 /// loading one changes into how it went.
@@ -18,7 +18,9 @@ abstract final class Toast {
     _overlay = overlay;
     // A fresh entry stays above a sheet or page opened since the last one
     _remove();
-    _entry = OverlayEntry(builder: (_) => ToastHost(onGone: _remove));
+    _entry = OverlayEntry(
+      builder: (_) => ToastHost(content: content, onGone: _remove),
+    );
     overlay.insert(_entry!);
     content.value = next;
     return ++turn;
