@@ -1,5 +1,5 @@
 import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/widgets/toast/toast_card.dart' show ToastKind;
+import 'package:dayflow/widgets/toast/toast_content.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The round icon on the left of a toast.

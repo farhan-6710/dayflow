@@ -19,13 +19,11 @@ enum ThemeChoice {
 /// with it again after it was closed.
 final theme = ThemeStore();
 
-class ThemeStore extends ValueNotifier<ThemeMode> {
-  ThemeStore() : super(ThemeMode.system);
+class ThemeStore extends ValueNotifier<ThemeChoice> {
+  ThemeStore() : super(ThemeChoice.system);
 
   static const _key = 'theme';
   static const _phone = MethodChannel('dayflow/theme');
-
-  ThemeChoice choice = ThemeChoice.system;
 
   /// A choice that no longer exists, such as the old Auto, follows the phone.
   Future<void> load() async {
@@ -41,10 +39,7 @@ class ThemeStore extends ValueNotifier<ThemeMode> {
   }
 
   void _show(ThemeChoice next) {
-    choice = next;
-    value = next.mode;
-    // The mode may stay the same, such as System on a dark phone after Dark
-    notifyListeners();
+    value = next;
     _tellPhone();
   }
 
@@ -53,7 +48,7 @@ class ThemeStore extends ValueNotifier<ThemeMode> {
   /// phones and tests have no such channel, which is fine.
   Future<void> _tellPhone() async {
     try {
-      await _phone.invokeMethod<void>('setNightMode', value.name);
+      await _phone.invokeMethod<void>('setNightMode', value.mode.name);
     } on MissingPluginException {
       return;
     } on PlatformException catch (e) {

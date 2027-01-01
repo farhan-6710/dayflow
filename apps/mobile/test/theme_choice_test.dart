@@ -28,16 +28,14 @@ void main() {
     // A fresh start reads it back from the phone
     final saved = (await SharedPreferences.getInstance()).getString('theme');
     expect(saved, 'dark');
-    theme.choice = ThemeChoice.system;
+    theme.value = ThemeChoice.system;
     await theme.load();
-    expect(theme.choice, ThemeChoice.dark);
-    expect(theme.value, ThemeMode.dark);
+    expect(theme.value, ThemeChoice.dark);
   });
 
   testWidgets('the old Auto choice opens as System', (tester) async {
     SharedPreferences.setMockInitialValues({'theme': 'auto'});
     await theme.load();
-    expect(theme.choice, ThemeChoice.system);
-    expect(theme.value, ThemeMode.system);
+    expect(theme.value, ThemeChoice.system);
   });
 }

@@ -35,13 +35,13 @@ class ThemeChoiceField extends StatelessWidget {
                 Expanded(
                   child: _ChoiceTile(
                     choice: choice,
-                    isChosen: choice == theme.choice,
+                    isChosen: choice == theme.value,
                   ),
                 ),
             ],
           ),
           Text(
-            _notes[theme.choice]!,
+            _notes[theme.value]!,
             style: AppTextStyles.bodySmall.copyWith(
               color: palette.mutedForeground,
             ),

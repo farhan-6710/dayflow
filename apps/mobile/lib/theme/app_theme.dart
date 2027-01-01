@@ -13,6 +13,10 @@ abstract final class AppTheme {
   static final light = _build(AppColors.light, Brightness.light);
   static final dark = _build(AppColors.dark, Brightness.dark);
 
+  /// None: buttons would start their own fade only after a theme switch, and
+  /// end later than the page.
+  static const _buttonFade = Duration.zero;
+
   static ThemeData _build(AppPalette p, Brightness brightness) {
     final controlShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppRadius.control),
@@ -41,6 +45,7 @@ abstract final class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
+          animationDuration: _buttonFade,
           shape: controlShape,
           textStyle: AppTextStyles.body,
           elevation: 0,
@@ -49,6 +54,7 @@ abstract final class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
+          animationDuration: _buttonFade,
           shape: controlShape,
           textStyle: AppTextStyles.body,
           foregroundColor: p.foreground,
@@ -70,9 +76,13 @@ abstract final class AppTheme {
       // Orange: what you can tap in a line of text, what is on, what is busy
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
+          animationDuration: _buttonFade,
           foregroundColor: p.brandText,
           textStyle: AppTextStyles.label,
         ),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(animationDuration: _buttonFade),
       ),
       switchTheme: SwitchThemeData(
         thumbColor: whenOn(Colors.white),
