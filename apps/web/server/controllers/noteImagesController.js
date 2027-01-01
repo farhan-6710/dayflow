@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { callSupabase, SUPABASE_URL } from "../lib/supabase";
 
-// The public Storage bucket from migration 006
+// The public Storage bucket from 004_note_images.sql
 const BUCKET = "note-images";
 
 // Save an image in the user's own folder and give its public link. The body is the file itself
