@@ -6,7 +6,7 @@ import { AuthContext } from "@/providers/authContext";
 import { fetchProfile } from "@/services/account/profilesService";
 import { fetchUser, logout } from "@/services/auth/authService";
 import { finishAuthLink } from "@/utils/auth/finishAuthLink";
-import { isPasswordRecoveryUrl } from "@/utils/auth/passwordRecovery";
+import { isPasswordRecoverySession, isPasswordRecoveryUrl } from "@/utils/auth/passwordRecovery";
 
 // Sign out on the server, then forget the session. The provider below closes the app
 async function signOut() {
@@ -19,7 +19,7 @@ export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [isPasswordRecovery, setIsPasswordRecovery] = useState(isPasswordRecoveryUrl);
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
   const signedInUserId = useRef(null);
 
   const clearPasswordRecovery = useCallback(() => setIsPasswordRecovery(false), []);
@@ -69,7 +69,11 @@ export default function AuthProvider({ children }) {
   useEffect(() => {
     finishAuthLink()
       .then(followSession)
-      .then(() => setLoading(false));
+      .then(() => {
+        // Only a reset link that worked opens the form to choose a new password
+        setIsPasswordRecovery(isPasswordRecoveryUrl() && isPasswordRecoverySession(getSession()));
+        setLoading(false);
+      });
 
     window.addEventListener(SESSION_CHANGED, followSession);
     window.addEventListener("storage", followSession);

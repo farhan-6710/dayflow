@@ -31,3 +31,13 @@ export async function updateEmail(account) {
   });
   return res.data;
 }
+
+// Delete the account for good
+export async function deleteAccount(account) {
+  const res = await axios({
+    url: API_URL.DELETE_ACCOUNT.url,
+    method: API_URL.DELETE_ACCOUNT.type,
+    data: account,
+  });
+  return res.data;
+}

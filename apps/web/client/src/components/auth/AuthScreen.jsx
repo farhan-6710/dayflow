@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router";
 
 import AuthLayout from "@/components/auth/AuthLayout";
@@ -24,26 +24,24 @@ const getHeading = (form, config) =>
 
 /** Sign in, sign up, forgot and reset password, switched by the `form-type` query param. */
 export default function AuthScreen({ config }) {
-  const { user, isPasswordRecovery, clearPasswordRecovery } = useAuth();
+  const { user, isPasswordRecovery } = useAuth();
   const [searchParams] = useSearchParams();
   // Set after sign-up: the address that got the confirmation link
   const [inboxEmail, setInboxEmail] = useState(null);
 
+  // Whether a reset link opened this page. It stays true after saving, until the app opens
+  const [cameFromResetLink] = useState(isPasswordRecovery);
+
   // The form on screen. A reset link always opens the reset form, and an unknown type opens sign in
   const requestedForm = isPasswordRecovery ? resetPassword : searchParams.get(AUTH_FORM_TYPE_PARAM);
-  const form = Object.values(AUTH_FORM_TYPES).includes(requestedForm) ? requestedForm : login;
+  const knownForm = Object.values(AUTH_FORM_TYPES).includes(requestedForm) ? requestedForm : login;
 
-  // The route guard has already waited for the session, so no user here means the link didn't work.
-  const resetLinkInvalid = form === resetPassword && !user;
+  // Someone who signed in the normal way needs a reset link first
+  const needsResetLink = knownForm === resetPassword && !cameFromResetLink;
+  const form = needsResetLink ? forgotPassword : knownForm;
 
-  // A reset link that did not work ends the reset
-  useEffect(() => {
-    if (resetLinkInvalid) {
-      clearPasswordRecovery();
-    }
-  }, [resetLinkInvalid, clearPasswordRecovery]);
-
-  if (resetLinkInvalid) {
+  // The route guard has already waited for the session, so no user here means the link didn't work
+  if (knownForm === resetPassword && !user) {
     return <Navigate to={buildAuthUrl(config.authPath, forgotPassword)} state={{ linkExpired: true }} replace />;
   }
 
@@ -82,7 +80,7 @@ export default function AuthScreen({ config }) {
 
       {form === login && <LoginForm authPath={config.authPath} homePath={config.homePath} demoDescription={config.demoDescription} />}
       {form === signup && <SignupForm homePath={config.homePath} onConfirmationSent={setInboxEmail} />}
-      {form === forgotPassword && <ForgotPasswordForm authPath={config.authPath} />}
+      {form === forgotPassword && <ForgotPasswordForm authPath={config.authPath} homePath={config.homePath} />}
       {form === resetPassword && <ResetPasswordForm homePath={config.homePath} />}
 
       {switchLink}

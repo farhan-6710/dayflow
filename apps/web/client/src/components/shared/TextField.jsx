@@ -16,7 +16,7 @@ export default function TextField({ id, label, hint, onChange, ...inputProps }) 
         {...inputProps}
       />
       {hint && (
-        <p id={`${id}-hint`} className="text-xs text-muted-foreground">
+        <p id={`${id}-hint`} className="text-xs wrap-anywhere text-muted-foreground">
           {hint}
         </p>
       )}

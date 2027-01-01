@@ -11,12 +11,13 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { useSignedInUser } from "@/hooks/auth/useSignedInUser";
 import { useWarnBeforeLeaving } from "@/hooks/unsaved-changes/useWarnBeforeLeaving";
 import { updateProfile } from "@/services/account/profilesService";
+import { isDemoAccount } from "@/utils/auth/isDemoAccount";
 import { getInitials } from "@/utils/auth/userNameAndPicture";
 import { showToast } from "@/utils/shared/showToast";
 
 // The form to change the name and picture
 export default function ProfileCard() {
-  const { profile, refreshUser } = useAuth();
+  const { user, profile, refreshUser } = useAuth();
   const { displayName, avatarUrl } = useSignedInUser();
 
   // The form starts from the saved profile
@@ -52,7 +53,12 @@ export default function ProfileCard() {
   };
 
   return (
-    <SettingsCard title="Profile" description={`How your name and picture appear across ${BRAND_NAME}.`} icon={UserRound}>
+    <SettingsCard
+      title="Profile"
+      description={`How your name and picture appear across ${BRAND_NAME}.`}
+      icon={UserRound}
+      isDemoAccount={isDemoAccount(user)}
+    >
       <form onSubmit={onSubmit} className="space-y-4">
         <div className="flex items-center gap-3">
           <UserAvatar

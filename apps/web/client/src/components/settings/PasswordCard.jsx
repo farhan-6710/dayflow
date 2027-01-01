@@ -9,6 +9,7 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { saveCodeVerifier } from "@/lib/session";
 import { requestPasswordReset } from "@/services/account/accountService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
+import { isDemoAccount } from "@/utils/auth/isDemoAccount";
 import { showToast } from "@/utils/shared/showToast";
 
 // authPath: this portal's sign-in page, where the reset link opens
@@ -53,6 +54,7 @@ export default function PasswordCard({ authPath }) {
       title="Password"
       description={`We'll email ${email} a secure link to choose a new password. Your current one keeps working until you finish.`}
       icon={KeyRound}
+      isDemoAccount={isDemoAccount(user)}
     >
       <form onSubmit={sendResetLink}>
         <SubmitButton variant="outline" loading={resetMutation.isPending} disabled={!email}>

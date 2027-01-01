@@ -6,17 +6,22 @@ import AuthFormAlert from "@/components/auth/AuthFormAlert";
 import SubmitButton from "@/components/shared/SubmitButton";
 import TextField from "@/components/shared/TextField";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
+import { useAuth } from "@/hooks/auth/useAuth";
 import { saveCodeVerifier } from "@/lib/session";
 import { requestPasswordReset } from "@/services/account/accountService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 
 // Asks for the email and sends a link to choose a new password
-export default function ForgotPasswordForm({ authPath }) {
-  const [email, setEmail] = useState("");
+export default function ForgotPasswordForm({ authPath, homePath }) {
+  const { user } = useAuth();
+  const [email, setEmail] = useState(user?.email ?? "");
 
   // Set when an old reset link sent the user here
   const { state } = useLocation();
   const linkExpired = state?.linkExpired === true;
+
+  // Someone signed in opened the reset page without a link that works
+  const linkMissing = Boolean(user);
 
   // Email a link to choose a new password
   const resetMutation = useMutation({
@@ -39,6 +44,12 @@ export default function ForgotPasswordForm({ authPath }) {
         <AuthFormAlert
           variant="info"
           message="That reset link has expired or was already used. Request a new one below."
+        />
+      )}
+      {linkMissing && !resetMutation.isSuccess && (
+        <AuthFormAlert
+          variant="info"
+          message="To choose a new password, open the link we email you. If your link no longer works, send a new one below."
         />
       )}
       <form onSubmit={onSubmit} className="space-y-4">
@@ -67,10 +78,10 @@ export default function ForgotPasswordForm({ authPath }) {
       <p className="text-center text-sm text-muted-foreground">
         Remembered it?{" "}
         <Link
-          to={buildAuthUrl(authPath, AUTH_FORM_TYPES.login)}
+          to={user ? homePath : buildAuthUrl(authPath, AUTH_FORM_TYPES.login)}
           className="text-foreground underline underline-offset-4"
         >
-          Sign in
+          {user ? "Go to your dashboard" : "Sign in"}
         </Link>
       </p>
     </div>
