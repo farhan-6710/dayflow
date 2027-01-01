@@ -40,7 +40,7 @@ export default function TaskFormDialog({
         throw new Error("Fill in the required fields.");
       }
 
-      const payload = {
+      const taskToSave = {
         title: form.title.trim(),
         description: form.description.trim() || null,
         priority: form.priority,
@@ -49,7 +49,7 @@ export default function TaskFormDialog({
         due_time: form.dueDate ? form.dueTime || null : null, // a time needs a date
         project_id: form.projectId || null,
       };
-      return task ? updateTask(task.id, payload) : createTask(payload);
+      return task ? updateTask(task.id, taskToSave) : createTask(taskToSave);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TASKS });

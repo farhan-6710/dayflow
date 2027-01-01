@@ -35,7 +35,7 @@ function SplitBar({ label, parts }) {
   );
 }
 
-/** Chip text for a total stat, or nothing when no items were added this month. */
+// The "+2 new" next to the total, or nothing when no items were added this month
 function newThisMonthLabel(items) {
   const now = new Date();
   const count = items.filter((item) => isSameMonth(new Date(item.created_at), now)).length;

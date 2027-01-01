@@ -12,11 +12,11 @@ export async function fetchProfile() {
 }
 
 // Save the name and picture
-export async function updateProfile(payload) {
+export async function updateProfile(profile) {
   const res = await axios({
     url: API_URL.UPDATE_PROFILE.url,
     method: API_URL.UPDATE_PROFILE.type,
-    data: payload,
+    data: profile,
   });
   return res.data;
 }

@@ -35,7 +35,7 @@ function ActivityRowStatus({ row }) {
 export default function ActivityRow({ row, canEdit, keepMenuSpace, clientLabel, onEdit, onDelete }) {
   const queryClient = useQueryClient();
 
-  const { kind } = row.source;
+  const { kind } = row;
   const isOpen = isActivityOpen(row.status);
   const details = row.raisedBy === "client" ? [...row.meta, `Raised by ${clientLabel}`] : row.meta;
 

@@ -13,21 +13,21 @@ export async function fetchProjectLinks(projectId) {
 }
 
 // Add a link to a project
-export async function createProjectLink(payload) {
+export async function createProjectLink(link) {
   const res = await axios({
     url: API_URL.CREATE_PROJECT_LINK.url,
     method: API_URL.CREATE_PROJECT_LINK.type,
-    data: payload,
+    data: link,
   });
   return res.data;
 }
 
 // Change a link
-export async function updateProjectLink(id, payload) {
+export async function updateProjectLink(id, link) {
   const res = await axios({
     url: `${API_URL.UPDATE_PROJECT_LINK.url}/${id}`,
     method: API_URL.UPDATE_PROJECT_LINK.type,
-    data: payload,
+    data: link,
   });
   return res.data;
 }

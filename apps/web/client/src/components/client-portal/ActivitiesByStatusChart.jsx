@@ -1,6 +1,7 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import FadeIn from "@/components/shared/FadeIn";
+import { CHART_TOOLTIP_STYLE } from "@/constants/shared/chartStyles";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
@@ -39,15 +40,7 @@ export default function ActivitiesByStatusChart({ activities }) {
             <CartesianGrid vertical={false} stroke="var(--border)" />
             <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
             <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
-            <Tooltip
-              cursor={{ fill: "var(--accent)" }}
-              contentStyle={{
-                background: "var(--popover)",
-                color: "var(--popover-foreground)",
-                border: "1px solid var(--border)",
-                borderRadius: "var(--radius)",
-              }}
-            />
+            <Tooltip cursor={{ fill: "var(--accent)" }} contentStyle={CHART_TOOLTIP_STYLE} />
             {SERIES.map((series) => (
               <Bar key={series.key} dataKey={series.key} name={series.name} stackId="status" fill={series.color} barSize={40} />
             ))}

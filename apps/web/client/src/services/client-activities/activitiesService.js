@@ -33,52 +33,52 @@ export async function fetchActivitiesByClientId(clientId) {
 }
 
 // Add a task to a client project
-export async function createActivityTask(payload) {
+export async function createActivityTask(task) {
   const res = await axios({
     url: API_URL.CREATE_ACTIVITY_TASK.url,
     method: API_URL.CREATE_ACTIVITY_TASK.type,
-    data: payload,
+    data: task,
   });
   return res.data;
 }
 
 // Change a task
-export async function updateActivityTask(id, payload) {
+export async function updateActivityTask(id, task) {
   const res = await axios({
     url: `${API_URL.UPDATE_ACTIVITY_TASK.url}/${id}`,
     method: API_URL.UPDATE_ACTIVITY_TASK.type,
-    data: payload,
+    data: task,
   });
   return res.data;
 }
 
 // Add a meeting to a client project
-export async function createActivityMeeting(payload) {
+export async function createActivityMeeting(meeting) {
   const res = await axios({
     url: API_URL.CREATE_ACTIVITY_MEETING.url,
     method: API_URL.CREATE_ACTIVITY_MEETING.type,
-    data: payload,
+    data: meeting,
   });
   return res.data;
 }
 
 // Change a meeting
-export async function updateActivityMeeting(id, payload) {
+export async function updateActivityMeeting(id, meeting) {
   const res = await axios({
     url: `${API_URL.UPDATE_ACTIVITY_MEETING.url}/${id}`,
     method: API_URL.UPDATE_ACTIVITY_MEETING.type,
-    data: payload,
+    data: meeting,
   });
   return res.data;
 }
 
 // Complete or reopen a task or meeting
 // kind: "task" or "meeting"
-export async function updateActivityStatus(kind, id, payload) {
+export async function updateActivityStatus(kind, id, activity) {
   const res = await axios({
     url: `${API_URL.UPDATE_ACTIVITY_STATUS.url}/${kind}s/${id}`,
     method: API_URL.UPDATE_ACTIVITY_STATUS.type,
-    data: payload,
+    data: activity,
   });
   return res.data;
 }

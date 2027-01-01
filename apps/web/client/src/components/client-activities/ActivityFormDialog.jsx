@@ -12,7 +12,7 @@ export default function ActivityFormDialog({
   onClose,
   onDelete,
 }) {
-  const item = row?.source.item ?? null;
+  const item = row?.item ?? null;
   const deleteRow = row ? () => onDelete(row) : undefined;
 
   if (kind === "task") {

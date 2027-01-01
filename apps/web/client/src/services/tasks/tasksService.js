@@ -44,21 +44,21 @@ export async function searchTasks({ query, status, from, to }) {
 }
 
 // Add a task
-export async function createTask(payload) {
+export async function createTask(task) {
   const res = await axios({
     url: API_URL.CREATE_TASK.url,
     method: API_URL.CREATE_TASK.type,
-    data: payload,
+    data: task,
   });
   return res.data;
 }
 
 // Change a task
-export async function updateTask(id, payload) {
+export async function updateTask(id, task) {
   const res = await axios({
     url: `${API_URL.UPDATE_TASK.url}/${id}`,
     method: API_URL.UPDATE_TASK.type,
-    data: payload,
+    data: task,
   });
   return res.data;
 }

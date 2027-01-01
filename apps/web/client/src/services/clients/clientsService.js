@@ -22,21 +22,21 @@ export async function fetchClientById(id) {
 }
 
 // Add a client
-export async function createClient(payload) {
+export async function createClient(client) {
   const res = await axios({
     url: API_URL.CREATE_CLIENT.url,
     method: API_URL.CREATE_CLIENT.type,
-    data: payload,
+    data: client,
   });
   return res.data;
 }
 
 // Change a client
-export async function updateClient(id, payload) {
+export async function updateClient(id, client) {
   const res = await axios({
     url: `${API_URL.UPDATE_CLIENT.url}/${id}`,
     method: API_URL.UPDATE_CLIENT.type,
-    data: payload,
+    data: client,
   });
   return res.data;
 }

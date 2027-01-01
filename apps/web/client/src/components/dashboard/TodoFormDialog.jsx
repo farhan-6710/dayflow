@@ -27,8 +27,8 @@ export default function TodoFormDialog({ todo, onClose, onDelete }) {
         throw new Error("Fill in the required fields.");
       }
 
-      const payload = { title: form.title.trim(), description: form.description.trim() || null };
-      return todo ? updateTodo(todo.id, payload) : createTodo(payload);
+      const todoToSave = { title: form.title.trim(), description: form.description.trim() || null };
+      return todo ? updateTodo(todo.id, todoToSave) : createTodo(todoToSave);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.TODOS });

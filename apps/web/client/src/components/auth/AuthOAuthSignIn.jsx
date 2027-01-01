@@ -1,11 +1,11 @@
 import { useState } from "react";
+import { isTauri } from "@tauri-apps/api/core";
 import { Loader2 } from "lucide-react";
 
 import GoogleIcon from "@/components/auth/GoogleIcon";
 import { Button } from "@/components/ui/button";
 import { formatAuthErrorMessage } from "@/utils/auth/formatAuthErrorMessage";
 import { signInWithGoogle } from "@/utils/auth/signInWithGoogle";
-import { isDesktopApp } from "@/utils/shared/platform";
 import { showToast } from "@/utils/shared/showToast";
 
 // The "Continue with Google" button
@@ -15,7 +15,7 @@ export default function AuthOAuthSignIn({ disabled = false, redirectPath, onErro
   const handleClick = async () => {
     onBeforeSignIn();
     setLoading(true);
-    if (isDesktopApp()) {
+    if (isTauri()) {
       showToast("info", "Opening your browser to sign in with Google…");
     }
     const result = await signInWithGoogle(redirectPath);

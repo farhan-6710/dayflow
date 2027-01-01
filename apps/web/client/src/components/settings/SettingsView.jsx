@@ -34,10 +34,7 @@ export default function SettingsView({ settingsPath, authPath }) {
         return;
       }
       setSearchParams(
-        (current) => {
-          CALLBACK_PARAMS.forEach((param) => current.delete(param));
-          return current;
-        },
+        (current) => new URLSearchParams([...current].filter(([param]) => !CALLBACK_PARAMS.includes(param))),
         { replace: true },
       );
       if (!user) {

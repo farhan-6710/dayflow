@@ -9,7 +9,7 @@ import { showToast } from "@/utils/shared/showToast";
 // Asks before a task or meeting is deleted
 export default function DeleteActivityDialog({ row, raisedBy, onClose }) {
   const queryClient = useQueryClient();
-  const { kind } = row.source;
+  const { kind } = row;
 
   // Delete the activity, then refresh the activities and close the dialog
   const deleteMutation = useMutation({

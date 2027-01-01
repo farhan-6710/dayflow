@@ -2,6 +2,7 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 
 import EmptyState from "@/components/shared/EmptyState";
 import FadeIn from "@/components/shared/FadeIn";
+import { CHART_TOOLTIP_STYLE } from "@/constants/shared/chartStyles";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
@@ -32,15 +33,7 @@ export default function NotesByProjectChart({ notesPerProject }) {
               <CartesianGrid horizontal={false} stroke="var(--border)" />
               <XAxis type="number" allowDecimals={false} tickLine={false} axisLine={false} tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
               <YAxis type="category" dataKey="name" width={120} tickLine={false} axisLine={false} tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
-              <Tooltip
-                cursor={{ fill: "var(--accent)" }}
-                contentStyle={{
-                  background: "var(--popover)",
-                  color: "var(--popover-foreground)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "var(--radius)",
-                }}
-              />
+              <Tooltip cursor={{ fill: "var(--accent)" }} contentStyle={CHART_TOOLTIP_STYLE} />
               <Bar dataKey="count" name="Notes" fill="var(--chart-1)" radius={[0, 4, 4, 0]} barSize={16} />
             </BarChart>
           </ResponsiveContainer>

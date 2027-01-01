@@ -12,11 +12,11 @@ export async function fetchUserSettings() {
 }
 
 // Save the on/off settings
-export async function saveUserSettings(payload) {
+export async function updateUserSettings(settings) {
   const res = await axios({
     url: API_URL.UPDATE_SETTINGS.url,
     method: API_URL.UPDATE_SETTINGS.type,
-    data: payload,
+    data: settings,
   });
   return res.data;
 }

@@ -25,7 +25,7 @@ export const OPENING_ANIMATION = {
   },
 };
 
-/** Route change shutter: same timings as ShopNow's NavigationWindow. */
+/** Moving to another page: the shutters close, then open on the new page. */
 export const PAGE_TRANSITION_ANIMATION = {
   // Opening sequence
   SHUTTER_OPEN_DELAY_MS: 600,

@@ -2,6 +2,7 @@ import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
 import EmptyState from "@/components/shared/EmptyState";
 import FadeIn from "@/components/shared/FadeIn";
+import { CHART_TOOLTIP_STYLE } from "@/constants/shared/chartStyles";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { TASK_STATUS_OPTIONS } from "@/constants/tasks/taskStatus";
 import { cn } from "@/lib/utils";
@@ -11,13 +12,6 @@ const STATUS_COLORS = {
   in_progress: "var(--chart-1)",
   done: "var(--success)",
   overdue: "var(--destructive)",
-};
-
-const tooltipStyle = {
-  background: "var(--popover)",
-  color: "var(--popover-foreground)",
-  border: "1px solid var(--border)",
-  borderRadius: "var(--radius)",
 };
 
 // Pie chart: how many tasks are in each status
@@ -49,7 +43,7 @@ export default function TaskStatusChart({ tasksByStatus }) {
                     <Cell key={row.name} fill={row.color} />
                   ))}
                 </Pie>
-                <Tooltip contentStyle={tooltipStyle} />
+                <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
               </PieChart>
             </ResponsiveContainer>
           </div>

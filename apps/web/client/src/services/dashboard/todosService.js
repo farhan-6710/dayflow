@@ -12,31 +12,31 @@ export async function fetchTodos() {
 }
 
 // Add a todo
-export async function createTodo(payload) {
+export async function createTodo(todo) {
   const res = await axios({
     url: API_URL.CREATE_TODO.url,
     method: API_URL.CREATE_TODO.type,
-    data: payload,
+    data: todo,
   });
   return res.data;
 }
 
 // Change a todo
-export async function updateTodo(id, payload) {
+export async function updateTodo(id, todo) {
   const res = await axios({
     url: `${API_URL.UPDATE_TODO.url}/${id}`,
     method: API_URL.UPDATE_TODO.type,
-    data: payload,
+    data: todo,
   });
   return res.data;
 }
 
 // Tick or untick a todo
-export async function updateTodoStatus(id, payload) {
+export async function updateTodoStatus(id, todo) {
   const res = await axios({
     url: `${API_URL.UPDATE_TODO_STATUS.url}/${id}`,
     method: API_URL.UPDATE_TODO_STATUS.type,
-    data: payload,
+    data: todo,
   });
   return res.data;
 }

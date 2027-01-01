@@ -1,4 +1,4 @@
-/** Matches the `note-images` bucket limits in migration 006. */
+/** Matches the `note-images` bucket limits in `004_note_images.sql`. */
 export const NOTE_IMAGE_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"];
 export const NOTE_IMAGE_MAX_BYTES = 5 * 1024 * 1024;
 
