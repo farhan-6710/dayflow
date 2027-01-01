@@ -33,9 +33,9 @@ abstract final class Toast {
     content.value = next;
   }
 
-  /// An entry of a closed screen is only forgotten.
+  /// Also takes away a toast that was not drawn yet.
   static void _remove() {
-    if (_entry?.mounted ?? false) _entry!.remove();
+    _entry?.remove();
     _entry = null;
   }
 }
