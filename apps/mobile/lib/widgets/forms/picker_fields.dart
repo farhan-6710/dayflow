@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/utils/time_text.dart';
 import 'package:dayflow/widgets/forms/app_text_field.dart';
@@ -28,14 +30,16 @@ class DateField extends StatelessWidget {
   final FormFieldValidator<String>? validator;
 
   Future<void> _pick(BuildContext context) async {
-    final start = date ?? DateTime.now();
+    final today = DateTime.now();
+    final start = date ?? today;
     final first = firstDate ?? DateTime(start.year - 1);
     final picked = await showDatePicker(
       context: context,
       // A date already past can't start the picker.
       initialDate: start.isBefore(first) ? first : start,
       firstDate: first,
-      lastDate: DateTime(start.year + 2),
+      // An old date can still move to today and later
+      lastDate: DateTime(max(start.year, today.year) + 2),
     );
     if (picked == null) return;
     controller.text = DateFormatters.fullDay(picked);
