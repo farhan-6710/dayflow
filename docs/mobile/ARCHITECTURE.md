@@ -92,10 +92,9 @@ Android permissions. Only notifications asks the user:
 | `VIBRATE` | Vibrating with the alert (added by the notifications package) | At install, no question |
 
 ## Good to know
-- Material comes from the `material_ui` package. `flutter/material.dart` is deprecated.
 - `flutter_markdown_plus` cannot see our theme, so `note_markdown_style.dart` sets every style.
 - `PUT` replaces the whole row, so models also carry values the app does not show, such as a task's priority. A status change uses `PATCH`.
 - My Calendar (`features/my_calendar/`) shows the tasks with the client tasks and meetings of the user's projects. `getCalendarMonth` loads the weeks of one month, and the selected day when that is in another month. They can be changed in the day's list.
-- A task is personal or on a project (`project_id`), chosen in `TaskForm`. A project's Overview lists its tasks (`ProjectTasks`), and the portal shows a shared project's tasks to read. The mobile app has no client pages, so My Calendar's filter (`CalendarClientFilter`) shows one client's work. The clients are in `AppData`, for that filter and the project form.
+- The mobile app has no client pages, so My Calendar's filter (`CalendarClientFilter`) shows one client's work. The clients are in `AppData`, for that filter and the project form.
 - `compileSdk` stays at 37: the notifications package needs it. `timezone` loads `latest_all.dart`, because phones report old names such as `Asia/Calcutta`.
 - Tests load the real fonts, and use `.hitTestable()` because hidden tabs stay mounted.

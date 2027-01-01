@@ -8,7 +8,7 @@ Where DayFlow runs, and how to set it up. What is still open: [Tasks](./TASKS.md
 | API (`apps/web/server`) | Render, free plan |
 | Database, logins, note images | Supabase |
 | Google Meet links | A Google Apps Script, in the owner's Google account |
-| Pinger | UptimeRobot calls the API's `/health` every 5 minutes |
+| Pinger | UptimeRobot, one HTTP monitor: `https://dayflow-api-eo4x.onrender.com/health`, every 5 minutes |
 
 - There is one environment: production. Vercel and Render deploy each push to `main`.
 - Local work uses the same database, so changes made while testing are real.
@@ -59,10 +59,6 @@ VITE_API_URL=https://dayflow-api-eo4x.onrender.com bun run tauri:build
 ```
 
 Without `VITE_API_URL` the app looks for the server on the user's own computer. When the server's address changes, also change it in the `csp` in `tauri.conf.json`.
-
-## UptimeRobot
-
-One HTTP monitor: `https://<address of dayflow-api>/health`, every 5 minutes.
 
 ## Google Meet links
 

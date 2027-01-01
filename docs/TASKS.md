@@ -8,7 +8,7 @@ The server and the web app are live. How to do the rest: [Deploy](./DEPLOY.md).
 - [ ] Vercel: remove the old `VITE_SUPABASE_…` values, if they are still there
 - [ ] UptimeRobot: ping the server
 - [ ] Windows: build the `.exe` and add it to the latest release
-- [ ] Drop `df_activity_calls` from the live database. Nothing reads it any more
+- [ ] Drop `df_activity_calls` from the live database. Nothing uses it
 - [ ] Supabase → Auth → Passwords: turn on leaked-password protection
 
 ## Try on the real project
@@ -18,9 +18,10 @@ The server and the web app are live. How to do the rest: [Deploy](./DEPLOY.md).
 - [ ] Portal access with real logins: one client, a client of two freelancers, and after changing a client's email
 - [ ] Mobile on a phone: sign-in, every page, chat, an email change, reminder alerts. iOS is not tested at all
 
-## Before a mobile release
+## Before the app stores
 - [ ] Build with the server's `https` address in `API_URL`
+- [ ] Sign the Android build with our own key. It uses the debug key of this computer now
 - [ ] Choose the app id. It is `com.dayflow.dayflow` now and hard to change after a release
 
 ## Decide
-- [ ] Three settings are saved but do nothing: email updates, desktop notifications, weekly digest. Build or remove them. Nothing creates web notifications any more, since reminders are only on mobile
+- [ ] Three settings are saved but do nothing: email updates, desktop notifications, weekly digest. Build or remove them. The same for the Notifications page on web: nothing creates a notification

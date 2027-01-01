@@ -2,8 +2,6 @@
 
 # DayFlow
 
-**Organize your day. Elevate your flow.**
-
 A workspace for freelancers: clients, projects, tasks, meetings, notes and reminders in one place, with a portal for their clients.
 
 | Folder | What | Built with |
@@ -37,72 +35,25 @@ The values are explained in [`server/.env.example`](./apps/web/server/.env.examp
 
 ## More commands
 
-From `apps/web/client`:
-
-| Command | Does |
-| --- | --- |
-| `bun run lint` / `bun run build` | Check / build the web app |
-| `bun run tauri:dev` / `tauri:build` | Run / build the desktop app |
-| `bun run theme:generate` | After editing `shared/brand/theme.json` |
-| `bun run brand:generate` | After editing `brand_manifest.js` |
-| `bun run icons:generate` | After changing the logo |
-| `bun run share-card` | Make the picture for shared links again |
-
-From `apps/web/server`: `bun run seed:present-month-tasks` fills the demo account with tasks for this month.
+- Checks and the desktop app: [apps/web/CLAUDE.md](./apps/web/CLAUDE.md)
+- After a change of the brand or colours: [One source](./docs/RULES.md#one-source). Of the logo: [Logos and icons](./docs/web/DESIGN.md#logos-and-icons)
+- `bun run seed:present-month-tasks`, from `apps/web/server`: replaces this month's tasks of the demo account, in the live database
 
 ## Docs
 
 [Rules](./docs/RULES.md) · [What we build](./docs/PRD.md) · [What is left](./docs/TASKS.md) · [Database](./docs/DATABASE.md) · [Deploy](./docs/DEPLOY.md) · [Security](./docs/SECURITY.md) · Web: [how it works](./docs/web/ARCHITECTURE.md), [design](./docs/web/DESIGN.md) · Mobile: [how it works](./docs/mobile/ARCHITECTURE.md), [design](./docs/mobile/DESIGN.md)
 
-## Live
+## Try it
 
-The web app is on Vercel and the server on Render. Both update with each push to `main`, see [Deploy](./docs/DEPLOY.md).
+Open [dayflow-web-version.vercel.app](https://dayflow-web-version.vercel.app/) and sign in with the demo account on the login screen, or create your own. Clients use the [client portal login](https://dayflow-web-version.vercel.app/client-portal/auth), with the email their freelancer gave portal access to. The same account works on desktop and mobile.
 
-## Try DayFlow (web)
+## Install the desktop app
 
-1. Open **[https://dayflow-web-version.vercel.app/](https://dayflow-web-version.vercel.app/)**
-2. Sign in at **[Workspace login](https://dayflow-web-version.vercel.app/workspace/auth)** with the demo account on the login screen (or create your own)
-3. Optional: clients use **[Client portal login](https://dayflow-web-version.vercel.app/client-portal/auth)** with the email their freelancer gave portal access to
+Download the file for your computer from the [releases](https://github.com/farhan-6710/dayflow/releases): `.dmg` for a Mac with Apple silicon, `.exe` for Windows (not in every release). The app is not signed, so the system may block it:
 
-The same account works on desktop and mobile.
-
-## Install desktop
-
-1. Open **[GitHub Releases](https://github.com/farhan-6710/dayflow/releases)** and go to the latest release.
-2. Under **Assets**, download the file for your computer:
-   - **macOS:** the link ending in `.dmg`
-   - **Windows:** the link ending in `.exe`
-3. **macOS:** open the `.dmg`, drag **DayFlow** into **Applications**, then eject the disk image (`hdiutil eject /Volumes/DayFlow`).
-4. **Windows:** run the `.exe` installer.
-
-### If your system blocks the app
-
-**macOS** — if you see *“DayFlow” is damaged and can’t be opened. You should move it to the Bin*:
+- **macOS** says "DayFlow is damaged and can't be opened": move it to Applications, run the command below, and open it again.
+- **Windows:** More info → Run anyway.
 
 ```bash
 xattr -cr /Applications/DayFlow.app
-```
-
-Then open DayFlow again from Applications (or right-click → Open).
-
-**Windows** — if Windows blocks the installation:
-
-```text
-More info → Run anyway
-```
-
-Google sign-in on desktop opens the system browser and returns via `dayflow://`.
-
-## Uninstall DayFlow
-
-**macOS:**
-
-```bash
-rm -rf /Applications/DayFlow.app
-```
-
-**Windows:**
-
-```text
-Settings → Apps → Installed apps → DayFlow → Uninstall
 ```

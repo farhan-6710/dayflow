@@ -1,6 +1,6 @@
 # PRD
 
-**Organize your day. Elevate your flow.** One place for freelancers to run their clients, projects and daily work, with a portal for their clients.
+One place for freelancers to run their clients, projects and daily work, with a portal for their clients.
 
 ## Users
 - **Freelancer** (`/workspace`): runs client work and their own day.
@@ -22,7 +22,7 @@
 ## Apps
 - **Web:** workspace, client portal and the public website
 - **Desktop:** the web app in a Tauri window ([releases](https://github.com/farhan-6710/dayflow/releases))
-- **Mobile:** Flutter, not released. Home (tasks, to-do list, recent projects, reminders), My Calendar, projects (with notes, links, client activities and chat), reminders, profile and settings. The Flowy assistant. The client portal (shared projects, activities and chat). The rest is only on web, such as giving a client portal access. Video calls open in the browser
+- **Mobile:** Flutter, not in the app stores. The Android file (APK) is with the releases. Home (tasks, to-do list, recent projects, reminders), My Calendar, projects (with notes, links, client activities and chat), reminders, profile and settings. The Flowy assistant. The client portal (shared projects, activities and chat). The rest is only on web, such as giving a client portal access
 
 ## Not now
 - Server-sent reminders, emails and push messages

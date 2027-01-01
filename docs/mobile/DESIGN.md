@@ -1,6 +1,6 @@
 # Design (mobile)
 
-The same paper, charcoal and orange look as [web](../web/DESIGN.md), in a phone layout. `apps/mobile/images/DayFlow Mobile App Showcase.png` shows the look, not today's pages. Where its colours differ, `theme.json` wins.
+The same paper, charcoal and orange look as [web](../web/DESIGN.md), in a phone layout.
 
 ## Look
 - Colours in `theme/app_colors.dart`, generated from `theme.json` by `bun run theme:generate` with the same names (`muted`, `brandText`, `brandSoft`; `onBrand` is `brand-foreground`). The few only the app needs (`raised`, `field`, `shadow`, `brandTextEnd`) are under `mobile` there. Both themes fill in the same names (`AppPalette`), and widgets only use `context.palette`.

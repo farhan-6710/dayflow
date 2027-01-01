@@ -95,7 +95,7 @@ A message is saved with a normal request. Then the server sends it through Socke
 
 `/workspace/my-calendar` shows the user's tasks (`GET /tasks?from=&to=`) with the client tasks and meetings of their projects (`GET /activities?from=&to=`). `useCalendarItems` loads the six weeks around the month on screen, and the same for the selected day when it is in another month. `toCalendarItems` turns all three into one shape, so the month, week and day views and the day panel draw them the same way. A client activity takes the colour of the matching task status. Tasks open their details and can be dragged into order; a client task or meeting opens its project. Saving any of them refreshes `TASKS` or `ACTIVITIES`, so the calendar is up to date at once.
 
-A task is personal or on a project (`project_id`). The server adds the project's name and client (`client_id`), which the calendar's client filter and the client page use.
+The server adds the name and client (`client_id`) of its project to each task, for the calendar's client filter and the client page.
 
 ## Google Meet
 
@@ -122,5 +122,4 @@ These are on the Supabase allow list. Do not change them.
 - `@floating-ui/dom` and `@tiptap/pm` are not imported by our code, but the note editor needs them. `serde_json` must stay in `Cargo.toml`.
 - The web and mobile apps never load all tasks. `GET /tasks`, `/notes` and `/activities` without a filter still answer everything, because older desktop and mobile versions ask for that.
 - The completion chart uses a task's `updated_at`, because no column says when it was completed.
-- Every client has at least one project: `createClient` adds one with the client's name, and the server refuses (409) to delete or move a client's last project.
 - `TasksSection` lists the tasks of a client, a project, or (read-only) a shared project in the client portal.

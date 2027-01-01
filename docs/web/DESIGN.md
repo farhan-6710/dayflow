@@ -42,10 +42,9 @@ Keep small red text in the normal text colour with a red icon: red on paper is h
 - **Loading, error, empty:** see [RULES](../RULES.md#loading-error-and-empty-the-same-everywhere).
 - 3D pictures only on sign-in, empty, error and sidebar areas.
 
-## Chat and meetings
+## Chat
 - Own messages on the right, the other person's on the left. Enter sends, Shift+Enter adds a line.
 - The Activities tabs stay in the same place on every tab.
-- An online meeting has a Google Meet link. Join opens it in a new tab.
 
 ## Motion
 - The window opener plays once, when a portal first opens, the same as on mobile: the logo springs in, a line runs across, an orange ring closes around it (`AnimatedLogo`) and the shutters slide apart. Between pages it is off, unless someone turns on "Page transitions" in Settings.
