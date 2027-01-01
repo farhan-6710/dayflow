@@ -1,11 +1,8 @@
-import 'package:dayflow/app/workspace_tabs.dart';
-import 'package:dayflow/features/assistant/assistant_button.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/page/brand_title.dart';
-import 'package:dayflow/widgets/page/page_scaffold.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the top bar holds: the brand or a back arrow and the title, the page's
@@ -29,7 +26,7 @@ class TopBarContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final title = this.title;
-    final side = PageScaffold.sideOf(context);
+    final side = AppSpace.sideOf(context);
     // The buttons carry 8 of space themselves
     return Container(
       height: height,
@@ -57,9 +54,6 @@ class TopBarContent extends StatelessWidget {
                   ),
           ),
           ...actions,
-          // Flowy belongs to the workspace, whose pages have no title
-          if (title == null && WorkspaceTabs.of(context) != null)
-            const AssistantButton(),
           if (title == null)
             AppIconButton(
               icon: Icons.notes_rounded,

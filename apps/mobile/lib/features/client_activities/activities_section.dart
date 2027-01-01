@@ -3,6 +3,7 @@ import 'package:dayflow/features/client_activities/activity_chat.dart';
 import 'package:dayflow/features/client_activities/activity_list.dart';
 import 'package:dayflow/features/client_activities/activity_meeting_form.dart';
 import 'package:dayflow/features/client_activities/activity_task_form.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
@@ -18,14 +19,14 @@ import 'package:material_ui/material_ui.dart';
 class ActivitiesSection extends StatefulWidget {
   const ActivitiesSection({
     super.key,
-    this.side = ActivitySide.workspace,
+    this.side = AppPortal.workspace,
     required this.projectId,
     required this.summary,
     this.canEdit = true,
     required this.activities,
   });
 
-  final ActivitySide side;
+  final AppPortal side;
   final String projectId;
   final String summary;
 

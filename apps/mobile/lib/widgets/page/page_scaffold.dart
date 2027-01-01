@@ -17,8 +17,6 @@ class PageScaffold extends StatefulWidget {
     required this.children,
   });
 
-  static const double _maxWidth = 960;
-
   /// Null on the main pages, see [PageTopBar].
   final String? title;
   final List<Widget> actions;
@@ -29,13 +27,6 @@ class PageScaffold extends StatefulWidget {
   /// A `PageBanner` at the top of the content.
   final Widget? banner;
   final List<Widget> children;
-
-  /// The space beside the content. On a tablet it grows, so the content stays
-  /// readable instead of running edge to edge.
-  static double sideOf(BuildContext context) {
-    final spare = MediaQuery.sizeOf(context).width - _maxWidth;
-    return spare > AppSpace.page * 2 ? spare / 2 : AppSpace.page;
-  }
 
   @override
   State<PageScaffold> createState() => _PageScaffoldState();
@@ -59,7 +50,7 @@ class _PageScaffoldState extends State<PageScaffold> {
   Widget build(BuildContext context) {
     final banner = widget.banner;
     final onRefresh = widget.onRefresh;
-    final side = PageScaffold.sideOf(context);
+    final side = AppSpace.sideOf(context);
     final list = ListView(
       // Pull to refresh needs a list that scrolls even when it is short
       physics: const AlwaysScrollableScrollPhysics(),

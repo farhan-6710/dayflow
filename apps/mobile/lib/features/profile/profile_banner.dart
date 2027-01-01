@@ -1,4 +1,4 @@
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:dayflow/widgets/page/page_banner.dart';

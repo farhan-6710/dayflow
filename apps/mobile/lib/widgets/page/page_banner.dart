@@ -2,9 +2,8 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/theme/surfaces.dart';
-import 'package:dayflow/widgets/page/banner_waves.dart';
 import 'package:dayflow/widgets/page/banner_glow_line.dart';
-import 'package:dayflow/widgets/page/page_scaffold.dart';
+import 'package:dayflow/widgets/page/banner_waves.dart';
 import 'package:dayflow/widgets/page/page_top_bar.dart';
 import 'package:dayflow/widgets/tabs/tab_fade_in.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,7 +20,7 @@ class PageBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final side = PageScaffold.sideOf(context);
+    final side = AppSpace.sideOf(context);
     final palette = context.palette;
     final bar = isBelowBar ? PageTopBar.height : 0.0;
     return Container(

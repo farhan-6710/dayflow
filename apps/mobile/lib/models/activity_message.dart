@@ -1,6 +1,4 @@
-import 'package:dayflow/models/activity_side.dart';
-
-export 'package:dayflow/models/activity_side.dart';
+import 'package:dayflow/models/app_portal.dart';
 
 /// One message in the chat of a project, between the freelancer and the client.
 class ActivityMessage {
@@ -45,8 +43,8 @@ class ActivityMessage {
 
   List<String> get reactions => [?workspaceReaction, ?clientReaction];
 
-  bool isMine(ActivitySide side) => isFromClient == side.isClient;
+  bool isMine(AppPortal side) => isFromClient == side.isClient;
 
-  String? myReaction(ActivitySide side) =>
+  String? myReaction(AppPortal side) =>
       side.isClient ? clientReaction : workspaceReaction;
 }

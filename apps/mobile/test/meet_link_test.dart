@@ -2,6 +2,7 @@ import 'package:dayflow/features/client_activities/meeting_end_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'fake_server.dart';
 import 'helpers.dart';
 
 /// The server gets a Google Meet link for an online meeting, which takes a

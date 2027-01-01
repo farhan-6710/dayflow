@@ -1,12 +1,14 @@
 import 'package:dayflow/app/opening_animation.dart';
-import 'package:dayflow/app/workspace_layout.dart';
 import 'package:dayflow/app/system_bars.dart';
+import 'package:dayflow/app/workspace_layout.dart';
 import 'package:dayflow/constants/brand_manifest.dart';
 import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/data/portal_store.dart';
 import 'package:dayflow/data/theme_store.dart';
 import 'package:dayflow/features/auth/sign_in_screen.dart';
-import 'package:dayflow/features/portal/portal_gate.dart';
+import 'package:dayflow/features/portal/portal_access_check.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/theme/app_theme.dart';
@@ -34,11 +36,7 @@ class _DayFlowAppState extends State<DayFlowApp> {
   @override
   void initState() {
     super.initState();
-    if (_userId == null) {
-      widget.data.clear();
-    } else {
-      widget.data.start();
-    }
+    _userId == null ? widget.data.clear() : widget.data.start();
     api.session.addListener(_onSession);
     authLinkMessage.addListener(_showLinkMessage);
     portal.addListener(_closePages);
@@ -92,7 +90,7 @@ class _DayFlowAppState extends State<DayFlowApp> {
     if (_userId == null) return const SignInScreen();
     if (portal.value == AppPortal.workspace) return const WorkspaceLayout();
     // A new key starts again when another person signs in
-    return PortalGate(key: ValueKey(_userId));
+    return PortalAccessCheck(key: ValueKey(_userId));
   }
 
   @override

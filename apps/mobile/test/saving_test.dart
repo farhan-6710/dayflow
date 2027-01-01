@@ -2,6 +2,7 @@ import 'package:dayflow/widgets/saving_row.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'fake_server.dart';
 import 'helpers.dart';
 
 /// What shows while a change is on its way to the server.

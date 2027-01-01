@@ -1,11 +1,12 @@
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/data/query.dart';
+import 'package:dayflow/features/assistant/assistant_button.dart';
 import 'package:dayflow/features/my_calendar/calendar_client_filter.dart';
 import 'package:dayflow/features/my_calendar/calendar_month.dart';
 import 'package:dayflow/features/my_calendar/day_task_list.dart';
 import 'package:dayflow/features/my_calendar/month_banner.dart';
 import 'package:dayflow/features/my_calendar/month_calendar_grid.dart';
-import 'package:dayflow/features/tasks/task_queries.dart';
+import 'package:dayflow/features/tasks/task_order.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/cards/app_card.dart';
@@ -74,6 +75,7 @@ class _MyCalendarScreenState extends State<MyCalendarScreen> {
         label: 'Search tasks',
         onPressed: _toggleSearch,
       ),
+      const AssistantButton(),
     ],
     children: [
       LoadView(queries: [_loaded], builder: (context) => _content()),

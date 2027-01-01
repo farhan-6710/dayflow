@@ -1,5 +1,5 @@
 import 'package:dayflow/features/assistant/assistant_answer.dart';
-import 'package:dayflow/services/api_client.dart';
+import 'package:dayflow/services/api_answer.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What Flowy is doing: waiting, thinking (the model or a tool), or typing.

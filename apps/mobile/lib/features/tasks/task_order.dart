@@ -1,3 +1,4 @@
+import 'package:dayflow/models/activity_options.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/utils/time_text.dart';

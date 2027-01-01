@@ -1,3 +1,4 @@
+import 'package:dayflow/models/activity_options.dart';
 import 'package:dayflow/models/client_activity.dart';
 
 /// Dummy client tasks and meetings, dated around today. A few are

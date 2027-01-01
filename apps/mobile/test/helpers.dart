@@ -11,8 +11,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'fake_phone.dart';
 import 'fake_server.dart';
 
-export 'fake_server.dart';
-
 /// Tests use a blocky default font, so load the real ones to measure real text widths.
 Future<void> loadFonts() async {
   await (FontLoader(

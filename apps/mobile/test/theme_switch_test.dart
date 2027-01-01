@@ -2,6 +2,7 @@ import 'package:dayflow/widgets/page/page_top_bar.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'fake_server.dart';
 import 'helpers.dart';
 
 /// A page that was not on screen during a theme change shows the new theme

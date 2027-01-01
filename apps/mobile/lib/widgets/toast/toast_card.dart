@@ -2,9 +2,9 @@ import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/theme/surfaces.dart';
+import 'package:dayflow/widgets/title_and_note.dart';
 import 'package:dayflow/widgets/toast/toast_content.dart';
 import 'package:dayflow/widgets/toast/toast_icon.dart';
-import 'package:dayflow/widgets/title_and_note.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The toast itself: an icon on the left, which turns from a spinner into a

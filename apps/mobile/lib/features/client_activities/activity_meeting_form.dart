@@ -1,4 +1,6 @@
 import 'package:dayflow/features/client_activities/meeting_end_rules.dart';
+import 'package:dayflow/models/activity_options.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/services/activity_service.dart';
 import 'package:dayflow/widgets/forms/app_dropdown_field.dart';
@@ -13,13 +15,13 @@ class ActivityMeetingForm extends StatefulWidget {
   const ActivityMeetingForm({
     super.key,
     required this.projectId,
-    this.side = ActivitySide.workspace,
+    this.side = AppPortal.workspace,
     this.meeting,
     required this.onSaved,
   });
 
   final String projectId;
-  final ActivitySide side;
+  final AppPortal side;
   final ActivityMeeting? meeting;
   final Future<void> Function() onSaved;
 

@@ -2,6 +2,7 @@ import 'package:dayflow/data/portal_store.dart';
 import 'package:dayflow/features/auth/auth_banner.dart';
 import 'package:dayflow/features/auth/auth_step_view.dart';
 import 'package:dayflow/features/auth/pill_switch.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/widgets/page/banner_waves.dart';

@@ -2,8 +2,6 @@ import 'package:dayflow/widgets/toast/toast_content.dart';
 import 'package:dayflow/widgets/toast/toast_host.dart';
 import 'package:material_ui/material_ui.dart';
 
-export 'package:dayflow/widgets/toast/toast_content.dart' show ToastKind;
-
 /// The one toast, at the top in the middle. A new one takes its place; a
 /// loading one changes into how it went.
 abstract final class Toast {

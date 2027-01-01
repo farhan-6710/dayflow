@@ -1,12 +1,12 @@
 import 'package:dayflow/app/app_tab.dart';
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/features/assistant/assistant_background.dart';
 import 'package:dayflow/features/assistant/assistant_composer.dart';
 import 'package:dayflow/features/assistant/assistant_header.dart';
 import 'package:dayflow/features/assistant/assistant_links.dart';
 import 'package:dayflow/features/assistant/assistant_messages.dart';
 import 'package:dayflow/features/assistant/assistant_welcome.dart';
-import 'package:dayflow/services/api_client.dart';
+import 'package:dayflow/services/api_answer.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:flutter/services.dart';

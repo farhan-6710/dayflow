@@ -1,4 +1,5 @@
-import 'package:dayflow/features/client_activities/activity_row.dart';
+import 'package:dayflow/features/client_activities/activity_details.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/models/todo.dart';
@@ -79,11 +80,11 @@ void main() {
     expect(savedTask.isOpen, isTrue);
     expect(savedMeeting.isOpen, isFalse);
     expect(
-      activityDetails(savedTask, ActivitySide.workspace),
+      activityDetails(savedTask, AppPortal.workspace),
       'Due Thu, Dec 10, 9:00 AM · Medium priority · Raised by client',
     );
     expect(
-      activityDetails(savedMeeting, ActivitySide.workspace),
+      activityDetails(savedMeeting, AppPortal.workspace),
       'Thu, Dec 10, 3:00 PM to 4:00 PM · Client location',
     );
   });

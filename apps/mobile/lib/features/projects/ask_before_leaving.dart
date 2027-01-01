@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 /// Asks "Discard changes?" before leaving a page with unsaved edits, by the
 /// back arrow or the system back gesture, like the web's unsaved-changes guard.
-class UnsavedChangesGuard extends StatelessWidget {
-  const UnsavedChangesGuard({
+class AskBeforeLeaving extends StatelessWidget {
+  const AskBeforeLeaving({
     super.key,
     required this.hasUnsavedChanges,
     required this.child,

@@ -1,4 +1,4 @@
-import 'package:dayflow/data/portal_store.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_motion.dart';
 import 'package:dayflow/theme/app_palette.dart';

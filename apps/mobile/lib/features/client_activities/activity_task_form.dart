@@ -1,3 +1,5 @@
+import 'package:dayflow/models/activity_options.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/services/activity_service.dart';
 import 'package:dayflow/widgets/forms/app_dropdown_field.dart';
@@ -12,7 +14,7 @@ class ActivityTaskForm extends StatefulWidget {
   const ActivityTaskForm({
     super.key,
     required this.projectId,
-    this.side = ActivitySide.workspace,
+    this.side = AppPortal.workspace,
     this.task,
     required this.onSaved,
   });
@@ -20,7 +22,7 @@ class ActivityTaskForm extends StatefulWidget {
   final String projectId;
 
   /// Who adds it.
-  final ActivitySide side;
+  final AppPortal side;
   final ActivityTask? task;
 
   /// Loads the activities again.

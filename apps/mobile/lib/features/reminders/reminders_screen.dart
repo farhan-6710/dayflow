@@ -1,4 +1,5 @@
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
+import 'package:dayflow/features/assistant/assistant_button.dart';
 import 'package:dayflow/features/reminders/alerts_hint.dart';
 import 'package:dayflow/features/reminders/reminder_form.dart';
 import 'package:dayflow/features/reminders/reminder_row.dart';
@@ -22,6 +23,7 @@ class RemindersScreen extends StatelessWidget {
     return PageScaffold(
       onRefresh: reminders.load,
       banner: const RemindersBanner(),
+      actions: const [AssistantButton()],
       children: [
         const AlertsHint(),
         LoadView(

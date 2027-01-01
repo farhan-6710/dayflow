@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:dayflow/constants/app_urls.dart';
 import 'package:dayflow/models/activity_message.dart';
+import 'package:dayflow/models/app_portal.dart';
+import 'package:dayflow/services/api_answer.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 
@@ -15,7 +17,7 @@ Future<List<ActivityMessage>> getMessages(String projectId) async {
 
 /// Write a message.
 Future<ActivityMessage> createMessage(
-  ActivitySide side,
+  AppPortal side,
   String projectId,
   String text,
 ) async {
@@ -29,7 +31,7 @@ Future<ActivityMessage> updateMessage(String id, String text) async =>
 
 /// React to a message. Null takes the reaction back.
 Future<ActivityMessage> reactToMessage(
-  ActivitySide side,
+  AppPortal side,
   String id,
   String? emoji,
 ) async {

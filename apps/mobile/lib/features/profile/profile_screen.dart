@@ -1,4 +1,5 @@
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
+import 'package:dayflow/features/assistant/assistant_button.dart';
 import 'package:dayflow/features/profile/profile_banner.dart';
 import 'package:dayflow/features/profile/profile_edit_card.dart';
 import 'package:dayflow/features/profile/profile_links_card.dart';
@@ -21,6 +22,8 @@ class ProfileScreen extends StatelessWidget {
       title: title,
       onRefresh: profile.load,
       banner: const ProfileBanner(),
+      // Flowy belongs to the workspace, whose pages have no title
+      actions: [if (title == null) const AssistantButton()],
       children: [
         LoadView(
           queries: [profile],
