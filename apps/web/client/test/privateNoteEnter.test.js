@@ -3,7 +3,7 @@ import { renderToString } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, expect, test, vi } from "vitest";
 
-import ClientChatComposer from "@/components/clients/ClientChatComposer";
+import ClientPrivateNoteForm from "@/components/clients/ClientPrivateNoteForm";
 import { UnsavedChangesContext } from "@/providers/unsavedChangesContext";
 
 // Keeps what the form gives its text field, so a test can press a key in it without a browser
@@ -23,7 +23,7 @@ function pressEnter({ shiftKey = false, isComposing = false }) {
 }
 
 beforeEach(() => {
-  const form = createElement(ClientChatComposer, { clientId: "client", editing: null, onDone: () => {} });
+  const form = createElement(ClientPrivateNoteForm, { clientId: "client", editing: null, onDone: () => {} });
   const withForms = createElement(UnsavedChangesContext, { value: {} }, form);
   renderToString(createElement(QueryClientProvider, { client: new QueryClient() }, withForms));
 });

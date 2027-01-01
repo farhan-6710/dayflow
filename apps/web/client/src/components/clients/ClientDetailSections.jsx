@@ -1,5 +1,5 @@
 import ActivitiesSection from "@/components/client-activities/ActivitiesSection";
-import ClientChat from "@/components/clients/ClientChat";
+import ClientPrivateNotes from "@/components/clients/ClientPrivateNotes";
 import ClientProjectsSection from "@/components/clients/ClientProjectsSection";
 import ClientSummary from "@/components/clients/ClientSummary";
 import TabFadeIn from "@/components/shared/TabFadeIn";
@@ -10,7 +10,7 @@ import { fetchTasksByClientId } from "@/services/tasks/tasksService";
 
 // Projects, tasks, activities and private notes, with the client's details beside them.
 // Other tabs only hide the sections, so a draft is never lost.
-export default function ClientDetailSections({ client, tab, projects, messages, activities }) {
+export default function ClientDetailSections({ client, tab, projects, privateNotes, activities }) {
   const isOverview = tab === "overview";
 
   return (
@@ -33,8 +33,8 @@ export default function ClientDetailSections({ client, tab, projects, messages, 
             canEdit={client.is_active}
           />
         </div>
-        <div className={cn("min-w-0", !isOverview && tab !== "conversation" && "hidden")}>
-          <ClientChat client={client} messages={messages} />
+        <div className={cn("min-w-0", !isOverview && tab !== "private-notes" && "hidden")}>
+          <ClientPrivateNotes client={client} notes={privateNotes} />
         </div>
       </div>
       <div className={cn(isOverview ? "min-w-0 xl:sticky xl:top-4" : "hidden")}>

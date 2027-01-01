@@ -5,24 +5,24 @@ import { Button } from "@/components/ui/button";
 import { useSignedInUser } from "@/hooks/auth/useSignedInUser";
 
 // Every note is from the signed-in freelancer
-export default function ClientChatMessageRow({ message, onEdit, onDelete }) {
+export default function ClientPrivateNoteRow({ note, onEdit, onDelete }) {
   const { displayName } = useSignedInUser();
 
   return (
     <li className="flex justify-end">
       <div className="max-w-[85%] min-w-0 rounded-xl bg-brand px-3 py-2 text-brand-foreground">
         <p className="text-xs text-brand-foreground/80">
-          {displayName} · {format(new Date(message.created_at), "MMM d, h:mm a")}
-          {message.updated_at !== message.created_at && " · edited"}
+          {displayName} · {format(new Date(note.created_at), "MMM d, h:mm a")}
+          {note.updated_at !== note.created_at && " · edited"}
         </p>
-        <p className="mt-0.5 text-sm break-words whitespace-pre-wrap">{message.body}</p>
+        <p className="mt-0.5 text-sm break-words whitespace-pre-wrap">{note.body}</p>
         <div className="mt-1 flex justify-end">
           <Button
             variant="ghost"
             size="icon-sm"
             className="size-8 text-brand-foreground/80 hover:bg-brand-foreground/15 hover:text-brand-foreground"
             aria-label="Edit note"
-            onClick={() => onEdit(message)}
+            onClick={() => onEdit(note)}
           >
             <Pencil aria-hidden="true" />
           </Button>
@@ -31,7 +31,7 @@ export default function ClientChatMessageRow({ message, onEdit, onDelete }) {
             size="icon-sm"
             className="size-8 text-brand-foreground/80 hover:bg-brand-foreground/15 hover:text-brand-foreground"
             aria-label="Delete note"
-            onClick={() => onDelete(message)}
+            onClick={() => onDelete(note)}
           >
             <Trash2 aria-hidden="true" />
           </Button>

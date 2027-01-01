@@ -21,7 +21,7 @@ const TABS = [
   { value: "projects", label: "Projects", icon: Folder },
   { value: "tasks", label: "Tasks", icon: CalendarClock },
   { value: "activities", label: "Activities", icon: Activity },
-  { value: "conversation", label: "Private notes", icon: NotebookPen },
+  { value: "private-notes", label: "Private notes", icon: NotebookPen },
 ];
 
 // One client: projects, tasks, activities and private notes
@@ -44,7 +44,7 @@ export default function ClientDetailPage() {
   });
 
   // Fetch the private notes about the client using the client messages API
-  const messages = useQuery({
+  const privateNotes = useQuery({
     queryKey: QUERY_KEYS.CLIENT_MESSAGES(clientId),
     queryFn: () => fetchClientMessages(clientId),
   });
@@ -64,16 +64,16 @@ export default function ClientDetailPage() {
   const retry = () => {
     if (clientQuery.isError) clientQuery.refetch();
     if (projects.isError) projects.refetch();
-    if (messages.isError) messages.refetch();
+    if (privateNotes.isError) privateNotes.refetch();
   };
 
   // If something could not be loaded, show the error message
-  if (clientQuery.isLoadingError || projects.isLoadingError || messages.isLoadingError) {
+  if (clientQuery.isLoadingError || projects.isLoadingError || privateNotes.isLoadingError) {
     return <ClientUnavailable error="Couldn't load this client." onRetry={retry} />;
   }
 
   // While the data is loading, show the page's skeleton
-  if (clientQuery.isPending || projects.isPending || messages.isPending) {
+  if (clientQuery.isPending || projects.isPending || privateNotes.isPending) {
     return <ClientDetailSkeleton />;
   }
 
@@ -95,7 +95,7 @@ export default function ClientDetailPage() {
           client={client}
           tab={tab}
           projects={projects.data}
-          messages={messages.data}
+          privateNotes={privateNotes.data}
           activities={activities}
         />
       </div>
