@@ -1,8 +1,9 @@
+import { isTauri } from "@tauri-apps/api/core";
+
 import { OAUTH_CALLBACK_MESSAGE_TYPE, OAUTH_CALLBACK_PATH } from "@/constants/routes/oauthRoutes";
 import { getSession, saveCodeVerifier } from "@/lib/session";
 import { startGoogleLogin } from "@/services/auth/authService";
 import { buildDesktopOAuthBridgeUrl, openDesktopOAuth } from "@/utils/auth/oauthDesktop";
-import { isDesktopApp } from "@/utils/shared/platform";
 
 const POPUP_NAME = "dayflow-oauth";
 const POPUP_FEATURES = "popup=yes,width=500,height=700,left=100,top=80,scrollbars=yes,resizable=yes";
@@ -34,7 +35,7 @@ function waitForPopup(popup) {
 
 // Sign in with Google: in a popup on the web, in the system browser on desktop
 export async function signInWithGoogle(redirectPath) {
-  const isDesktop = isDesktopApp();
+  const isDesktop = isTauri();
 
   // Opened before the request, because browsers block popups that do not follow a click at once
   const popup = isDesktop ? null : window.open("", POPUP_NAME, POPUP_FEATURES);

@@ -1,6 +1,5 @@
 import { useEffect } from "react";
-
-import { isDesktopApp } from "@/utils/shared/platform";
+import { isTauri } from "@tauri-apps/api/core";
 
 /**
  * Asks before the browser tab or the desktop window closes while a form has unsaved changes. The browser only
@@ -21,7 +20,7 @@ export function useWarnBeforeClosing(unsavedFormsRef, allowLeaveRef, onCloseRequ
 
   // Ask before the desktop window closes
   useEffect(() => {
-    if (!isDesktopApp()) {
+    if (!isTauri()) {
       return;
     }
 

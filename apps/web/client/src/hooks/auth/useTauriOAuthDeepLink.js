@@ -1,14 +1,14 @@
+import { isTauri } from "@tauri-apps/api/core";
 import { getCurrent, onOpenUrl } from "@tauri-apps/plugin-deep-link";
 import { useEffect } from "react";
 
 import { handleDesktopOAuthCallback } from "@/utils/auth/oauthDesktop";
-import { isDesktopApp } from "@/utils/shared/platform";
 
 /** Listens for `dayflow://` OAuth callbacks while the desktop app is open. */
 export function useTauriOAuthDeepLink() {
   // Only in the desktop app: finish the sign-in when the browser sends the user back
   useEffect(() => {
-    if (!isDesktopApp()) {
+    if (!isTauri()) {
       return;
     }
 
