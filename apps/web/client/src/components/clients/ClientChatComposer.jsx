@@ -48,7 +48,7 @@ export default function ClientChatComposer({ clientId, editing, onDone }) {
   };
 
   const sendOnEnter = (event) => {
-    if (event.key === "Enter" && !event.shiftKey) onSubmit(event);
+    if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) onSubmit(event);
   };
 
   return (
