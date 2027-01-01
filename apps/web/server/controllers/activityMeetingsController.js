@@ -2,14 +2,20 @@ import { pool } from "../lib/db";
 import { createMeetLink } from "../lib/googleMeet";
 import { isFilled } from "../lib/isFilled";
 import { canAddActivity, CAN_CHANGE_ACTIVITY } from "../lib/projectAccess";
+import { countMeetLink } from "../lib/rateLimits";
 
-// Online meetings get a Google Meet link. Answers the link, or the error to send when it failed
-async function meetLinkFor(meeting) {
-  if (meeting.venue !== "online") return { link: null };
+// Online meetings get a Google Meet link. Answers the link, or the status and error to send when there is none
+async function meetLinkFor(req, res) {
+  if (req.body.venue !== "online") return { link: null };
   try {
-    return { link: await createMeetLink(meeting) };
+    await countMeetLink(req, res);
   } catch (error) {
-    return { error: error.message };
+    return { status: 429, error: error.message };
+  }
+  try {
+    return { link: await createMeetLink(req.body) };
+  } catch (error) {
+    return { status: 502, error: error.message };
   }
 }
 
@@ -20,8 +26,8 @@ export async function createActivityMeeting(req, res) {
   if (!(await canAddActivity(res.locals.userId, project_id, raised_by))) {
     return res.status(404).json({ error: "Project not found." });
   }
-  const meet = await meetLinkFor(req.body);
-  if (meet.error) return res.status(502).json({ error: meet.error });
+  const meet = await meetLinkFor(req, res);
+  if (meet.error) return res.status(meet.status).json({ error: meet.error });
 
   const { rows } = await pool.query(
     `INSERT INTO df_activity_meetings
@@ -41,8 +47,8 @@ export async function updateActivityMeeting(req, res) {
     [res.locals.userId, req.params.id],
   );
   if (!saved.length) return res.status(404).json({ error: "Meeting not found." });
-  const meet = saved[0].meet_link ? { link: saved[0].meet_link } : await meetLinkFor(req.body);
-  if (meet.error) return res.status(502).json({ error: meet.error });
+  const meet = saved[0].meet_link ? { link: saved[0].meet_link } : await meetLinkFor(req, res);
+  if (meet.error) return res.status(meet.status).json({ error: meet.error });
 
   const { rows } = await pool.query(
     `UPDATE df_activity_meetings SET title = $3, description = $4, status = $5, from_date = $6, from_time = $7,

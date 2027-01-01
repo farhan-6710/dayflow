@@ -30,6 +30,10 @@ apps/web/server/
     supabase.js       the only file that calls Supabase (supabaseAuth.js for logins)
     socket.js         live chat messages
     googleMeet.js     gets a Google Meet link from our Apps Script (scripts/google-meet/)
+    clientOrigins.js  the addresses of our apps, where email links and Google may return
+    password.js       checks the user's password
+    demoAccount.js    keeps the demo account the same
+    noteImages.js     deletes a user's note images
     rateLimits.js, isFilled.js
   assistant/        what the assistant is told, and the call to Gemini
 brand_manifest.js, shared/brand/theme.json   brand texts and design tokens
@@ -63,7 +67,7 @@ Every address needs `Authorization: Bearer <token>`, except the first two rows.
 |---------|------|
 | `GET /health` | Says that the server is awake |
 | `POST /auth/login`, `/signup`, `/google`, `/exchange`, `/refresh`, `/password-reset` | Sign in and sign up. `/exchange` finishes Google and email links |
-| `GET /auth/user` · `POST /auth/logout` · `PUT /auth/password`, `/auth/email` | The own login |
+| `GET /auth/user` · `POST /auth/logout` · `PUT /auth/password`, `/auth/email` · `DELETE /auth/account` | The own login. The new password goes with the old one (`{ password, old_password }`), and deleting the account needs `{ password }` ([when](../SECURITY.md#login)) |
 | `/profile`, `/profile/settings` | `GET`, `PUT` |
 | `/tasks`, `/todos`, `/projects`, `/notes` | `GET`, `POST`, `PUT /:id`, `DELETE /:id`, `PUT /order`. Also `PATCH /todos/:id` and `/projects/:id` for the status, `GET /projects/:id` and `/notes/:id` |
 | `GET /tasks`, `GET /notes` | All rows, or fewer: `/tasks?from=&to=&project_id=&client_id=` (from and to are due dates), `/notes?project_id=` |
@@ -83,7 +87,7 @@ Every address needs `Authorization: Bearer <token>`, except the first two rows.
 | `/portal` | `GET /projects`, `GET /activities`, `GET /tasks?project_id=` (the freelancer's tasks on shared projects, to read) |
 | `POST /note-images` · `POST /assistant` | Upload an image · ask Flowy (the answer is a stream) |
 
-Errors: `400` not valid, `401` not signed in, `404` missing or not yours, `409` already exists or not allowed now (such as a client's last project), `429` too many requests, `500` server problem, `502` no Google Meet link.
+Errors: `400` not valid, `401` not signed in, `403` the demo account can't be changed, `404` missing or not yours, `409` already exists or not allowed now (such as a client's last project), `429` too many requests, `500` server problem, `502` no Google Meet link.
 
 ## Live chat
 

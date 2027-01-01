@@ -32,12 +32,23 @@ One Web Service:
 
 | Value | |
 |-------|---|
-| `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `GEMINI_API_KEY` | The same as in `apps/web/server/.env` |
-| `CLIENT_ORIGIN` | `https://dayflow-web-version.vercel.app,tauri://localhost,http://tauri.localhost` (the website, and the desktop app on macOS and Windows) |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `GEMINI_API_KEY` | The same as in `apps/web/server/.env` |
+| `DATABASE_URL` | The same, but with the path of the certificate on Render, see [below](#database-certificate) |
+| `CLIENT_ORIGIN` | `https://dayflow-web-version.vercel.app,tauri://localhost,http://tauri.localhost` (the website, and the desktop app on macOS and Windows). Only these may call the API, and email links and Google return only there |
 | `BUN_VERSION` | The version used locally (`bun --version`) |
 | `MEET_SCRIPT_URL`, `MEET_SCRIPT_SECRET` | The Google Meet script, see [below](#google-meet-links) |
 
 Do not set `PORT`. Render does that.
+
+### Database certificate
+
+Supabase signs its database certificate itself, so the server needs Supabase's certificate file to check it.
+
+1. Supabase → Project Settings → Database → **SSL Configuration** → **Download certificate**. The file is `prod-ca-2021.crt`. Keep it outside the repository.
+2. Render → `dayflow-api` → Environment → **Secret Files** → add a file with the name `prod-ca-2021.crt` and the text of the download.
+3. In the same place, end `DATABASE_URL` with `?sslmode=verify-full&sslrootcert=/etc/secrets/prod-ca-2021.crt`, and save. Render starts the server again.
+4. Open a page that loads data. When it fails, the log on Render says why.
+5. In `apps/web/server/.env`, do the same with the path on that computer.
 
 ## Vercel
 

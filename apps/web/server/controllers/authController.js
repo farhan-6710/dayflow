@@ -1,3 +1,4 @@
+import { findReturnAddressProblem } from "../lib/clientOrigins";
 import { isFilled } from "../lib/isFilled";
 import { callSupabase, SUPABASE_URL } from "../lib/supabase";
 import { callAuth, createCodeSecret, toSession, toUser } from "../lib/supabaseAuth";
@@ -13,10 +14,12 @@ export async function login(req, res) {
 
 // Create an account. `session` is null until the person opens the link in the confirmation email
 export async function signup(req, res) {
-  const { full_name, email, password, redirect_to = "" } = req.body;
+  const { full_name, email, password, redirect_to } = req.body;
   if (!isFilled(full_name) || !isFilled(email) || !password) {
     return res.status(400).json({ error: "Name, email and password are required." });
   }
+  const addressProblem = findReturnAddressProblem(redirect_to);
+  if (addressProblem) return res.status(400).json({ error: addressProblem });
 
   const { code_verifier, challenge } = createCodeSecret();
   const answer = await callAuth(`/signup?${new URLSearchParams({ redirect_to })}`, {
@@ -27,10 +30,14 @@ export async function signup(req, res) {
 
 // Give the address of Google's sign-in page
 export async function startGoogleLogin(req, res) {
+  const { redirect_to } = req.body;
+  const addressProblem = findReturnAddressProblem(redirect_to);
+  if (addressProblem) return res.status(400).json({ error: addressProblem });
+
   const { code_verifier, challenge } = createCodeSecret();
   const params = new URLSearchParams({
     provider: "google",
-    redirect_to: req.body.redirect_to ?? "",
+    redirect_to,
     access_type: "offline",
     prompt: "consent",
     ...challenge,

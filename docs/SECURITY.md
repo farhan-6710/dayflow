@@ -4,12 +4,15 @@
 - Supabase Auth: email and password, or Google. Apps reach it only through the server's `/auth` routes.
 - The login tokens are in `localStorage` on web and in private app storage on mobile. They are renewed before they run out.
 - A link from an email or Google works only in the browser or app that asked for it (PKCE).
+- Email links and Google return only to a page on an address in `CLIENT_ORIGIN`, or to the mobile app.
+- Changing the password needs the old one. It is not needed without a password (Google only), or within an hour after opening a password reset link: the login token says so (`amr`).
+- Deleting the account needs the password, if there is one. It deletes the login, all rows of the user and their note images. When a client deletes their login, the freelancer keeps the client and the projects.
 - Signing out ends the session on that device only.
 - "Confirm email" in Supabase must stay on: portal access trusts confirmed emails.
 
 ## Access
 - **The server decides.** It checks the login token on every request and limits every query to that user. Its database login skips row level security, so a query without the user's id would leak data.
-- Row level security stays on for anyone who calls Supabase directly.
+- Row level security stays on for anyone who calls Supabase directly. A task, note or link may only point to the same user's project or note, and a project to the same user's client.
 - A client sees a project only with a confirmed email, "Portal access" on, and an active client and project. They change only what they raised.
 - Freelancers cannot add their own email as a client, or give themselves portal access.
 - A client whose email changes loses access until it is given again.
@@ -26,11 +29,13 @@
 | `API_URL`, `WEB_URL` | `apps/mobile/env.json`, public |
 
 ## Limits
-- Login: 100 requests per address in 15 minutes. Assistant: 30 per user in a minute. Chat: 60 per user in a minute.
+- Login: 100 requests per address in 15 minutes, and 1000 to renew a login. The address comes from Cloudflare, in front of Render (`cf-connecting-ip`).
+- Wrong passwords in 15 minutes: 10 per email when signing in, 10 per user when changing the password or deleting the account.
+- Google Meet links: 10 per user in an hour. Assistant: 30 per user in a minute. Chat: 60 per user in a minute.
 - Bodies up to 5 MB. Calls to Supabase stop after 20 seconds, to Gemini after 30.
 
 ## Good to know
-- The demo account is public on purpose. The seed script only touches that account.
+- The demo account is public on purpose. Its password, email, name and picture can't be changed, and it can't be deleted. The seed script only touches that account.
 - Note images have secret addresses, but anyone with the link can open them. Deleting a note keeps its images.
 - Saved links open only when they start with `http`, `https` or `mailto`.
 - The Google Meet script answers only with the shared secret. Meet links are saved with the meeting, and anyone with a link can ask to join it.

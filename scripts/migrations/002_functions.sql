@@ -66,14 +66,14 @@ create trigger protect_login before insert or update on public.df_clients
 -- 2. Client portal functions. They read across owners, so they run with full rights and check the user themselves.
 
 -- Connects the signed-in user to every client that has their confirmed email and the switch on.
--- Returns true when this user is someone's client.
+-- Nobody becomes their own client. Returns true when this user is someone's client.
 create function public.link_client_portal_user() returns boolean
 language plpgsql security definer set search_path = public as $$
 begin
   update public.df_clients c set auth_user_id = auth.uid()
   from auth.users u
   where u.id = auth.uid() and u.email_confirmed_at is not null and lower(u.email) = c.email
-    and c.auth_user_id is null and c.is_active and c.portal_enabled;
+    and c.owner_user_id <> u.id and c.auth_user_id is null and c.is_active and c.portal_enabled;
 
   return exists (
     select 1 from public.df_clients c

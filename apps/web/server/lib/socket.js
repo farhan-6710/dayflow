@@ -9,9 +9,9 @@ export const io = new Server({ maxHttpBufferSize: 100_000 });
 // Only signed-in users may connect
 io.use(async (socket, next) => {
   try {
-    const userId = await verifyLogin(socket.handshake.auth.token);
-    if (!userId) return next(new Error("Sign in to continue."));
-    socket.data.userId = userId;
+    const login = await verifyLogin(socket.handshake.auth.token);
+    if (!login) return next(new Error("Sign in to continue."));
+    socket.data.userId = login.sub;
     next();
   } catch (error) {
     console.error(error);

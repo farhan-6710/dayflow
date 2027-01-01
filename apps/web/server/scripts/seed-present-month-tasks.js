@@ -1,10 +1,8 @@
 import { pool } from "../lib/db";
+import { DEMO_EMAIL } from "../lib/demoAccount";
 import { getRandomStatus, getTaskCount, shuffle } from "./seed-tasks/dailyCounts";
 import { formatDate, getTargetMonth, timestampFromDue } from "./seed-tasks/monthDates";
 import { TASK_POOL, TASK_TIMES } from "./seed-tasks/taskPool";
-
-// Only ever the shared demo account
-const DEMO_EMAIL = "dayflow.demo@gmail.com";
 
 /**
  * Rebuilds the demo account's tasks for one month (the current one, or SEED_YEAR / SEED_MONTH):

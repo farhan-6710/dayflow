@@ -1,9 +1,7 @@
 import { randomUUID } from "node:crypto";
 
+import { BUCKET } from "../lib/noteImages";
 import { callSupabase, SUPABASE_URL } from "../lib/supabase";
-
-// The public Storage bucket from 004_note_images.sql
-const BUCKET = "note-images";
 
 // Save an image in the user's own folder and give its public link. The body is the file itself
 export async function createNoteImage(req, res) {

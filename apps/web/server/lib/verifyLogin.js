@@ -5,7 +5,7 @@ import { SUPABASE_URL } from "./supabase";
 // Supabase signs every login token. These are its public keys to check them with
 const keys = createRemoteJWKSet(new URL(`${SUPABASE_URL}/auth/v1/.well-known/jwks.json`));
 
-// The user's id from a login token, or null when the token is bad or old.
+// What a login token says about the user (`sub` is their id), or null when the token is bad or old.
 // Anything else, such as Supabase being down, throws
 export async function verifyLogin(token) {
   if (!token) return null;
@@ -16,7 +16,7 @@ export async function verifyLogin(token) {
       audience: "authenticated",
       requiredClaims: ["sub"],
     });
-    return login.payload.sub;
+    return login.payload;
   } catch (error) {
     if (error instanceof errors.JOSEError && !(error instanceof errors.JWKSTimeout)) return null;
     throw error;

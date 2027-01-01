@@ -10,7 +10,7 @@ The server and the web app are live. How to do the rest: [Deploy](./DEPLOY.md).
 - [ ] Windows: build the `.exe` and add it to the latest release
 
 ## Try on the real project
-- [ ] Password reset and email change
+- [ ] Password reset, password change, email change and deleting an account
 - [ ] Chat between a freelancer and a client
 - [ ] Google Meet links: deploy the Apps Script and set `MEET_SCRIPT_URL` and `MEET_SCRIPT_SECRET` on Render ([how](./DEPLOY.md#google-meet-links)), then create an online meeting on web and mobile
 - [ ] Portal access with real logins: one client, a client of two freelancers, and after changing a client's email

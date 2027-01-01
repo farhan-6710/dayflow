@@ -1,7 +1,8 @@
 import cors from "cors";
 import express from "express";
 
-import { assistantLimit, loginLimit } from "./lib/rateLimits";
+import { CLIENT_ORIGINS } from "./lib/clientOrigins";
+import { assistantLimit } from "./lib/rateLimits";
 import { requireUser } from "./lib/requireUser";
 import activities from "./routes/activities";
 import activityMeetings from "./routes/activityMeetings";
@@ -26,11 +27,16 @@ import { io } from "./lib/socket";
 
 const app = express();
 const PORT = process.env.PORT || 4000;
-// Vite uses 5173, or 5174 when that is taken
-const CLIENT_ORIGINS = (process.env.CLIENT_ORIGIN || "http://localhost:5173,http://localhost:5174").split(",");
 
-// The host's proxy passes on the visitor's address, which the limits below count by
+// The host's proxy passes on the visitor's address
 app.set("trust proxy", 1);
+
+// Answers do not name the software, and browsers must not guess the type of an answer
+app.disable("x-powered-by");
+app.use((_req, res, next) => {
+  res.set("X-Content-Type-Options", "nosniff");
+  next();
+});
 
 // Tells Render and UptimeRobot that the server is awake. It comes first, so no limit or login check can block it
 app.get("/health", (_req, res) => {
@@ -48,7 +54,7 @@ app.use((req, _res, next) => {
   next();
 });
 
-app.use("/auth", loginLimit, auth);
+app.use("/auth", auth);
 
 // Every route below needs a signed-in user
 app.use(requireUser);
