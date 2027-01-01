@@ -6,14 +6,14 @@ import { deleteClientMessage } from "@/services/clients/clientMessagesService";
 import { showToast } from "@/utils/shared/showToast";
 
 // Asks before a private note is deleted
-export default function DeleteChatMessageDialog({ message, onClose, onDeleted }) {
+export default function DeletePrivateNoteDialog({ note, onClose, onDeleted }) {
   const queryClient = useQueryClient();
 
   // Delete the note, then refresh the list and close the dialog
   const deleteMutation = useMutation({
-    mutationFn: () => deleteClientMessage(message.id),
+    mutationFn: () => deleteClientMessage(note.id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENT_MESSAGES(message.client_id) });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENT_MESSAGES(note.client_id) });
       showToast("success", "Note deleted.");
       onClose();
       onDeleted();

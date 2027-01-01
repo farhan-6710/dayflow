@@ -16,7 +16,7 @@ export default function NotePageHeader({ heading, project, note }) {
       heading={heading}
       description={
         <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-          <ActiveStatusBadge active={project.is_active}>{project.is_active ? "Active" : "Inactive"}</ActiveStatusBadge>
+          <ActiveStatusBadge active={project.is_active} />
           <span>in {project.project_for_label}</span>
           {note && <span>Last updated {format(new Date(note.updated_at), "MMM d, yyyy")}</span>}
         </span>

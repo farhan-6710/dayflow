@@ -2,36 +2,36 @@ import { useEffect, useRef, useState } from "react";
 import { NotebookPen } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 
-import ClientChatComposer from "@/components/clients/ClientChatComposer";
-import ClientChatMessageRow from "@/components/clients/ClientChatMessageRow";
-import DeleteChatMessageDialog from "@/components/clients/DeleteChatMessageDialog";
+import ClientPrivateNoteForm from "@/components/clients/ClientPrivateNoteForm";
+import ClientPrivateNoteRow from "@/components/clients/ClientPrivateNoteRow";
+import DeletePrivateNoteDialog from "@/components/clients/DeletePrivateNoteDialog";
 import PanelHeading from "@/components/shared/PanelHeading";
 import FadeIn from "@/components/shared/FadeIn";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
 // The freelancer's private notes about a client. The client never sees them
-export default function ClientChat({ client, messages }) {
+export default function ClientPrivateNotes({ client, notes }) {
   const listRef = useRef(null);
 
-  // The message being edited or deleted, null when there is none
+  // The note being edited or deleted, null when there is none
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
 
-  // Show the newest message. Scrolls this list only, so the page never moves
+  // Show the newest note. Scrolls this list only, so the page never moves
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
-  }, [messages.length]);
+  }, [notes.length]);
 
   return (
     <FadeIn as="section" className={cn(panelClassName, "flex min-w-0 flex-col p-5")}>
       <PanelHeading icon={NotebookPen} title="Private notes" />
-      {messages.length > 0 ? (
+      {notes.length > 0 ? (
         <ul ref={listRef} className="mt-3 flex max-h-96 flex-col gap-2 overflow-y-auto pr-1">
-          {messages.map((message) => (
-            <ClientChatMessageRow
-              key={message.id}
-              message={message}
+          {notes.map((note) => (
+            <ClientPrivateNoteRow
+              key={note.id}
+              note={note}
               onEdit={setEditing}
               onDelete={setDeleting}
             />
@@ -42,8 +42,8 @@ export default function ClientChat({ client, messages }) {
           No notes yet. Keep updates about {client.company_name} here. Only you can see them.
         </p>
       )}
-      {/* The key starts the composer again with the text of the message being edited */}
-      <ClientChatComposer
+      {/* The key starts the form again with the text of the note being edited */}
+      <ClientPrivateNoteForm
         key={editing?.id ?? "new"}
         clientId={client.id}
         editing={editing}
@@ -51,9 +51,9 @@ export default function ClientChat({ client, messages }) {
       />
       <AnimatePresence>
         {deleting && (
-          <DeleteChatMessageDialog
+          <DeletePrivateNoteDialog
             key={deleting.id}
-            message={deleting}
+            note={deleting}
             onClose={() => setDeleting(null)}
             onDeleted={() => {
               if (editing?.id === deleting.id) setEditing(null);
