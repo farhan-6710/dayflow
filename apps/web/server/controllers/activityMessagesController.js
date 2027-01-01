@@ -3,6 +3,7 @@ import { isFilled } from "../lib/isFilled";
 import { canAddActivity, findProjectPeople, OWN_PROJECTS, SHARED_PROJECTS } from "../lib/projectAccess";
 import { io } from "../lib/socket";
 
+const COLUMNS = "id, project_id, raised_by, body, workspace_reaction, client_reaction, edited_at, created_at";
 const MAX_LENGTH = 4000;
 const REACTIONS = ["👍", "❤️", "😂", "🎉", "👀", "🙏"];
 
@@ -27,7 +28,7 @@ async function showLive(message) {
 // Get the chat of one project (?project_id=), oldest first, for its freelancer or client
 export async function getActivityMessages(req, res) {
   const { rows } = await pool.query(
-    `SELECT * FROM df_activity_messages
+    `SELECT ${COLUMNS} FROM df_activity_messages
      WHERE project_id = $2 AND (project_id IN (${OWN_PROJECTS}) OR project_id IN (${SHARED_PROJECTS}))
      ORDER BY created_at`,
     [res.locals.userId, req.query.project_id],
@@ -45,7 +46,7 @@ export async function createActivityMessage(req, res) {
   }
 
   const { rows } = await pool.query(
-    "INSERT INTO df_activity_messages (project_id, raised_by, body) VALUES ($1, $2, $3) RETURNING *",
+    `INSERT INTO df_activity_messages (project_id, raised_by, body) VALUES ($1, $2, $3) RETURNING ${COLUMNS}`,
     [project_id, raised_by, body.trim()],
   );
   await showLive(rows[0]);
@@ -58,7 +59,7 @@ export async function updateActivityMessage(req, res) {
   if (problem) return res.status(400).json({ error: problem });
 
   const { rows } = await pool.query(
-    `UPDATE df_activity_messages SET body = $3, edited_at = now() WHERE id = $2 AND ${OWN_MESSAGE} RETURNING *`,
+    `UPDATE df_activity_messages SET body = $3, edited_at = now() WHERE id = $2 AND ${OWN_MESSAGE} RETURNING ${COLUMNS}`,
     [res.locals.userId, req.params.id, req.body.body.trim()],
   );
   if (!rows.length) return res.status(404).json({ error: "Message not found." });
@@ -76,7 +77,7 @@ export async function reactToActivityMessage(req, res) {
   const isClient = raised_by === "client";
   const { rows } = await pool.query(
     `UPDATE df_activity_messages SET ${isClient ? "client_reaction" : "workspace_reaction"} = $3
-     WHERE id = $2 AND project_id IN (${isClient ? SHARED_PROJECTS : OWN_PROJECTS}) RETURNING *`,
+     WHERE id = $2 AND project_id IN (${isClient ? SHARED_PROJECTS : OWN_PROJECTS}) RETURNING ${COLUMNS}`,
     [res.locals.userId, req.params.id, reaction],
   );
   if (!rows.length) return res.status(404).json({ error: "Message not found." });

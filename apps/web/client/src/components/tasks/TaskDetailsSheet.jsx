@@ -8,6 +8,19 @@ import { TASK_PRIORITY_LABELS } from "@/constants/tasks/taskStatus";
 import { parseDateValue } from "@/utils/shared/dateValue";
 import { formatTimeRange } from "@/utils/my-calendar/calendarTimeline";
 
+// One line of the details: an icon, its name and the value
+function TaskDetailRow({ row: { icon: Icon, label, value } }) {
+  return (
+    <div className="flex items-center gap-3 py-2.5">
+      <dt className="flex w-28 shrink-0 items-center gap-2 text-muted-foreground">
+        <Icon className="size-4 shrink-0" aria-hidden="true" />
+        {label}
+      </dt>
+      <dd className="min-w-0 break-words">{value}</dd>
+    </div>
+  );
+}
+
 // The side sheet with a task's details
 export default function TaskDetailsSheet({ task, onClose, onEdit, onDelete }) {
   const due = parseDateValue(task?.due_date);
@@ -32,14 +45,8 @@ export default function TaskDetailsSheet({ task, onClose, onEdit, onDelete }) {
             <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
               <TaskStatusBadge status={task.status} />
               <dl className="divide-y divide-border text-sm">
-                {rows.map(({ icon: Icon, label, value }) => (
-                  <div key={label} className="flex items-center gap-3 py-2.5">
-                    <dt className="flex w-28 shrink-0 items-center gap-2 text-muted-foreground">
-                      <Icon className="size-4 shrink-0" aria-hidden="true" />
-                      {label}
-                    </dt>
-                    <dd className="min-w-0 break-words">{value}</dd>
-                  </div>
+                {rows.map((row) => (
+                  <TaskDetailRow key={row.label} row={row} />
                 ))}
               </dl>
               <p className="font-serif text-sm leading-7 whitespace-pre-wrap text-pretty text-muted-foreground">

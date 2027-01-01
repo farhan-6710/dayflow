@@ -14,6 +14,22 @@ const STATUS_COLORS = {
   overdue: "var(--destructive)",
 };
 
+// The ring, one part for each status
+function StatusPie({ data }) {
+  return (
+    <ResponsiveContainer width="100%" height="100%">
+      <PieChart>
+        <Pie data={data} dataKey="value" nameKey="name" innerRadius="55%" outerRadius="85%" paddingAngle={2} stroke="var(--card)">
+          {data.map((row) => (
+            <Cell key={row.name} fill={row.color} />
+          ))}
+        </Pie>
+        <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
+      </PieChart>
+    </ResponsiveContainer>
+  );
+}
+
 // Pie chart: how many tasks are in each status
 // tasksByStatus: the number of tasks per status, such as { todo: 3, done: 12 }
 export default function TaskStatusChart({ tasksByStatus }) {
@@ -36,16 +52,7 @@ export default function TaskStatusChart({ tasksByStatus }) {
             role="img"
             aria-label={`Tasks by status: ${data.map((row) => `${row.name} ${row.value}`).join(", ")}.`}
           >
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie data={data} dataKey="value" nameKey="name" innerRadius="55%" outerRadius="85%" paddingAngle={2} stroke="var(--card)">
-                  {data.map((row) => (
-                    <Cell key={row.name} fill={row.color} />
-                  ))}
-                </Pie>
-                <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
-              </PieChart>
-            </ResponsiveContainer>
+            <StatusPie data={data} />
           </div>
           <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
             {data.map((row) => (

@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
 
 import ClientFormDialog from "@/components/clients/ClientFormDialog";
-import ClientAvatars from "@/components/clients/ClientAvatars";
+import ClientChip from "@/components/clients/ClientChip";
 import ClientsTable from "@/components/clients/ClientsTable";
 import DeleteClientDialog from "@/components/clients/DeleteClientDialog";
 import RecentClients from "@/components/clients/RecentClients";
@@ -12,6 +12,21 @@ import PageHeader from "@/components/shared/PageHeader";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
 import { fetchClients } from "@/services/clients/clientsService";
+
+/** Overlapping circles with the first letter of a few clients, as on the projects page. */
+function ClientAvatars({ clients }) {
+  return (
+    <div aria-hidden="true" className="flex">
+      {clients.map((client) => (
+        <ClientChip
+          key={client.id}
+          client={client}
+          className="border-3 border-card not-first:-ml-3 max-sm:nth-4:hidden sm:size-14 sm:text-xl sm:not-first:-ml-4"
+        />
+      ))}
+    </div>
+  );
+}
 
 // The list of clients
 export default function ClientsManagementPage() {

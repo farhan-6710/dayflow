@@ -11,12 +11,12 @@ export async function verifyLogin(token) {
   if (!token) return null;
 
   try {
-    const { payload } = await jwtVerify(token, keys, {
+    const login = await jwtVerify(token, keys, {
       issuer: `${SUPABASE_URL}/auth/v1`,
       audience: "authenticated",
       requiredClaims: ["sub"],
     });
-    return payload.sub;
+    return login.payload.sub;
   } catch (error) {
     if (error instanceof errors.JOSEError && !(error instanceof errors.JWKSTimeout)) return null;
     throw error;

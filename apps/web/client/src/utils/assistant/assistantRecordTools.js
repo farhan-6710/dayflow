@@ -3,7 +3,7 @@ import {
   MAX_RESULTS,
   matchesQuery,
   textArg,
-} from "@/utils/assistant/assistantToolHelpers";
+} from "@/utils/assistant/assistantToolAnswers";
 import { fetchClients } from "@/services/clients/clientsService";
 import { searchNotes as findNotes } from "@/services/notes/notesService";
 import { fetchProjects } from "@/services/projects/projectsService";

@@ -1,12 +1,21 @@
 import { useEffect, useRef } from "react";
 
-import AssistantAvatar from "@/components/assistant/AssistantAvatar";
+import AssistantLogo from "@/components/assistant/AssistantLogo";
 import AssistantRichText from "@/components/assistant/AssistantRichText";
 import { ASSISTANT_BUBBLE_CLASS, ASSISTANT_NAME } from "@/constants/assistant/assistantSuggestions";
 import { useTypewriter } from "@/hooks/assistant/useTypewriter";
 
 /** How close to the bottom (px) the list must be for typing to keep scrolling it. */
 const FOLLOW_DISTANCE_PX = 160;
+
+// Flowy's picture beside its messages
+function AssistantAvatar() {
+  return (
+    <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border bg-card text-chart-1 shadow-xs">
+      <AssistantLogo className="size-4.5" />
+    </span>
+  );
+}
 
 /** One answer bubble. A reply that starts streaming while on screen types itself out. */
 // live: true while this reply is the one streaming in.

@@ -58,7 +58,7 @@ export async function createClient(req, res) {
      project AS (INSERT INTO df_projects (user_id, name, color_hex, project_for, sort_order)
        SELECT owner_user_id, company_name, color_hex, id,
          COALESCE((SELECT min(sort_order) FROM df_projects WHERE user_id = $1), 1) - 1 FROM client)
-     SELECT * FROM client`,
+     SELECT ${COLUMNS} FROM client`,
     [res.locals.userId, company_name.trim(), client_name, mobile_number, cleanEmail(email),
       secondary_contact_name, secondary_contact_number, website_url, color_hex],
   );

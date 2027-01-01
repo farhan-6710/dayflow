@@ -31,7 +31,7 @@ Future<bool> showAppConfirmDialog(
           onPressed: () => Navigator.of(dialogContext).pop(true),
           style: FilledButton.styleFrom(
             backgroundColor: palette.destructive,
-            foregroundColor: Colors.white,
+            foregroundColor: palette.onBrand,
           ),
           child: Text(confirmLabel),
         ),

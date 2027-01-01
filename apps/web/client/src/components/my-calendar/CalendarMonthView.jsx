@@ -7,6 +7,42 @@ import { buildMonthDays, WEEKDAY_SHORT } from "@/utils/my-calendar/calendarGrid"
 
 const MAX_DOTS = 4;
 
+// One day of the month, with a dot for each of its first items. A click selects it
+function MonthDayButton({ day, items, selected, inMonth, onSelect }) {
+  const today = isToday(day);
+  return (
+    <button
+      type="button"
+      aria-pressed={selected}
+      aria-current={today ? "date" : undefined}
+      aria-label={`${format(day, "EEEE, MMMM d")}, ${items.length === 1 ? "1 item" : `${items.length} items`}`}
+      onClick={() => onSelect(day)}
+      className={cn(
+        "flex min-h-0 flex-col items-center gap-1 rounded-xl p-1 transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:gap-1.5 sm:p-1.5",
+        selected ? "bg-accent" : "hover:bg-accent/60",
+      )}
+    >
+      <span
+        className={cn(
+          "inline-flex size-6 shrink-0 items-center justify-center rounded-full text-xs tabular-nums sm:size-8 sm:text-sm",
+          !inMonth && "text-muted-foreground",
+          selected && "bg-brand-face text-brand-foreground",
+          today && !selected && "text-brand-text ring-1 ring-brand",
+        )}
+      >
+        {format(day, "d")}
+      </span>
+      {items.length > 0 && (
+        <span className="flex items-center justify-center gap-0.5 sm:gap-1" aria-hidden="true">
+          {items.slice(0, MAX_DOTS).map((item) => (
+            <span key={item.key} className={cn("size-1.5 shrink-0 rounded-full", TASK_STATUS_DOT_CLASS[item.status])} />
+          ))}
+        </span>
+      )}
+    </button>
+  );
+}
+
 // The calendar for a month
 export default function CalendarMonthView({ month, selectedDate, itemsByDate, onSelectDate }) {
   return (
@@ -19,43 +55,16 @@ export default function CalendarMonthView({ month, selectedDate, itemsByDate, on
         ))}
       </div>
       <div className="mt-1 grid min-h-0 flex-1 grid-cols-7 grid-rows-6 gap-1">
-        {buildMonthDays(month).map((day) => {
-          const items = itemsByDate.get(serializeDateValue(day)) ?? [];
-          const selected = isSameDay(day, selectedDate);
-          const today = isToday(day);
-          return (
-            <button
-              key={day.toISOString()}
-              type="button"
-              aria-pressed={selected}
-              aria-current={today ? "date" : undefined}
-              aria-label={`${format(day, "EEEE, MMMM d")}, ${items.length === 1 ? "1 item" : `${items.length} items`}`}
-              onClick={() => onSelectDate(day)}
-              className={cn(
-                "flex min-h-0 flex-col items-center gap-1 rounded-xl p-1 transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:gap-1.5 sm:p-1.5",
-                selected ? "bg-accent" : "hover:bg-accent/60",
-              )}
-            >
-              <span
-                className={cn(
-                  "inline-flex size-6 shrink-0 items-center justify-center rounded-full text-xs tabular-nums sm:size-8 sm:text-sm",
-                  !isSameMonth(day, month) && "text-muted-foreground",
-                  selected && "bg-brand-face text-brand-foreground",
-                  today && !selected && "text-brand-text ring-1 ring-brand",
-                )}
-              >
-                {format(day, "d")}
-              </span>
-              {items.length > 0 && (
-                <span className="flex items-center justify-center gap-0.5 sm:gap-1" aria-hidden="true">
-                  {items.slice(0, MAX_DOTS).map((item) => (
-                    <span key={item.key} className={cn("size-1.5 shrink-0 rounded-full", TASK_STATUS_DOT_CLASS[item.status])} />
-                  ))}
-                </span>
-              )}
-            </button>
-          );
-        })}
+        {buildMonthDays(month).map((day) => (
+          <MonthDayButton
+            key={day.toISOString()}
+            day={day}
+            items={itemsByDate.get(serializeDateValue(day)) ?? []}
+            selected={isSameDay(day, selectedDate)}
+            inMonth={isSameMonth(day, month)}
+            onSelect={onSelectDate}
+          />
+        ))}
       </div>
     </div>
   );

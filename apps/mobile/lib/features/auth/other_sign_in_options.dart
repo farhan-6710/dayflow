@@ -49,7 +49,7 @@ class OtherSignInOptions extends StatelessWidget {
           style: FilledButton.styleFrom(
             minimumSize: size,
             backgroundColor: palette.success,
-            foregroundColor: Colors.white,
+            foregroundColor: palette.onBrand,
           ),
           iconAlignment: IconAlignment.end,
           icon: const Icon(Icons.arrow_forward_rounded, size: 20),

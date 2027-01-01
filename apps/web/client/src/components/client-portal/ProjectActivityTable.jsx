@@ -4,6 +4,22 @@ import FadeIn from "@/components/shared/FadeIn";
 import { panelClassName } from "@/constants/shared/layoutStyles";
 import { cn } from "@/lib/utils";
 
+// A project with its counts
+function ProjectActivityRow({ row }) {
+  return (
+    <tr className="border-b border-border last:border-b-0">
+      <td className="py-2 pr-2">
+        <span className="flex min-w-0 items-center gap-2.5">
+          <ProjectChip color={row.color} className="size-7" />
+          <span className="min-w-0 break-words">{row.name}</span>
+        </span>
+      </td>
+      <td className="py-2 text-right tabular-nums">{row.open}</td>
+      <td className="py-2 text-right tabular-nums">{row.completed}</td>
+    </tr>
+  );
+}
+
 // Open and completed activities for each project
 export default function ProjectActivityTable({ projects, activities }) {
   const allActivities = [...activities.tasks, ...activities.meetings];
@@ -37,16 +53,7 @@ export default function ProjectActivityTable({ projects, activities }) {
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.id} className="border-b border-border last:border-b-0">
-                <td className="py-2 pr-2">
-                  <span className="flex min-w-0 items-center gap-2.5">
-                    <ProjectChip color={row.color} className="size-7" />
-                    <span className="min-w-0 break-words">{row.name}</span>
-                  </span>
-                </td>
-                <td className="py-2 text-right tabular-nums">{row.open}</td>
-                <td className="py-2 text-right tabular-nums">{row.completed}</td>
-              </tr>
+              <ProjectActivityRow key={row.id} row={row} />
             ))}
           </tbody>
         </table>
