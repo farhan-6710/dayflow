@@ -13,21 +13,21 @@ export async function fetchClientMessages(clientId) {
 }
 
 // Add a private note
-export async function createClientMessage(payload) {
+export async function createClientMessage(message) {
   const res = await axios({
     url: API_URL.CREATE_CLIENT_MESSAGE.url,
     method: API_URL.CREATE_CLIENT_MESSAGE.type,
-    data: payload,
+    data: message,
   });
   return res.data;
 }
 
 // Change a private note
-export async function updateClientMessage(id, payload) {
+export async function updateClientMessage(id, message) {
   const res = await axios({
     url: `${API_URL.UPDATE_CLIENT_MESSAGE.url}/${id}`,
     method: API_URL.UPDATE_CLIENT_MESSAGE.type,
-    data: payload,
+    data: message,
   });
   return res.data;
 }

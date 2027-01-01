@@ -3,11 +3,11 @@ import axios from "axios";
 import { API_URL } from "@/constants/API";
 
 // Let a client sign in to the client portal
-export async function givePortalAccess(id, payload) {
+export async function givePortalAccess(id, access) {
   const res = await axios({
     url: `${API_URL.GIVE_PORTAL_ACCESS.url}/${id}/portal-access`,
     method: API_URL.GIVE_PORTAL_ACCESS.type,
-    data: payload,
+    data: access,
   });
   return res.data;
 }

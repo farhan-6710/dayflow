@@ -33,21 +33,21 @@ export async function fetchNoteById(id) {
 }
 
 // Add a note
-export async function createNote(payload) {
+export async function createNote(note) {
   const res = await axios({
     url: API_URL.CREATE_NOTE.url,
     method: API_URL.CREATE_NOTE.type,
-    data: payload,
+    data: note,
   });
   return res.data;
 }
 
 // Change a note
-export async function updateNote(id, payload) {
+export async function updateNote(id, note) {
   const res = await axios({
     url: `${API_URL.UPDATE_NOTE.url}/${id}`,
     method: API_URL.UPDATE_NOTE.type,
-    data: payload,
+    data: note,
   });
   return res.data;
 }

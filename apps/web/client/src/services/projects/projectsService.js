@@ -32,31 +32,31 @@ export async function fetchProjectById(id) {
 }
 
 // Add a project
-export async function createProject(payload) {
+export async function createProject(project) {
   const res = await axios({
     url: API_URL.CREATE_PROJECT.url,
     method: API_URL.CREATE_PROJECT.type,
-    data: payload,
+    data: project,
   });
   return res.data;
 }
 
 // Change a project
-export async function updateProject(id, payload) {
+export async function updateProject(id, project) {
   const res = await axios({
     url: `${API_URL.UPDATE_PROJECT.url}/${id}`,
     method: API_URL.UPDATE_PROJECT.type,
-    data: payload,
+    data: project,
   });
   return res.data;
 }
 
 // Mark a project active or inactive
-export async function updateProjectStatus(id, payload) {
+export async function updateProjectStatus(id, project) {
   const res = await axios({
     url: `${API_URL.UPDATE_PROJECT_STATUS.url}/${id}`,
     method: API_URL.UPDATE_PROJECT_STATUS.type,
-    data: payload,
+    data: project,
   });
   return res.data;
 }

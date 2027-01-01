@@ -34,7 +34,7 @@ export default function ClientFormDialog({ client, onClose, onDelete }) {
         throw new Error("Enter the company or brand name.");
       }
 
-      const payload = {
+      const clientToSave = {
         company_name: form.companyName.trim(),
         client_name: form.clientName.trim() || null,
         mobile_number: form.mobileNumber.trim() || null,
@@ -45,7 +45,7 @@ export default function ClientFormDialog({ client, onClose, onDelete }) {
         color_hex: form.color,
         is_active: form.isActive,
       };
-      return client ? updateClient(client.id, payload) : createClient(payload);
+      return client ? updateClient(client.id, clientToSave) : createClient(clientToSave);
     },
     onSuccess: () => {
       // A new client comes with its first project

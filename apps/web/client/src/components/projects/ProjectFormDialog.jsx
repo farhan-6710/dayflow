@@ -32,12 +32,12 @@ export default function ProjectFormDialog({ project, fixedClientId, onClose, onD
         throw new Error("Give the project a name.");
       }
 
-      const payload = {
+      const projectToSave = {
         name: form.name.trim(),
         color_hex: form.color,
         project_for: form.projectFor === MYSELF ? null : form.projectFor,
       };
-      return project ? updateProject(project.id, payload) : createProject(payload);
+      return project ? updateProject(project.id, projectToSave) : createProject(projectToSave);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.PROJECTS });

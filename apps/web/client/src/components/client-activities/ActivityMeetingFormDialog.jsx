@@ -47,7 +47,7 @@ export default function ActivityMeetingFormDialog({
         throw new Error("Fill in the required fields.");
       }
 
-      const payload = {
+      const meetingToSave = {
         title: form.title.trim(),
         description: form.description.trim() || null,
         status: form.status,
@@ -58,8 +58,8 @@ export default function ActivityMeetingFormDialog({
         to_time: form.toTime,
       };
       return meeting
-        ? updateActivityMeeting(meeting.id, payload)
-        : createActivityMeeting({ project_id: form.projectId, raised_by: raisedBy, ...payload });
+        ? updateActivityMeeting(meeting.id, meetingToSave)
+        : createActivityMeeting({ project_id: form.projectId, raised_by: raisedBy, ...meetingToSave });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ACTIVITIES });

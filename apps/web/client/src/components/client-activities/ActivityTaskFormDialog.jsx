@@ -39,7 +39,7 @@ export default function ActivityTaskFormDialog({
         throw new Error("Fill in the required fields.");
       }
 
-      const payload = {
+      const taskToSave = {
         title: form.title.trim(),
         description: form.description.trim() || null,
         status: form.status,
@@ -48,8 +48,8 @@ export default function ActivityTaskFormDialog({
         eta_time: form.etaTime,
       };
       return task
-        ? updateActivityTask(task.id, payload)
-        : createActivityTask({ project_id: form.projectId, raised_by: raisedBy, ...payload });
+        ? updateActivityTask(task.id, taskToSave)
+        : createActivityTask({ project_id: form.projectId, raised_by: raisedBy, ...taskToSave });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ACTIVITIES });

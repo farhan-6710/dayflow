@@ -13,21 +13,21 @@ export async function fetchNoteLinks(noteId) {
 }
 
 // Add a link to a note
-export async function createNoteLink(payload) {
+export async function createNoteLink(link) {
   const res = await axios({
     url: API_URL.CREATE_NOTE_LINK.url,
     method: API_URL.CREATE_NOTE_LINK.type,
-    data: payload,
+    data: link,
   });
   return res.data;
 }
 
 // Change a link
-export async function updateNoteLink(id, payload) {
+export async function updateNoteLink(id, link) {
   const res = await axios({
     url: `${API_URL.UPDATE_NOTE_LINK.url}/${id}`,
     method: API_URL.UPDATE_NOTE_LINK.type,
-    data: payload,
+    data: link,
   });
   return res.data;
 }

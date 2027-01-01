@@ -4,7 +4,7 @@ import ToggleRow from "@/components/settings/ToggleRow";
 import { USER_SETTING_COPY } from "@/constants/settings/userSettings";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useUserSettings } from "@/hooks/settings/useUserSettings";
-import { saveUserSettings } from "@/services/settings/userSettingsService";
+import { updateUserSettings } from "@/services/settings/userSettingsService";
 import { writeSavedSettings } from "@/utils/settings/savedSettings";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -23,7 +23,7 @@ export default function SettingToggleRow({ settingKey }) {
 
   // Save what is shown now, so two quick changes are both kept. If it fails, switch only this one back
   const saveMutation = useMutation({
-    mutationFn: (value) => saveUserSettings(changeShown(value) ?? settings),
+    mutationFn: (value) => updateUserSettings(changeShown(value) ?? settings),
     onSuccess: (saved, value) => {
       writeSavedSettings(saved);
       showToast("success", `${label} turned ${value ? "on" : "off"}`, { description: value ? onDetail : offDetail });

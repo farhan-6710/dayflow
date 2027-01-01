@@ -13,31 +13,31 @@ export async function fetchActivityMessages(projectId) {
 }
 
 // Send a chat message
-export async function createActivityMessage(payload) {
+export async function createActivityMessage(message) {
   const res = await axios({
     url: API_URL.CREATE_ACTIVITY_MESSAGE.url,
     method: API_URL.CREATE_ACTIVITY_MESSAGE.type,
-    data: payload,
+    data: message,
   });
   return res.data;
 }
 
 // Change the text of an own message
-export async function updateActivityMessage(id, payload) {
+export async function updateActivityMessage(id, message) {
   const res = await axios({
     url: `${API_URL.UPDATE_ACTIVITY_MESSAGE.url}/${id}`,
     method: API_URL.UPDATE_ACTIVITY_MESSAGE.type,
-    data: payload,
+    data: message,
   });
   return res.data;
 }
 
 // Add or remove a reaction
-export async function reactToActivityMessage(id, payload) {
+export async function reactToActivityMessage(id, reaction) {
   const res = await axios({
     url: `${API_URL.REACT_TO_ACTIVITY_MESSAGE.url}/${id}/reaction`,
     method: API_URL.REACT_TO_ACTIVITY_MESSAGE.type,
-    data: payload,
+    data: reaction,
   });
   return res.data;
 }

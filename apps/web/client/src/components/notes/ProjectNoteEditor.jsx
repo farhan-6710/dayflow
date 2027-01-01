@@ -39,8 +39,8 @@ export default function ProjectNoteEditor({ note, project }) {
         throw new Error("Give the note a title.");
       }
 
-      const payload = { title: title.trim(), body: body.trim() || null, category };
-      return note ? updateNote(note.id, payload) : createNote({ project_id: project.id, ...payload });
+      const noteToSave = { title: title.trim(), body: body.trim() || null, category };
+      return note ? updateNote(note.id, noteToSave) : createNote({ project_id: project.id, ...noteToSave });
     },
     onSuccess: (saved) => {
       if (note) queryClient.setQueryData(QUERY_KEYS.NOTE(note.id), saved);

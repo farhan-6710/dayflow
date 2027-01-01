@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils";
 
 // bare: drop the panel when the empty state already sits inside one.
 export default function EmptyState({ title, description, image, action, bare = false, className }) {
-  const Wrapper = bare ? "div" : FadeIn;
+  const Box = bare ? "div" : FadeIn;
 
   return (
-    <Wrapper
+    <Box
       className={cn(
         "flex flex-col items-center px-6 py-12 text-center",
         !bare && panelClassName,
@@ -19,6 +19,6 @@ export default function EmptyState({ title, description, image, action, bare = f
       <h2 className="text-xl">{title}</h2>
       <p className="mt-1.5 max-w-sm text-sm text-muted-foreground text-pretty">{description}</p>
       {action && <div className="mt-5">{action}</div>}
-    </Wrapper>
+    </Box>
   );
 }

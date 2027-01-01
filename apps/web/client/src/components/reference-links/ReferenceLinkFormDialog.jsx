@@ -33,8 +33,8 @@ export default function ReferenceLinkFormDialog({
         throw new Error("Enter a valid web address.");
       }
 
-      const payload = { url: form.url.trim(), label: form.label.trim() || null };
-      return link ? updateLink(link.id, payload) : createLink(payload);
+      const linkToSave = { url: form.url.trim(), label: form.label.trim() || null };
+      return link ? updateLink(link.id, linkToSave) : createLink(linkToSave);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey });
