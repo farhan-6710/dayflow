@@ -55,7 +55,6 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),
-      "@dayflow/brand": path.resolve(import.meta.dirname, "../../../shared/brand"),
     },
   },
   server: {

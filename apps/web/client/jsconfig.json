@@ -4,8 +4,7 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "paths": {
-      "@/*": ["./src/*"],
-      "@dayflow/brand/*": ["../../../shared/brand/*"]
+      "@/*": ["./src/*"]
     }
   },
   "include": ["src", "vite.config.js", "scripts"]
