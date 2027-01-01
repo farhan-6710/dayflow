@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
-/** Active / inactive chip. */
-export default function ActiveStatusBadge({ active, children }) {
+// "Active" or "Inactive" with a coloured dot
+export default function ActiveStatusBadge({ active }) {
   return (
     <span
       className={cn(
@@ -13,7 +13,7 @@ export default function ActiveStatusBadge({ active, children }) {
         aria-hidden="true"
         className={cn("size-1.5 rounded-full", active ? "bg-success-text" : "bg-muted-foreground/60")}
       />
-      {children}
+      {active ? "Active" : "Inactive"}
     </span>
   );
 }

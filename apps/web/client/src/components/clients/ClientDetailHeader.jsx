@@ -32,7 +32,7 @@ export default function ClientDetailHeader({ client }) {
         heading={<span className="break-words">{client.company_name}</span>}
         description={
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-            <ActiveStatusBadge active={client.is_active}>{client.is_active ? "Active" : "Inactive"}</ActiveStatusBadge>
+            <ActiveStatusBadge active={client.is_active} />
             {client.client_name && <span>{client.client_name}</span>}
             <span>Updated {format(new Date(client.updated_at), "MMM d, yyyy")}</span>
           </span>

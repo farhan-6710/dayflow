@@ -60,7 +60,7 @@ export default function ProjectsTableRow({ project, onEdit, onDelete }) {
         </p>
       </div>
       <div className="hidden sm:block">
-        <ActiveStatusBadge active={project.is_active}>{project.is_active ? "Active" : "Inactive"}</ActiveStatusBadge>
+        <ActiveStatusBadge active={project.is_active} />
       </div>
       <RowActionsMenu label={`Actions for ${project.name}`} actions={actions} isPending={statusMutation.isPending} />
     </DataTableRow>

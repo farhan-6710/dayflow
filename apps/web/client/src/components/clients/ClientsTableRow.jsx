@@ -30,7 +30,7 @@ export default function ClientsTableRow({ client, onEdit, onDelete }) {
         </p>
       </div>
       <div className="hidden sm:block">
-        <ActiveStatusBadge active={client.is_active}>{client.is_active ? "Active" : "Inactive"}</ActiveStatusBadge>
+        <ActiveStatusBadge active={client.is_active} />
       </div>
       <RowActionsMenu label={`Actions for ${client.company_name}`} actions={actions} />
     </DataTableRow>

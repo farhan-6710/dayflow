@@ -50,7 +50,7 @@ export default function ClientProjectsSection({ client, projects }) {
               >
                 <ProjectChip color={project.color_hex} />
                 <span className="min-w-0 flex-1 truncate">{project.name}</span>
-                <ActiveStatusBadge active={project.is_active}>{project.is_active ? "Active" : "Inactive"}</ActiveStatusBadge>
+                <ActiveStatusBadge active={project.is_active} />
               </Link>
             </li>
           ))}

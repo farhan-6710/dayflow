@@ -26,7 +26,6 @@ export default function ClientsTableToolbar({
       <ActiveStatusTabs
         value={status}
         onChange={onStatusChange}
-        labels={{ all: "All", active: "Active", inactive: "Inactive" }}
         counts={isLoading ? undefined : counts}
       />
       <div className="flex min-w-0 flex-1 basis-72 items-center gap-2 lg:max-w-md">

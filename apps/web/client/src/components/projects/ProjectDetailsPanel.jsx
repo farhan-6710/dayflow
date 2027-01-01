@@ -54,7 +54,7 @@ export default function ProjectDetailsPanel({ project, notesCount, linksCount })
             <div className="min-w-0">
               <h2 className="text-2xl leading-tight break-words sm:text-3xl">{project.name}</h2>
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-                <ActiveStatusBadge active={project.is_active}>{project.is_active ? "Active" : "Inactive"}</ActiveStatusBadge>
+                <ActiveStatusBadge active={project.is_active} />
                 {project.project_for ? "Client project" : "Personal project"}
               </div>
             </div>
