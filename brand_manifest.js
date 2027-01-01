@@ -14,10 +14,6 @@ export const BRAND = {
   },
   siteUrl: "https://dayflow-web-version.vercel.app",
   logo: {
-    favicon: {
-      light: "/favicon-light.png",
-      dark: "/favicon-dark.png",
-    },
     appleTouch: "/apple-touch-icon.png",
   },
   seo: {
