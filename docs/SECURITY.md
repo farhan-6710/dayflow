@@ -34,4 +34,3 @@
 - Note images have secret addresses, but anyone with the link can open them. Deleting a note keeps its images.
 - Saved links open only when they start with `http`, `https` or `mailto`.
 - The Google Meet script answers only with the shared secret. Meet links are saved with the meeting, and anyone with a link can ask to join it.
-- The server's database connection is encrypted, but its certificate is not checked (`sslmode=no-verify`).
