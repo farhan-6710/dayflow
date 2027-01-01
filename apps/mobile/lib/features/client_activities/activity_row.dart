@@ -21,7 +21,7 @@ class ActivityRow extends StatelessWidget {
     required this.onChanged,
   });
 
-  final ActivitySide side;
+  final AppPortal side;
   final ClientActivity activity;
   final bool canEdit;
 
@@ -102,7 +102,7 @@ class ActivityRow extends StatelessWidget {
 }
 
 /// The small text under a title: when, the priority or venue, and who raised it.
-String activityDetails(ClientActivity activity, ActivitySide side) {
+String activityDetails(ClientActivity activity, AppPortal side) {
   final day = DateFormatters.weekdayMonthDay(activity.date);
   final details = switch (activity) {
     ActivityTask() =>

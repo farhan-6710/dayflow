@@ -53,7 +53,7 @@ Example: the user adds a task.
 - Known, and not ours to fix: started from the home-screen icon, vivo's launcher grows the icon (in the phone's theme) into the window before the app's start screen shows. So when the app's theme differs from the phone's, that start flashes the icon's colour for about 0.2 s. Started any other way (tested with a direct start), or with System picked, it does not.
 - `portal` (`portal_store.dart`) says which side opens: the workspace or the client portal. It is chosen on the sign-in screen or in the menu, and kept on the phone.
 - `PortalGate` opens the client portal only for someone's client. It asks `POST /portal-access` on sign-in and each time the app comes back. No access shows `NotAClient`, a failed check shows "Try again".
-- `ActivitySide` says who uses the tasks, meetings and chat. A client changes only what they raised.
+- `AppPortal` says who uses the tasks, meetings and chat. A client changes only what they raised.
 - Data of several screens is in `AppData`. It loads on sign-in and when the app comes back to the front. Data of one page, such as a project's notes, is a `Query` in that page.
 - `AppData.homeTasks` holds only the tasks that Home and the menu show, with their counts. A page with its own task list adds its `Query` to `AppData.taskQueries` and removes it when it closes.
 - `api` renews the login token and turns a failure into an error with the server's message. A `401` signs out. No connection never does.

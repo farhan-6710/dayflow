@@ -18,14 +18,14 @@ import 'package:material_ui/material_ui.dart';
 class ActivitiesSection extends StatefulWidget {
   const ActivitiesSection({
     super.key,
-    this.side = ActivitySide.workspace,
+    this.side = AppPortal.workspace,
     required this.projectId,
     required this.summary,
     this.canEdit = true,
     required this.activities,
   });
 
-  final ActivitySide side;
+  final AppPortal side;
   final String projectId;
   final String summary;
 

@@ -1,5 +1,5 @@
 import 'package:dayflow/constants/app_assets.dart';
-import 'package:dayflow/data/portal_store.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/page/brand_title.dart';
 import 'package:dayflow/widgets/page/page_banner.dart';

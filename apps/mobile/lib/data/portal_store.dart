@@ -1,15 +1,6 @@
+import 'package:dayflow/models/app_portal.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-/// The two sides of the app, chosen on the sign-in screen or in the menu.
-enum AppPortal {
-  workspace('Workspace'),
-  client('Client portal');
-
-  const AppPortal(this.label);
-
-  final String label;
-}
 
 /// Which side the app opens. Kept on this phone, so a Google sign-in or an
 /// email link comes back to the right one.

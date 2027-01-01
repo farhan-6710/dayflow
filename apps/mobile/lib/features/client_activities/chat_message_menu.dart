@@ -20,7 +20,7 @@ class ChatMessageMenu extends StatelessWidget {
     required this.onDelete,
   });
 
-  final ActivitySide side;
+  final AppPortal side;
   final ActivityMessage message;
   final ValueChanged<String> onReact;
   final VoidCallback onEdit;

@@ -13,13 +13,13 @@ class ActivityMeetingForm extends StatefulWidget {
   const ActivityMeetingForm({
     super.key,
     required this.projectId,
-    this.side = ActivitySide.workspace,
+    this.side = AppPortal.workspace,
     this.meeting,
     required this.onSaved,
   });
 
   final String projectId;
-  final ActivitySide side;
+  final AppPortal side;
   final ActivityMeeting? meeting;
   final Future<void> Function() onSaved;
 

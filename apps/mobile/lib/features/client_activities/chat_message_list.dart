@@ -17,7 +17,7 @@ class ChatMessageList extends StatelessWidget {
 
   static const double _height = 380;
 
-  final ActivitySide side;
+  final AppPortal side;
 
   /// Oldest first.
   final List<ActivityMessage> messages;
@@ -32,7 +32,8 @@ class ChatMessageList extends StatelessWidget {
       return AppEmptyState(
         icon: Icons.forum_outlined,
         title: 'No messages yet',
-        message: 'What you write here goes straight to the ${side.other}.',
+        message:
+            'What you write here goes straight to the ${side.otherPerson}.',
       );
     }
     return SizedBox(

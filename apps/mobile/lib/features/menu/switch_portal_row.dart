@@ -2,6 +2,7 @@ import 'package:dayflow/constants/app_icons.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/data/portal_store.dart';
 import 'package:dayflow/features/menu/menu_row.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The way to the other side of the app: to the client portal for someone's

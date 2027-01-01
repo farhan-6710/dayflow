@@ -21,7 +21,7 @@ class ChatMessageBubble extends StatelessWidget {
     required this.onDelete,
   });
 
-  final ActivitySide side;
+  final AppPortal side;
   final ActivityMessage message;
   final bool canEdit;
   final ValueChanged<String> onReact;
@@ -73,7 +73,7 @@ class ChatMessageBubble extends StatelessWidget {
 class _Words extends StatelessWidget {
   const _Words({required this.side, required this.message});
 
-  final ActivitySide side;
+  final AppPortal side;
   final ActivityMessage message;
 
   @override
@@ -81,7 +81,7 @@ class _Words extends StatelessWidget {
     final palette = context.palette;
     final isMine = message.isMine(side);
     final ink = isMine ? palette.onBrand : palette.foreground;
-    final writer = isMine ? 'You' : 'The ${side.other}';
+    final writer = isMine ? 'You' : 'The ${side.otherPerson}';
     final day = DateFormatters.monthDay(message.sentAt);
     final time = TimeText.format(TimeOfDay.fromDateTime(message.sentAt));
     return Container(

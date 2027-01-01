@@ -69,7 +69,7 @@ class PortalHome extends StatelessWidget {
                   const SectionEmpty('Nothing is open right now.')
                 else
                   ActivityList(
-                    side: ActivitySide.client,
+                    side: AppPortal.client,
                     activities: open,
                     canEdit: true,
                     onChanged: activities.load,

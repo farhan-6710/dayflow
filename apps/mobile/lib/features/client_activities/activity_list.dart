@@ -13,7 +13,7 @@ class ActivityList extends StatelessWidget {
     required this.onChanged,
   });
 
-  final ActivitySide side;
+  final AppPortal side;
   final Iterable<ClientActivity> activities;
   final bool canEdit;
 

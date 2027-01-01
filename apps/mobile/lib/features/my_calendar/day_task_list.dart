@@ -89,7 +89,7 @@ class DayTaskList extends StatelessWidget {
           if (index > 0 || tasks.isNotEmpty) const Divider(),
           ActivityRow(
             key: ValueKey(activity.id),
-            side: ActivitySide.workspace,
+            side: AppPortal.workspace,
             activity: activity,
             canEdit: true,
             onChanged: onActivityChanged,

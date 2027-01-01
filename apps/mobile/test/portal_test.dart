@@ -1,4 +1,5 @@
 import 'package:dayflow/data/portal_store.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

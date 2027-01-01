@@ -15,7 +15,7 @@ Future<List<ActivityMessage>> getMessages(String projectId) async {
 
 /// Write a message.
 Future<ActivityMessage> createMessage(
-  ActivitySide side,
+  AppPortal side,
   String projectId,
   String text,
 ) async {
@@ -29,7 +29,7 @@ Future<ActivityMessage> updateMessage(String id, String text) async =>
 
 /// React to a message. Null takes the reaction back.
 Future<ActivityMessage> reactToMessage(
-  ActivitySide side,
+  AppPortal side,
   String id,
   String? emoji,
 ) async {

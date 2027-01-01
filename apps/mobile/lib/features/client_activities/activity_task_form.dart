@@ -12,7 +12,7 @@ class ActivityTaskForm extends StatefulWidget {
   const ActivityTaskForm({
     super.key,
     required this.projectId,
-    this.side = ActivitySide.workspace,
+    this.side = AppPortal.workspace,
     this.task,
     required this.onSaved,
   });
@@ -20,7 +20,7 @@ class ActivityTaskForm extends StatefulWidget {
   final String projectId;
 
   /// Who adds it.
-  final ActivitySide side;
+  final AppPortal side;
   final ActivityTask? task;
 
   /// Loads the activities again.

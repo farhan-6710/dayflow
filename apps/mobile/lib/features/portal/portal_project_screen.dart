@@ -2,7 +2,7 @@ import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/client_activities/activities_section.dart';
 import 'package:dayflow/features/projects/project_icon.dart';
 import 'package:dayflow/features/projects/project_tasks.dart';
-import 'package:dayflow/models/activity_side.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/models/portal_project.dart';
 import 'package:dayflow/services/activity_service.dart';
 import 'package:dayflow/services/portal_service.dart';
@@ -101,7 +101,7 @@ class _PortalProjectScreenState extends State<PortalProjectScreen> {
         builder: (context) => ProjectTasks(tasks: _tasks.data!),
       ),
       ActivitiesSection(
-        side: ActivitySide.client,
+        side: AppPortal.client,
         projectId: project.id,
         summary: 'Your work with ${project.providerName}',
         activities: _activities,

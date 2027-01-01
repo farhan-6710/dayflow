@@ -1,12 +1,13 @@
 import 'package:dayflow/app/opening_animation.dart';
-import 'package:dayflow/app/workspace_layout.dart';
 import 'package:dayflow/app/system_bars.dart';
+import 'package:dayflow/app/workspace_layout.dart';
 import 'package:dayflow/constants/brand_manifest.dart';
 import 'package:dayflow/data/app_data.dart';
 import 'package:dayflow/data/portal_store.dart';
 import 'package:dayflow/data/theme_store.dart';
 import 'package:dayflow/features/auth/sign_in_screen.dart';
 import 'package:dayflow/features/portal/portal_gate.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/services/auth_service.dart';
 import 'package:dayflow/theme/app_theme.dart';

@@ -18,7 +18,7 @@ class ActivityChat extends StatefulWidget {
     required this.canEdit,
   });
 
-  final ActivitySide side;
+  final AppPortal side;
   final String projectId;
   final bool canEdit;
 
