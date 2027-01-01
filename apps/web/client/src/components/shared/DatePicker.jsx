@@ -9,55 +9,11 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { parseDateValue, serializeDateValue } from "@/utils/shared/dateValue";
 
-// value: `yyyy-MM-dd`, or empty when nothing is selected. minDate: the first day that can be chosen.
-export default function DatePicker({
-  id,
-  label,
-  value,
-  onChange,
-  disabled = false,
-  placeholder = "Select date",
-  minDate,
-  onClear,
-}) {
+// A date field with its label, that opens a calendar
+// value: `yyyy-MM-dd`, or empty when nothing is selected
+export default function DatePicker({ id, label, value, onChange, disabled = false, onClear }) {
   const [open, setOpen] = useState(false);
   const selected = parseDateValue(value);
-
-  const picker = (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <Button
-          id={id}
-          variant="outline"
-          disabled={disabled}
-          className="h-10 w-full justify-start font-normal"
-        >
-          <CalendarIcon className="text-muted-foreground" aria-hidden="true" />
-          <span className={cn(!selected && "text-muted-foreground")}>
-            {selected ? format(selected, "MMMM do, yyyy") : placeholder}
-          </span>
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent className="w-auto p-0" align="start">
-        <Calendar
-          mode="single"
-          selected={selected}
-          defaultMonth={selected}
-          disabled={minDate && { before: minDate }}
-          onSelect={(date) => {
-            if (date) {
-              onChange(serializeDateValue(date));
-              setOpen(false);
-            }
-          }}
-        />
-      </PopoverContent>
-    </Popover>
-  );
-
-  if (!label) {
-    return picker;
-  }
 
   return (
     <div className={formFieldGroupClassName}>
@@ -72,7 +28,34 @@ export default function DatePicker({
           </Button>
         )}
       </div>
-      {picker}
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger asChild>
+          <Button
+            id={id}
+            variant="outline"
+            disabled={disabled}
+            className="h-10 w-full justify-start font-normal"
+          >
+            <CalendarIcon className="text-muted-foreground" aria-hidden="true" />
+            <span className={cn(!selected && "text-muted-foreground")}>
+              {selected ? format(selected, "MMMM do, yyyy") : "Select date"}
+            </span>
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent className="w-auto p-0" align="start">
+          <Calendar
+            mode="single"
+            selected={selected}
+            defaultMonth={selected}
+            onSelect={(date) => {
+              if (date) {
+                onChange(serializeDateValue(date));
+                setOpen(false);
+              }
+            }}
+          />
+        </PopoverContent>
+      </Popover>
     </div>
   );
 }
