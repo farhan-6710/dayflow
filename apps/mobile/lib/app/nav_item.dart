@@ -23,7 +23,6 @@ class NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final color = selected ? palette.background : palette.mutedForeground;
     return Semantics(
       button: true,
       selected: selected,
@@ -34,21 +33,29 @@ class NavItem extends StatelessWidget {
         onTap: onTap,
         child: SizedBox(
           height: AppSizes.navItem,
-          child: TweenAnimationBuilder<Color?>(
+          // Animates being chosen, not the colours, as in `PageTopBar`
+          child: TweenAnimationBuilder<double>(
             duration: AppMotion.slideOf(context),
-            tween: ColorTween(end: color),
-            builder: (context, color, _) => Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                AppIcon(tab.icon, size: 24, color: color!),
-                const SizedBox(height: 3),
-                Text(
-                  tab.label,
-                  maxLines: 1,
-                  style: AppTextStyles.navLabel.copyWith(color: color),
-                ),
-              ],
-            ),
+            tween: Tween(end: selected ? 1 : 0),
+            builder: (context, chosen, _) {
+              final color = Color.lerp(
+                palette.mutedForeground,
+                palette.background,
+                chosen,
+              )!;
+              return Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  AppIcon(tab.icon, size: 24, color: color),
+                  const SizedBox(height: 3),
+                  Text(
+                    tab.label,
+                    maxLines: 1,
+                    style: AppTextStyles.navLabel.copyWith(color: color),
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),
