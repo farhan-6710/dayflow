@@ -93,13 +93,13 @@ A message is saved with a normal request. Then the server sends it through Socke
 
 ## My Calendar
 
-`/workspace/my-calendar` shows the user's tasks (`GET /tasks?from=&to=`) with the client tasks and meetings of their projects (`GET /activities?from=&to=`). `useCalendarItems` loads the six weeks around the month on screen, and the same for the selected day when it is in another month. `toCalendarItems` turns all three into one shape, so the month, week and day views and the day panel draw them the same way. A client activity takes the colour of the matching task status. Tasks open their details and can be dragged into order; a client task or meeting opens its project. Saving any of them refreshes `TASKS` or `ACTIVITIES`, so the calendar is up to date at once.
+`/workspace/my-calendar` shows the user's tasks (`GET /tasks?from=&to=`) with the client tasks and meetings of their projects (`GET /activities?from=&to=`). `useCalendarItems` loads the six weeks around the month on screen, and the same for the selected day when it is in another month. `toCalendarItems` turns all three into one shape, so every view draws them the same way. Tasks open their details and can be dragged into order; a client task or meeting opens its project.
 
 The server adds the name and client (`client_id`) of its project to each task, for the calendar's client filter and the client page.
 
 ## Google Meet
 
-An online meeting gets a Google Meet link when it is created, or when it becomes online. The server asks our Apps Script (`lib/googleMeet.js`, [setup](../DEPLOY.md#google-meet-links)) and saves the link with the meeting only once it has one, so a failed try saves nothing and can be tried again. It can take up to a minute: the meeting forms say "Your meeting link is being prepared…" with a spinner and save only once. Join opens the link in a new tab.
+An online meeting gets a Google Meet link when it is created, or when it becomes online. The server asks our Apps Script (`lib/googleMeet.js`, [setup](../DEPLOY.md#google-meet-links)) and saves the link with the meeting only once it has one, so a failed try saves nothing and can be tried again. It can take up to a minute, and the form says so.
 
 ## Assistant
 

@@ -6,7 +6,7 @@ Only what is left.
 The server and the web app are live. How to do the rest: [Deploy](./DEPLOY.md).
 
 - [ ] Vercel: remove the old `VITE_SUPABASE_…` values, if they are still there
-- [ ] UptimeRobot: check that the [monitor](./DEPLOY.md) is set up and running
+- [ ] UptimeRobot: check that the monitor is set up and running
 - [ ] Windows: build the `.exe` and add it to the latest release
 - [ ] Drop `df_activity_calls` from the live database. Nothing uses it
 
