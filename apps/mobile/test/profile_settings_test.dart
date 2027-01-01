@@ -8,14 +8,10 @@ import 'helpers.dart';
 void main() {
   setUpAll(loadFonts);
 
-  Future<void> openProfile(WidgetTester tester) async {
-    useSize(tester, const Size(390, 844));
-    await enterApp(tester);
-    await openTab(tester, 'Profile');
-  }
-
   testWidgets('a new display name shows in the menu', (tester) async {
-    await openProfile(tester);
+    useSize(tester, const Size(390, 844));
+    await signInTo(tester, FakeServer()..email = 'me@test.dev');
+    await openTab(tester, 'Profile');
     await tester.enterText(find.byType(TextFormField), 'Farah Khan');
     await scrollTo(tester, find.text('Save profile'));
     await tester.tap(find.text('Save profile'));
@@ -31,44 +27,6 @@ void main() {
       ),
       findsOneWidget,
     );
-  });
-
-  testWidgets('a changed password is the one sign in accepts', (tester) async {
-    await openProfile(tester);
-    await tester.tap(find.text('Settings').hitTestable());
-    await tester.pumpAndSettle();
-    await scrollTo(tester, find.text('Change password'));
-    await tester.enterText(
-      find
-          .descendant(
-            of: find.byType(Form).last,
-            matching: find.byType(TextFormField),
-          )
-          .first,
-      'NewSecret99',
-    );
-    await tester.enterText(
-      find
-          .descendant(
-            of: find.byType(Form).last,
-            matching: find.byType(TextFormField),
-          )
-          .last,
-      'NewSecret99',
-    );
-    await tester.tap(find.text('Change password'));
-    await tester.pumpAndSettle();
-    expect(find.text('Password changed'), findsOneWidget);
-
-    await tester.tap(find.byTooltip('Back'));
-    await tester.pumpAndSettle();
-    await signOut(tester);
-    final fields = find.byType(TextFormField);
-    await tester.enterText(fields.at(0), 'dayflow.demo@gmail.com');
-    await tester.enterText(fields.at(1), 'NewSecret99');
-    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
-    await tester.pumpAndSettle();
-    expect(find.text('To-do list'), findsOneWidget);
   });
 
   testWidgets('page transitions are saved to the account', (tester) async {

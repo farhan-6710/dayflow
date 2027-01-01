@@ -14,6 +14,13 @@ import 'fake_tables.dart';
 class FakeServer {
   late final client = MockClient(_answer);
 
+  static const _demoCannotChange = {
+    'PUT /auth/password',
+    'PUT /auth/email',
+    'PUT /profile',
+    'DELETE /auth/account',
+  };
+
   final _tables = FakeTables();
   final profile = <String, dynamic>{
     'display_name': 'Demo User',
@@ -21,7 +28,12 @@ class FakeServer {
   };
   final settings = <String, dynamic>{'page_transitions': true};
 
+  /// The one account. The server refuses changes to the demo account.
+  String email = DemoAccount.email;
   String password = DemoAccount.password;
+
+  /// False for someone who has only signed in with Google.
+  bool hasPassword = true;
 
   /// Whether a freelancer gave this user portal access.
   bool isClient = false;
@@ -59,6 +71,9 @@ class FakeServer {
     if (failing != null && name.startsWith(failing!)) {
       return jsonAnswer({'error': 'The server said no.'}, 500);
     }
+    if (email == DemoAccount.email && _demoCannotChange.contains(name)) {
+      return jsonAnswer({'error': "The demo account can't be changed."}, 403);
+    }
     if (path.startsWith('/auth/')) return _auth(name, body);
     if (hasEndedSession || request.headers['Authorization'] != 'Bearer token') {
       return jsonAnswer({'error': 'Sign in to continue.'}, 401);
@@ -85,8 +100,7 @@ class FakeServer {
   http.Response _auth(String name, Json body) {
     switch (name) {
       case 'POST /auth/login' || 'POST /auth/refresh':
-        final isRight =
-            body['email'] == DemoAccount.email && body['password'] == password;
+        final isRight = body['email'] == email && body['password'] == password;
         if (!isRight && !body.containsKey('refresh_token')) {
           return jsonAnswer({'error': 'Invalid login credentials'}, 400);
         }
@@ -96,13 +110,22 @@ class FakeServer {
           'expires_in': 3600,
           'user': {
             'id': 'u1',
-            'email': DemoAccount.email,
+            'email': email,
             'full_name': 'Demo User',
+            'has_password': hasPassword,
             'created_at': '2026-03-01T10:00:00Z',
           },
         });
       case 'PUT /auth/password':
+        if (hasPassword && body['old_password'] != password) {
+          return jsonAnswer({'error': 'The old password is not correct.'}, 400);
+        }
         password = body['password'] as String;
+        hasPassword = true;
+      case 'DELETE /auth/account':
+        if (hasPassword && body['password'] != password) {
+          return jsonAnswer({'error': 'The password is not correct.'}, 400);
+        }
     }
     return jsonAnswer({'success': true});
   }

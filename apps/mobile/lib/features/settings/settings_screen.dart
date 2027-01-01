@@ -1,4 +1,5 @@
 import 'package:dayflow/features/settings/appearance_card.dart';
+import 'package:dayflow/features/settings/delete_account_card.dart';
 import 'package:dayflow/features/settings/email_card.dart';
 import 'package:dayflow/features/settings/password_card.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
@@ -7,7 +8,7 @@ import 'package:dayflow/widgets/page/page_scaffold.dart';
 import 'package:dayflow/widgets/page/two_columns.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Appearance, email and password. The name is on Profile.
+/// Appearance, email, password and deleting the account. The name is on Profile.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -27,7 +28,10 @@ class SettingsScreen extends StatelessWidget {
             spacing: AppSpace.lg,
             children: [AppearanceCard(), EmailCard()],
           ),
-          right: PasswordCard(),
+          right: Column(
+            spacing: AppSpace.lg,
+            children: [PasswordCard(), DeleteAccountCard()],
+          ),
         ),
       ],
     );

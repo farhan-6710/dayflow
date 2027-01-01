@@ -12,8 +12,8 @@ void main() {
 
   testWidgets('a new name keeps the picture set on web', (tester) async {
     useSize(tester, const Size(390, 844));
-    final server = FakeServer();
-    await enterApp(tester, server: server);
+    final server = FakeServer()..email = 'me@test.dev';
+    await signInTo(tester, server);
     await openTab(tester, 'Profile');
     await tester.enterText(find.byType(TextFormField), 'Farah Khan');
     await scrollTo(tester, find.text('Save profile'));

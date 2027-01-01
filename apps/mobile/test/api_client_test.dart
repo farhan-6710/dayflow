@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dayflow/data/session_store.dart';
 import 'package:dayflow/services/api_answer.dart';
 import 'package:dayflow/services/api_client.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -10,7 +11,10 @@ import 'package:http/http.dart' as http;
 
 /// The login token: sent, renewed in time, kept on the phone and dropped.
 void main() {
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    FlutterSecureStorage.setMockInitialValues({});
+  });
 
   Json answer(String token, {int expiresIn = 3600}) => {
     'access_token': token,
@@ -92,7 +96,9 @@ void main() {
   });
 
   test('the sign-in is still there after a restart', () async {
-    await ApiClient().session.save(Session.fromJson(answer('kept')));
+    final first = ApiClient();
+    await first.session.load();
+    await first.session.save(Session.fromJson(answer('kept')));
     final restarted = ApiClient();
     await restarted.session.load();
     expect(restarted.session.value?.accessToken, 'kept');

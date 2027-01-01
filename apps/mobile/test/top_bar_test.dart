@@ -51,6 +51,7 @@ void main() {
     useSize(tester, const Size(390, 600));
     await enterApp(tester);
     await openTab(tester, 'Profile');
+    await scrollTo(tester, find.text('Settings'));
     await tester.tap(find.text('Settings').hitTestable());
     await tester.pumpAndSettle();
     expect(find.text('Settings').hitTestable(), findsOneWidget);

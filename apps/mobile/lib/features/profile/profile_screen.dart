@@ -30,7 +30,7 @@ class ProfileScreen extends StatelessWidget {
           // A new name, such as one saved on web, starts the field again
           builder: (context) => ProfileEditCard(
             key: ValueKey(profile.data!.name),
-            name: profile.data!.name,
+            profile: profile.data!,
           ),
         ),
         const SizedBox(height: AppSpace.lg),

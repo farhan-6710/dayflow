@@ -5,6 +5,7 @@ import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
 import 'package:dayflow/widgets/cards/section_card.dart';
+import 'package:dayflow/widgets/demo_account_note.dart';
 import 'package:dayflow/widgets/forms/app_text_field.dart';
 import 'package:dayflow/widgets/forms/sheet_form.dart';
 import 'package:dayflow/widgets/loading_button_label.dart';
@@ -64,33 +65,41 @@ class _EmailCardState extends State<EmailCard> {
       summary: 'The address you sign in with',
       bodyPadding: SectionCard.formPadding,
       children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: AppSpace.md,
-          children: [
-            ListenableBuilder(
-              listenable: profile,
-              builder: (context, _) => Text(
-                'Current email: ${profile.data?.email ?? ''}',
-                style: AppTextStyles.body.copyWith(
-                  color: context.palette.foreground,
+        ListenableBuilder(
+          listenable: profile,
+          builder: (context, _) {
+            final isDemo = profile.data?.isDemo ?? false;
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpace.md,
+              children: [
+                Text(
+                  'Current email: ${profile.data?.email ?? ''}',
+                  style: AppTextStyles.body.copyWith(
+                    color: context.palette.foreground,
+                  ),
                 ),
-              ),
-            ),
-            Form(
-              key: _formKey,
-              child: AppTextField(
-                label: 'New email',
-                controller: _newEmail,
-                keyboardType: TextInputType.emailAddress,
-                validator: requiredField('New email'),
-              ),
-            ),
-            OutlinedButton(
-              onPressed: _isSaving ? null : _change,
-              child: LoadingButtonLabel('Change email', isLoading: _isSaving),
-            ),
-          ],
+                if (isDemo) const DemoAccountNote(),
+                Form(
+                  key: _formKey,
+                  child: AppTextField(
+                    label: 'New email',
+                    controller: _newEmail,
+                    isEnabled: !isDemo,
+                    keyboardType: TextInputType.emailAddress,
+                    validator: requiredField('New email'),
+                  ),
+                ),
+                OutlinedButton(
+                  onPressed: _isSaving || isDemo ? null : _change,
+                  child: LoadingButtonLabel(
+                    'Change email',
+                    isLoading: _isSaving,
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ],
     );
