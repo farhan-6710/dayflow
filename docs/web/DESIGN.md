@@ -59,5 +59,6 @@ Keep small red text in the normal text colour with a red icon: red on paper is h
 
 ## Logos and icons
 - Every icon for web, desktop and mobile comes from two files: `public/logo-light-icon.webp` and `public/logo-dark-icon.webp` (1024 x 1024). Change only those, then run `bun run icons:generate`.
+- The weight of the D, the F and the tick: change the outlines in `scripts/draw-logo-letters.py` and run it, then `bun run icons:generate` and `bun run share-card`.
 - After a colour change: `bun run theme:generate`, then `python3 scripts/recolor-logos.py`.
 - The share picture: `bun run share-card`.

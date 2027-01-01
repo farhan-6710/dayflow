@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Draw the D and the F of the DayFlow logo again, in the weight of the V in Verdiva's logo.
+"""Draw the D, the F and the tick of the DayFlow logo again. Their weight is set by the outlines below.
 
-The tick, the leaf, the line and the name keep their pixels. Safe to run again: the old letters are removed first.
+The leaf, the line and the name keep their pixels. Safe to run again: the old shapes are removed first.
 
 Writes apps/web/client/public/logo-{light,dark}-icon.webp and apps/web/client/design/brand/logo-{light,dark}.png.
 Needs Pillow. After it, run `bun run icons:generate` and `bun run share-card`.
@@ -16,29 +16,29 @@ CURVE_STEPS = 60
 # 7 removes an old letter with 3 pixels around it, so no soft edge stays behind
 ERASE_FILTER = 7
 
-# Where the letters sit in each picture: (scale, move) for x and for y, and how much higher the tick cuts the D
-ICON = {"x": (1, 0), "y": (1, 0), "cut": 0}
-WITH_NAME = {"x": (0.4565, -93.3), "y": (0.454, -48.2), "cut": 7}
+# Where the letters sit in each picture: (scale, move) for x and for y
+ICON = {"x": (1, 0), "y": (1, 0)}
+WITH_NAME = {"x": (0.4565, -93.3), "y": (0.454, -48.2)}
 
-D_STEM, F_STEM = (330, 500), (493, 600)  # a point inside each letter
+D_STEM, F_STEM, TICK = (330, 500), (493, 600), (614, 499)  # a point inside each shape
 
 
-def letter_d(cut):
+def letter_d():
     """The outline of the D on the 1024 square. Three points in a row make a curve, one or two make lines."""
     return [
         [(236.4, 210.6), (500.8, 210.6)],
-        [(622.3, 210.6), (716.8, 278.5), (758.8 - cut / 2, 366.3 - cut)],  # outside of the bowl
-        [(727, 388.4 - cut), (695, 411.6 - cut), (662, 438.5 - cut)],  # where the tick passes
-        [(632, 322), (560, 254.6), (462, 254.6)],  # inside of the bowl
-        [(412, 254.6)],
-        [(386, 254.6), (377, 268), (377, 300)],
-        [(377, 700)],
-        [(377, 732), (391, 748.4), (422.7, 748.4)],
+        [(614, 210.8), (708.7, 267.7), (758.8, 366.4)],  # outside of the bowl
+        [(732, 384.5), (705, 404), (678.5, 425.3)],  # where the tick passes
+        [(642.5, 301.6), (558.5, 243.5), (462, 244.8)],  # inside of the bowl
+        [(408, 244.8)],
+        [(380.3, 244.4), (371.5, 259), (372, 291.5)],
+        [(372, 707.5)],
+        [(371.3, 746), (386.7, 761.7), (422.7, 763)],
         [(422.7, 790.4), (236.4, 790.4)],
-        [(236.4, 748.4)],
-        [(256, 748.4), (265, 732), (265, 704)],
-        [(265, 297)],
-        [(265, 268), (256, 252.6), (236.4, 252.6)],
+        [(236.4, 763)],
+        [(266.8, 761.4), (279, 742.8), (279, 712)],
+        [(279, 291)],
+        [(278.3, 250.4), (259.8, 241.5), (236.4, 240)],
     ]
 
 
@@ -46,20 +46,32 @@ def letter_f():
     """The outline of the F, without its top arm: that is the tick."""
     return [
         [(412, 474.8)],
-        [(463, 474.8), (518, 499), (560, 531)],  # where the tick passes
-        [(560, 655), (604, 655)],
-        [(630, 655), (645, 647), (656, 630.5)],
-        [(677.5, 630.5), (625, 752.3)],
-        [(605, 752.3)],
-        [(612, 719), (602, 695.5), (574, 695.5)],
-        [(560, 695.5), (560, 790)],
-        [(560, 820), (573, 832.7), (597, 832.7)],
-        [(597, 862.7), (407, 862.7)],
-        [(407, 832.7)],
-        [(440, 832.7), (456, 818), (456, 790)],
-        [(456, 556)],
-        [(456, 508), (440, 494), (408, 488)],
-        [(399, 486), (400, 474.8), (412, 474.8)],
+        [(460.8, 475.4), (506.5, 495), (544, 521)],  # where the tick passes
+        [(544, 660), (608.5, 660)],
+        [(634.6, 661), (652.2, 648.6), (662, 630.5)],
+        [(677.5, 630.5), (625, 752.2)],
+        [(609.8, 752.2)],
+        [(619.8, 713.6), (605.5, 692.8), (578.5, 692.4)],
+        [(544, 692.4), (544, 797.5)],
+        [(545.2, 833.2), (565.8, 842.4), (590.3, 843.2)],
+        [(590.3, 862.7), (404.5, 862.7)],
+        [(404.5, 843.2)],
+        [(441.5, 842.9), (457.5, 824.2), (457.5, 797.5)],
+        [(457.5, 545.5)],
+        [(457.3, 500.8), (438.3, 490.4), (408, 485.7)],
+        [(399, 484), (400, 474.8), (412, 474.8)],
+    ]
+
+
+def tick():
+    """The outline of the tick, the top arm of the F."""
+    return [
+        [(490, 475), (609, 475)],
+        [(620.4, 475.6), (629.7, 482.5), (634, 486.5)],
+        [(742.6, 386.3), (847.9, 325.5), (947.5, 283.3)],  # the upper edge
+        [(951.5, 290)],
+        [(823, 385), (722, 475), (628, 583)],  # the lower edge
+        [(598, 520), (548, 497), (490, 479.5)],  # where the F passes
     ]
 
 
@@ -103,10 +115,12 @@ def with_letter(logo, parts, place, color):
 
 def redraw(path, place, mode, **save_options) -> None:
     logo = Image.open(path).convert("RGBA")
-    for stem in (D_STEM, F_STEM):
+    for stem in (D_STEM, F_STEM, TICK):
         logo = without_letter(logo, placed(stem, place))
-    logo = with_letter(logo, letter_d(place["cut"]), place, theme_color(mode, "foreground"))
-    with_letter(logo, letter_f(), place, theme_color(mode, "brand")).save(path, **save_options)
+    logo = with_letter(logo, letter_d(), place, theme_color(mode, "foreground"))
+    for parts in (letter_f(), tick()):
+        logo = with_letter(logo, parts, place, theme_color(mode, "brand"))
+    logo.save(path, **save_options)
 
 
 def main() -> None:
