@@ -27,7 +27,8 @@ export function buildActivityRows(activities, showProject) {
         formatActivityDateTime(item.eta_date, item.eta_time),
         `${PRIORITY_LABELS[item.priority]} priority`,
       ]),
-      source: { kind: "task", item },
+      kind: "task",
+      item,
     })),
     meeting: (activities?.meetings ?? []).map((item) => ({
       id: item.id,
@@ -36,7 +37,8 @@ export function buildActivityRows(activities, showProject) {
       raisedBy: item.raised_by,
       meta: withProject(item.project_name, [formatActivityDateTime(item.from_date, item.from_time), VENUE_LABELS[item.venue]]),
       meetLink: isActivityOpen(item.status) ? item.meet_link : null,
-      source: { kind: "meeting", item },
+      kind: "meeting",
+      item,
     })),
   };
 }
