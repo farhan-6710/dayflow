@@ -6,7 +6,7 @@ import 'package:dayflow/widgets/app_icon_button.dart';
 import 'package:dayflow/widgets/page/page_banner.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The banner of Tasks: the month that shows, how much of it is done, and
+/// The banner of My Calendar: the month that shows, how much of it is done, and
 /// arrows to the months around it.
 class MonthBanner extends StatelessWidget {
   const MonthBanner({

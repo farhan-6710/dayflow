@@ -44,7 +44,7 @@ void main() {
     expect(find.textContaining('open tasks'), findsOneWidget);
     expect(find.textContaining('Send invoice to Eat Rite'), findsOneWidget);
 
-    // The link leaves the chat for the Tasks page
+    // The link leaves the chat for My Calendar
     await tester.tapOnText(find.textRange.ofSubstring('the calendar'));
     await wait(tester);
     expect(find.byType(AssistantScreen), findsNothing);
