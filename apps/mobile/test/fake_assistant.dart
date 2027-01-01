@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 
 /// The server's Flowy, without Gemini: it streams JSON lines as
 /// `assistantController.js` does. "pending" asks for a tool first, "fail"
-/// fails, anything else gets a short hello.
+/// fails, "key" answers as without an API key, anything else gets a short hello.
 http.Response fakeAssistant(Json body) {
   final contents = (body['contents'] as List).cast<Json>();
   final last = (contents.last['parts'] as List).cast<Json>();
@@ -32,6 +32,14 @@ http.Response fakeAssistant(Json body) {
   if (question.contains('fail')) {
     return stream([
       {'type': 'error', 'error': 'Flowy is resting.'},
+    ]);
+  }
+  if (question.contains('key')) {
+    const text =
+        'To use the assistant, add your Gemini API key in [Settings](/workspace/settings).';
+    return stream([
+      {'type': 'text', 'text': text},
+      done({'text': text}),
     ]);
   }
   if (question.contains('pending')) {

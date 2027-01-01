@@ -2,6 +2,7 @@
 -- The server decides access for the apps. These rules stop anyone who calls Supabase directly.
 
 alter table public.df_profiles enable row level security;
+alter table public.df_assistant_keys enable row level security; -- no policies on purpose: only the server uses it
 alter table public.df_clients enable row level security;
 alter table public.df_client_messages enable row level security;
 alter table public.df_projects enable row level security;

@@ -11,6 +11,12 @@ create table public.df_profiles (
   page_transitions boolean not null default false
 );
 
+-- The user's own Gemini API key for the assistant, encrypted by the server.
+create table public.df_assistant_keys (
+  user_id uuid primary key references public.df_profiles (id) on delete cascade,
+  assistant_key text not null
+);
+
 -- A freelancer's client. portal_enabled is the "Portal access" switch.
 -- Every client has at least one project (the server keeps it so).
 -- auth_user_id is the client's own login, set on their first visit.

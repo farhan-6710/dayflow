@@ -84,7 +84,7 @@ export const messageLimit = rateLimit({
   message: { error: "Too many messages at once. Wait a minute and try again." },
 });
 
-// Assistant: one question takes up to 6 requests. Counted per user, so nobody uses up the free quota alone
+// Assistant: one question takes up to 6 requests. Counted per user, so a fault in an app can't use up someone's quota
 export const assistantLimit = rateLimit({
   windowMs: 60 * 1000,
   limit: 30,

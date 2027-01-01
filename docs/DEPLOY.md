@@ -32,7 +32,7 @@ One Web Service:
 
 | Value | |
 |-------|---|
-| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `GEMINI_API_KEY` | The same as in `apps/web/server/.env` |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `ASSISTANT_KEYS_SECRET` | The same as in `apps/web/server/.env` |
 | `DATABASE_URL` | The same, but with the path of the certificate on Render, see [below](#database-certificate) |
 | `CLIENT_ORIGIN` | `https://dayflow-web-version.vercel.app,tauri://localhost,http://tauri.localhost` (the website, and the desktop app on macOS and Windows). Only these may call the API, and email links and Google return only there |
 | `BUN_VERSION` | The version used locally (`bun --version`) |

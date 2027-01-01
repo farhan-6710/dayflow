@@ -6,10 +6,24 @@ const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MO
 
 const TIMEOUT_MS = 30_000;
 
+// What the assistant answers without a key, and with one that does not work. The user adds their own in Settings
+export const ADD_KEY = "To use the assistant, add your Gemini API key in [Settings](/workspace/settings).";
+export const REPLACE_KEY =
+  "Your saved Gemini API key does not work. It may be wrong or expired. Replace it in [Settings](/workspace/settings).";
+
 // An error whose message the user may see
 function publicError(message) {
   return Object.assign(new Error(message), { publicMessage: message });
 }
+
+// An answer that we write ourselves, in the same shape as one of Gemini
+export function answerWithText(text, onText) {
+  onText(text);
+  return { role: "model", parts: [{ text }] };
+}
+
+// Google answers a wrong or expired key with a 400 that names the reason, and a blocked one with a 401 or 403
+const isKeyRefused = (status, text) => status === 401 || status === 403 || text.includes("API_KEY_INVALID");
 
 // Gemini's answer is a stream of lines, such as `data: {…}`. Gives each one as soon as it is complete
 async function* readEvents(body) {
@@ -37,12 +51,10 @@ function addPart(parts, part) {
 
 // Ask the model once. `onText` gets each piece of the answer as it arrives.
 // Returns the whole turn, which the browser sends back with the next question
-export async function askGemini({ instructions, contents, onText, signal }) {
-  if (!process.env.GEMINI_API_KEY) throw publicError("The assistant is not configured yet.");
-
+export async function askGemini({ key, instructions, contents, onText, signal }) {
   const answer = await fetch(GEMINI_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+    headers: { "Content-Type": "application/json", "x-goog-api-key": key },
     signal: AbortSignal.any([signal, AbortSignal.timeout(TIMEOUT_MS)]),
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: instructions }] },
@@ -51,8 +63,14 @@ export async function askGemini({ instructions, contents, onText, signal }) {
       generationConfig: { temperature: 0.3, maxOutputTokens: 1024 },
     }),
   });
-  if (answer.status === 429) throw publicError("The assistant has used today's free quota. Try again later.");
-  if (!answer.ok) throw new Error(`Gemini answered ${answer.status}: ${await answer.text()}`);
+  if (answer.status === 429) throw publicError("Your Gemini API key has reached its limit. Try again later.");
+  if (!answer.ok) {
+    // Some of Gemini's errors repeat the key
+    const text = (await answer.text()).replaceAll(key, "");
+    console.error(`Gemini answered ${answer.status}: ${text.slice(0, 300)}`);
+    if (isKeyRefused(answer.status, text)) return answerWithText(REPLACE_KEY, onText);
+    throw publicError("The assistant is unavailable right now. Try again in a moment.");
+  }
 
   let parts = [];
   for await (const event of readEvents(answer.body)) {

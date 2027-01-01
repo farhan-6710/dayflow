@@ -18,11 +18,18 @@
 - A client whose email changes loses access until it is given again.
 - Chat and meetings are only for the freelancer and the client of the project.
 
+## The assistant key
+- Each user saves their own Gemini API key in Settings. Only they can replace or remove it, and the server has no key of its own.
+- It is in `df_assistant_keys`, encrypted with AES-256-GCM (`server/lib/secretText.js`). Reading it needs `ASSISTANT_KEYS_SECRET`, which only the server has. The id of the user is part of the encryption, so a copied key is useless in another account.
+- It has its own table without policies, because users may read their own row of `df_profiles` when they call Supabase directly. Nobody can read this table that way.
+- The key never goes back to the app, only its last 4 characters. It is never logged.
+- When `ASSISTANT_KEYS_SECRET` is lost or changed, everyone has to add their key again. Keep a safe copy.
+
 ## Secrets
 
 | Value | Where |
 |-------|-------|
-| `DATABASE_URL`, `GEMINI_API_KEY`, `MEET_SCRIPT_SECRET` | `apps/web/server/.env` and Render. **Secret** |
+| `DATABASE_URL`, `ASSISTANT_KEYS_SECRET`, `MEET_SCRIPT_SECRET` | `apps/web/server/.env` and Render. **Secret** |
 | `MEET_SCRIPT_URL` | `apps/web/server/.env` and Render. Only the server knows it |
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | `apps/web/server/.env` and Render |
 | `VITE_API_URL`, `VITE_APP_ORIGIN` | `apps/web/client/.env` and Vercel, public |
@@ -35,6 +42,8 @@
 - Bodies up to 5 MB. Calls to Supabase stop after 20 seconds, to Gemini after 30.
 
 ## Good to know
+- With a Gemini key on the free plan, Google may review and train on what Flowy sends.
+- Everyone who uses the demo account shares its API key, and can replace or remove it. Nobody can read it.
 - The demo account is public on purpose. Its password, email, name and picture can't be changed, and it can't be deleted. The seed script only touches that account.
 - Note images have secret addresses, but anyone with the link can open them. Deleting a note keeps its images.
 - Saved links open only when they start with `http`, `https` or `mailto`.

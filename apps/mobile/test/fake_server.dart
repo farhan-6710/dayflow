@@ -35,6 +35,9 @@ class FakeServer {
   /// False for someone who has only signed in with Google.
   bool hasPassword = true;
 
+  /// The Gemini API key of the user. Null means none.
+  String? assistantKey;
+
   /// Whether a freelancer gave this user portal access.
   bool isClient = false;
 
@@ -86,6 +89,10 @@ class FakeServer {
       'PUT /profile' => jsonAnswer(profile..addAll(body)),
       'GET /profile/settings' => jsonAnswer(settings),
       'PUT /profile/settings' => jsonAnswer(settings..addAll(body)),
+      _ when path == '/profile/assistant-key' => _assistantKey(
+        request.method,
+        body,
+      ),
       'POST /assistant' => fakeAssistant(body),
       'POST /portal-access' => jsonAnswer({'has_portal_access': isClient}),
       _ when path.startsWith('/activities/messages/') => _tables.message(
@@ -95,6 +102,24 @@ class FakeServer {
       ),
       _ => _tables.answer(request.method, path, filters, body),
     };
+  }
+
+  http.Response _assistantKey(String method, Json body) {
+    if (method == 'GET') {
+      final key = assistantKey;
+      return jsonAnswer({
+        'is_saved': key != null,
+        'last_four': key?.substring(key.length - 4),
+      });
+    }
+    final key = body['assistant_key'] as String?;
+    if (method == 'PUT' && key!.length < 20) {
+      return jsonAnswer({
+        'error': 'This is not a Gemini API key. Paste the whole key from Google AI Studio.',
+      }, 400);
+    }
+    assistantKey = key;
+    return jsonAnswer({'success': true});
   }
 
   http.Response _auth(String name, Json body) {

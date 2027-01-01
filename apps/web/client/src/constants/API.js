@@ -23,6 +23,9 @@ export const API_URL = {
   UPDATE_PROFILE: { url: `${BASE}/profile`, type: REQUEST_TYPE.PUT },
   GET_SETTINGS: { url: `${BASE}/profile/settings`, type: REQUEST_TYPE.GET },
   UPDATE_SETTINGS: { url: `${BASE}/profile/settings`, type: REQUEST_TYPE.PUT },
+  GET_ASSISTANT_KEY: { url: `${BASE}/profile/assistant-key`, type: REQUEST_TYPE.GET },
+  UPDATE_ASSISTANT_KEY: { url: `${BASE}/profile/assistant-key`, type: REQUEST_TYPE.PUT },
+  DELETE_ASSISTANT_KEY: { url: `${BASE}/profile/assistant-key`, type: REQUEST_TYPE.DELETE },
 
   // What the dashboard and Analytics show
   GET_DASHBOARD_STATS: { url: `${BASE}/dashboard-stats`, type: REQUEST_TYPE.GET },

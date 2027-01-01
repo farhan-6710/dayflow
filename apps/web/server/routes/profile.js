@@ -1,5 +1,6 @@
 import { Router } from "express";
 
+import { deleteAssistantKey, getAssistantKey, updateAssistantKey } from "../controllers/assistantKeyController";
 import { getProfile, getSettings, updateProfile, updateSettings } from "../controllers/profileController";
 import { protectDemoAccount } from "../lib/demoAccount";
 
@@ -10,5 +11,8 @@ router.get("/", getProfile);
 router.put("/", protectDemoAccount, updateProfile);
 router.get("/settings", getSettings);
 router.put("/settings", updateSettings);
+router.get("/assistant-key", getAssistantKey);
+router.put("/assistant-key", updateAssistantKey);
+router.delete("/assistant-key", deleteAssistantKey);
 
 export default router;

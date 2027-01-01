@@ -1,4 +1,5 @@
 import 'package:dayflow/features/settings/appearance_card.dart';
+import 'package:dayflow/features/settings/assistant_key_card.dart';
 import 'package:dayflow/features/settings/delete_account_card.dart';
 import 'package:dayflow/features/settings/email_card.dart';
 import 'package:dayflow/features/settings/password_card.dart';
@@ -8,7 +9,8 @@ import 'package:dayflow/widgets/page/page_scaffold.dart';
 import 'package:dayflow/widgets/page/two_columns.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Appearance, email, password and deleting the account. The name is on Profile.
+/// Appearance, the API key for Flowy, email, password and deleting the account.
+/// The name is on Profile.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -26,7 +28,7 @@ class SettingsScreen extends StatelessWidget {
         TwoColumns(
           left: Column(
             spacing: AppSpace.lg,
-            children: [AppearanceCard(), EmailCard()],
+            children: [AppearanceCard(), AssistantKeyCard(), EmailCard()],
           ),
           right: Column(
             spacing: AppSpace.lg,

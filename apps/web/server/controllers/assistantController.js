@@ -1,5 +1,6 @@
-import { askGemini } from "../assistant/gemini";
+import { ADD_KEY, answerWithText, askGemini, REPLACE_KEY } from "../assistant/gemini";
 import { buildInstructions } from "../assistant/instructions";
+import { readAssistantKey } from "./assistantKeyController";
 
 // Limits that keep one question cheap
 const MAX_TURNS = 40;
@@ -21,6 +22,9 @@ export async function askAssistant(req, res) {
     return res.status(400).json({ error: "The request is not valid." });
   }
 
+  // The user's own key. Without one that works, the answer says where to add it
+  const { isSaved, key } = await readAssistantKey(res.locals.userId);
+
   // Stop asking when the person leaves
   const left = new AbortController();
   res.on("close", () => left.abort());
@@ -30,21 +34,20 @@ export async function askAssistant(req, res) {
     today: shortText(context?.today, 40),
     currentPath: shortText(context?.currentPath, 300),
   });
+  const keyHelp = isSaved ? REPLACE_KEY : ADD_KEY;
   const send = (event) => res.write(`${JSON.stringify(event)}\n`);
 
   // The answer has already started when something fails, so the error is sent as a line too
   res.type("application/x-ndjson");
+  const onText = (text) => send({ type: "text", text });
   try {
-    const content = await askGemini({
-      instructions,
-      contents,
-      onText: (text) => send({ type: "text", text }),
-      signal: left.signal,
-    });
+    const content = key
+      ? await askGemini({ key, instructions, contents, onText, signal: left.signal })
+      : answerWithText(keyHelp, onText);
     send({ type: "done", content });
   } catch (error) {
     if (left.signal.aborted) return;
-    console.error("Assistant failed:", error);
+    console.error(`Assistant failed: ${error.name}, ${key ? error.message.replaceAll(key, "") : error.message}`);
     send({ type: "error", error: error.publicMessage ?? "The assistant is unavailable right now. Try again in a moment." });
   }
   res.end();

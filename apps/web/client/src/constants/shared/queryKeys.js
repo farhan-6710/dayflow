@@ -45,4 +45,5 @@ export const QUERY_KEYS = {
   ACTIVITY_MESSAGES: (projectId) => ["activity-messages", projectId],
 
   USER_SETTINGS: ["user-settings"],
+  ASSISTANT_KEY: ["assistant-key"],
 };

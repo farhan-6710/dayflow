@@ -69,6 +69,7 @@ Every address needs `Authorization: Bearer <token>`, except the first two rows.
 | `POST /auth/login`, `/signup`, `/google`, `/exchange`, `/refresh`, `/password-reset` | Sign in and sign up. `/exchange` finishes Google and email links |
 | `GET /auth/user` · `POST /auth/logout` · `PUT /auth/password`, `/auth/email` · `DELETE /auth/account` | The own login. The new password goes with the old one (`{ password, old_password }`), and deleting the account needs `{ password }` ([when](../SECURITY.md#login)) |
 | `/profile`, `/profile/settings` | `GET`, `PUT` |
+| `/profile/assistant-key` | The user's Gemini API key. `GET` says whether one is saved and its last 4 characters (`is_saved`, `last_four`), `PUT` saves or replaces it (`assistant_key`), `DELETE` removes it |
 | `/tasks`, `/todos`, `/projects`, `/notes` | `GET`, `POST`, `PUT /:id`, `DELETE /:id`, `PUT /order`. Also `PATCH /todos/:id` and `/projects/:id` for the status, `GET /projects/:id` and `/notes/:id` |
 | `GET /tasks`, `GET /notes` | All rows, or fewer: `/tasks?from=&to=&project_id=&client_id=` (from and to are due dates), `/notes?project_id=` |
 | `GET /dashboard-stats` | The numbers on the dashboard's cards and the account page. `?from=&to=` counts only what was created on those days |
@@ -106,6 +107,8 @@ An online meeting gets a Google Meet link when it is created, or when it becomes
 ## Assistant
 
 The browser or the phone sends the chat to `POST /assistant`, and the server asks Gemini. When Gemini needs data, it names a tool. The browser runs it with the normal services (`utils/assistant/`), the phone with `features/assistant/`, and sends the result back. Tool names must match in `server/assistant/tools.js`, `assistantTools.js` and `assistant_tools.dart`.
+
+The server asks Gemini with the user's own [key](../SECURITY.md#the-assistant-key). Without one, or when Google refuses it, it streams a normal answer with a link to Settings.
 
 ## Login addresses
 

@@ -6,6 +6,7 @@ One Supabase Postgres database for every app. Only the Express server reads and 
 
 ```text
 df_profiles            one row per user, with their settings
+├── df_assistant_keys  the user's own Gemini API key, encrypted
 ├── df_clients         the freelancer's clients
 │   └── df_client_messages     private notes about a client
 ├── df_projects        personal, or for a client

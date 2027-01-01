@@ -117,6 +117,39 @@ void main() {
     expect(server.requests, contains('DELETE /auth/account {}'));
   });
 
+  testWidgets('an API key is added, shown by its end, replaced and removed', (
+    tester,
+  ) async {
+    final server = ownAccount();
+    await openSettings(tester, server);
+    await type(tester, 'Gemini API key', 'short');
+    await tapButton(tester, 'Save key');
+    expect(find.textContaining('This is not a Gemini API key'), findsOneWidget);
+
+    await type(tester, 'Gemini API key', ' first-key-of-the-user-1111 ');
+    await tapButton(tester, 'Save key');
+    expect(server.assistantKey, 'first-key-of-the-user-1111');
+    expect(find.text('Your key is saved. It ends in 1111.'), findsOneWidget);
+    expect(find.textContaining('first-key'), findsNothing);
+
+    await tapButton(tester, 'Replace');
+    expect(find.textContaining('first-key'), findsNothing);
+    await type(tester, 'Gemini API key', 'second-key-of-the-user-2222');
+    await tapButton(tester, 'Save key');
+    expect(find.text('Your key is saved. It ends in 2222.'), findsOneWidget);
+
+    await tapButton(tester, 'Remove');
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(server.assistantKey, isNotNull);
+
+    await tapButton(tester, 'Remove');
+    await tester.tap(find.widgetWithText(FilledButton, 'Remove'));
+    await tester.pumpAndSettle();
+    expect(server.assistantKey, isNull);
+    expect(find.text('Gemini API key'), findsOneWidget);
+  });
+
   testWidgets('the demo account can not be changed', (tester) async {
     const why = 'Everyone shares the demo account, so this is off.';
     await openSettings(tester, FakeServer());

@@ -52,6 +52,24 @@ void main() {
     expect(find.text('Today').hitTestable(), findsOneWidget);
   });
 
+  testWidgets('without an API key, the answer leads to Settings', (
+    tester,
+  ) async {
+    await openFlowy(tester);
+    await tester.enterText(find.byType(TextField), 'is there a key?');
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    await wait(tester);
+    expect(find.textContaining('add your Gemini API key'), findsOneWidget);
+    await tester.tapOnText(find.textRange.ofSubstring('Settings'));
+    await wait(tester);
+    await tester.scrollUntilVisible(
+      find.text('Save key'),
+      200,
+      scrollable: find.byType(Scrollable).hitTestable().first,
+    );
+    expect(find.text('Flowy, your assistant'), findsOneWidget);
+  });
+
   testWidgets('a web address opens the same page of the app', (tester) async {
     const tabs = {
       '/workspace/dashboard': AppTab.home,

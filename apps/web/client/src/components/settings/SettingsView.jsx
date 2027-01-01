@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useSearchParams } from "react-router";
 
+import AssistantKeyCard from "@/components/settings/AssistantKeyCard";
 import DeleteAccountCard from "@/components/settings/DeleteAccountCard";
 import EmailCard from "@/components/settings/EmailCard";
 import PasswordCard from "@/components/settings/PasswordCard";
@@ -16,7 +17,8 @@ const CALLBACK_PARAMS = ["email-change", "code", "type"];
 
 // settingsPath: this portal's settings route; the email-change link returns here.
 // authPath: this portal's auth route; the password-reset link returns here, and a deleted account too.
-export default function SettingsView({ settingsPath, authPath }) {
+// hasAssistant: shows the card for the assistant's API key. The client portal has no assistant.
+export default function SettingsView({ settingsPath, authPath, hasAssistant }) {
   const { isError, refetch } = useUserSettings();
   const { refreshUser } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -66,7 +68,10 @@ export default function SettingsView({ settingsPath, authPath }) {
             />
           </div>
         )}
-        <ThemeCard />
+        <div className="grid min-w-0 gap-4">
+          <ThemeCard />
+          {hasAssistant && <AssistantKeyCard />}
+        </div>
         <div className="grid min-w-0 gap-4">
           <EmailCard settingsPath={settingsPath} />
           <PasswordCard authPath={authPath} />

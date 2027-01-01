@@ -55,7 +55,7 @@ void main() {
     await tester.tap(find.text('Settings').hitTestable());
     await tester.pumpAndSettle();
     expect(find.text('Settings').hitTestable(), findsOneWidget);
-    await tester.drag(find.text('Email'), const Offset(0, -300));
+    await tester.drag(find.text('Appearance'), const Offset(0, -300));
     await tester.pumpAndSettle();
     expect(
       find.descendant(

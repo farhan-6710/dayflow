@@ -12,7 +12,7 @@ One place for freelancers to run their clients, projects and daily work, with a 
 - A task is personal or on a project, which gives its client. Client and project pages list their tasks, and the client portal shows them to read
 - Projects with notes and links. Clients with private notes. Every client has at least one project
 - Client activities: tasks, meetings (an online one gets a Google Meet link) and a live chat for each project
-- Analytics, account, settings and the Flowy assistant. Reminders are only in the mobile app, where the phone rings them
+- Analytics, account, settings and the Flowy assistant, which answers with the user's own Gemini API key from Settings. Reminders are only in the mobile app, where the phone rings them
 
 ## Client portal
 - Dashboard, projects from every freelancer, activities, analytics, account and settings
