@@ -108,7 +108,7 @@ class _DayFlowAppState extends State<DayFlowApp> {
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
-          themeMode: theme.value,
+          themeMode: theme.value.mode,
           builder: (context, child) => SystemBars(
             child: OpeningAnimation(child: child ?? const SizedBox.shrink()),
           ),
