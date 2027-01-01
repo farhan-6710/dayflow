@@ -17,6 +17,8 @@ dependencies:
   flutter_local_notifications: ^23.0.4
   # Renders a note's Markdown in its Preview tab.
   flutter_markdown_plus: ^1.0.12
+  # Keeps the sign-in in the phone's secure storage.
+  flutter_secure_storage: ^11.2.0
   # Our own icons (images/icons).
   flutter_svg: ^2.6.0
   # The phone's time zone, so alerts fire at local time.
@@ -25,7 +27,7 @@ dependencies:
   http: ^1.7.0
   # Flutter's official Material library (was package:flutter/material.dart).
   material_ui: ^1.13.0
-  # Keeps the sign-in on this phone.
+  # Keeps the theme and the chosen side on this phone.
   shared_preferences: ^2.5.6
   # New chat messages the moment they are sent.
   socket_io_client: ^3.1.6

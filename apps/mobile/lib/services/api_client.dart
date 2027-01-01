@@ -39,7 +39,8 @@ class ApiClient {
   Future<Json> patch(String path, Json body) async =>
       await _send('PATCH', path, body: body) as Json;
 
-  Future<Json> delete(String path) async => await _send('DELETE', path) as Json;
+  Future<Json> delete(String path, [Json? body]) async =>
+      await _send('DELETE', path, body: body) as Json;
 
   Future<Object?> _send(
     String method,

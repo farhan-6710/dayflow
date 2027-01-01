@@ -69,6 +69,7 @@ abstract final class AppTheme {
         fillColor: p.field,
         border: inputBorder,
         enabledBorder: inputBorder,
+        disabledBorder: inputBorder,
         focusedBorder: inputBorder.copyWith(
           borderSide: BorderSide(color: p.brand),
         ),

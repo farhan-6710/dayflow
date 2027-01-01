@@ -14,6 +14,7 @@ class AppTextField extends StatelessWidget {
     this.hint,
     this.obscure = false,
     this.readOnly = false,
+    this.isEnabled = true,
     this.onTap,
     this.suffix,
     this.keyboardType,
@@ -27,6 +28,7 @@ class AppTextField extends StatelessWidget {
   final String? hint;
   final bool obscure;
   final bool readOnly;
+  final bool isEnabled;
   final VoidCallback? onTap;
   final Widget? suffix;
   final TextInputType? keyboardType;
@@ -53,11 +55,14 @@ class AppTextField extends StatelessWidget {
           validator: validator,
           obscureText: obscure,
           readOnly: readOnly,
+          enabled: isEnabled,
           onTap: onTap,
           keyboardType: keyboardType,
           autofillHints: autofillHints,
           onFieldSubmitted: (_) => onSubmitted?.call(),
-          style: AppTextStyles.body.copyWith(color: palette.foreground),
+          style: AppTextStyles.body.copyWith(
+            color: isEnabled ? palette.foreground : palette.mutedForeground,
+          ),
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: AppTextStyles.body.copyWith(

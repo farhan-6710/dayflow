@@ -45,9 +45,14 @@ Future<void> startGoogleLogin() async {
   if (!opened) throw const ApiException('Could not open the browser.');
 }
 
-/// Set a new password.
-Future<void> updatePassword(String password) =>
-    api.put('/auth/password', {'password': password});
+/// Set a new password. An account that has one already needs [oldPassword].
+Future<void> updatePassword(String password, {String? oldPassword}) async {
+  final body = {'password': password, 'old_password': ?oldPassword};
+  await api.put('/auth/password', body);
+  // From now on the app asks for the old one
+  final session = api.session.value;
+  if (session != null) await api.session.save(session.withPassword());
+}
 
 /// Ask to change the email. It changes once the links in both inboxes are opened.
 Future<void> updateEmail(String email) async {
@@ -63,6 +68,13 @@ Future<void> logout() async {
   } on ApiException catch (e) {
     debugPrint('Signing out on the server failed: $e');
   }
+  await api.session.clear();
+}
+
+/// Delete the account for good, then sign out on this phone. An account that
+/// has a password needs [password].
+Future<void> deleteAccount({String? password}) async {
+  await api.delete('/auth/account', {'password': ?password});
   await api.session.clear();
 }
 

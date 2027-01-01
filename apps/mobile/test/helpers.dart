@@ -4,6 +4,7 @@ import 'package:dayflow/data/portal_store.dart';
 import 'package:dayflow/data/theme_store.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -31,6 +32,7 @@ void useSize(WidgetTester tester, Size size) {
 /// Starts the app on an in-memory server (no network), signed out.
 Future<void> startApp(WidgetTester tester, {FakeServer? server}) async {
   SharedPreferences.setMockInitialValues({});
+  FlutterSecureStorage.setMockInitialValues({});
   api.client = (server ?? FakeServer()).client;
   await api.session.load();
   await portal.load();
@@ -46,6 +48,25 @@ Future<void> enterApp(WidgetTester tester, {FakeServer? server}) async {
   final demo = find.text('Continue with demo account');
   await scrollTo(tester, demo);
   await tester.tap(demo);
+  await tester.pumpAndSettle();
+}
+
+/// Starts the app and signs in with the email and password of [server].
+Future<void> signInTo(WidgetTester tester, FakeServer server) async {
+  await startApp(tester, server: server);
+  await fillSignIn(tester, server.email, server.password);
+}
+
+/// Fills the sign-in form and sends it.
+Future<void> fillSignIn(
+  WidgetTester tester,
+  String email,
+  String password,
+) async {
+  final fields = find.byType(TextFormField);
+  await tester.enterText(fields.at(0), email);
+  await tester.enterText(fields.at(1), password);
+  await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
   await tester.pumpAndSettle();
 }
 
