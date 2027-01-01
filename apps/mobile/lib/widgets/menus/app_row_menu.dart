@@ -1,7 +1,7 @@
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
-import 'package:dayflow/widgets/saving_row.dart';
 import 'package:dayflow/widgets/menus/app_menu_button.dart';
 import 'package:dayflow/widgets/menus/dropdown_row.dart';
+import 'package:dayflow/widgets/saving_row.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One more row-menu entry, between Edit and Delete.

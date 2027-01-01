@@ -9,14 +9,14 @@ import 'package:material_ui/material_ui.dart';
 /// Opens the client portal only for someone's client, as on web
 /// (`ClientProtectedRoute`). `AppData` checks again each time the app comes back,
 /// so access that was taken away closes the portal.
-class PortalGate extends StatefulWidget {
-  const PortalGate({super.key});
+class PortalAccessCheck extends StatefulWidget {
+  const PortalAccessCheck({super.key});
 
   @override
-  State<PortalGate> createState() => _PortalGateState();
+  State<PortalAccessCheck> createState() => _PortalAccessCheckState();
 }
 
-class _PortalGateState extends State<PortalGate> {
+class _PortalAccessCheckState extends State<PortalAccessCheck> {
   late final Query<bool> _isClient = AppDataScope.of(context).isClient;
 
   @override

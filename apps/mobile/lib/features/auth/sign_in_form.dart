@@ -1,9 +1,9 @@
 import 'package:dayflow/constants/demo_account.dart';
 import 'package:dayflow/features/auth/auth_error.dart';
-import 'package:dayflow/features/auth/other_sign_in_options.dart';
-import 'package:dayflow/features/auth/auth_switch_link.dart';
 import 'package:dayflow/features/auth/auth_submit_button.dart';
+import 'package:dayflow/features/auth/auth_switch_link.dart';
 import 'package:dayflow/features/auth/forgot_password_link.dart';
+import 'package:dayflow/features/auth/other_sign_in_options.dart';
 import 'package:dayflow/features/auth/password_field.dart';
 import 'package:dayflow/services/api_client.dart';
 import 'package:dayflow/services/auth_service.dart';

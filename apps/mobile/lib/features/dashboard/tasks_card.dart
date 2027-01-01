@@ -1,7 +1,7 @@
 import 'package:dayflow/features/dashboard/home_task_row.dart';
 import 'package:dayflow/features/dashboard/tasks_empty.dart';
 import 'package:dayflow/features/tasks/task_form.dart';
-import 'package:dayflow/features/tasks/task_queries.dart';
+import 'package:dayflow/features/tasks/task_order.dart';
 import 'package:dayflow/models/home_tasks.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/utils/date_formatters.dart';

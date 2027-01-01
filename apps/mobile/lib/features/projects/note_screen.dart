@@ -1,6 +1,6 @@
+import 'package:dayflow/features/projects/ask_before_leaving.dart';
 import 'package:dayflow/features/projects/note_fields.dart';
 import 'package:dayflow/features/projects/note_menu.dart';
-import 'package:dayflow/features/projects/unsaved_changes_guard.dart';
 import 'package:dayflow/models/note.dart';
 import 'package:dayflow/services/note_service.dart';
 import 'package:dayflow/widgets/loading_button_label.dart';
@@ -84,7 +84,7 @@ class _NoteScreenState extends State<NoteScreen> {
     // Rebuilds on typing, so leaving knows about the latest text
     return ListenableBuilder(
       listenable: Listenable.merge([_title, _body]),
-      builder: (context, _) => UnsavedChangesGuard(
+      builder: (context, _) => AskBeforeLeaving(
         hasUnsavedChanges: _hasUnsavedChanges,
         child: PageScaffold(
           title: _isNew ? 'New note' : 'Note',

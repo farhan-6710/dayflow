@@ -1,5 +1,5 @@
 import 'package:dayflow/features/reminders/reminder_schedule.dart';
-import 'package:dayflow/features/tasks/task_queries.dart';
+import 'package:dayflow/features/tasks/task_order.dart';
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/utils/time_text.dart';

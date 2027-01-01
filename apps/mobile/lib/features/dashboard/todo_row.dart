@@ -6,12 +6,12 @@ import 'package:dayflow/services/todo_service.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';
 import 'package:dayflow/theme/app_text_styles.dart';
-import 'package:dayflow/widgets/saving_row.dart';
 import 'package:dayflow/widgets/forms/form_sheet.dart';
 import 'package:dayflow/widgets/menus/app_row_menu.dart';
+import 'package:dayflow/widgets/saving_row.dart';
 import 'package:dayflow/widgets/soft_chip.dart';
-import 'package:dayflow/widgets/toast/save_with_toast.dart';
 import 'package:dayflow/widgets/title_and_note.dart';
+import 'package:dayflow/widgets/toast/save_with_toast.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One todo: checkbox, title and details, the row menu and the drag handle.
