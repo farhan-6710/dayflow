@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the D, the F and the tick of the DayFlow logo again. Their weight is set by the outlines below.
+"""Draw the D, the F and the tick of the DayFlow logo again. Their weight is set in logo_outlines.py.
 
 The leaf, the line and the name keep their pixels. Safe to run again: the old shapes are removed first.
 
@@ -10,6 +10,7 @@ Needs Pillow. After it, run `bun run icons:generate` and `bun run share-card`.
 from PIL import Image, ImageDraw, ImageFilter
 
 from brand_icon_render import PUBLIC, WEB, theme_color
+from logo_outlines import letter_d, letter_f, tick
 
 SUPERSAMPLE = 8
 CURVE_STEPS = 60
@@ -21,58 +22,6 @@ ICON = {"x": (1, 0), "y": (1, 0)}
 WITH_NAME = {"x": (0.4565, -93.3), "y": (0.454, -48.2)}
 
 D_STEM, F_STEM, TICK = (330, 500), (493, 600), (614, 499)  # a point inside each shape
-
-
-def letter_d():
-    """The outline of the D on the 1024 square. Three points in a row make a curve, one or two make lines."""
-    return [
-        [(236.4, 210.6), (500.8, 210.6)],
-        [(614, 210.8), (708.7, 267.7), (758.8, 366.4)],  # outside of the bowl
-        [(732, 384.5), (705, 404), (678.5, 425.3)],  # where the tick passes
-        [(642.5, 301.6), (558.5, 243.5), (462, 244.8)],  # inside of the bowl
-        [(408, 244.8)],
-        [(380.3, 244.4), (371.5, 259), (372, 291.5)],
-        [(372, 707.5)],
-        [(371.3, 746), (386.7, 761.7), (422.7, 763)],
-        [(422.7, 790.4), (236.4, 790.4)],
-        [(236.4, 763)],
-        [(266.8, 761.4), (279, 742.8), (279, 712)],
-        [(279, 291)],
-        [(278.3, 250.4), (259.8, 241.5), (236.4, 240)],
-    ]
-
-
-def letter_f():
-    """The outline of the F, without its top arm: that is the tick."""
-    return [
-        [(412, 474.8)],
-        [(460.8, 475.4), (506.5, 495), (544, 521)],  # where the tick passes
-        [(544, 660), (608.5, 660)],
-        [(634.6, 661), (652.2, 648.6), (662, 630.5)],
-        [(677.5, 630.5), (625, 752.2)],
-        [(609.8, 752.2)],
-        [(619.8, 713.6), (605.5, 692.8), (578.5, 692.4)],
-        [(544, 692.4), (544, 797.5)],
-        [(545.2, 833.2), (565.8, 842.4), (590.3, 843.2)],
-        [(590.3, 862.7), (404.5, 862.7)],
-        [(404.5, 843.2)],
-        [(441.5, 842.9), (457.5, 824.2), (457.5, 797.5)],
-        [(457.5, 545.5)],
-        [(457.3, 500.8), (438.3, 490.4), (408, 485.7)],
-        [(399, 484), (400, 474.8), (412, 474.8)],
-    ]
-
-
-def tick():
-    """The outline of the tick, the top arm of the F."""
-    return [
-        [(490, 475), (609, 475)],
-        [(620.4, 475.6), (629.7, 482.5), (634, 486.5)],
-        [(742.6, 386.3), (847.9, 325.5), (947.5, 283.3)],  # the upper edge
-        [(951.5, 290)],
-        [(823, 385), (722, 475), (628, 583)],  # the lower edge
-        [(598, 520), (548, 497), (490, 479.5)],  # where the F passes
-    ]
 
 
 def outline(parts):
