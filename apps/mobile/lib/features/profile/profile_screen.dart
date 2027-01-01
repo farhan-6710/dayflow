@@ -1,4 +1,4 @@
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/features/assistant/assistant_button.dart';
 import 'package:dayflow/features/profile/profile_banner.dart';
 import 'package:dayflow/features/profile/profile_edit_card.dart';

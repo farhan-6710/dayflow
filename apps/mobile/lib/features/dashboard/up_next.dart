@@ -1,4 +1,4 @@
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/features/dashboard/coming_today.dart';
 import 'package:dayflow/features/dashboard/up_next_stack.dart';
 import 'package:dayflow/theme/app_dimensions.dart';

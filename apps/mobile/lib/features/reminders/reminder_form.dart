@@ -1,4 +1,4 @@
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/features/reminders/reminder_off_field.dart';
 import 'package:dayflow/features/reminders/reminder_repeat.dart';
 import 'package:dayflow/features/reminders/reminder_when_field.dart';

@@ -1,3 +1,5 @@
+import 'package:dayflow/models/activity_options.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/services/activity_service.dart';
 import 'package:dayflow/widgets/forms/app_dropdown_field.dart';

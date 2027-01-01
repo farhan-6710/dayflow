@@ -1,6 +1,7 @@
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/client_activities/activity_list.dart';
 import 'package:dayflow/features/portal/portal_projects_card.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/models/portal_project.dart';
 import 'package:dayflow/theme/app_dimensions.dart';

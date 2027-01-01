@@ -1,4 +1,6 @@
 import 'package:dayflow/features/client_activities/activity_menu.dart';
+import 'package:dayflow/models/activity_options.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/theme/app_palette.dart';

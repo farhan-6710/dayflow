@@ -1,5 +1,5 @@
 import 'package:dayflow/constants/project_colors.dart';
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/models/project.dart';
 import 'package:dayflow/services/project_service.dart';
 import 'package:dayflow/theme/app_palette.dart';

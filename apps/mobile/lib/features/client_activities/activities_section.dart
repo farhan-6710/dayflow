@@ -3,6 +3,7 @@ import 'package:dayflow/features/client_activities/activity_chat.dart';
 import 'package:dayflow/features/client_activities/activity_list.dart';
 import 'package:dayflow/features/client_activities/activity_meeting_form.dart';
 import 'package:dayflow/features/client_activities/activity_task_form.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/theme/app_dimensions.dart';
 import 'package:dayflow/widgets/app_icon_button.dart';

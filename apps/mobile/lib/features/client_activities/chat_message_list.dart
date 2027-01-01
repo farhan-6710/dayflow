@@ -1,5 +1,6 @@
 import 'package:dayflow/features/client_activities/chat_message_bubble.dart';
 import 'package:dayflow/models/activity_message.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/widgets/app_empty_state.dart';
 import 'package:material_ui/material_ui.dart';
 

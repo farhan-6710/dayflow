@@ -1,4 +1,5 @@
 import 'package:dayflow/features/client_activities/activity_row.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/widgets/cards/section_empty.dart';
 import 'package:material_ui/material_ui.dart';

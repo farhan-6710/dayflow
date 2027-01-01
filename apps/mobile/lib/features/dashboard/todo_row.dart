@@ -1,4 +1,4 @@
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/features/dashboard/todo_drag_handle.dart';
 import 'package:dayflow/features/dashboard/todo_form.dart';
 import 'package:dayflow/models/todo.dart';

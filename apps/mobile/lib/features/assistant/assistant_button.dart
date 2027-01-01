@@ -1,6 +1,6 @@
 import 'package:dayflow/app/workspace_tabs.dart';
 import 'package:dayflow/constants/brand_manifest.dart';
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/features/assistant/assistant_logo.dart';
 import 'package:dayflow/features/assistant/assistant_screen.dart';
 import 'package:dayflow/theme/app_motion.dart';

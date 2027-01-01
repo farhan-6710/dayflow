@@ -1,4 +1,4 @@
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/widgets/tabs/tab_fade_in.dart';
 import 'package:material_ui/material_ui.dart';
 

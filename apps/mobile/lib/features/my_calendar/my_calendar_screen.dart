@@ -1,4 +1,4 @@
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/assistant/assistant_button.dart';
 import 'package:dayflow/features/my_calendar/calendar_client_filter.dart';

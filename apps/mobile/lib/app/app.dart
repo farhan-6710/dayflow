@@ -3,6 +3,7 @@ import 'package:dayflow/app/system_bars.dart';
 import 'package:dayflow/app/workspace_layout.dart';
 import 'package:dayflow/constants/brand_manifest.dart';
 import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/data/portal_store.dart';
 import 'package:dayflow/data/theme_store.dart';
 import 'package:dayflow/features/auth/sign_in_screen.dart';

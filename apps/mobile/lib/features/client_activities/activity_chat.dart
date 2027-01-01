@@ -1,9 +1,10 @@
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/client_activities/chat_message_list.dart';
 import 'package:dayflow/features/client_activities/chat_messages.dart';
 import 'package:dayflow/features/client_activities/message_composer.dart';
 import 'package:dayflow/models/activity_message.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/services/chat_service.dart';
 import 'package:dayflow/widgets/load_view.dart';
 import 'package:dayflow/widgets/toast/save_with_toast.dart';

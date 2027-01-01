@@ -1,5 +1,5 @@
 import 'package:dayflow/constants/app_icons.dart';
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/features/dashboard/empty_slot.dart';
 import 'package:dayflow/features/dashboard/todo_form.dart';
 import 'package:dayflow/features/dashboard/todo_row.dart';

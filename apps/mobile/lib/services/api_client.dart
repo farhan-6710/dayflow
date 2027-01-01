@@ -7,8 +7,6 @@ import 'package:dayflow/services/local_zone.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
-export 'package:dayflow/services/api_answer.dart';
-
 /// The one API client, used by every service.
 final api = ApiClient();
 

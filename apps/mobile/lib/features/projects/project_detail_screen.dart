@@ -1,4 +1,4 @@
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/projects/project_banner.dart';
 import 'package:dayflow/features/projects/project_tab_content.dart';

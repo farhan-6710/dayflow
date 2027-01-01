@@ -1,5 +1,5 @@
 import 'package:dayflow/constants/app_assets.dart';
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/data/portal_store.dart';
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/auth/auth_error.dart';

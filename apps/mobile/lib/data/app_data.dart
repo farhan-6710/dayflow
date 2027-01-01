@@ -17,8 +17,6 @@ import 'package:dayflow/services/task_service.dart';
 import 'package:dayflow/services/todo_service.dart';
 import 'package:material_ui/material_ui.dart';
 
-export 'package:dayflow/data/app_data_scope.dart';
-
 /// The data that several screens show. What only one page shows, such as a
 /// project's notes, is a [Query] in that page.
 class AppData {

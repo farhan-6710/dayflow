@@ -3,10 +3,11 @@ import 'package:dayflow/features/assistant/assistant_links.dart';
 import 'package:dayflow/features/assistant/assistant_screen.dart';
 import 'package:dayflow/features/assistant/tools/assistant_tools.dart';
 import 'package:dayflow/features/projects/project_detail_screen.dart';
-import 'package:dayflow/services/api_client.dart' show Json;
+import 'package:dayflow/services/api_answer.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'fake_server.dart';
 import 'helpers.dart';
 
 /// Flowy: a question, the tools it asks for, the answer typing out, and links.

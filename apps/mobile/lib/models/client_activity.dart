@@ -1,9 +1,6 @@
 import 'package:dayflow/models/activity_options.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 
-export 'package:dayflow/models/activity_options.dart';
-export 'package:dayflow/models/app_portal.dart';
-
 // A sealed class and its kinds must be one library, so the meeting is a part
 part 'activity_meeting.dart';
 

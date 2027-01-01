@@ -1,9 +1,10 @@
 import 'package:dayflow/features/assistant/tools/assistant_tools.dart';
-import 'package:dayflow/services/api_client.dart' show Json;
+import 'package:dayflow/services/api_answer.dart';
 import 'package:dayflow/utils/date_formatters.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'fake_server.dart';
 import 'helpers.dart';
 
 /// The app asks for a few tasks, and the server counts the rest.

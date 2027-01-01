@@ -1,7 +1,5 @@
 import 'package:dayflow/models/app_portal.dart';
 
-export 'package:dayflow/models/app_portal.dart';
-
 /// One message in the chat of a project, between the freelancer and the client.
 class ActivityMessage {
   const ActivityMessage({

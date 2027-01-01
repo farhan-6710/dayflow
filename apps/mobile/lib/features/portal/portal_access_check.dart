@@ -1,4 +1,4 @@
-import 'package:dayflow/data/app_data.dart';
+import 'package:dayflow/data/app_data_scope.dart';
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/portal/not_a_client.dart';
 import 'package:dayflow/features/portal/portal_layout.dart';

@@ -1,4 +1,5 @@
 import 'package:dayflow/features/client_activities/activity_row.dart';
+import 'package:dayflow/models/app_portal.dart';
 import 'package:dayflow/models/client_activity.dart';
 import 'package:dayflow/models/task.dart';
 import 'package:dayflow/models/todo.dart';
