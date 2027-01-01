@@ -69,4 +69,37 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(DateFormatters.fullDay(today)), findsOneWidget);
   });
+
+  testWidgets('"Off until" can be cleared and chosen again', (tester) async {
+    final paused = reminder(offUntil: today);
+    await open(tester, 'Edit reminder', ReminderForm(reminder: paused));
+    await tester.tap(find.byTooltip('Clear date'));
+    await tester.pumpAndSettle();
+    expect(find.text(DateFormatters.fullDay(today)), findsNothing);
+    expect(find.byTooltip('Clear date'), findsNothing);
+
+    await tester.tap(find.text('Until you turn it back on'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.text(DateFormatters.fullDay(today)), findsOneWidget);
+    expect(find.byTooltip('Clear date'), findsOneWidget);
+  });
+
+  testWidgets('a one-time reminder keeps its date when the repeat changes', (
+    tester,
+  ) async {
+    final once = reminder(on: today);
+    await open(tester, 'Edit reminder', ReminderForm(reminder: once));
+    await tester.tap(find.text('Only once, on a date'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Every day').last);
+    await tester.pumpAndSettle();
+    expect(find.text(DateFormatters.fullDay(today)), findsNothing);
+    await tester.tap(find.text('Every day').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Only once, on a date').last);
+    await tester.pumpAndSettle();
+    expect(find.text(DateFormatters.fullDay(today)), findsOneWidget);
+  });
 }

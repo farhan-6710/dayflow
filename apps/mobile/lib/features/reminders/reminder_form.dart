@@ -5,8 +5,8 @@ import 'package:dayflow/features/reminders/reminder_when_field.dart';
 import 'package:dayflow/models/reminder.dart';
 import 'package:dayflow/services/reminder_service.dart';
 import 'package:dayflow/widgets/forms/app_text_field.dart';
-import 'package:dayflow/widgets/forms/picker_fields.dart';
 import 'package:dayflow/widgets/forms/sheet_form.dart';
+import 'package:dayflow/widgets/forms/time_field.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Adds a reminder, or edits [reminder]: when it rings, then how often. One
@@ -101,7 +101,7 @@ class _ReminderFormState extends State<ReminderForm> {
           date: _date,
           days: _days,
           onRepeat: (repeat) => setState(() => _repeat = repeat),
-          onDate: (date) => _date = date,
+          onDate: (date) => setState(() => _date = date),
           onDays: (days) => setState(() => _days = days),
         ),
         if (!_isOnce)
