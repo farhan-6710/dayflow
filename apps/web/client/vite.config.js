@@ -34,8 +34,6 @@ const placeholders = {
   BRAND_IMAGE_HEIGHT: String(seo.image.height),
   BRAND_IMAGE_TYPE: seo.image.type,
   BRAND_IMAGE_ALT: seo.image.alt,
-  BRAND_FAVICON_LIGHT: logo.favicon.light,
-  BRAND_FAVICON_DARK: logo.favicon.dark,
   BRAND_APPLE_TOUCH: logo.appleTouch,
   BRAND_JSON_LD: JSON.stringify(jsonLd),
 };
@@ -57,7 +55,6 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),
-      "@dayflow/brand": path.resolve(import.meta.dirname, "../../../shared/brand"),
     },
   },
   server: {

@@ -1,5 +1,5 @@
 import ProcessStepPreview from "@/components/site/previews/ProcessStepPreview";
-import BlurInItem from "@/components/site/motion/BlurInItem";
+import BlurIn from "@/components/site/motion/BlurIn";
 import PageSection from "@/components/site/section/PageSection";
 import SectionIntro from "@/components/site/section/SectionIntro";
 import { FLOATING_ICONS } from "@/constants/site/floatingIcons";
@@ -14,7 +14,8 @@ export default function ProcessSection() {
         {PROCESS_STEPS.map((step, index) => {
           const Icon = step.icon;
           return (
-            <BlurInItem
+            <BlurIn
+              as="li"
               key={step.num}
               delay={0.1 + index * 0.08}
               className="group relative h-full rounded-lg border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-chart-1/50"
@@ -28,7 +29,7 @@ export default function ProcessSection() {
                 <span className="ml-auto font-heading text-xl text-chart-1/50 tabular-nums">{step.num}</span>
               </div>
               <p className="mt-2 mb-0 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
-            </BlurInItem>
+            </BlurIn>
           );
         })}
       </ol>

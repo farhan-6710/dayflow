@@ -7,9 +7,9 @@ import { cn } from "@/lib/utils";
  * large faded count, revealed one after another.
  */
 // accent: exact words of `title` set in the accent with a drawn underline.
-export default function SectionIntro({ eyebrow, title, accent, lead, count, center = false, className }) {
+export default function SectionIntro({ eyebrow, title, accent, lead, count, center = false }) {
   return (
-    <div className={cn("max-w-3xl", center && "mx-auto text-center", className)}>
+    <div className={cn("max-w-3xl", center && "mx-auto text-center")}>
       <BlurIn>
         <p className={cn("m-0 flex items-center gap-2 font-serif text-lg text-muted-foreground italic", center && "justify-center")}>
           <span aria-hidden="true" className="size-1.5 rounded-full bg-chart-1" />

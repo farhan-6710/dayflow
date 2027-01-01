@@ -5,13 +5,12 @@ import { PREVIEW_SPRING } from "@/constants/site/previewMotion";
 import { cn } from "@/lib/utils";
 
 /** A round task check that fills with the accent when done. */
-export default function PreviewCheckbox({ done, className }) {
+export default function PreviewCheckbox({ done }) {
   return (
     <span
       className={cn(
         "flex size-4 flex-none items-center justify-center rounded-full border transition-colors duration-300",
         done ? "border-chart-1 bg-chart-1 text-card" : "border-muted-foreground/45 bg-transparent",
-        className,
       )}
     >
       <m.span initial={false} animate={{ scale: done ? 1 : 0, opacity: done ? 1 : 0 }} transition={PREVIEW_SPRING} className="flex">

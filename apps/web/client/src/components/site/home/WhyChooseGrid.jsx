@@ -2,7 +2,7 @@ import AccessTile from "@/components/site/why-choose/AccessTile";
 import ClientRequestTile from "@/components/site/why-choose/ClientRequestTile";
 import ThemeTile from "@/components/site/why-choose/ThemeTile";
 import WorkspaceTile from "@/components/site/why-choose/WorkspaceTile";
-import BlurInItem from "@/components/site/motion/BlurInItem";
+import BlurIn from "@/components/site/motion/BlurIn";
 import { WHY } from "@/constants/site/homeContent";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +29,8 @@ export default function WhyChooseGrid() {
         if (!tile) return null;
         const Picture = tile.picture;
         return (
-          <BlurInItem
+          <BlurIn
+            as="li"
             key={item.num}
             delay={0.1 + index * TILE_STAGGER}
             className={cn("flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-background", tile.span)}
@@ -41,7 +42,7 @@ export default function WhyChooseGrid() {
             <div className={cn("relative mt-auto", tile.height)}>
               <Picture />
             </div>
-          </BlurInItem>
+          </BlurIn>
         );
       })}
     </ul>

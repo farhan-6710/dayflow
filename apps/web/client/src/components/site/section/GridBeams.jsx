@@ -2,13 +2,12 @@ import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 
 import { startGridBeams } from "@/utils/site/gridBeams";
-import { cn } from "@/lib/utils";
 
 /**
  * Orange beams running along a `GridBackground`'s lines and zigzagging at the crossings. Give it the same
  * cell size as the grid it sits on. Nothing is drawn under reduced motion.
  */
-export default function GridBeams({ config, className }) {
+export default function GridBeams({ config }) {
   const canvasRef = useRef(null);
   const reduced = useReducedMotion();
 
@@ -22,7 +21,7 @@ export default function GridBeams({ config, className }) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className={cn("pointer-events-none absolute inset-0 size-full", className)}
+      className="pointer-events-none absolute inset-0 size-full"
       style={{ maskImage: config.mask, WebkitMaskImage: config.mask }}
     />
   );

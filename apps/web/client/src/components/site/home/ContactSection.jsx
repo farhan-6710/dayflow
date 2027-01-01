@@ -1,7 +1,7 @@
 import { Download, LayoutDashboard, LifeBuoy, Users, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
 
-import BlurInItem from "@/components/site/motion/BlurInItem";
+import BlurIn from "@/components/site/motion/BlurIn";
 import PageSection from "@/components/site/section/PageSection";
 import SectionIntro from "@/components/site/section/SectionIntro";
 import { BRAND_NAME, brandManifest } from "@/constants/brand/brandManifest";
@@ -42,7 +42,8 @@ export default function ContactSection() {
         {CARDS.map((card, index) => {
           const Icon = card.icon;
           return (
-            <BlurInItem
+            <BlurIn
+              as="li"
               key={card.title}
               delay={0.1 + index * 0.08}
               className="group flex h-full flex-col rounded-lg border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-chart-1/50"
@@ -53,7 +54,7 @@ export default function ContactSection() {
               <h3 className="mt-5 mb-0 font-heading text-lg text-foreground">{card.title}</h3>
               <p className="mt-2 mb-0 flex-1 text-sm leading-relaxed text-muted-foreground">{card.text}</p>
               <ContactCardLink card={card} />
-            </BlurInItem>
+            </BlurIn>
           );
         })}
       </ul>

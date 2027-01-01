@@ -26,7 +26,8 @@ function currentYearMonth() {
   return { year, month };
 }
 
-export function resolveTargetMonth() {
+/** The month to fill: the current one, or SEED_YEAR and SEED_MONTH. */
+export function getTargetMonth() {
   const now = currentYearMonth();
   const year = Number(process.env.SEED_YEAR?.trim() || now.year);
   const month = Number(process.env.SEED_MONTH?.trim() || now.month);
@@ -36,9 +37,7 @@ export function resolveTargetMonth() {
   if (!Number.isInteger(month) || month < 1 || month > 12) {
     throw new Error(`SEED_MONTH must be 1–12, got "${process.env.SEED_MONTH}".`);
   }
-  const days = daysInMonth(year, month);
-  if (days < 28 || days > 31) throw new Error(`Unexpected length ${days} for ${year}-${pad(month)}.`);
-  return { year, month, days };
+  return { year, month, days: daysInMonth(year, month) };
 }
 
 function to24Hour(time) {

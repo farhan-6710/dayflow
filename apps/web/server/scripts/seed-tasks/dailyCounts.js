@@ -1,7 +1,8 @@
 /** How many tasks each day gets, and their statuses, so the dashboard charts look lived-in. */
 
-export const MIN_TASKS_PER_DAY = 2;
-export const MAX_TASKS_PER_DAY = 8;
+const WEEKDAY_TASKS = { min: 3, max: 8 };
+const WEEKEND_TASKS = { min: 2, max: 5 };
+const DONE_CHANCE = 0.87;
 
 export function shuffle(items) {
   const copy = [...items];
@@ -12,56 +13,15 @@ export function shuffle(items) {
   return copy;
 }
 
-function randomInt(min, max) {
+/** A random number of tasks for one day. Weekends are quieter. */
+export function getTaskCount(year, month, day) {
+  const weekday = new Date(year, month - 1, day).getDay();
+  const { min, max } = weekday === 0 || weekday === 6 ? WEEKEND_TASKS : WEEKDAY_TASKS;
   return min + Math.floor(Math.random() * (max - min + 1));
 }
 
-;
-
-/** ~85–90% done; the rest split between overdue and in_progress for demo charts. */
-export function statusesForCount(count) {
-  if (count <= 0) return [];
-  const doneRatio = 0.85 + Math.random() * 0.05;
-  let done = Math.round(count * doneRatio);
-  done = Math.min(count, Math.max(0, done));
-  const rest = count - done;
-  let overdue = Math.floor(rest / 2);
-  let inProgress = rest - overdue;
-  if (rest >= 2 && (overdue === 0 || inProgress === 0)) {
-    overdue = 1;
-    inProgress = rest - 1;
-  }
-  return shuffle([
-    ...Array.from({ length: done }, () => "done"),
-    ...Array.from({ length: overdue }, () => "overdue"),
-    ...Array.from({ length: inProgress }, () => "in_progress"),
-  ]);
-}
-
-function dayBounds(year, month, day) {
-  const weekday = new Date(year, month - 1, day).getDay();
-  const weekend = weekday === 0 || weekday === 6;
-  return weekend
-    ? { min: MIN_TASKS_PER_DAY, max: 5 }
-    : { min: 3, max: MAX_TASKS_PER_DAY };
-}
-
-/** Random 2–8 per day, weekends quieter, no flat runs, enough range for the chart. */
-export function countsForMonth(year, month, days) {
-  const counts = [];
-  for (let day = 1; day <= days; day += 1) {
-    const { min, max } = dayBounds(year, month, day);
-    let count = randomInt(min, max);
-    const previous = counts.at(-1);
-    if (previous === count) count = count >= max ? count - 1 : count + 1;
-    if (counts.at(-2) === previous && previous === count) {
-      count = Math.min(max, Math.max(min, count + 2));
-    }
-    counts.push(Math.min(max, Math.max(min, count)));
-  }
-  if (Math.max(...counts) - Math.min(...counts) < 4) {
-    counts[Math.max(0, Math.floor(days / 3) - 1)] = MAX_TASKS_PER_DAY;
-    counts[Math.min(days - 1, Math.floor((2 * days) / 3))] = MIN_TASKS_PER_DAY;
-  }
-  return counts;
+/** Mostly done. The rest is overdue or in progress. */
+export function getRandomStatus() {
+  if (Math.random() < DONE_CHANCE) return "done";
+  return Math.random() < 0.5 ? "overdue" : "in_progress";
 }

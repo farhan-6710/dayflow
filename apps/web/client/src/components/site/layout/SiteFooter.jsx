@@ -5,6 +5,7 @@ import BlurIn from "@/components/site/motion/BlurIn";
 import { BRAND_DESCRIPTION, BRAND_NAME, BRAND_TAGLINE, brandManifest } from "@/constants/brand/brandManifest";
 import { SUPPORT_URL } from "@/constants/layout/support";
 import { CLIENT_PORTAL_DASHBOARD_PATH } from "@/constants/routes/clientPortalRoutes";
+import { SITE_HOME_PATH } from "@/constants/routes/siteRoutes";
 import { WORKSPACE_DASHBOARD_PATH } from "@/constants/routes/workspaceRoutes";
 import { DESKTOP_RELEASES_URL, SITE_NAV_LINKS } from "@/constants/site/siteNav";
 
@@ -25,7 +26,7 @@ export default function SiteFooter() {
     <footer className="border-t border-border bg-sidebar">
       <div className="site-container grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         <BlurIn className="flex flex-col gap-4">
-          <Link to="/" className="flex items-center gap-2.5 self-start">
+          <Link to={SITE_HOME_PATH} className="flex items-center gap-2.5 self-start">
             <DayFlowLogo className="size-10" />
             <span className="font-heading text-xl text-foreground">{BRAND_NAME}</span>
           </Link>
