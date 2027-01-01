@@ -6,6 +6,7 @@ import { AuthContext } from "@/providers/authContext";
 import { fetchProfile } from "@/services/account/profilesService";
 import { fetchUser, logout } from "@/services/auth/authService";
 import { finishAuthLink } from "@/utils/auth/finishAuthLink";
+import { isDemoAccount } from "@/utils/auth/isDemoAccount";
 import { isPasswordRecoverySession, isPasswordRecoveryUrl } from "@/utils/auth/passwordRecovery";
 
 // Sign out on the server, then forget the session. The provider below closes the app
@@ -70,8 +71,11 @@ export default function AuthProvider({ children }) {
     finishAuthLink()
       .then(followSession)
       .then(() => {
-        // Only a reset link that worked opens the form to choose a new password
-        setIsPasswordRecovery(isPasswordRecoveryUrl() && isPasswordRecoverySession(getSession()));
+        // Only a reset link that worked opens the form to choose a new password, and never for the demo account
+        const session = getSession();
+        setIsPasswordRecovery(
+          isPasswordRecoveryUrl() && isPasswordRecoverySession(session) && !isDemoAccount(session.user),
+        );
         setLoading(false);
       });
 
