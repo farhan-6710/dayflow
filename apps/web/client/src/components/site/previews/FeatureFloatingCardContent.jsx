@@ -1,15 +1,27 @@
+import { useEffect, useState } from "react";
 import { BellRing, CheckCircle2, Flag, NotebookPen } from "lucide-react";
-import { m } from "framer-motion";
+import { animate, m } from "framer-motion";
 
 import PreviewAvatar from "@/components/site/previews/PreviewAvatar";
 import PreviewTextLine from "@/components/site/previews/PreviewTextLine";
 import PreviewBadge from "@/components/site/previews/PreviewBadge";
-import CountUpNumber from "@/components/site/previews/CountUpNumber";
+import { PREVIEW_EASE } from "@/constants/site/previewMotion";
 
 const DONE_THIS_WEEK = 12;
 
 function FloatingCardIcon({ children }) {
   return <span className="flex size-8 flex-none items-center justify-center rounded-lg bg-chart-1/12 text-chart-1">{children}</span>;
+}
+
+/** Whole numbers counting up to `to` once `run` turns on. */
+function CountUpNumber({ to, run }) {
+  const [value, setValue] = useState(run ? to : 0);
+  useEffect(() => {
+    if (!run) return;
+    const controls = animate(0, to, { duration: 1.1, ease: PREVIEW_EASE, onUpdate: (latest) => setValue(Math.round(latest)) });
+    return () => controls.stop();
+  }, [run, to]);
+  return <span className="tabular-nums">{value}</span>;
 }
 
 function TypingDots() {
