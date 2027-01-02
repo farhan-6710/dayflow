@@ -11,7 +11,7 @@ import { parseDateValue, serializeDateValue } from "@/utils/shared/dateValue";
 
 // A date field with its label, that opens a calendar
 // value: `yyyy-MM-dd`, or empty when nothing is selected
-export default function DatePicker({ id, label, value, onChange, disabled = false, onClear }) {
+export default function DatePicker({ id, label, value, onChange, disabled, onClear }) {
   const [open, setOpen] = useState(false);
   const selected = parseDateValue(value);
 

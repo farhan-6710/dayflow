@@ -50,7 +50,7 @@ export default function HeaderAccountMenu({
           aria-label={`Account menu for ${displayName}`}
           className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-border bg-card p-1 transition-colors outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:pr-2.5"
         >
-          <UserAvatar src={avatarUrl} initials={initials} alt="" className="size-8" />
+          <UserAvatar src={avatarUrl} initials={initials} className="size-8" />
           <span className="hidden max-w-28 truncate text-sm sm:inline">{firstName}</span>
           <ChevronDown className="hidden size-4 text-muted-foreground sm:block" aria-hidden="true" />
         </DropdownMenuTrigger>

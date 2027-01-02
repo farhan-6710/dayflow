@@ -6,13 +6,13 @@ import { cn } from "@/lib/utils";
  * Google avatar CDNs often reject requests with a localhost Referer, so the
  * referrer is dropped; initials cover true load failures.
  */
-export default function UserAvatar({ src, initials, alt = "", className }) {
+export default function UserAvatar({ src, initials, className }) {
   const [failedSrc, setFailedSrc] = useState(null);
 
   if (!src || src === failedSrc) {
     return (
       <span
-        aria-hidden={alt === "" ? true : undefined}
+        aria-hidden="true"
         className={cn(
           "flex shrink-0 items-center justify-center rounded-full bg-brand text-xs text-brand-foreground",
           className,
@@ -26,7 +26,7 @@ export default function UserAvatar({ src, initials, alt = "", className }) {
   return (
     <img
       src={src}
-      alt={alt}
+      alt=""
       referrerPolicy="no-referrer"
       onError={() => setFailedSrc(src)}
       className={cn("shrink-0 rounded-full object-cover", className)}

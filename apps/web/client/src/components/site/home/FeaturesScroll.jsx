@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 const ACTIVE_BAND = "-45% 0px -45% 0px";
 
 /** Sticky intro rail beside scroll-revealed chapters. No transform or filter on the rail: it breaks sticky. */
-export default function FeaturesScroll({ showCta = true }) {
+export default function FeaturesScroll({ showCta }) {
   const root = useRef(null);
   const [active, setActive] = useState(0);
 

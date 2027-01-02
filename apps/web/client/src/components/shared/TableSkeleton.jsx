@@ -10,7 +10,7 @@ const DEFAULT_CELLS = ["A row title goes here", "Category", "Status"];
  */
 // flush: no side padding, for rows inside a panel that has its own.
 // panel: give the rows their own panel when nothing around them provides one.
-export default function TableSkeleton({ rows = 5, gridClass, columns, cells, flush = false, panel = false, title }) {
+export default function TableSkeleton({ rows, gridClass, columns, cells, flush = false, panel = false, title }) {
   const rowCells = cells ?? columns?.map((column) => column.label) ?? DEFAULT_CELLS;
   const list = (
     <div className="divide-y divide-border">

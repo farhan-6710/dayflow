@@ -15,7 +15,7 @@ export default function AccountProfileSummary({ roleLabel, memberSince }) {
   return (
     <FadeIn as="section" className={cn(panelClassName, "p-5")}>
       <div className="flex items-center gap-3">
-        <UserAvatar src={avatarUrl} initials={initials} alt="" className="size-14 text-base" />
+        <UserAvatar src={avatarUrl} initials={initials} className="size-14 text-base" />
         <div className="min-w-0">
           <h2 className="truncate text-xl">{displayName}</h2>
           <p className="text-sm text-muted-foreground">{roleLabel}</p>

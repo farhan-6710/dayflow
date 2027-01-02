@@ -64,7 +64,6 @@ export default function ProfileCard() {
           <UserAvatar
             src={form.avatar.trim() || avatarUrl}
             initials={getInitials(shownName)}
-            alt=""
             className="size-14 text-base"
           />
           <p className="min-w-0 truncate text-lg">{shownName}</p>

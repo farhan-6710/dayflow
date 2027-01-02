@@ -10,7 +10,7 @@ const GRID_LINE = "color-mix(in oklab, var(--foreground) 7%, transparent)";
  */
 // cellSize: side of one grid square in px.
 // focus: where the grid is strongest before fading out, as a CSS position ("top", "center", "50% 30%").
-export default function GridBackground({ cellSize = 64, focus = "top", className }) {
+export default function GridBackground({ cellSize, focus = "top", className }) {
   const fade = `radial-gradient(ellipse 70% 60% at ${focus}, black 20%, transparent 75%)`;
   const style = {
     backgroundImage: `linear-gradient(to right, ${GRID_LINE} 1px, transparent 1px), linear-gradient(to bottom, ${GRID_LINE} 1px, transparent 1px)`,

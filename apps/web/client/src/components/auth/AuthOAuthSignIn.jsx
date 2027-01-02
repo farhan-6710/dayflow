@@ -9,7 +9,7 @@ import { signInWithGoogle } from "@/utils/auth/signInWithGoogle";
 import { showToast } from "@/utils/shared/showToast";
 
 // The "Continue with Google" button
-export default function AuthOAuthSignIn({ disabled = false, redirectPath, onError, onBeforeSignIn }) {
+export default function AuthOAuthSignIn({ disabled, redirectPath, onError, onBeforeSignIn }) {
   const [loading, setLoading] = useState(false);
 
   const handleClick = async () => {

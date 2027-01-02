@@ -11,7 +11,7 @@ function AssistantCaret() {
 
 /** Renders the small markdown subset the assistant is told to use: paragraphs, "- " lists, bold, links. */
 // streaming: true while the answer is still arriving: shows a blinking caret after the last word.
-export default function AssistantRichText({ text, onNavigate, streaming = false }) {
+export default function AssistantRichText({ text, onNavigate, streaming }) {
   const blocks = text.split(/\n{2,}/);
   return (
     <div className="space-y-2">
