@@ -1,11 +1,8 @@
 import 'package:dayflow/constants/brand_manifest.dart';
 import 'package:dayflow/data/query.dart';
 import 'package:dayflow/features/settings/assistant_key_form.dart';
-import 'package:dayflow/models/assistant_key.dart';
+import 'package:dayflow/features/settings/assistant_saved_key.dart';
 import 'package:dayflow/services/assistant_key_service.dart';
-import 'package:dayflow/theme/app_dimensions.dart';
-import 'package:dayflow/theme/app_palette.dart';
-import 'package:dayflow/theme/app_text_styles.dart';
 import 'package:dayflow/widgets/app_confirm_dialog.dart';
 import 'package:dayflow/widgets/cards/section_card.dart';
 import 'package:dayflow/widgets/load_view.dart';
@@ -80,43 +77,13 @@ class _AssistantKeyCardState extends State<AssistantKeyCard> {
                     ? () => setState(() => _isReplacing = false)
                     : null,
               )
-            : _savedKey(_assistantKey.data!),
+            : AssistantSavedKey(
+                lastFour: _assistantKey.data!.lastFour,
+                isRemoving: _isRemoving,
+                onReplace: () => setState(() => _isReplacing = true),
+                onRemove: _remove,
+              ),
       ),
     ],
   );
-
-  Widget _savedKey(AssistantKey saved) {
-    final palette = context.palette;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: AppSpace.md,
-      children: [
-        Text(
-          saved.lastFour == null
-              ? "The saved key can't be read. Add it again."
-              : 'Your key is saved. It ends in ${saved.lastFour}.',
-          style: AppTextStyles.body.copyWith(color: palette.foreground),
-        ),
-        Wrap(
-          spacing: AppSpace.sm,
-          runSpacing: AppSpace.sm,
-          children: [
-            OutlinedButton(
-              onPressed: _isRemoving
-                  ? null
-                  : () => setState(() => _isReplacing = true),
-              child: const Text('Replace'),
-            ),
-            OutlinedButton(
-              onPressed: _isRemoving ? null : _remove,
-              style: OutlinedButton.styleFrom(
-                foregroundColor: palette.destructive,
-              ),
-              child: const Text('Remove'),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
 }
