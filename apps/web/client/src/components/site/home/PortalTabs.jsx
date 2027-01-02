@@ -17,12 +17,44 @@ const PORTALS = [
   { key: "client", icon: Users, art: "illo-auth-client", to: CLIENT_PORTAL_DASHBOARD_PATH },
 ];
 
+// What a portal can do, as a list with check marks
+function PortalFeatures({ features }) {
+  return (
+    <ul className="m-0 grid list-none gap-2.5 p-0">
+      {features.map((feature) => (
+        <li key={feature.name} className="flex items-start gap-2 text-sm text-foreground">
+          <Check className="mt-1 size-4 shrink-0 text-chart-1" aria-hidden="true" />
+          <span>
+            {feature.name}: <span className="text-muted-foreground">{feature.description}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// The text beside the art: the portal's icon, title, description, features and link
+function PortalDetails({ portal }) {
+  const copy = brandManifest.portals[portal.key];
+  const Icon = portal.icon;
+
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex size-12 items-center justify-center rounded-full bg-chart-1/15 text-chart-1">
+        <Icon className="size-5" aria-hidden="true" />
+      </div>
+      <h3 className="m-0 font-heading text-2xl text-foreground">{copy.label}</h3>
+      <p className="m-0 leading-relaxed text-muted-foreground">{copy.description}</p>
+      <PortalFeatures features={copy.features} />
+      <SiteLinkButton to={portal.to} className="mt-2 self-start">Open {copy.name}</SiteLinkButton>
+    </div>
+  );
+}
+
 /** Eatrrite's program tabs: one tab per portal and a detail panel beside its art. */
 export default function PortalTabs() {
   const [active, setActive] = useState(0);
   const portal = PORTALS[active];
-  const copy = brandManifest.portals[portal.key];
-  const Icon = portal.icon;
 
   return (
     <>
@@ -50,24 +82,7 @@ export default function PortalTabs() {
       <BlurIn delay={0.15} className="mt-8">
         <div role="tabpanel" className="rounded-xl border border-border bg-card p-6 md:p-8">
           <TabFadeIn tab={active} className="grid gap-8 md:grid-cols-2 lg:gap-10">
-            <div className="flex flex-col gap-5">
-              <div className="flex size-12 items-center justify-center rounded-full bg-chart-1/15 text-chart-1">
-                <Icon className="size-5" aria-hidden="true" />
-              </div>
-              <h3 className="m-0 font-heading text-2xl text-foreground">{copy.label}</h3>
-              <p className="m-0 leading-relaxed text-muted-foreground">{copy.description}</p>
-              <ul className="m-0 grid list-none gap-2.5 p-0">
-                {copy.features.map((feature) => (
-                  <li key={feature.name} className="flex items-start gap-2 text-sm text-foreground">
-                    <Check className="mt-1 size-4 shrink-0 text-chart-1" aria-hidden="true" />
-                    <span>
-                      {feature.name}: <span className="text-muted-foreground">{feature.description}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <SiteLinkButton to={portal.to} className="mt-2 self-start">Open {copy.name}</SiteLinkButton>
-            </div>
+            <PortalDetails portal={portal} />
             <div className="relative flex min-h-56 items-center justify-center overflow-hidden rounded-lg bg-background p-6 sm:min-h-72">
               <DayflowImage name={portal.art} className="h-full max-h-80 w-auto" />
             </div>

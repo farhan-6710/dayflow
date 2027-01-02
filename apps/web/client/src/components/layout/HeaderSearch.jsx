@@ -4,8 +4,7 @@ import { Search } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
-import { sidebarIcons } from "@/constants/layout/sidebarIcons";
-import { cn } from "@/lib/utils";
+import HeaderSearchResults from "@/components/layout/HeaderSearchResults";
 
 // The search box in the header, to jump to a page
 export default function HeaderSearch({ nav, placeholder }) {
@@ -86,33 +85,7 @@ export default function HeaderSearch({ nav, placeholder }) {
         onOpenAutoFocus={(event) => event.preventDefault()}
         onCloseAutoFocus={(event) => event.preventDefault()}
       >
-        {results.length === 0 ? (
-          <p className="px-3 py-4 text-center text-sm text-muted-foreground">No matching pages.</p>
-        ) : (
-          <ul id={listId} role="listbox" aria-label="Pages">
-            {results.map((item, index) => {
-              const Icon = sidebarIcons[item.icon];
-              return (
-                <li
-                  key={item.to}
-                  id={`${listId}-${index}`}
-                  role="option"
-                  aria-selected={index === activeIndex}
-                  // Keeps focus in the input, so blur doesn't close the list before the click lands.
-                  onMouseDown={(event) => event.preventDefault()}
-                  onClick={() => go(item)}
-                  className={cn(
-                    "flex h-10 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-sm",
-                    index === activeIndex && "bg-accent text-accent-foreground",
-                  )}
-                >
-                  <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                  <span className="truncate">{item.label}</span>
-                </li>
-              );
-            })}
-          </ul>
-        )}
+        <HeaderSearchResults results={results} activeIndex={activeIndex} listId={listId} onChoose={go} />
       </PopoverContent>
     </Popover>
   );

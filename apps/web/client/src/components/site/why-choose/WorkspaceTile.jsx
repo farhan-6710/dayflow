@@ -18,6 +18,21 @@ const STEP_NOTE = 2;
 
 const SIDEBAR_FILLER = ["62%", "48%", "70%", "54%"];
 
+// The narrow menu on the left of the window
+function WorkspaceTileSidebar() {
+  return (
+    <div className="hidden content-start gap-3.5 border-r border-border px-3.5 py-4 sm:grid">
+      <span className="flex items-center gap-2 rounded-md bg-background px-2 py-1.5 text-xs text-foreground shadow-xs">
+        <FolderKanban className="size-3.5 flex-none text-chart-1" aria-hidden="true" />
+        Projects
+      </span>
+      {SIDEBAR_FILLER.map((width) => (
+        <PreviewTextLine key={width} width={width} className="ml-2" />
+      ))}
+    </div>
+  );
+}
+
 function WorkspaceTileNote({ title, lines }) {
   return (
     <div className="rounded-md border border-border bg-background px-3 py-2.5">
@@ -27,6 +42,19 @@ function WorkspaceTileNote({ title, lines }) {
           <PreviewTextLine key={width} width={width} />
         ))}
       </div>
+    </div>
+  );
+}
+
+// The notes column beside the tasks. The feedback note opens once `showFeedback` turns on
+function WorkspaceTileNotes({ showFeedback }) {
+  return (
+    <div className="hidden content-start gap-2 md:grid">
+      <div className="text-[11px] tracking-wide text-muted-foreground uppercase">Notes</div>
+      <ExpandingRow show={showFeedback}>
+        <WorkspaceTileNote title="Feedback round 2" lines={["92%", "68%"]} />
+      </ExpandingRow>
+      <WorkspaceTileNote lines={["84%", "60%"]} />
     </div>
   );
 }
@@ -65,15 +93,7 @@ export default function WorkspaceTile() {
           <span className="size-2 rounded-full bg-muted-foreground/35" />
         </div>
         <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] sm:grid-cols-[8.5rem_minmax(0,1fr)]">
-          <div className="hidden content-start gap-3.5 border-r border-border px-3.5 py-4 sm:grid">
-            <span className="flex items-center gap-2 rounded-md bg-background px-2 py-1.5 text-xs text-foreground shadow-xs">
-              <FolderKanban className="size-3.5 flex-none text-chart-1" aria-hidden="true" />
-              Projects
-            </span>
-            {SIDEBAR_FILLER.map((width) => (
-              <PreviewTextLine key={width} width={width} className="ml-2" />
-            ))}
-          </div>
+          <WorkspaceTileSidebar />
           <div className="min-w-0 px-4 py-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-heading text-base text-foreground">Brand refresh</span>
@@ -82,13 +102,7 @@ export default function WorkspaceTile() {
             <WorkspaceTileProgress doneCount={checked ? 2 : 1} />
             <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,1fr)_11rem]">
               <WorkspaceTileTasks checked={checked} />
-              <div className="hidden content-start gap-2 md:grid">
-                <div className="text-[11px] tracking-wide text-muted-foreground uppercase">Notes</div>
-                <ExpandingRow show={step >= STEP_NOTE}>
-                  <WorkspaceTileNote title="Feedback round 2" lines={["92%", "68%"]} />
-                </ExpandingRow>
-                <WorkspaceTileNote lines={["84%", "60%"]} />
-              </div>
+              <WorkspaceTileNotes showFeedback={step >= STEP_NOTE} />
             </div>
           </div>
         </div>
