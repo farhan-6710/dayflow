@@ -45,33 +45,38 @@ class AnimatedLogo extends StatelessWidget {
                 foregroundPainter: _RingPainter(
                   closed: _step(250, 950, Curves.easeInOutCubic),
                 ),
-                child: Container(
-                  width: _size,
-                  height: _size,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: palette.background,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: palette.foreground, width: 2),
-                    boxShadow: [
-                      BoxShadow(
-                        color: palette.foreground.withValues(alpha: 0.18),
-                        blurRadius: 60,
-                      ),
-                    ],
-                  ),
-                  child: Image.asset(
-                    AppAssets.logoFor(Theme.of(context).brightness),
-                    width: _logoSize,
-                    height: _logoSize,
-                    filterQuality: FilterQuality.medium,
-                  ),
-                ),
+                child: _disc(context),
               ),
             ),
           ),
         ),
       ],
+    );
+  }
+
+  Widget _disc(BuildContext context) {
+    final palette = context.palette;
+    return Container(
+      width: _size,
+      height: _size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: palette.background,
+        shape: BoxShape.circle,
+        border: Border.all(color: palette.foreground, width: 2),
+        boxShadow: [
+          BoxShadow(
+            color: palette.foreground.withValues(alpha: 0.18),
+            blurRadius: 60,
+          ),
+        ],
+      ),
+      child: Image.asset(
+        AppAssets.logoFor(Theme.of(context).brightness),
+        width: _logoSize,
+        height: _logoSize,
+        filterQuality: FilterQuality.medium,
+      ),
     );
   }
 }

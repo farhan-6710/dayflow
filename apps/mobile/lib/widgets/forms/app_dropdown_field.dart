@@ -54,7 +54,6 @@ class _AppDropdownFieldState<T> extends State<AppDropdownField<T>> {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final isLocked = widget.onChanged == null;
     // `$1` is the first part of an option: its value
     final (_, text) = widget.options.firstWhere(
       (option) => option.$1 == widget.value,
@@ -67,42 +66,44 @@ class _AppDropdownFieldState<T> extends State<AppDropdownField<T>> {
           widget.label,
           style: AppTextStyles.label.copyWith(color: palette.foreground),
         ),
-        Builder(
-          builder: (field) => Semantics(
-            button: true,
+        Builder(builder: (field) => _box(field, text)),
+      ],
+    );
+  }
+
+  Widget _box(BuildContext field, String text) {
+    final palette = context.palette;
+    final isLocked = widget.onChanged == null;
+    return Semantics(
+      button: true,
+      enabled: !isLocked,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppRadius.control),
+        onTap: isLocked ? null : () => _open(field),
+        child: InputDecorator(
+          isFocused: _isOpen,
+          decoration: InputDecoration(
             enabled: !isLocked,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(AppRadius.control),
-              onTap: isLocked ? null : () => _open(field),
-              child: InputDecorator(
-                isFocused: _isOpen,
-                decoration: InputDecoration(
-                  enabled: !isLocked,
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: AppSpace.md,
-                    vertical: 12,
-                  ),
-                  suffixIcon: AnimatedRotation(
-                    turns: _isOpen ? 0.5 : 0,
-                    duration: const Duration(milliseconds: 160),
-                    child: const Icon(Icons.expand_more_rounded),
-                  ),
-                ),
-                child: Text(
-                  text,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.body.copyWith(
-                    color: isLocked
-                        ? palette.mutedForeground
-                        : palette.foreground,
-                  ),
-                ),
-              ),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: AppSpace.md,
+              vertical: 12,
+            ),
+            suffixIcon: AnimatedRotation(
+              turns: _isOpen ? 0.5 : 0,
+              duration: const Duration(milliseconds: 160),
+              child: const Icon(Icons.expand_more_rounded),
+            ),
+          ),
+          child: Text(
+            text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.body.copyWith(
+              color: isLocked ? palette.mutedForeground : palette.foreground,
             ),
           ),
         ),
-      ],
+      ),
     );
   }
 }
