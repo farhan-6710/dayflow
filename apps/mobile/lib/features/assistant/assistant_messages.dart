@@ -94,24 +94,26 @@ class _AssistantMessagesState extends State<AssistantMessages> {
             itemBuilder: (_, index) => rows[rows.length - 1 - index],
           ),
         ),
-        Positioned(
-          right: AppSpace.lg,
-          bottom: AppSpace.md,
-          child: AnimatedScale(
-            scale: _isFar ? 1 : 0,
-            duration: const Duration(milliseconds: 180),
-            child: IconButton.filledTonal(
-              tooltip: 'Go to the newest',
-              style: IconButton.styleFrom(
-                backgroundColor: context.palette.card,
-                side: BorderSide(color: context.palette.border),
-              ),
-              onPressed: _toEnd,
-              icon: const Icon(Icons.arrow_downward_rounded),
-            ),
-          ),
-        ),
+        _newestButton(),
       ],
     );
   }
+
+  Widget _newestButton() => Positioned(
+    right: AppSpace.lg,
+    bottom: AppSpace.md,
+    child: AnimatedScale(
+      scale: _isFar ? 1 : 0,
+      duration: const Duration(milliseconds: 180),
+      child: IconButton.filledTonal(
+        tooltip: 'Go to the newest',
+        style: IconButton.styleFrom(
+          backgroundColor: context.palette.card,
+          side: BorderSide(color: context.palette.border),
+        ),
+        onPressed: _toEnd,
+        icon: const Icon(Icons.arrow_downward_rounded),
+      ),
+    ),
+  );
 }

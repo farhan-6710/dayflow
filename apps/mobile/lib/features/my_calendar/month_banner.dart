@@ -27,8 +27,7 @@ class MonthBanner extends StatelessWidget {
   String _summary(CalendarMonth? loaded) {
     if (loaded == null || loaded.month != month) return '';
     final ofMonth = loaded.tasks.where(
-      (task) =>
-          task.date?.year == month.year && task.date?.month == month.month,
+      (task) => DateUtils.isSameMonth(task.date, month),
     );
     if (ofMonth.isEmpty) return 'Nothing planned this month';
     final done = ofMonth.where((task) => task.status == TaskStatus.done).length;

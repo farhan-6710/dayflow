@@ -45,29 +45,7 @@ class ProjectOverview extends StatelessWidget {
               label: 'Project for',
               value: project.clientName,
             ),
-            if (project.clientId != null)
-              LoadView(
-                queries: [activities],
-                builder: (context) => Column(
-                  spacing: AppSpace.md,
-                  children: [
-                    DetailRow(
-                      icon: Icons.checklist_rounded,
-                      color: color,
-                      label: 'Client tasks',
-                      value: _count(activities.data!.whereType<ActivityTask>()),
-                    ),
-                    DetailRow(
-                      icon: Icons.videocam_rounded,
-                      color: color,
-                      label: 'Meetings',
-                      value: _count(
-                        activities.data!.whereType<ActivityMeeting>(),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            if (project.clientId != null) _clientCounts(color),
             DetailRow(
               icon: Icons.today_rounded,
               color: color,
@@ -90,4 +68,25 @@ class ProjectOverview extends StatelessWidget {
     final open = activities.where((activity) => activity.isOpen).length;
     return '$open open, ${activities.length - open} completed';
   }
+
+  Widget _clientCounts(Color color) => LoadView(
+    queries: [activities],
+    builder: (context) => Column(
+      spacing: AppSpace.md,
+      children: [
+        DetailRow(
+          icon: Icons.checklist_rounded,
+          color: color,
+          label: 'Client tasks',
+          value: _count(activities.data!.whereType<ActivityTask>()),
+        ),
+        DetailRow(
+          icon: Icons.videocam_rounded,
+          color: color,
+          label: 'Meetings',
+          value: _count(activities.data!.whereType<ActivityMeeting>()),
+        ),
+      ],
+    ),
+  );
 }

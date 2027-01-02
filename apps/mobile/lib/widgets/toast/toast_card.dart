@@ -61,29 +61,7 @@ class ToastCard extends StatelessWidget {
                   duration: const Duration(milliseconds: 200),
                   curve: Curves.easeOutCubic,
                   alignment: Alignment.topLeft,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: AppSpace.md,
-                    children: [
-                      AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 220),
-                        transitionBuilder: _growIn,
-                        child: ToastIcon(
-                          key: ValueKey(content.kind),
-                          kind: content.kind,
-                        ),
-                      ),
-                      Flexible(
-                        child: TitleAndNote(
-                          title: content.title,
-                          titleStyle: AppTextStyles.label,
-                          titleLines: null,
-                          note: content.description,
-                          noteLines: 2,
-                        ),
-                      ),
-                    ],
-                  ),
+                  child: _iconAndText(),
                 ),
               ),
             ),
@@ -92,4 +70,25 @@ class ToastCard extends StatelessWidget {
       ),
     );
   }
+
+  Widget _iconAndText() => Row(
+    mainAxisSize: MainAxisSize.min,
+    spacing: AppSpace.md,
+    children: [
+      AnimatedSwitcher(
+        duration: const Duration(milliseconds: 220),
+        transitionBuilder: _growIn,
+        child: ToastIcon(key: ValueKey(content.kind), kind: content.kind),
+      ),
+      Flexible(
+        child: TitleAndNote(
+          title: content.title,
+          titleStyle: AppTextStyles.label,
+          titleLines: null,
+          note: content.description,
+          noteLines: 2,
+        ),
+      ),
+    ],
+  );
 }
