@@ -111,7 +111,7 @@ From `apps/web/client`, after a change of:
 
 ## Safety
 - Ask before a change of the tables, access rules, login, [login addresses](./web/ARCHITECTURE.md#login-addresses) or a service we depend on. Never change live data without asking.
-- A refactor keeps the behaviour, texts and design.
+- A refactor of the code keeps the behaviour, texts and design, unless the owner asks to change them too. A design refactor changes the look and keeps the behaviour.
 - The repository is public. Never commit `.env`, `env.json`, keys, or details of an open weakness. No secret in a `VITE_*` value, and never add Supabase's service role key.
 - Commit and push only when asked. A push to `main` changes the live website and server.
 
